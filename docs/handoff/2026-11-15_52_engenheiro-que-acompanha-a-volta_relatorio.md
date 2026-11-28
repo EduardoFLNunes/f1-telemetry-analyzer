@@ -2044,5 +2044,14 @@ Uma linha por volta:
 - **Quem roda o `instalar.ps1` é você.** O comando, na pasta do repositório: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\csp_app\instalar.ps1`.
 - **Depois da instalação,** eu confiro a VERSION e o hash dos arquivos na pasta do jogo, só lendo, e reinicio o backend do repositório com o código novo.
 
+**A instalação do 0.11.0 (28/11, 17h43):**
+- **O app do jogo:** a pasta do jogo tem a **VERSION = 0.11.0**, e os quatro arquivos (`radio_engenheiro.lua`, `manifest.ini`, `bipe.wav` e `bipe_agudo.wav`) são iguais aos do repositório. Conferi pelo hash, só lendo.
+- **O backend do repositório** foi aberto de novo na porta 8000, com o código novo:
+  - **as chaves** (`/api/radio/engenheiro/config`): ligado, amador, uma curva, bloco de **8 voltas** (o valor que você deixou em 26/11) e a voz `piper:pt_BR-cadu-medium`;
+  - **o rádio** (`/api/radio/estado`): o cadu a 1,0x, sem erro de voz, e o engenheiro ativo;
+  - **o cache da pista** não mudou.
+- **O app do Windows** não foi aberto.
+- **Falta:** o seu teste no jogo, com o cartão (uma linha por volta).
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
