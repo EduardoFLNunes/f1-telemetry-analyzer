@@ -2050,7 +2050,10 @@ Uma linha por volta:
   - **as chaves** (`/api/radio/engenheiro/config`): ligado, amador, uma curva, bloco de **8 voltas** (o valor que você deixou em 26/11) e a voz `piper:pt_BR-cadu-medium`;
   - **o rádio** (`/api/radio/estado`): o cadu a 1,0x, sem erro de voz, e o engenheiro ativo;
   - **o cache da pista** não mudou.
-- **O app do Windows** não foi aberto.
+- **O app do Windows** foi aberto às 18h24, a seu pedido ("Sim, abra o app"):
+  - o front de desenvolvimento na porta 5180;
+  - a janela (`desktop npm run dev`, com `AT_DESKTOP_FRONTEND_URL=http://localhost:5180`), usando o backend da porta 8000;
+  - o cache da pista continua igual.
 - **Falta:** o seu teste no jogo, com o cartão (uma linha por volta).
 
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
