@@ -626,3 +626,12 @@ Os modelos pt_BR da lista oficial do Piper (`rhasspy/piper-voices`, `voices.json
 - **O pacote `piper-tts` 1.8.0 é GPL-3.0 ou posterior** (o `onnxruntime` 1.19.2 e o `pathvalidate` 3.3.1, que vieram com ele, são MIT). Ele foi instalado só no `.venv` do backend, como o pedido autoriza. Levar o Piper no instalador do app é uma decisão à parte: o pacote passaria a ter um componente GPL.
 - **O `pt_BR-edresson-low` não tem o til nasal no mapa de fonemas.** O Piper avisa "Missing phoneme" e perde a nasal em "não", "mínima" e "análise".
 
+
+### A escolha da voz (28/11, item 15)
+
+- **O Eduardo escolheu ouvindo,** sem a Azure ("Escolher sem a Azure"): o **Piper `pt_BR-cadu-medium`, a 1,0x** (a velocidade do modelo). As outras vozes comparadas foram a Daniel a 1,4x, faber e jeff, em `data/radio/[teste] vozes 28-11/`.
+- **O padrão da chave `voz` passa a ser `piper:pt_BR-cadu-medium`,** para todo o rádio: o engenheiro, o resumo e o coach.
+- **A reserva continua sendo a Daniel.** Sem o pacote `piper-tts` ou sem o modelo em `<pasta de dados>/data/radio/piper/`, a fala sai na Daniel, e a troca vai para o registro (linha `voz`).
+  - Isso vale para o app instalado de hoje: o backend empacotado não leva o Piper.
+  - Levar o Piper no instalador é uma decisão à parte, por causa da licença GPL-3.0 do pacote.
+- **As durações das regras** (a folga, o trecho e o volume do debriefing) passam a ser medidas na voz do cadu, que é mais longa que a Daniel a 1,4x: 56,4 s contra 53,7 s nas 7 falas do teste.
