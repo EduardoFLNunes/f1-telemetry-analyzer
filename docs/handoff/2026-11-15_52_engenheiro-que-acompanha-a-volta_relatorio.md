@@ -2036,5 +2036,13 @@ Uma linha por volta:
   3. o teste no jogo, com o cartão;
   4. as decisões 1 a 7, se quiser mudar algo antes.
 
+**O "pode instalar" do app do jogo 0.11.0 (28/11, 17h39):** a sua resposta foi "Pode instalar".
+- **O que conferi antes:**
+  - o `acs.exe` está fechado;
+  - o pacote do repositório está na 0.11.0;
+  - a pasta do jogo ainda tem a 0.10.0.
+- **Quem roda o `instalar.ps1` é você.** O comando, na pasta do repositório: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\csp_app\instalar.ps1`.
+- **Depois da instalação,** eu confiro a VERSION e o hash dos arquivos na pasta do jogo, só lendo, e reinicio o backend do repositório com o código novo.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
