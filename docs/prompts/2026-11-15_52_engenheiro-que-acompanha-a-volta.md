@@ -443,3 +443,20 @@ No teste, ele falou da C12 na saída do S do Senna. Isso está errado.
     - **A leitura** repete as medidas da D.1 nesta sessão, com a latência, o FPS e os logs do CSP.
 17. **O merge em `develop` e o instalador 0.9.0** continuam parados até depois desse teste e da conferência, como na Parte F.
 18. **No relatório,** uma seção "Atualização de 26/11" com a leitura do item 1, o commit do ADR, os testes, a D.1, a D.2, as suítes e o cartão. Depois do teste, a leitura dele.
+
+### Adendo de 28/11 à atualização de 26/11 (depois da leitura do item 1)
+
+Li a leitura do meu teste e a parada no meio do código. Ao continuar, faça também o seguinte.
+
+19. **Antes de continuar o código, confira se a emenda de 26/11 já está commitada no ADR 0033.**
+    - O relatório lista o código feito, mas não cita o commit do ADR.
+    - Se ele não foi commitado, commite o ADR agora, antes de qualquer commit de código. Diga no relatório que o código começou antes do commit do ADR.
+20. **O "só 3" que eu ouvi era a análise das voltas do rádio** (pedido 45: sai a cada 3 voltas válidas e cita no máximo 2 curvas).
+    - **Com o engenheiro ligado, essa análise sai.** O debriefing do engenheiro (item 7) passa a dizer as curvas de maior perda, todas as que estiverem acima do ruído do trecho.
+    - **Com o engenheiro desligado,** ela continua como está.
+    - **O registro:** se a emenda de 26/11 ainda não foi commitada, esta decisão entra nela. Se já foi, entra numa linha "Adendo de 28/11", commitada antes do código.
+    - **O resto do rádio não muda:** o resumo, a frase do coach e a curva da volta continuam, sempre atrás da orientação do engenheiro na fila.
+21. **Para o backlog** (só liste no relatório, sem corrigir agora):
+    - as cinco janelas aparecem como "fora da tela" a cada 2 s, na tela de 3440 × 1440;
+    - a linha "App radio_engenheiro is not allowed to load" aparece antes de o app carregar.
+22. **A voz da Azure:** eu aviso quando `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` estiverem no ambiente. Até lá, siga o resto do item 14, com o Piper, e deixe a Azure para o fim da D.2. Se a D.2 chegar lá sem as variáveis, pare e me avise.

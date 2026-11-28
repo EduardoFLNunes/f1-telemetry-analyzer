@@ -602,3 +602,12 @@ A leitura está no relatório do pedido 52, na seção "Atualização de 26/11".
     - **O padrão é a Daniel** até a escolha do Eduardo, que entra neste ADR.
 
 **O app do jogo** sobe para a 0.11.0.
+
+### Adendo de 28/11
+
+14. **A análise das voltas do rádio sai com o engenheiro ligado.** O "só 3" do teste de 26/11 era ela (pedido 45: sai a cada 3 voltas válidas e cita no máximo 2 curvas).
+    - **Com o engenheiro ligado** (com a volta de referência e a chave `ligado`), a mensagem dessa análise não vai para a fila. As curvas de maior perda ficam com o debriefing (item 7): todas as que estiverem acima do ruído do trecho.
+      - **(lacuna)** A análise continua calculada e guardada, porque a grade dos boxes, o replay e o minimapa do app do jogo leem dela. Só a mensagem sai.
+    - **Com o engenheiro desligado,** ela continua como está.
+    - **O resto do rádio não muda:** o resumo, a frase do coach e a curva da volta continuam, sempre atrás da orientação do engenheiro na fila.
+    - **(lacuna)** O retorno da linha (item 9) é dito uma vez só, na mensagem do engenheiro. A fala do resumo deixa de repetir a conferência; o cartão do resumo continua mostrando a acurácia.
