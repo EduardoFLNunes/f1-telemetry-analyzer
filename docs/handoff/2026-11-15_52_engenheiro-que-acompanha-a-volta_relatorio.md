@@ -2014,5 +2014,10 @@ Uma linha por volta:
   - a chave é a do recurso Speech, em "Chaves e Ponto de Extremidade" no portal (32 caracteres ou mais).
 - **Parado de novo,** pelo item 12.
 
+**A Azure, 28/11, 17h14:**
+- **A sua decisão:** "Escolher sem a Azure".
+- **O que isso muda:** a D.2 fica com a Daniel e as 4 vozes do Piper, e a Azure sai da escolha desta vez. O roteador continua aceitando `azure:<voz>`.
+- **Falta:** a sua escolha da voz entre essas.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
