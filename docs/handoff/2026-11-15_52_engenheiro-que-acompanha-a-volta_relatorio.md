@@ -1995,5 +1995,12 @@ Uma linha por volta:
 - **Os arquivos fora do git:** os modelos do Piper ficaram em `data/radio/piper/`; os áudios do teste, em `data/radio/[teste] vozes 28-11/`.
 - **A pasta `docs/monografia/`,** que apareceu sem commit na pasta, não é deste pedido e não foi tocada.
 
+**A Azure, 28/11, 16h37:**
+- **O que você disse:** "Pus a chave da Azure no ambiente, rode o D.2".
+- **O que conferi:** `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` não estão no processo, nem no usuário, nem na máquina. Também não há nenhuma variável com "AZURE", "SPEECH" ou "COGNITIVE" no nome. Conferi só os nomes, sem ler valor nenhum.
+- **A D.2 da Azure não rodou,** pelo item 12: sem a chave, a sessão para e avisa.
+- **Uma variável criada só num terminal** (`$env:...`) vale só naquele terminal e não chega aqui. Para valer para as sessões, ela precisa estar no usuário (Configurações do Windows, "Variáveis de ambiente", ou `[Environment]::SetEnvironmentVariable(..., 'User')`, rodado por você).
+- **Depois disso,** eu passo as duas para o processo da D.2 a partir do usuário, sem ler nem escrever o valor, e rodo `_d2_2811.py --azure`.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
