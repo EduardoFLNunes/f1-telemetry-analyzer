@@ -2019,5 +2019,22 @@ Uma linha por volta:
 - **O que isso muda:** a D.2 fica com a Daniel e as 4 vozes do Piper, e a Azure sai da escolha desta vez. O roteador continua aceitando `azure:<voz>`.
 - **Falta:** a sua escolha da voz entre essas.
 
+**A voz escolhida (28/11, 17h14):** o **Piper cadu, a 1,0x** (a sua resposta: "Piper cadu", "1,0x").
+- **No ADR 0033, antes do código** (`51d9c848`): o padrão da chave `voz` passa a ser `piper:pt_BR-cadu-medium`, para todo o rádio, com a Daniel de reserva.
+- **No código:**
+  - `vozes.VOZ_PADRAO` passa a ser o cadu, e a Daniel continua de reserva;
+  - o estado do rádio (`/api/radio/estado`, a tela Sistema) mostra a voz da chave e a velocidade dela, em vez da Daniel fixa;
+  - os testes do engenheiro e da referência passam (70), e a suíte do backend inteira também (**1104**, 9 min 34 s).
+- **A conferência:** uma fala pelo caminho do rádio saiu no cadu (2,74 s), sem troca para a Daniel.
+- **O que muda com o cadu:**
+  - as durações das regras passam a ser medidas nele, que é mais longo que a Daniel a 1,4x (56,4 s contra 53,7 s nas 7 falas do teste);
+  - os números da D.1 acima são com a Daniel.
+- **No app instalado de hoje,** o backend empacotado não leva o Piper: a fala sai na Daniel, e a troca vai para o registro. Levar o Piper no instalador (com a licença GPL-3.0 do pacote) é uma decisão à parte.
+- **Falta:**
+  1. o seu "pode instalar" do app do jogo 0.11.0 (você roda o `instalar.ps1`);
+  2. eu reiniciar o backend do repositório, que precisa do `.venv` com o Piper e dos modelos em `data/radio/piper/` (os dois já estão aqui);
+  3. o teste no jogo, com o cartão;
+  4. as decisões 1 a 7, se quiser mudar algo antes.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`

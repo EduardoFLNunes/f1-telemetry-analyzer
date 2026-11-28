@@ -227,6 +227,11 @@ class RadioDoEngenheiro:
             self._voz_lida = (marca, v if vozes.valida(v) else vozes.VOZ_PADRAO)
         return self._voz_lida[1]
 
+    def _velocidade_da_voz(self) -> float:
+        """A velocidade da voz da chave: a taxa dita (`@1.2`), senao 1,4x na Daniel e 1,0x nas outras."""
+        tipo, _, taxa = vozes.separar(self.voz())
+        return float(taxa) if taxa else (audio_do_radio.VELOCIDADE_PADRAO if tipo == "daniel" else 1.0)
+
     def _falar_pela_voz(self, texto: str, destino: Path, vinheta_antes: bool = True) -> float:
         return vozes.falar(texto, destino, self.voz(), self.pasta, vinheta_antes=vinheta_antes,
                            registrar=self._registrar_o_engenheiro)
@@ -1172,7 +1177,7 @@ class RadioDoEngenheiro:
             return {"pistaPronta": pista, "janelas": [[round(a, 1), round(b, 1)] for a, b in self._janelas],
                     "comprimento": self._comprimento, "pendentes": len(self._pendentes),
                     "entregues": len(self._entregues), "instancia": self.instancia,
-                    "voz": audio_do_radio.VOZ_PADRAO, "velocidade": audio_do_radio.VELOCIDADE_PADRAO,
+                    "voz": self.voz(), "velocidade": self._velocidade_da_voz(),
                     "erroDaVoz": self.erro_da_voz, "pastaDoRegistro": str(self.pasta),
                     "voltasValidasDaSessao": len(self._voltas_validas), "contagem": dict(self.contagem),
                     "engenheiro": {"ligado": self.engenheiro_ligado, "ativo": self._eng() is not None,

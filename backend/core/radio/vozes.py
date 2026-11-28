@@ -2,12 +2,12 @@
 
 A chave `voz` (em `data/radio/engenheiro_config.json`) vale para todo o radio: o engenheiro, o resumo e o coach.
 
-* ``"daniel"``: a voz do Windows (OneCore Daniel, a 1,4x), pelo ``voz.ps1`` (`audio.falar`). E o padrao e a reserva.
+* ``"daniel"``: a voz do Windows (OneCore Daniel, a 1,4x), pelo ``voz.ps1`` (`audio.falar`). E a reserva.
 * ``"azure:<Voz>[@<taxa>]"``: a Azure AI Speech, pela API REST oficial, com o ``requests`` que o projeto ja tem.
   A chave e a regiao ficam so nas variaveis de ambiente ``AZURE_SPEECH_KEY`` e ``AZURE_SPEECH_REGION``; elas nunca
   vao para um arquivo, um log ou o registro. Ex.: ``"azure:pt-BR-AntonioNeural"``, ``"azure:pt-BR-AntonioNeural@1.2"``.
 * ``"piper:<modelo>[@<taxa>]"``: o Piper, sem internet, com o modelo em ``<pasta>/piper/<modelo>.onnx`` (fora do git).
-  Ex.: ``"piper:pt_BR-faber-medium"``.
+  Ex.: ``"piper:pt_BR-faber-medium"``. O padrao e ``"piper:pt_BR-cadu-medium"`` (ADR 0033, a escolha de 28/11).
 
 O cache: a voz de cada texto (ja sem o silencio das pontas) fica em ``<pasta>/cache_de_voz/``, pelo texto e pela voz;
 a vinheta e o silencio do fim sao montados em cada pedido. A reserva: se a voz escolhida falhar (sem internet, sem
@@ -30,7 +30,7 @@ from xml.sax.saxutils import escape
 
 from . import audio
 
-VOZ_PADRAO = "daniel"
+VOZ_PADRAO = "piper:pt_BR-cadu-medium"   # ADR 0033, a escolha do Eduardo em 28/11 (a 1,0x)
 VOZ_DA_RESERVA = "daniel"
 ESPERA_DEPOIS_DA_FALHA_S = 60.0
 TEMPO_LIMITE_DA_AZURE_S = 10.0

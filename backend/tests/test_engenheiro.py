@@ -1367,7 +1367,8 @@ def test_a_voz_e_uma_chave_com_cache_e_a_daniel_de_reserva(tmp_path, monkeypatch
     assert not vozes.valida("azure:x") and not vozes.valida("rm -rf") and vozes.separar("azure:pt-BR-AntonioNeural@1.2") == (
         "azure", "pt-BR-AntonioNeural", 1.2)
     assert Engenheiro._validar({"voz": "piper:pt_BR-faber-medium"})["voz"] == "piper:pt_BR-faber-medium"
-    assert Engenheiro._validar({"voz": "qualquer"})["voz"] == "daniel" == Engenheiro.CONFIG_PADRAO["voz"]
+    assert Engenheiro._validar({"voz": "qualquer"})["voz"] == "piper:pt_BR-cadu-medium" == Engenheiro.CONFIG_PADRAO["voz"]
+    assert vozes.VOZ_DA_RESERVA == "daniel"                               # a escolha de 28/11; a Daniel de reserva
     geradas = []
 
     def gerar(texto, voz, pasta):
@@ -1402,7 +1403,8 @@ def test_a_mesma_voz_para_todo_o_radio_e_a_chave_do_audio_muda_com_a_voz(tmp_pat
     from core.radio.servico import RadioDoEngenheiro
 
     radio = RadioDoEngenheiro(tmp_path, lambda: None, lambda: None, lambda: None, lambda: {}, lambda: None, engenheiro=False)
-    assert radio._falar == radio._falar_pela_voz and radio.voz() == "daniel"
+    assert radio._falar == radio._falar_pela_voz and radio.voz() == "piper:pt_BR-cadu-medium"
+    assert radio.estado()["voz"] == "piper:pt_BR-cadu-medium" and radio.estado()["velocidade"] == 1.0
     (tmp_path / "data" / "radio").mkdir(parents=True, exist_ok=True)
     (tmp_path / "data" / "radio" / "engenheiro_config.json").write_text(json.dumps({"voz": "piper:pt_BR-faber-medium"}),
                                                                         encoding="utf-8")

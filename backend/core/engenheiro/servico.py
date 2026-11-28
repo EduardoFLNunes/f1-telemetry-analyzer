@@ -728,7 +728,7 @@ class Engenheiro:
 
     # ── o engenheiro que ensina (ADR 0033, decisoes de 22/11) ───────────
 
-    # decisoes de 26/11, item 13: a voz de todo o radio (a Daniel ate a escolha do Eduardo)
+    # decisoes de 26/11, item 13: a voz de todo o radio (a escolha do Eduardo em 28/11: o Piper cadu; a Daniel de reserva)
     CONFIG_PADRAO = {"ligado": True, "nivel": E.NIVEL_PADRAO, "escopo": "uma", "curvas": [], "treinoVoltas": E.TREINO_PADRAO,
                      "voz": VOZES.VOZ_PADRAO}
 
