@@ -245,3 +245,37 @@ def texto_da_conferencia(ficha: Dict[str, Any], conf: Dict[str, Any]) -> str:
     if conf["aplicada"]:
         return f"{nome}: mínima de {float(conf['valor']):.0f}, como a referência"
     return f"{nome}: mínima de {float(conf['valor']):.0f}, {abs(dif):.0f} km/h {'abaixo' if dif < 0 else 'acima'} da referência"
+
+
+def _nome_falado(ficha: Dict[str, Any]) -> str:
+    n = ficha.get("curva")
+    nome = P.NUMEROS.get(int(n), str(n)) if n is not None else ficha["trecho"]
+    return f"{nome[0].upper()}{nome[1:]}"
+
+
+def fala_do_retorno(ficha: Dict[str, Any], conf: Dict[str, Any]) -> str:
+    """ADR 0033, decisoes de 26/11, item 8: o retorno falado sobre o que foi pedido ("Quatro: freou 20 metros antes
+    do ponto."), com a medida da conferencia de 21/11."""
+    texto = texto_da_conferencia(ficha, conf)
+    resto = texto.split(": ", 1)[1] if ": " in texto else texto
+    resto = resto.replace(" m ", " metros ").replace(" km/h", " quilômetros por hora")
+    return f"{_nome_falado(ficha)}: {resto}."
+
+
+def fala_do_pedido(ficha: Dict[str, Any], voltas: int) -> str:
+    """Item 11: "Me de mais tres voltas nessa frenagem." (nas curvas sem frenagem, "nessa curva")."""
+    n = P.NUMEROS.get(int(voltas), str(voltas))
+    n = {"um": "uma", "dois": "duas"}.get(n, n)
+    onde = "nessa frenagem" if ficha.get("tipo") == FRENAGEM else "nessa curva"
+    return f"Me dê mais {n} {'volta' if int(voltas) == 1 else 'voltas'} {onde}."
+
+
+def fala_do_retorno_do_bloco(ficha: Dict[str, Any], aplicadas: int, voltas: int, ultima: Optional[Dict[str, Any]]) -> str:
+    """Item 7: o retorno do bloco sobre a curva instruida ("Quatro: aplicou em 2 de 5 voltas; na ultima, freou 20
+    metros antes do ponto.")."""
+    base = f"{_nome_falado(ficha)}: aplicou em {aplicadas} de {voltas} {'volta' if voltas == 1 else 'voltas'}"
+    if ultima is None or ultima.get("aplicada") is not False:
+        return base + "."
+    detalhe = fala_do_retorno(ficha, ultima).split(": ", 1)[1].rstrip(".")
+    return f"{base}; na última, {detalhe}."
+

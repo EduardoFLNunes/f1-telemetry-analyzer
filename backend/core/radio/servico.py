@@ -49,6 +49,7 @@ from typing import Any, Callable, Deque, Dict, List, Optional
 import numpy as np
 
 from . import audio as audio_do_radio
+from . import vozes
 from .analise import (COBERTURA_MINIMA, VOLTAS_POR_ANALISE, Pista, analisar, causa_da_curva, cobertura, curva_da_volta,
                       grade, medidas_da_volta, teve_rodada)
 from .janelas import Janela, carregar_geometria, curvas_da_geometria, dentro, janelas_de_radio, tempo_que_resta
@@ -118,6 +119,10 @@ class RadioDoEngenheiro:
         self._ultima_volta = ultima_volta
         self._referencia = referencia
         self._sessao = sessao
+        # ADR 0033, decisoes de 26/11, item 13: a voz da chave `voz` para todo o radio, com a Daniel de reserva
+        self._voz_lida: Optional[tuple] = None
+        if falar is audio_do_radio.falar:
+            falar = self._falar_pela_voz
         self._falar = falar
         try:
             import inspect
@@ -206,6 +211,30 @@ class RadioDoEngenheiro:
                     logger.warning("Radio sem o engenheiro: %s", erro)
                     self._engenheiro, self._engenheiro_erro = None, str(erro)
         return bool(self._curvas and self._comprimento)
+
+    def voz(self) -> str:
+        """A chave `voz` da configuracao do engenheiro (`engenheiro_config.json`), lida de novo quando o arquivo muda."""
+        caminho = self.pasta / "engenheiro_config.json"
+        try:
+            marca = caminho.stat().st_mtime_ns
+        except OSError:
+            return vozes.VOZ_PADRAO
+        if self._voz_lida is None or self._voz_lida[0] != marca:
+            try:
+                v = json.loads(caminho.read_text(encoding="utf-8")).get("voz")
+            except (OSError, ValueError, AttributeError):
+                v = None
+            self._voz_lida = (marca, v if vozes.valida(v) else vozes.VOZ_PADRAO)
+        return self._voz_lida[1]
+
+    def _falar_pela_voz(self, texto: str, destino: Path, vinheta_antes: bool = True) -> float:
+        return vozes.falar(texto, destino, self.voz(), self.pasta, vinheta_antes=vinheta_antes,
+                           registrar=self._registrar_o_engenheiro)
+
+    def _engenheiro_ligado(self) -> bool:
+        """Adendo de 28/11: o engenheiro ativo e com a chave `ligado`."""
+        eng = self._eng()
+        return eng is not None and bool(eng.config.get("ligado", True))
 
     def _eng(self):
         """O engenheiro ativo (com a volta do modelo, os marcos e o ruido), ou None."""
@@ -715,12 +744,8 @@ class RadioDoEngenheiro:
             return
         if not conf or not conf.get("texto"):
             return
-        falas = list(mensagem.get("falas") or [mensagem["fala"]])
-        frase = conf["texto"][0].upper() + conf["texto"][1:] + "."
-        mensagem["falas"] = [f"{falas[0]} {frase}"] + falas
-        mensagem["fala"] = mensagem["falas"][0]
-        if mensagem.get("falasComACausa"):
-            mensagem["falasComACausa"] = int(mensagem["falasComACausa"]) + 1
+        # ADR 0033, adendo de 28/11: o retorno e dito uma vez so, na mensagem do engenheiro (decisoes de 26/11,
+        # item 9); a fala do resumo nao repete a conferencia, e o cartao continua mostrando a acuracia
         mensagem["texto"] = f"{mensagem.get('texto')} · {conf['texto']}"
         mensagem["acuracia"] = conf["texto"]
 
@@ -819,6 +844,13 @@ class RadioDoEngenheiro:
                     citadas.append({"volta": tres[i]["volta"], "curva": curva["curva"],
                                     "perdaS": curva["perdaMedianaS"]})
             mensagem["_citadas"] = citadas
+            if self._engenheiro_ligado():
+                # ADR 0033, adendo de 28/11: com o engenheiro ligado, a analise das 3 voltas nao vai para a fila (as
+                # curvas de maior perda ficam com o debriefing); ela continua calculada para a grade e o replay
+                if self._eng() is not None:
+                    self._eng()._registrar({"tipo": "analise das voltas", "fora": "o engenheiro está ligado",
+                                            "curvas": [c.get("curva") for c in resultado.get("curvas") or []]})
+                return
             self._pendentes.append(self._nova(mensagem))
 
     def _tendencia(self) -> Optional[str]:

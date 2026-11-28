@@ -611,3 +611,18 @@ A leitura está no relatório do pedido 52, na seção "Atualização de 26/11".
     - **Com o engenheiro desligado,** ela continua como está.
     - **O resto do rádio não muda:** o resumo, a frase do coach e a curva da volta continuam, sempre atrás da orientação do engenheiro na fila.
     - **(lacuna)** O retorno da linha (item 9) é dito uma vez só, na mensagem do engenheiro. A fala do resumo deixa de repetir a conferência; o cartão do resumo continua mostrando a acurácia.
+
+### As vozes do Piper baixadas (28/11, item 12)
+
+Os modelos pt_BR da lista oficial do Piper (`rhasspy/piper-voices`, `voices.json`), baixados em 28/11 para `data/radio/piper/`, fora do git, com o MD5 conferido. A licença de cada um é a do cartão do modelo (`MODEL_CARD`):
+
+| voz | qualidade | licença do conjunto de dados (cartão do modelo) |
+|---|---|---|
+| `pt_BR-cadu-medium` | medium, 22.050 Hz | CC0 |
+| `pt_BR-edresson-low` | low, 16.000 Hz | CC BY 4.0 (TTS-Portuguese-Corpus, de Edresson) |
+| `pt_BR-faber-medium` | medium, 22.050 Hz | CC0 |
+| `pt_BR-jeff-medium` | medium, 22.050 Hz | CC0 |
+
+- **O pacote `piper-tts` 1.8.0 é GPL-3.0 ou posterior** (o `onnxruntime` 1.19.2 e o `pathvalidate` 3.3.1, que vieram com ele, são MIT). Ele foi instalado só no `.venv` do backend, como o pedido autoriza. Levar o Piper no instalador do app é uma decisão à parte: o pacote passaria a ter um componente GPL.
+- **O `pt_BR-edresson-low` não tem o til nasal no mapa de fonemas.** O Piper avisa "Missing phoneme" e perde a nasal em "não", "mínima" e "análise".
+

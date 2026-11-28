@@ -2354,6 +2354,8 @@ local eng = {
   dados = nil, pedindo = false, ultimoQuadro = -100, versao = nil,
   voltaDaConferencia = nil, conferenciaEm = -100, alturas = {}, s = nil, iCarro = nil, avisouFalta = false,
   sAnterior = nil, audios = {}, baixando = {}, disparo = nil, bipes = {}, avisouBipe = false,
+  aviso = nil, avisoAte = -100,
+  TITULO_DA_FALA = { ficha = 'ficha · ', lembrete = 'lembrete · ', retorno = 'retorno · ' },
 }
 
 -- O áudio de cada fala planejada é baixado antes (ADR 0033, emenda de 20/11, item 2), para a subpasta voz.
@@ -2446,12 +2448,10 @@ local function tocarOAviso(f, s)
   if voz.tentativa then voz.tentativa = nil end
   pcall(function() if estado.player then estado.player:pause() end end)
   estado.atual = nil
-  local foco = oFoco()
   local trechos = type(f.trechos) == 'table' and f.trechos or {}
   local texto = tostring(f.texto or '')
-  if f.tipo == 'ficha' and foco and foco.escrita then texto = tostring(foco.escrita) end
   local m = { id = 'eng_' .. tostring(f.chave), origem = 'aviso',
-              titulo = 'Engenheiro · ' .. (f.tipo == 'lembrete' and 'lembrete · ' or 'ficha · ') .. table.concat(trechos, ' · '),
+              titulo = 'Engenheiro · ' .. (eng.TITULO_DA_FALA[f.tipo] or 'ficha · ') .. table.concat(trechos, ' · '),
               texto = texto, duracaoS = tonumber(f.duracaoS) or 3, recebidaEm = t }
   estado.atual = m
   estado.inicio = t
@@ -2601,7 +2601,7 @@ end
 eng.PROXIMO_NIVEL = { iniciante = 'amador', amador = 'pro', pro = 'iniciante' }
 eng.PROXIMO_ESCOPO = { uma = 'algumas', algumas = 'inteira', inteira = 'uma' }
 eng.NOME_DO_ESCOPO = { uma = 'uma curva', algumas = 'algumas curvas', inteira = 'volta inteira' }
-eng.PROXIMO_TREINO = { [3] = 5, [5] = 8, [8] = 10, [10] = 3 }
+eng.PROXIMO_TREINO = { [0] = 1, [1] = 3, [3] = 5, [5] = 8, [8] = 10, [10] = 0 }
 
 -- Devolve a altura usada pelas chaves no pé da janela.
 eng.desenharAsChaves = function(W, H)
@@ -2617,15 +2617,13 @@ eng.desenharAsChaves = function(W, H)
   if clicou then eng.mudar('{"nivel":"' .. (eng.PROXIMO_NIVEL[c.nivel] or 'amador') .. '"}') end
   clicou, x = eng.botao(x, y, eng.NOME_DO_ESCOPO[c.escopo] or tostring(c.escopo), false)
   if clicou then eng.mudar('{"escopo":"' .. (eng.PROXIMO_ESCOPO[c.escopo] or 'uma') .. '"}') end
-  local tr = c.treino
-  local rotulo = type(tr) == 'table' and ('treino ' .. tostring(tr.feitas) .. ' de ' .. tostring(tr.voltas) .. ' · parar')
-    or ('treinar ' .. tostring(c.treinoVoltas) .. ' voltas')
-  clicou, x = eng.botao(x, y, rotulo, type(tr) == 'table')
-  if clicou then eng.mudar(type(tr) == 'table' and '{"pararTreino":true}' or '{"iniciarTreino":true}') end
-  if type(tr) ~= 'table' then
-    clicou, x = eng.botao(x, y, '±', false)
-    if clicou then eng.mudar('{"treinoVoltas":' .. tostring(eng.PROXIMO_TREINO[tonumber(c.treinoVoltas)] or 5) .. '}') end
-  end
+  local bl = type(c.bloco) == 'table' and c.bloco or {}
+  local x0 = tonumber(c.treinoVoltas) or 0
+  local rotulo = x0 > 0 and ('bloco ' .. tostring(bl.feitas or 0) .. ' de ' .. tostring(x0) .. ' · recomeçar') or 'sem blocos'
+  clicou, x = eng.botao(x, y, rotulo, false)
+  if clicou and x0 > 0 then eng.mudar('{"iniciarTreino":true}') end
+  clicou, x = eng.botao(x, y, '±', false)
+  if clicou then eng.mudar('{"treinoVoltas":' .. tostring(eng.PROXIMO_TREINO[x0] or 3) .. '}') end
   if c.escopo ~= 'algumas' or type(c.curvasDaPista) ~= 'table' then return 26 end
   -- "algumas curvas": um botão por curva, aceso nas escolhidas
   local escolhidas = {}
@@ -2644,6 +2642,53 @@ eng.desenharAsChaves = function(W, H)
     end
   end
   return 46
+end
+
+-- "Abrir no app" (decisões de 26/11, item 6): a última volta do bloco no app do Windows.
+eng.abrirNoApp = function(volta)
+  eng.aviso, eng.avisoAte = 'pedindo ao app do Windows...', relogio() + 5
+  pedirAoBackend(BACKEND .. '/api/radio/abrir-no-app', function(err, r)
+    eng.avisoAte = relogio() + 8
+    local ok, dados = false, nil
+    if not err and r and r.status == 200 then ok, dados = pcall(JSON.parse, r.body) end
+    eng.aviso = (ok and type(dados) == 'table' and dados.entregue) and 'aberto no app do Windows'
+      or (r and r.status == 200 and 'o app do Windows está fechado' or 'o backend não respondeu ao pedido')
+    log('engenheiro: abrir no app, volta ' .. tostring(volta) .. ': ' .. eng.aviso)
+  end, '{"volta":' .. tostring(volta) .. '}')
+end
+
+-- A orientação, o delta ao vivo contra o alvo (a volta de delta) ou o "Abrir no app" (os boxes) e a lista do
+-- debriefing: o retorno das curvas instruídas e todas as curvas acima do ruído, na ordem do tempo perdido.
+eng.desenharODebriefing = function(db, d, W, fundo)
+  local y = 30
+  ui.dwriteDrawText(tostring(db.orientacao or 'Debriefing'), 16, vec2(20, y), CORES.vermelho)
+  if db.repetida and db.pendente then ui.dwriteDrawText('orientação repetida', 11, vec2(W - 130, 10), CORES.apoio) end
+  y = y + 24
+  if db.tipo == 'box' then
+    local clicou = eng.botao(20, y, 'Abrir no app · volta ' .. tostring(db.volta), false)
+    if clicou and db.volta ~= nil then eng.abrirNoApp(db.volta) end
+    if eng.aviso and relogio() < eng.avisoAte then ui.dwriteDrawText(eng.aviso, 11, vec2(200, y + 2), CORES.apoio) end
+    y = y + 24
+  else
+    local dif = type(d.lenta) == 'table' and tonumber(d.lenta.difMelhorS) or nil
+    local alvo = tonumber(d.alvoDoDeltaS) or 8
+    local noAlvo = dif ~= nil and dif >= (tonumber(d.voltaLentaS) or 5)
+    ui.dwriteDrawText('delta ' .. (dif and ((dif >= 0 and '+' or '−') .. decimal(math.abs(dif), 1) .. ' s') or '—')
+      .. '  ·  alvo +' .. decimal(alvo, 1) .. ' s', 20, vec2(20, y), noAlvo and CORES.ganho or CORES.perda)
+    y = y + 28
+  end
+  local itens = type(db.itens) == 'table' and db.itens or {}
+  local largura = math.max(30, math.floor((W - 40) / 6.6))
+  for k, it in ipairs(itens) do
+    if y > fundo - 16 then
+      ui.dwriteDrawText('+ ' .. tostring(#itens - k + 1) .. ' na lista do app', 11, vec2(20, y), CORES.fraco)
+      break
+    end
+    ui.dwriteDrawText(corte(tostring(it.texto or it.trecho), largura), 13, vec2(20, y),
+      it.tipo == 'retorno' and CORES.apoio or CORES.texto)
+    y = y + 17
+  end
+  if #itens == 0 then ui.dwriteDrawText('nenhuma curva acima do ruído no bloco', 13, vec2(20, y), CORES.fraco) end
 end
 
 desenharOEngenheiro = function(dt)
@@ -2677,9 +2722,12 @@ desenharOEngenheiro = function(dt)
     caixa('Engenheiro desligado', 18, vec2(20, 30), vec2(W - 10, fundo), CORES.fraco)
     return
   end
-  local tr = d.config and d.config.treino
-  if type(tr) == 'table' then
-    ui.dwriteDrawText('treino: ' .. tostring(tr.feitas) .. ' de ' .. tostring(tr.voltas) .. ' voltas', 12, vec2(W - 150, 10), CORES.apoio)
+  -- Decisões de 26/11, itens 6 e 7: a orientação (a volta de delta ou os boxes) e o debriefing, até ele ser dito;
+  -- na volta lenta e nos boxes, a lista inteira.
+  local db = type(d.debriefing) == 'table' and d.debriefing or nil
+  if db and (db.pendente or lenta or estaNosBoxes()) then
+    eng.desenharODebriefing(db, d, W, fundo)
+    return
   end
   -- Depois da linha: a conferência do foco.
   if not lenta and type(conf) == 'table' and t - eng.conferenciaEm < ENGC.CONFERENCIA_S and conf.texto then

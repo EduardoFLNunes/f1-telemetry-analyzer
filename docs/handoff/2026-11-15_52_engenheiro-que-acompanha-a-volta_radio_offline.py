@@ -15,6 +15,7 @@ e copiado para a pasta de dados temporaria antes da sessao, para o foco vir da s
 21/11, item 5).
 Decisoes de 22/11: com `AT_D1_CONFIG_DO_ENGENHEIRO` (um JSON com as chaves: nivel, escopo, curvas, treinoVoltas e
 `iniciarTreino`), as chaves sao passadas ao engenheiro antes da sessao.
+Decisoes de 26/11: a saida traz o ultimo `debriefing`, o plano de cada curva e o `entregueEm` de cada mensagem.
 Com o engenheiro, o molde da fala vem de `AT_ENGENHEIRO_MOLDE` (a, b ou c; a emenda de 20/11). A saida traz `t0`
 (o primeiro instante da gravacao): o relogio do radio e do registro e o da gravacao menos ele.
 """
@@ -155,7 +156,8 @@ for lap in iter_laps(sessao):
 
 saida = radio.desde(0)
 CAMPOS = ("id", "origem", "voltaDoCarro", "sCarro", "velocidadeKmh", "titulo", "texto", "detalhe", "fala", "duracaoS",
-          "falaMaxS", "causa", "piorCurva", "perdaS", "volta", "tempoS", "curva", "acuracia", "restaS", "janela")
+          "falaMaxS", "causa", "piorCurva", "perdaS", "volta", "tempoS", "curva", "acuracia", "restaS", "janela",
+          "entregueEm")
 mensagens = [{k: m.get(k) for k in CAMPOS} for m in saida["mensagens"]]
 registro = []
 reg = PASTA_DE_DADOS / "data" / "radio" / f"{SESSAO}.engenheiro.jsonl"
@@ -166,7 +168,8 @@ resultado = {"sessao": SESSAO, "modo": MODO, "quadros": quadros, "t0": t0,
              "molde": os.environ.get("AT_ENGENHEIRO_MOLDE") if MODO == "com" else None,
              "falasPlanejadas": eng.falas if eng is not None else None,
              "configDoEngenheiro": eng.config_publica() if eng is not None else None,
-             "ultimoTreino": eng.ultimo_treino if eng is not None else None,
+             "debriefing": eng._debriefing_publico() if eng is not None else None,
+             "planosDasCurvas": eng.planos_das_curvas if eng is not None else None,
              "referencia": {"tipo": modelo.reference_kind, "volta": ref_id, "tempoS": tempo_ref},
              "suaMelhor": SUA_MELHOR and SUA_MELHOR["lapId"], "melhorDoStoreAntes": MELHOR_ANTES,
              "pendentesNoFim": saida["pendentes"], "contagem": radio.contagem,

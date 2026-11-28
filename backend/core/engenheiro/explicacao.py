@@ -52,7 +52,7 @@ DIF_APICE_M = 1.0
 DIF_ACELERADOR_M = 10.0
 DIF_SAIDA_M = 1.0
 MAXIMO_DE_DIFERENCAS = 2
-DEPOIS_DA_SAIDA_PARA_ANALISAR_M = 30.0
+DEPOIS_DA_SAIDA_PARA_ANALISAR_M = 110.0   # decisoes de 26/11, item 8: a medida da saida vai ate 100 m depois
 # item 7
 PALAVRAS_POR_S = 2.5
 FEMININO = {1: "uma", 2: "duas"}           # "duas voltas lentas"
@@ -520,3 +520,33 @@ def orientacao(volume_s: float) -> Dict[str, Any]:
         return {"tipo": "voltas lentas", "voltasLentas": n,
                 "texto": f"Fim do treino. Dê {FEMININO.get(n, P.NUMEROS.get(n, str(n)))} voltas lentas."}
     return {"tipo": "volta lenta e boxes", "voltasLentas": 1, "texto": "Fim do treino. Dê uma volta lenta e entre nos boxes."}
+
+
+def segundos_falados(x: float) -> str:
+    """1,2 -> "1,2 segundo"; 2,4 -> "2,4 segundos"."""
+    v = round(float(x), 1)
+    texto = f"{v:.1f}".replace(".", ",")
+    return f"{texto} {'segundo' if v < 2 else 'segundos'}"
+
+
+def texto_da_curva_no_bloco(trecho: str, numero: Optional[int], perda_s: float, difs: Sequence[Dict[str, Any]],
+                            nivel: str, ref: Optional[Dict[str, Any]], L: float, pontos: Sequence[Dict[str, Any]] = (),
+                            explicacao_longa: Optional[str] = None) -> str:
+    """ADR 0033, decisoes de 26/11, item 7: uma curva do debriefing, com quanto custou no bloco e as diferencas
+    medidas (a mediana das voltas). Iniciante: a explicacao inteira da diferenca e a explicacao longa da curva."""
+    nome = _cap(_nome(numero, trecho))
+    base = f"{nome}: {segundos_falados(perda_s)} no bloco"
+    if nivel == "iniciante":
+        partes = [base + "."]
+        if difs and ref:
+            analise = texto_da_analise(difs, numero, trecho, "iniciante", ref, L, pontos)
+            if analise:
+                partes.append(analise)
+        if explicacao_longa:
+            partes.append(explicacao_longa)
+        return " ".join(partes)
+    if not difs:
+        return base + "."
+    frases = [_frase_da_diferenca(x, nivel) for x in list(difs)[:MAXIMO_DE_DIFERENCAS]]
+    return f"{base}; {', '.join(frases)}."
+

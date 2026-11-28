@@ -627,3 +627,16 @@ O teste de 21/11 mostrou que a voz sai a tempo, mas o engenheiro falava de curva
 
   Nos boxes, com o carro parado, o engenheiro fala sem esperar um bloco de voz.
 
+
+
+### 9.10 Depois do teste de 26/11: a fala logo antes da curva, o retorno e o debriefing (ADR 0033, decisões de 26/11 e adendo de 28/11; app do jogo 0.11.0)
+
+- **A fala de cada curva** fica no trecho que vai da retomada da curva anterior até a ação da curva, o mais tarde possível, 3,0 s antes do ponto. Nunca antes da curva anterior. Uma fala por curva: o texto do nível; se não couber, o lembrete; se nada couber, só os bipes e a janela. O iniciante fica com o lembrete; o texto longo vai para o debriefing. A "reta longa antes" de 21/11 deixa de valer.
+- **O retorno:** 110 m depois da saída de cada curva que recebeu a fala, a passagem é medida contra a instrução principal da ficha ("Quatro: freou 20 metros antes do ponto."). O app do jogo toca o retorno pelo `s`, no trecho da curva seguinte, antes da fala dela, se couber; senão, ele vai para a linha (o da curva de foco) e para o debriefing. Ele não sai da fila sem ser dito.
+- **O pedido de mais voltas** ("Me dê mais três voltas nessa frenagem"): na linha, junto com o retorno, quando a diferença ficou dentro do ruído do trecho, ou quando aplicou numa volta e não na anterior (o foco fica mais 3 voltas).
+- **Os blocos de x voltas** (a chave `treinoVoltas`; 0 = sem blocos) correm sozinhos desde a primeira volta que conta. Na linha que fecha o bloco:
+  - até 60 s de debriefing, "Mantenha o delta nesta volta." (uma volta lenta, com o delta ao vivo contra o alvo de +8,0 s na janela);
+  - mais, "Box, box, venha para os boxes para a análise." (nos boxes, com o carro parado, o debriefing inteiro; a janela oferece o "Abrir no app").
+  - O debriefing tem o retorno das curvas instruídas e todas as curvas com perda acima do ruído no bloco, na ordem do tempo perdido, sem número fixo. A janela e a rota `GET /api/radio/engenheiro` (campo `debriefing`) têm a lista inteira.
+- **Com o engenheiro ligado, a análise das 3 voltas do rádio (pedido 45) sai da fila** (adendo de 28/11). O resumo, a frase do coach e a curva da volta continuam.
+- **A voz** é a chave `voz` da configuração (`daniel`, `azure:<voz>` ou `piper:<modelo>`), para todo o rádio, com cache pelo texto e pela voz e a Daniel de reserva (`core/radio/vozes.py`). O padrão é a Daniel até a escolha do Eduardo.

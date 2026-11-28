@@ -179,64 +179,7 @@ def fala_sozinha(frase: str) -> str:
     return f"{frase[0].upper()}{frase[1:]}."
 
 
-# ── a ficha, o lembrete e a contagem (ADR 0033, emenda de 21/11) ─────────
-
-def candidato(perfil: Perfil, pedacos: Sequence[Dict[str, float]], s_ponto: float, i: int) -> Optional[Dict[str, Any]]:
-    """O pedaco livre `i` visto do ponto (os tempos relativos ao ponto, negativos antes dele)."""
-    return next((c for c in candidatos(perfil, pedacos, s_ponto, quantos=len(pedacos)) if c["i"] == i), None)
-
-
-def pedaco_com(perfil: Perfil, pedacos: Sequence[Dict[str, float]], s: float) -> Optional[int]:
-    """O pedaco livre que contem `s` (ou, sem nenhum, o que acaba mais perto antes dele)."""
-    c = candidatos(perfil, pedacos, s, quantos=1)
-    return c[0]["i"] if c else None
-
-
-def reta_longa_antes(retas_longas: Sequence[Dict[str, Any]], s_ponto: float, L: float) -> Optional[Dict[str, Any]]:
-    """Item 9: a reta longa (um bloco de 8,8 s ou mais na volta do modelo) que vem primeiro antes do ponto: a de
-    fim mais perto para tras."""
-    if not retas_longas:
-        return None
-    return min(retas_longas, key=lambda b: (float(s_ponto) - float(b["fim"])) % L)
-
-
-def planejar_a_ficha(perfil: Perfil, pedacos: Sequence[Dict[str, float]], reta: Optional[Dict[str, Any]],
-                     s_ponto: float, duracao: float) -> Dict[str, Any]:
-    """Item 9: a ficha no pedaco livre do perfil que contem o fim da reta longa; ela acaba 3,0 s antes do fim do
-    pedaco (a acao seguinte) e do ponto da curva de foco, e comeca o mais tarde possivel. Devolve {sFala,
-    duracaoS, folgaS, folgaAoFimDoPedacoS, pedaco} ou {motivo}."""
-    if reta is None:
-        return {"motivo": "sem reta longa na pista"}
-    i = pedaco_com(perfil, pedacos, float(reta["fim"]))
-    c = candidato(perfil, pedacos, s_ponto, i) if i is not None else None
-    if c is None:
-        return {"motivo": "sem pedaço livre na reta longa"}
-    fim = float(c["relFim"]) - FOLGA_MINIMA_S
-    inicio = fim - float(duracao) - LATENCIA_NO_JOGO_S
-    if inicio < float(c["relIni"]) - 1e-9:
-        return {"motivo": "a ficha não cabe na reta longa", "pedaco": i}
-    return {"sFala": round(perfil.s_em(perfil.t(s_ponto) + inicio), 1), "duracaoS": round(float(duracao), 2),
-            "folgaS": round(-fim, 2), "folgaAoFimDoPedacoS": round(float(c["relFim"]) - fim, 2), "pedaco": i,
-            "relInicioS": round(inicio, 2)}
-
-
-def planejar_o_lembrete(perfil: Perfil, pedacos: Sequence[Dict[str, float]], s_ponto: float, duracao: float,
-                        pedaco_da_ficha: Optional[int]) -> Dict[str, Any]:
-    """Item 11: o lembrete no pedaco livre logo antes do ponto, o mais tarde possivel, com a folga de 3,0 s. No
-    mesmo pedaco da ficha, fica so a ficha. Devolve {sFala, duracaoS, folgaS, pedaco} ou {motivo}."""
-    c = candidatos(perfil, pedacos, s_ponto, quantos=1)
-    if not c:
-        return {"motivo": "sem pedaço livre antes da curva"}
-    c = c[0]
-    if pedaco_da_ficha is not None and c["i"] == pedaco_da_ficha:
-        return {"motivo": "a ficha já é dita neste pedaço livre", "pedaco": c["i"]}
-    if not cabe_sozinha(c, duracao):
-        return {"motivo": "o lembrete não cabe no pedaço livre antes da curva", "pedaco": c["i"]}
-    fim = min(float(c["relFim"]), -FOLGA_MINIMA_S)
-    inicio = fim - float(duracao) - LATENCIA_NO_JOGO_S
-    return {"sFala": round(perfil.s_em(perfil.t(s_ponto) + inicio), 1), "duracaoS": round(float(duracao), 2),
-            "folgaS": round(-fim, 2), "pedaco": c["i"], "relInicioS": round(inicio, 2)}
-
+# ── a contagem de bipes (ADR 0033, emenda de 21/11, item 12) ──────────────
 
 def pontos_da_contagem(perfil: Perfil, s_freada: float, intervalo: float = INTERVALO_DA_CONTAGEM_S,
                        n: int = BIPES_DA_CONTAGEM) -> List[float]:
@@ -244,3 +187,63 @@ def pontos_da_contagem(perfil: Perfil, s_freada: float, intervalo: float = INTER
     2 x `intervalo` antes dele."""
     t = perfil.t(s_freada)
     return [round(perfil.s_em(t - (n - 1 - j) * float(intervalo)), 1) for j in range(n - 1)] + [round(float(s_freada) % perfil.L, 1)]
+
+
+# ── o trecho logo antes da curva (ADR 0033, decisoes de 26/11, itens 1 a 3) ──
+
+def curva_anterior(trechos: Sequence[Any], k: int) -> int:
+    """O trecho com curva antes de `k` (antes da primeira, a ultima da volta)."""
+    n = len(trechos)
+    j = (k - 1) % n
+    while not trechos[j].tem_curva and j != k:
+        j = (j - 1) % n
+    return j
+
+
+def curva_seguinte(trechos: Sequence[Any], k: int) -> int:
+    n = len(trechos)
+    j = (k + 1) % n
+    while not trechos[j].tem_curva and j != k:
+        j = (j + 1) % n
+    return j
+
+
+def inicio_do_trecho_da_fala(perfil: Perfil, track, trechos: Sequence[Any], k: int, s_ponto: float) -> float:
+    """Item 1: o trecho da fala comeca na retomada da curva anterior (ADR 0030), no perfil; sem retomada, na saida
+    dela (lacuna); se o freio passar de 0,15 dentro do trecho, depois do ultimo ponto com o freio pisado (lacuna)."""
+    from ml.comparison.lap_vs_reference import _window
+
+    L = perfil.L
+    j = curva_anterior(trechos, k)
+    acel = np.nan_to_num(np.asarray(perfil.grade["acelerador"], float))
+    ret = R.retomada(acel, track, trechos[j])
+    ini = float(ret) if ret is not None else float(trechos[j].saida_s)
+    base = float(trechos[j].inicio_s)
+    if j != k and (ini - base) % L > (float(s_ponto) - base) % L:
+        return float(s_ponto) % L      # a retomada da curva anterior depois do ponto: o trecho nao existe
+    idx = _window(track, ini % L, float(s_ponto) % L)
+    if len(idx):
+        freio = np.nan_to_num(np.asarray(perfil.grade["freio"], float))
+        f = freio[idx] >= R.FREIO_DA_FREADA
+        n = len(f)
+        while n and f[n - 1]:          # a freada da propria curva (que chega ao ponto) nao conta
+            n -= 1
+        pisado = idx[:n][f[:n]]
+        if len(pisado):
+            ini = float(track.s[pisado[-1]]) + L / float(len(track.s))
+    return ini % L
+
+
+def planejar_no_trecho(perfil: Perfil, s_ini: float, s_ponto: float, duracao: float) -> Dict[str, Any]:
+    """Itens 2 e 3: a fala dentro do trecho, o mais tarde possivel, acabando 3,0 s antes do ponto (o mais cedo entre a
+    acao e o ponto dito). Devolve {sFala, duracaoS, folgaS, relInicioS, sIniDoTrecho} ou {motivo}."""
+    comprimento = perfil.dt(s_ini, s_ponto) if (float(s_ponto) - float(s_ini)) % perfil.L > 1e-6 else 0.0
+    fim = -FOLGA_MINIMA_S
+    inicio = fim - float(duracao) - LATENCIA_NO_JOGO_S
+    if inicio < -comprimento - 1e-9:
+        return {"motivo": "não cabe no trecho antes da curva", "sIniDoTrecho": round(s_ini, 1),
+                "trechoS": round(comprimento, 2)}
+    return {"sFala": round(perfil.s_em(perfil.t(s_ponto) + inicio), 1), "duracaoS": round(float(duracao), 2),
+            "folgaS": round(-fim, 2), "relInicioS": round(inicio, 2), "sIniDoTrecho": round(s_ini, 1),
+            "trechoS": round(comprimento, 2)}
+

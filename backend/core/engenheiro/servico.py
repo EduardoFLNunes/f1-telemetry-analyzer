@@ -31,6 +31,8 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from core.radio import vozes as VOZES
+
 from . import explicacao as E
 from . import ficha as F
 from . import marcos as M
@@ -41,6 +43,11 @@ logger = logging.getLogger(__name__)
 
 PISTA = "vhe_interlagos"
 VOLTAS_SEM_APLICAR = 3            # ADR 0033, emenda de 21/11, item 4
+VOLTAS_A_MAIS = 3                 # decisoes de 26/11, item 11: "Me de mais tres voltas"
+ALVO_DO_DELTA_S = 8.0             # item 6 (lacuna): a volta de delta, 3 s acima do limite da volta lenta (5,0 s)
+MARGEM_DO_RETORNO_S = 3.0         # item 8 (lacuna): a geracao do audio, a leitura do app do jogo (1 s) e o download
+PARADO_KMH = 5.0                  # item 6: os boxes, com o carro parado
+INTERVALO_ANTES_DA_FALA_S = 0.3   # lacuna do item 8: o retorno acaba 0,3 s antes da fala da curva seguinte
 # a decisao de 26/11: a ordem das mensagens do engenheiro na fila do radio (menor na frente; o resumo vale 2)
 ORDEM_DO_TREINO, ORDEM_DO_RELATORIO, ORDEM_DA_ANALISE = 0, 1, 2
 ACAO_DA_FICHA = {F.FRENAGEM: "freie", F.PE_EMBAIXO: R.SEM_TIRAR_O_PE, F.ALIVIO: "vire"}
@@ -173,9 +180,12 @@ class Engenheiro:
         self._analises_da_volta: Dict[str, List[Dict[str, Any]]] = {}
         self._textos_da_volta: Dict[str, Dict[str, Any]] = {}      # trecho -> o texto e o custo (decisao de 26/11)
         self.relatorio_lento: List[Dict[str, Any]] = []
-        self._lenta_vista = False
-        self.treino: Optional[Dict[str, Any]] = None
-        self.ultimo_treino: Optional[Dict[str, Any]] = None
+        # decisoes de 26/11: o bloco de voltas, o debriefing, o retorno e o plano de cada curva
+        self.bloco = self._bloco_novo()
+        self.debriefing: Optional[Dict[str, Any]] = None
+        self._instruidas_na_volta: set = set()
+        self._retornos_da_volta: Dict[str, Dict[str, Any]] = {}
+        self.planos_das_curvas: Dict[str, Dict[str, Any]] = {}
         if self.modelo is not None and self.ativo:
             self._preparar_as_explicacoes()
         if self.modelo is not None:
@@ -231,8 +241,8 @@ class Engenheiro:
     def descartar(self, volta: Optional[Any], motivo: Optional[str]) -> None:
         """ADR 0033, emenda de 21/11, item 5: a volta que nao conta; a janela mostra o motivo enquanto nao ha foco."""
         with self._lock:
-            self._na_linha_do_treino(volta, conta=False)
             self._analises_da_volta, self._textos_da_volta = {}, {}
+            self._instruidas_na_volta, self._retornos_da_volta = set(), {}
             n = int(volta) if isinstance(volta, (int, float)) and float(volta).is_integer() else volta
             self.esperando = f"volta {n}: {motivo}" if motivo else (f"volta {n}: não contou" if n is not None else None)
             self.versao += 1
@@ -274,14 +284,12 @@ class Engenheiro:
             # a conferencia do foco (item 4): so numa volta inteira com a curva em foco
             conf = None
             saiu = None
+            ficha_conferida = self.ficha          # a ficha do foco antes da troca (o retorno da linha e dela)
             if self.foco is not None and self.ficha is not None and (
                     self.foco["desdeAVolta"] is None or volta is None or float(volta) > float(self.foco["desdeAVolta"])):
                 conf = self._conferir_o_foco(volta, grade, total)
                 self.foco["voltasEmFoco"] += 1
-                if conf.get("aplicada") is True:
-                    saiu = (self.foco["trecho"], f"aplicada na volta {self._n(volta)}")
-                elif self.foco["voltasEmFoco"] >= VOLTAS_SEM_APLICAR:
-                    saiu = (self.foco["trecho"], f"{VOLTAS_SEM_APLICAR} voltas sem aplicar")
+                saiu = self._troca_do_foco(volta, conf, perdas)
             self.ultima_conferencia = None if conf is None else {
                 "volta": volta, "conferidas": [conf], "aplicadas": 1 if conf.get("aplicada") is True else 0,
                 "medidas": 1 if conf.get("aplicada") is not None else 0, "texto": conf.get("texto")}
@@ -306,10 +314,10 @@ class Engenheiro:
                     self._registrar({"tipo": "foco", "volta": volta, "trecho": None,
                                      "motivo": "nenhuma curva acima do ruído nesta volta"})
             self.esperando = None if self.foco is not None else "nenhuma curva acima do ruído na última volta que contou"
-            # o treino (decisoes de 22/11, item 7) e as analises desta volta
-            self._na_linha_do_treino(volta, conta=True)
-            self._falar_a_analise_da_volta(volta)
+            # decisoes de 26/11: a fala da linha (o retorno do foco e o pedido de mais voltas), o bloco e a orientacao
+            self._na_linha_que_conta(volta, grade, total, perdas, conf, ficha_conferida)
             self._analises_da_volta, self._textos_da_volta = {}, {}
+            self._instruidas_na_volta, self._retornos_da_volta = set(), {}
             # a melhor passagem, o perfil e o plano das falas (emenda de 20/11, item 5; emenda de 21/11, itens 9 a 12)
             self._considerar_passagens(grade, total, f"volta {volta}")
             self._usar_o_perfil(grade, total, f"volta {self._n(volta)} da sessão")
@@ -341,6 +349,42 @@ class Engenheiro:
                  "voltasEmFoco": self.foco["voltasEmFoco"] + 1}
         self._registrar(linha)
         return {"trecho": ficha["trecho"], "acao": instrucao["acao"], **conf}
+
+    def _troca_do_foco(self, volta: Optional[Any], conf: Dict[str, Any], perdas: Dict[str, float]) -> Optional[tuple]:
+        """A troca do foco (21/11, item 4) com o pedido de mais voltas (decisoes de 26/11, item 11):
+        * aplicou depois de uma volta sem aplicar: "Me de mais tres voltas"; o foco fica por mais 3 voltas e sai como
+          aplicada se aplicar em 2 seguidas, ou ao fim delas pela regra de antes (lacuna);
+        * nao aplicou, mas a perda do trecho ficou dentro do ruido: o mesmo pedido (essa volta conta para as 3);
+        * a regra das 3 voltas sem aplicar continua."""
+        f = self.foco
+        nome = f["trecho"]
+        aplicada = conf.get("aplicada") is True
+        anterior = f.get("ultimaAplicada")
+        pedido, saiu = None, None
+        if f.get("maisVoltas"):
+            f["maisVoltas"] -= 1
+            f["aplicadasSeguidas"] = (f.get("aplicadasSeguidas", 0) + 1) if aplicada else 0
+            if f["aplicadasSeguidas"] >= 2:
+                saiu = (nome, "aplicada em 2 voltas seguidas")
+            elif f["maisVoltas"] == 0:
+                saiu = (nome, f"aplicada na volta {self._n(volta)}" if aplicada
+                        else f"{VOLTAS_A_MAIS} voltas a mais sem aplicar em 2 seguidas")
+        elif aplicada and anterior is False:
+            pedido = "aplicou numa volta e não na outra"
+            f["maisVoltas"], f["aplicadasSeguidas"] = VOLTAS_A_MAIS, 1
+        elif aplicada:
+            saiu = (nome, f"aplicada na volta {self._n(volta)}")
+        else:
+            if conf.get("aplicada") is False and perdas.get(nome, float("inf")) <= self.ruido_por_trecho.get(nome, float("-inf")):
+                pedido = "a diferença ficou dentro do ruído do trecho"
+            if f["voltasEmFoco"] >= VOLTAS_SEM_APLICAR:
+                saiu = (nome, f"{VOLTAS_SEM_APLICAR} voltas sem aplicar")
+        f["ultimaAplicada"] = aplicada
+        conf["pedidoDeMaisVoltas"] = None if saiu is not None else pedido
+        if conf["pedidoDeMaisVoltas"]:
+            self._registrar({"tipo": "pedido de mais voltas", "volta": volta, "trecho": nome, "motivo": pedido,
+                             "voltas": VOLTAS_A_MAIS})
+        return saiu
 
     def _item(self, k: int, ref: Dict[str, Any], medida: Optional[Dict[str, Any]], perda: float,
               volta: Optional[int]) -> Dict[str, Any]:
@@ -398,8 +442,12 @@ class Engenheiro:
             return None
 
     @staticmethod
-    def chave(fala: str) -> str:
-        return hashlib.sha1(fala.encode("utf-8")).hexdigest()[:12]
+    def chave_da_voz(fala: str, voz: str) -> str:
+        return hashlib.sha1(f"{voz}\n{fala}".encode("utf-8")).hexdigest()[:12]
+
+    def chave(self, fala: str) -> str:
+        """A chave do audio de uma fala: pelo texto e pela voz (o app do jogo baixa de novo quando a voz muda)."""
+        return self.chave_da_voz(fala, (getattr(self, "config", None) or {}).get("voz", VOZES.VOZ_PADRAO))
 
     def arquivo_da_fala(self, chave: str) -> Optional[Path]:
         """O audio de uma fala planejada, pela chave (`GET /api/radio/engenheiro/audio/{chave}`)."""
@@ -417,89 +465,107 @@ class Engenheiro:
         self.pedacos = P.pedacos_livres(grade, self.track)
 
     def _planejar_o_foco(self) -> None:
-        """A ficha da curva de foco e o plano: a ficha na reta longa antes dela, o lembrete no pedaco livre logo
-        antes, e os pontos da contagem de bipes. Refeito depois de cada volta que conta e quando a voz mede uma
+        """A ficha da curva de foco e o plano de cada curva do escopo (decisoes de 26/11, itens 1 a 4): no trecho logo
+        antes da curva (da retomada da curva anterior ate a acao dela), o texto do nivel; se nao couber, o lembrete; se
+        nada couber, so a contagem de bipes e a janela. Refeito depois de cada volta que conta e quando a voz mede uma
         fala."""
         self.falas, self.ficha, self.contagens, self.lembretes = [], None, [], []
+        self.planos_das_curvas = {}
         if not self.config.get("ligado", True) or self.modelo is None or self.perfil is None:
             self.versao += 1
             return
-        if self.foco is None:
-            self._planejar_as_outras_curvas([])
-            self._marcar_as_medidas()
-            self.versao += 1
-            return
-        k = self.foco["k"]
-        passagem = (self.melhores.get(self.foco["trecho"]) or {}).get("grade")
-        ficha = F.ficha_da_curva(k, self.modelo, self.track, self.trechos, (self.marcos or {}).get("marcos") or [],
-                                 self.pontos_dos_marcos, passagem)
-        if ficha is None:
-            self.versao += 1
-            return
-        a = P.acao_do_piloto(self.perfil.grade, self.track, self.trechos, k, ACAO_DA_FICHA[ficha["tipo"]])
-        s_acao = float(a[0]) if a is not None else float(ficha["sPonto"])
-        ponto = P.ponto_limite(self.perfil, s_acao, float(ficha["sPonto"]))
-        # decisoes de 22/11, item 3: a ficha dita na reta longa e o texto do nivel (amador ou pro); no iniciante, a
-        # explicacao longa vai para a volta lenta e para os boxes, e na volta rapida fica so o lembrete
-        nivel = self.config.get("nivel", E.NIVEL_PADRAO)
-        exp = self.explicacoes.get(ficha["trecho"])
-        if exp is not None:
-            ficha["escritaDoNivel"] = exp["textos"][nivel]
-            if nivel in ("amador", "pro"):
-                ficha["fala"] = exp["textos"][nivel]
-        self._pedir_a_voz(ficha["fala"])
-        self._pedir_a_voz(ficha["lembrete"])
-        dur_ficha = self.duracao(ficha["fala"])
-        dur_lembrete = self.duracao(ficha["lembrete"])
-        reta = P.reta_longa_antes(self.retas_longas, ponto, self.L)
-        pf = P.planejar_a_ficha(self.perfil, self.pedacos, reta, ponto,
-                                dur_ficha if dur_ficha is not None else P.ESTIMATIVA_DA_FICHA_S)
-        if nivel == "iniciante":
-            pf = {"motivo": "nível iniciante: a explicação vai para a volta lenta e os boxes"}
-        pl = P.planejar_o_lembrete(self.perfil, self.pedacos, ponto,
-                                   dur_lembrete if dur_lembrete is not None else P.ESTIMATIVA_DA_FALA_S,
-                                   pf.get("pedaco") if "sFala" in pf else None)
-        falas = []
-        for tipo, texto, plano, medida in (("ficha", ficha["fala"], pf, dur_ficha), ("lembrete", ficha["lembrete"], pl, dur_lembrete)):
-            if "sFala" not in plano:
-                continue
-            chave = self.chave(texto)
-            falas.append({"tipo": tipo, "chave": chave, "audio": f"/api/radio/engenheiro/audio/{chave}", "texto": texto,
-                          "sFala": plano["sFala"], "duracaoS": plano["duracaoS"], "duracaoMedida": medida is not None,
-                          "trechos": [ficha["trecho"]], "folgaS": {ficha["trecho"]: plano["folgaS"]}})
-        falas.sort(key=lambda f: f["sFala"])
-        bipes = P.pontos_da_contagem(self.perfil, float(ficha["sFreada"])) if (
-            ficha["tipo"] == F.FRENAGEM and self.bipe and ficha.get("sFreada") is not None) else []
-        ficha.update(sAcaoPiloto=round(s_acao, 1), tipoDaAcaoPiloto=None if a is None else a[1], sPontoLimite=round(ponto, 1),
-                     planoDaFicha=pf, planoDoLembrete=pl, sBipes=bipes, origem=self.foco["origem"],
-                     motivoDoFoco=self.foco.get("motivo"), voltasEmFoco=self.foco["voltasEmFoco"],
-                     desdeAVolta=self.foco["desdeAVolta"], perfil=self.perfil.origem)
-        self.ficha, self.falas = ficha, falas
-        if bipes:
-            self.contagens = [{"trecho": ficha["trecho"], "sBipes": bipes}]
-        self._planejar_as_outras_curvas(falas)
+        if self.foco is not None:
+            k = self.foco["k"]
+            passagem = (self.melhores.get(self.foco["trecho"]) or {}).get("grade")
+            ficha = F.ficha_da_curva(k, self.modelo, self.track, self.trechos, (self.marcos or {}).get("marcos") or [],
+                                     self.pontos_dos_marcos, passagem)
+            if ficha is not None:
+                exp = self.explicacoes.get(ficha["trecho"])
+                if exp is not None:
+                    ficha["escritaDoNivel"] = exp["textos"][self.config.get("nivel", E.NIVEL_PADRAO)]
+                ficha.update(origem=self.foco["origem"], motivoDoFoco=self.foco.get("motivo"),
+                             voltasEmFoco=self.foco["voltasEmFoco"], desdeAVolta=self.foco["desdeAVolta"],
+                             perfil=self.perfil.origem, maisVoltas=self.foco.get("maisVoltas"))
+                self.ficha = ficha
+        for nome in self.escopo():
+            fb = self.ficha if (self.ficha is not None and nome == self.ficha["trecho"]) else self.fichas_base.get(nome)
+            if fb is not None:
+                self._planejar_a_curva(nome, fb)
+        self.falas.sort(key=lambda f: f["sFala"])
+        if self.ficha is not None:
+            plano = self.planos_das_curvas.get(self.ficha["trecho"]) or {}
+            self.ficha.update(sAcaoPiloto=plano.get("sAcaoPiloto"), sPontoLimite=plano.get("ponto"),
+                              sBipes=plano.get("sBipes") or [], falaDaCurva=plano.get("fala"),
+                              motivoDaFala=plano.get("motivo"))
         self._marcar_as_medidas()
-        self._registrar({"tipo": "plano", "trecho": ficha["trecho"], "perfil": self.perfil.origem,
-                         "ficha": {k2: pf.get(k2) for k2 in ("sFala", "duracaoS", "folgaS", "folgaAoFimDoPedacoS", "motivo")},
-                         "lembrete": {k2: pl.get(k2) for k2 in ("sFala", "duracaoS", "folgaS", "motivo")},
-                         "sBipes": bipes, "sAcaoPiloto": round(s_acao, 1), "sPonto": ficha["sPonto"],
-                         "tecnica": ficha.get("tecnica"), "tecnicaDe": ficha.get("tecnicaDe")})
+        self._registrar({"tipo": "plano", "trecho": None if self.ficha is None else self.ficha["trecho"],
+                         "perfil": self.perfil.origem, "nivel": self.config.get("nivel"), "escopo": self.config.get("escopo"),
+                         "curvas": {n: {k2: v for k2, v in pl.items() if k2 in ("fala", "sFala", "duracaoS", "sIniDoTrecho",
+                                                                                "ponto", "motivo", "sBipes")}
+                                    for n, pl in self.planos_das_curvas.items()},
+                         "tecnica": None if self.ficha is None else self.ficha.get("tecnica")})
         self.versao += 1
 
+    def _planejar_a_curva(self, nome: str, fb: Dict[str, Any]) -> None:
+        """Uma curva do escopo: o trecho logo antes dela e a fala que cabe nele (o texto do nivel, o lembrete ou nada)."""
+        k = self._k(nome)
+        a = P.acao_do_piloto(self.perfil.grade, self.track, self.trechos, k, ACAO_DA_FICHA[fb["tipo"]])
+        s_acao = float(a[0]) if a is not None else float(fb["sPonto"])
+        ponto = P.ponto_limite(self.perfil, s_acao, float(fb["sPonto"]))
+        ini = P.inicio_do_trecho_da_fala(self.perfil, self.track, self.trechos, k, ponto)
+        nivel = self.config.get("nivel", E.NIVEL_PADRAO)
+        exp = self.explicacoes.get(nome)
+        candidatas = []
+        if nivel in ("amador", "pro") and exp is not None:
+            candidatas.append(("ficha", exp["textos"][nivel], P.ESTIMATIVA_DA_FICHA_S))
+        candidatas.append(("lembrete", fb["lembrete"], P.ESTIMATIVA_DA_FALA_S))
+        escolhida, motivos = None, []
+        for tipo, texto, estimativa in candidatas:
+            self._pedir_a_voz(texto)
+            dur = self.duracao(texto)
+            pl = P.planejar_no_trecho(self.perfil, ini, ponto, dur if dur is not None else estimativa)
+            if "sFala" in pl:
+                escolhida = (tipo, texto, pl, dur)
+                break
+            motivos.append(f"{'o texto do nível' if tipo == 'ficha' else 'o lembrete'}: {pl['motivo']}")
+        if nivel == "iniciante":
+            motivos.insert(0, "nível iniciante: o texto longo vai para o debriefing")
+        bipes = P.pontos_da_contagem(self.perfil, float(fb["sFreada"])) if (
+            fb["tipo"] == F.FRENAGEM and self.bipe and fb.get("sFreada") is not None) else []
+        if bipes:
+            self.contagens.append({"trecho": nome, "sBipes": bipes})
+        plano = {"sAcaoPiloto": round(s_acao, 1), "ponto": round(ponto, 1), "sIniDoTrecho": round(ini, 1),
+                 "sBipes": bipes, "fala": "só bipes" if escolhida is None else escolhida[0],
+                 "motivo": "; ".join(motivos) if motivos else None}
+        if escolhida is not None:
+            tipo, texto, pl, dur = escolhida
+            chave = self.chave(texto)
+            self.falas.append({"tipo": tipo, "chave": chave, "audio": f"/api/radio/engenheiro/audio/{chave}", "texto": texto,
+                               "sFala": pl["sFala"], "duracaoS": pl["duracaoS"], "duracaoMedida": dur is not None,
+                               "trechos": [nome], "folgaS": {nome: pl["folgaS"]}})
+            plano.update(sFala=pl["sFala"], duracaoS=pl["duracaoS"], texto=texto)
+            if tipo == "lembrete":
+                self.lembretes.append({"trecho": nome, "texto": texto, "sFala": pl["sFala"], "motivo": None})
+        self.planos_das_curvas[nome] = plano
+
     def _marcar_as_medidas(self) -> None:
-        """As falas do plano que a voz ja mediu (a ficha, o lembrete do foco e os lembretes das outras curvas): o plano
-        so e refeito quando uma delas e medida pela primeira vez."""
-        textos = {l["texto"] for l in self.lembretes}
-        if self.ficha is not None:
-            textos |= {self.ficha["fala"], self.ficha["lembrete"]}
-        self._medidas_no_plano = {t for t in textos if self.duracao(t) is not None}
+        """As falas do plano que a voz ja mediu: o plano so e refeito quando uma delas e medida pela primeira vez."""
+        self._medidas_no_plano = {t for t in self._textos_do_plano() if self.duracao(t) is not None}
+
+    def _textos_do_plano(self) -> set:
+        textos = set()
+        for nome in self.escopo():
+            exp = self.explicacoes.get(nome)
+            fb = self.ficha if (self.ficha is not None and nome == self.ficha["trecho"]) else self.fichas_base.get(nome)
+            if exp is not None:
+                textos.add(exp["textos"].get(self.config.get("nivel", E.NIVEL_PADRAO)))
+            if fb is not None:
+                textos.add(fb["lembrete"])
+        return {t for t in textos if t}
 
     def _replanejar_se_mediu(self) -> None:
-        """A voz mediu a ficha ou um lembrete do plano: refaz o plano com a duracao real."""
-        textos = {l["texto"] for l in getattr(self, "lembretes", [])}
-        if self.ficha is not None:
-            textos |= {self.ficha["fala"], self.ficha["lembrete"]}
-        medidas = {t for t in textos if self.duracao(t) is not None}
+        """A voz mediu uma fala do plano pela primeira vez: refaz o plano com a duracao real."""
+        medidas = {t for t in self._textos_do_plano() if self.duracao(t) is not None}
         if medidas - self._medidas_no_plano:
             self._planejar_o_foco()
 
@@ -510,55 +576,74 @@ class Engenheiro:
 
     def no_quadro(self, s: Optional[float], velocidade_kmh: Optional[float], desde_a_linha: bool, ia: bool,
                   falando: bool = False, lenta: bool = False) -> List[Dict[str, Any]]:
-        """A cada quadro (ADR 0033, emenda de 20/11, item 2): o carro passou o `s_fala` da ficha ou do lembrete? A
-        fala comeca no jogo (o app do jogo toca pelo mesmo `s`); o backend registra e devolve as falas que
-        comecaram, para a reserva e o corte do feedback."""
+        """A cada quadro (ADR 0033, emenda de 20/11, item 2): o carro passou o `s_fala` de uma fala planejada? A fala
+        comeca no jogo (o app do jogo toca pelo mesmo `s`); o backend registra e devolve as falas que comecaram, para
+        a reserva e o corte do feedback. Decisoes de 26/11: o retorno 110 m depois da saida de cada curva instruida e
+        o debriefing na volta de delta ou nos boxes."""
         if not self.ativo or s is None:
             return []
         with self._lock:
             self._voz_liberada = bool(desde_a_linha) and not ia
             self._replanejar_se_mediu()
             anterior, self._s_anterior = self._s_anterior, float(s)
+            if not self.config.get("ligado", True):
+                return []
+            # item 6: o debriefing na volta de delta (lenta) ou nos boxes (o carro parado)
+            d = self.debriefing
+            if d is not None and d.get("pendente"):
+                parado = velocidade_kmh is not None and float(velocidade_kmh) < PARADO_KMH
+                if parado:
+                    self._entregar_o_debriefing(None, "boxes")
+                elif d["tipo"] == "delta" and lenta:
+                    self._entregar_o_debriefing(E.VOLTA_LENTA_S, "volta de delta")
             if anterior is None:
                 return []
             andou = (float(s) - anterior) % self.L
             if andou > self.L / 2 or andou <= 0:
                 return []
-            if not self.config.get("ligado", True):
-                return []
-            # decisoes de 22/11, item 8: a volta lenta (ou a de saida dos boxes), no nivel iniciante
-            if lenta and not self._lenta_vista:
-                self._lenta_vista = True
-                self._na_volta_lenta(float(s))
-            elif not lenta:
-                self._lenta_vista = False
-            # decisoes de 22/11, item 4: a analise de cada curva do escopo, 30 m depois da saida dela
+
+            def passou(alvo: float) -> bool:
+                return (float(alvo) - anterior) % self.L <= andou
+
+            # item 8: o retorno de cada curva que recebeu instrucao nesta volta, 110 m depois da saida dela
             if desde_a_linha and not ia:
-                for nome in self.escopo():
+                for nome in list(self._instruidas_na_volta):
                     k = self._k(nome)
-                    if k is None:
+                    if k is None or nome in self._retornos_da_volta:
                         continue
-                    alvo = (float(self.trechos[k].saida_s) + E.DEPOIS_DA_SAIDA_PARA_ANALISAR_M) % self.L
-                    if (alvo - anterior) % self.L <= andou:
-                        self._analisar(nome, k)
-            comecaram = []
+                    if passou(float(self.trechos[k].saida_s) + E.DEPOIS_DA_SAIDA_PARA_ANALISAR_M):
+                        self._retorno_depois_da_curva(nome, k, float(s))
+            comecaram, tocadas = [], []
             for f in self.falas:
-                if not (float(f["sFala"]) - anterior) % self.L <= andou:
+                if not passou(f["sFala"]):
                     continue
                 motivo = None if self._voz_liberada else ("volta de saída dos boxes" if not desde_a_linha else "a IA no volante")
-                ficha = self.ficha or {}
-                self._registrar({"tipo": f["tipo"], "trecho": f["trechos"][0], "fala": f["texto"], "sFala": f["sFala"],
+                nome = f["trechos"][0]
+                plano = self.planos_das_curvas.get(nome) or {}
+                self._registrar({"tipo": f["tipo"], "trecho": nome, "fala": f["texto"], "sFala": f["sFala"],
                                  "sCarro": round(float(s), 1), "t": self._relogio(),
                                  "velocidadeKmh": None if velocidade_kmh is None else round(float(velocidade_kmh), 1),
                                  "voz": motivo is None, "porqueCalada": motivo, "duracaoS": f["duracaoS"],
-                                 "folgaPlanejadaS": f["folgaS"].get(f["trechos"][0]), "sAcaoPiloto": ficha.get("sAcaoPiloto"),
-                                 "sPonto": ficha.get("sPonto"), "sBipes": ficha.get("sBipes"),
-                                 "perfil": None if self.perfil is None else self.perfil.origem})
+                                 "folgaPlanejadaS": f["folgaS"].get(nome), "sAcaoPiloto": plano.get("sAcaoPiloto"),
+                                 "sPonto": plano.get("ponto"), "sIniDoTrecho": plano.get("sIniDoTrecho"),
+                                 "sBipes": plano.get("sBipes"), "perfil": None if self.perfil is None else self.perfil.origem})
+                if f["tipo"] == "retorno":
+                    tocadas.append(f)
+                    r = self._retornos_da_volta.get(nome)
+                    if r is not None and motivo is None:
+                        r["dito"] = True
+                elif motivo is None:
+                    self._instruidas_na_volta.add(nome)
                 if motivo is None:
-                    self.contagem["fichas" if f["tipo"] == "ficha" else "lembretes"] += 1
+                    chave_da_contagem = {"ficha": "fichas", "lembrete": "lembretes", "retorno": "retornos"}[f["tipo"]]
+                    self.contagem[chave_da_contagem] = self.contagem.get(chave_da_contagem, 0) + 1
                     comecaram.append(f)
                 else:
                     self.contagem["falasCaladas"] += 1
+            if tocadas:
+                # o retorno e dito uma vez so (ele nao fica no plano da volta seguinte)
+                self.falas = [f for f in self.falas if not any(f is x for x in tocadas)]
+                self.versao += 1
             return comecaram
 
     def _relogio(self) -> Optional[float]:
@@ -616,8 +701,8 @@ class Engenheiro:
                                               "sPonto", "sEntrada", "escrita", "escritaDoNivel", "fala", "lembrete", "marca",
                                               "sBipes", "sAcaoPiloto", "origem", "motivoDoFoco", "voltasEmFoco",
                                               "desdeAVolta")}
-                foco["motivoSemFicha"] = (f.get("planoDaFicha") or {}).get("motivo")
-                foco["motivoSemLembrete"] = (f.get("planoDoLembrete") or {}).get("motivo")
+                foco["falaDaCurva"] = f.get("falaDaCurva")
+                foco["motivoDaFala"] = f.get("motivoDaFala")
                 foco["voltasSemAplicar"] = VOLTAS_SEM_APLICAR
             esperando = None
             if not ligado:
@@ -630,7 +715,9 @@ class Engenheiro:
                     "foco": foco, "esperando": esperando, "ultimaDescartada": self.esperando, "desligado": not ligado,
                     "config": self.config_publica(), "contagens": list(self.contagens) if ligado else [],
                     "lembretes": [{k: l.get(k) for k in ("trecho", "sFala", "texto", "motivo")} for l in self.lembretes],
-                    "ultimoTreino": self.ultimo_treino,
+                    "debriefing": self._debriefing_publico(), "alvoDoDeltaS": ALVO_DO_DELTA_S,
+                    "planosDasCurvas": {n: {k2: pl.get(k2) for k2 in ("fala", "motivo", "sFala")}
+                                        for n, pl in self.planos_das_curvas.items()},
                     "lista": itens, "falas": falas, "vozLiberada": self._voz_liberada,
                     "molde": self.molde, "bipe": self.bipe, "intervaloDaContagemS": P.INTERVALO_DA_CONTAGEM_S,
                     "latenciaNoJogoS": P.LATENCIA_NO_JOGO_S, "folgaMinimaS": P.FOLGA_MINIMA_S,
@@ -641,7 +728,9 @@ class Engenheiro:
 
     # ── o engenheiro que ensina (ADR 0033, decisoes de 22/11) ───────────
 
-    CONFIG_PADRAO = {"ligado": True, "nivel": E.NIVEL_PADRAO, "escopo": "uma", "curvas": [], "treinoVoltas": E.TREINO_PADRAO}
+    # decisoes de 26/11, item 13: a voz de todo o radio (a Daniel ate a escolha do Eduardo)
+    CONFIG_PADRAO = {"ligado": True, "nivel": E.NIVEL_PADRAO, "escopo": "uma", "curvas": [], "treinoVoltas": E.TREINO_PADRAO,
+                     "voz": VOZES.VOZ_PADRAO}
 
     @classmethod
     def _validar(cls, c: Dict[str, Any]) -> Dict[str, Any]:
@@ -654,6 +743,7 @@ class Engenheiro:
             out["treinoVoltas"] = max(0, min(30, int(c.get("treinoVoltas", E.TREINO_PADRAO))))
         except (TypeError, ValueError):
             out["treinoVoltas"] = E.TREINO_PADRAO
+        out["voz"] = c.get("voz") if VOZES.valida(c.get("voz")) else VOZES.VOZ_PADRAO
         return out
 
     def _ler_a_config(self) -> Dict[str, Any]:
@@ -667,27 +757,28 @@ class Engenheiro:
         return self._validar(c)
 
     def config_publica(self) -> Dict[str, Any]:
-        t = self.treino
+        b = self.bloco
         return {**self.config, "niveis": list(E.NIVEIS), "escopos": list(E.ESCOPOS),
                 "curvasDaPista": [x.nome for x in self.trechos if x.tem_curva],
-                "treino": None if t is None else {"voltas": t["voltas"], "feitas": t["feitas"], "desdeAVolta": t["desdeAVolta"]}}
+                "bloco": {"voltas": self.config.get("treinoVoltas"), "feitas": len(b["voltas"])},
+                "treino": None if not self.config.get("treinoVoltas") else {"voltas": self.config.get("treinoVoltas"),
+                                                                            "feitas": len(b["voltas"]), "desdeAVolta": None}}
 
     def mudar_config(self, novo: Dict[str, Any]) -> Dict[str, Any]:
         """Item 6: muda as chaves (o app do jogo), guarda e refaz o plano. `iniciarTreino` comeca um treino na linha
         seguinte; `pararTreino` o cancela."""
         novo = dict(novo or {})
         with self._lock:
+            antes = dict(self.config)
             c = dict(self.config)
             c.update({k: v for k, v in novo.items() if k in self.CONFIG_PADRAO})
             self.config = self._validar(c)
             nomes = {x.nome for x in self.trechos if x.tem_curva}
             self.config["curvas"] = [x for x in self.config["curvas"] if x in nomes]
-            if novo.get("pararTreino"):
-                self.treino = None
-                self._registrar({"tipo": "treino", "evento": "parado"})
-            if novo.get("iniciarTreino") and self.config["treinoVoltas"] > 0:
-                self.treino = {"voltas": self.config["treinoVoltas"], "desdeAVolta": None, "feitas": 0, "analises": {}}
-                self._registrar({"tipo": "treino", "evento": "começou", "voltas": self.config["treinoVoltas"]})
+            # decisoes de 26/11, item 5: o botao "treinar" recomeca o bloco
+            if novo.get("iniciarTreino") or novo.get("pararTreino") or self.config["treinoVoltas"] != antes.get("treinoVoltas"):
+                self.bloco = self._bloco_novo()
+                self._registrar({"tipo": "bloco", "evento": "recomeçou", "voltas": self.config["treinoVoltas"]})
             if self.config_path:
                 try:
                     Path(self.config_path).parent.mkdir(parents=True, exist_ok=True)
@@ -698,6 +789,9 @@ class Engenheiro:
                 self._registrar({"tipo": "foco", "trecho": None, "saiu": self.foco["trecho"], "motivo": "fora do escopo escolhido"})
                 self.foco = None
             self._registrar({"tipo": "config", **self.config})
+            if self.config["voz"] != antes.get("voz"):
+                # item 13: as falas sao geradas de novo na voz nova (e as duracoes, medidas nela)
+                self._audios, self._medidas_no_plano = {}, set()
             self._planejar_o_foco()
             return self.config_publica()
 
@@ -750,48 +844,6 @@ class Engenheiro:
             except Exception as erro:
                 logger.warning("Engenheiro sem a explicacao da %s: %s", x.nome, erro)
 
-    def _planejar_as_outras_curvas(self, falas_do_foco: List[Dict[str, Any]]) -> None:
-        """Item 5: em "algumas" e "inteira", o lembrete e a contagem de bipes de cada curva do escopo (a ficha e so a do
-        foco). Os lembretes sao planejados na ordem da pista; um que encostaria em outra fala fica de fora."""
-        if self.config.get("escopo") == "uma" or self.perfil is None:
-            return
-        foco = self.foco["trecho"] if self.foco else None
-        aceitas = [(self.perfil.t(f["sFala"]), float(f["duracaoS"])) for f in falas_do_foco]
-
-        def encosta(t0: float, d: float) -> bool:
-            for t1, d1 in aceitas:
-                a0, a1 = t0, t0 + P.LATENCIA_NO_JOGO_S + d
-                b0, b1 = t1, t1 + P.LATENCIA_NO_JOGO_S + d1
-                if a0 < b1 + 0.3 and b0 < a1 + 0.3:
-                    return True
-            return False
-
-        for nome in self.escopo():
-            if nome == foco or nome not in self.fichas_base:
-                continue
-            fb = self.fichas_base[nome]
-            k = self._k(nome)
-            a = P.acao_do_piloto(self.perfil.grade, self.track, self.trechos, k, ACAO_DA_FICHA[fb["tipo"]])
-            ponto = P.ponto_limite(self.perfil, float(a[0]) if a else float(fb["sPonto"]), float(fb["sPonto"]))
-            self._pedir_a_voz(fb["lembrete"])
-            dur = self.duracao(fb["lembrete"])
-            pl = P.planejar_o_lembrete(self.perfil, self.pedacos, ponto, dur if dur is not None else P.ESTIMATIVA_DA_FALA_S, None)
-            item = {"trecho": nome, "texto": fb["lembrete"], "sFala": pl.get("sFala"), "motivo": pl.get("motivo")}
-            if "sFala" in pl:
-                t0 = self.perfil.t(pl["sFala"])
-                if encosta(t0, pl["duracaoS"]):
-                    item.update(sFala=None, motivo="encostaria em outra fala")
-                else:
-                    aceitas.append((t0, pl["duracaoS"]))
-                    chave = self.chave(fb["lembrete"])
-                    self.falas.append({"tipo": "lembrete", "chave": chave, "audio": f"/api/radio/engenheiro/audio/{chave}",
-                                       "texto": fb["lembrete"], "sFala": pl["sFala"], "duracaoS": pl["duracaoS"],
-                                       "duracaoMedida": dur is not None, "trechos": [nome], "folgaS": {nome: pl["folgaS"]}})
-            self.lembretes.append(item)
-            if fb["tipo"] == F.FRENAGEM and self.bipe and fb.get("sFreada") is not None:
-                self.contagens.append({"trecho": nome, "sBipes": P.pontos_da_contagem(self.perfil, float(fb["sFreada"]))})
-        self.falas.sort(key=lambda f: f["sFala"])
-
     def _mensagem(self, titulo: str, texto: str, maximo_s: float, ordem: Optional[int] = None) -> Dict[str, Any]:
         """Uma mensagem do engenheiro para a fila do radio. `ordem` (a decisao de 26/11): 0 a orientacao do treino,
         1 os itens do relatorio, 2 a analise da volta (depois do resumo); sem ordem, o fim da fila."""
@@ -807,105 +859,194 @@ class Engenheiro:
             out, self._mensagens = self._mensagens, []
             return out
 
-    def _analisar(self, nome: str, k: int) -> None:
-        """Item 4: a passagem do piloto pela curva, na volta em andamento, contra a referencia."""
-        exp = self.explicacoes.get(nome)
-        if exp is None or self.modelo is None:
-            return
+    # ── o bloco, o retorno e o debriefing (ADR 0033, decisoes de 26/11) ─────
+
+    @staticmethod
+    def _bloco_novo() -> Dict[str, Any]:
+        return {"voltas": [], "perdas": {}, "analises": {}, "retornos": {}}
+
+    def _retorno_depois_da_curva(self, nome: str, k: int, s: float) -> None:
+        """Item 8: a passagem pela curva instruida, medida na volta em andamento contra a instrucao principal da ficha.
+        O retorno e dito no trecho da curva seguinte, antes da fala dela, se couber; senao, vai para a linha e para o
+        debriefing. Ele nao passa pela fila do radio."""
+        fb = self.ficha if (self.ficha is not None and nome == self.ficha["trecho"]) else self.fichas_base.get(nome)
         volta = self._volta_atual()
-        if not volta or not volta.get("linhas") or int(volta.get("pontosDaGrade") or 0) != int(self.track.size):
+        if fb is None or not volta or not volta.get("linhas") or int(volta.get("pontosDaGrade") or 0) != int(self.track.size):
             return
         from core.radio.analise import grade as _grade
         try:
             g = _grade(volta["linhas"])
-            pm = E.medidas_da_curva(g, self.track, self.trechos, k, self.lados.get(nome), (self.marcos or {}).get("marcos") or [])
+            total = float(np.nanmax(np.asarray(g["elapsed"], float)))
+            pts = R.pontos_do_trecho(g, total, self.track, self.trechos, k)
+            conf = R.conferir(F.instrucao_principal(fb), pts, self.L)
         except Exception as erro:
-            logger.warning("Engenheiro sem a analise da %s: %s", nome, erro)
+            logger.warning("Engenheiro sem o retorno da %s: %s", nome, erro)
             return
-        if pm is None:
-            self._registrar({"tipo": "analise", "trecho": nome, "volta": volta.get("volta"), "semMedida": True})
-            return
-        difs = E.diferencas(exp["medidas"], pm, self.modelo["grade"], g, self.track, self.trechos, k)
-        self._analises_da_volta[nome] = difs
+        texto = F.fala_do_retorno(fb, conf)
+        r = {"trecho": nome, "volta": volta.get("volta"), "aplicada": conf.get("aplicada"), "conf": conf, "texto": texto,
+             "dito": False, "agendado": False, "motivo": None}
+        self._retornos_da_volta[nome] = r
+        motivo = None
+        if conf.get("aplicada") is None:
+            motivo = "sem a medida"
+        elif self.perfil is None:
+            motivo = "sem perfil"
+        else:
+            j = P.curva_seguinte(self.trechos, k)
+            seguinte = self.trechos[j].nome
+            plano = self.planos_das_curvas.get(seguinte) or {}
+            ponto = plano.get("ponto")
+            if ponto is None:
+                fbj = self.fichas_base.get(seguinte)
+                ponto = None if fbj is None else fbj["sPonto"]
+            limite = self.perfil.total if ponto is None else self.perfil.dt(s, float(ponto)) - P.FOLGA_MINIMA_S
+            for f in self.falas:
+                if f["trechos"][0] == seguinte and f["tipo"] in ("ficha", "lembrete"):
+                    limite = min(limite, self.perfil.dt(s, float(f["sFala"])) - INTERVALO_ANTES_DA_FALA_S)
+            # o retorno comeca no mais tarde entre o fim da geracao do audio (a margem) e o comeco do trecho da curva
+            # seguinte (a retomada desta curva), e acaba antes da fala dela
+            ini = plano.get("sIniDoTrecho")
+            if ini is None:
+                ini = P.inicio_do_trecho_da_fala(self.perfil, self.track, self.trechos, j,
+                                                 float(ponto) if ponto is not None else float(self.trechos[j].inicio_s))
+            espera = self.perfil.dt(s, float(ini))
+            atraso = max(MARGEM_DO_RETORNO_S, espera if espera < self.perfil.total / 2 else 0.0)
+            dur = E.duracao_estimada(texto) * 1.2
+            if limite - atraso >= P.LATENCIA_NO_JOGO_S + dur:
+                self._pedir_a_voz(texto)
+                chave = self.chave(texto)
+                s_fala = round(self.perfil.s_em(self.perfil.t(s) + atraso), 1)
+                self.falas.append({"tipo": "retorno", "chave": chave, "audio": f"/api/radio/engenheiro/audio/{chave}",
+                                   "texto": texto, "sFala": s_fala, "duracaoS": round(dur, 2), "duracaoMedida": False,
+                                   "trechos": [nome], "folgaS": {nome: round(limite - atraso - dur, 2)}})
+                self.falas.sort(key=lambda f: f["sFala"])
+                r["agendado"], r["sFala"] = True, s_fala
+                self.versao += 1
+            else:
+                motivo = "não cabe antes da fala da curva seguinte"
+        r["motivo"] = motivo
+        self._registrar({"tipo": "retorno", "trecho": nome, "volta": r["volta"], "aplicada": conf.get("aplicada"),
+                         "texto": texto, "agendado": r["agendado"], "sFala": r.get("sFala"), "motivo": motivo,
+                         "t": self._relogio()})
+
+    def _na_linha_que_conta(self, volta: Optional[Any], grade: Dict[str, np.ndarray], total: float,
+                            perdas: Dict[str, float], conf: Optional[Dict[str, Any]],
+                            foco_ficha: Optional[Dict[str, Any]] = None) -> None:
+        """Itens 5 a 11: a fala da linha (o retorno da curva de foco, se nao foi dito depois dela, e o pedido de mais
+        voltas), o bloco (as perdas, as analises e os retornos), a orientacao desobedecida e o fim do bloco."""
+        if conf is not None and foco_ficha is not None and conf.get("trecho") == foco_ficha["trecho"]:
+            nome = conf["trecho"]
+            r = self._retornos_da_volta.get(nome)
+            partes = []
+            if not (r and r.get("dito")):
+                partes.append(F.fala_do_retorno(foco_ficha, conf))
+            if conf.get("pedidoDeMaisVoltas"):
+                partes.append(F.fala_do_pedido(foco_ficha, VOLTAS_A_MAIS))
+            if partes:
+                texto = " ".join(partes)
+                m = self._mensagem(f"retorno · {nome}", texto, 8.0, ordem=ORDEM_DA_ANALISE)
+                self._mensagens.append(m)
+                self._registrar({"tipo": "retorno na linha", "volta": volta, "trecho": nome, "texto": texto,
+                                 "ditoDepoisDaCurva": bool(r and r.get("dito"))})
+            self.bloco["retornos"].setdefault(nome, []).append({"aplicada": conf.get("aplicada"), "conf": conf})
+        for nome, r in self._retornos_da_volta.items():
+            if foco_ficha is None or nome != foco_ficha["trecho"]:
+                self.bloco["retornos"].setdefault(nome, []).append({"aplicada": r.get("aplicada"), "conf": r.get("conf")})
+        # o bloco: as perdas de todas as curvas e as diferencas medidas (a analise de 22/11) na volta inteira
+        b = self.bloco
+        b["voltas"].append(volta)
+        marcos = (self.marcos or {}).get("marcos") or []
+        for k, t in enumerate(self.trechos):
+            if not t.tem_curva:
+                continue
+            b["perdas"].setdefault(t.nome, []).append(float(perdas.get(t.nome, 0.0)))
+            exp = self.explicacoes.get(t.nome)
+            difs: List[Dict[str, Any]] = []
+            if exp is not None and self.modelo is not None:
+                try:
+                    pm = E.medidas_da_curva(grade, self.track, self.trechos, k, self.lados.get(t.nome), marcos)
+                    if pm is not None:
+                        difs = E.diferencas(exp["medidas"], pm, self.modelo["grade"], grade, self.track, self.trechos, k)
+                except Exception as erro:
+                    logger.warning("Engenheiro sem a analise da %s: %s", t.nome, erro)
+            b["analises"].setdefault(t.nome, []).append(difs)
+        # a orientacao desobedecida: esta volta foi rapida (contou)
+        d = self.debriefing
+        if d is not None and d.get("pendente") and volta != d.get("volta"):
+            if not d.get("repetida"):
+                d["repetida"] = True
+                self._mensagens.append(self._mensagem("orientação", d["orientacao"], 8.0, ordem=ORDEM_DO_TREINO))
+                self._registrar({"tipo": "orientacao", "volta": volta, "evento": "repetida", "texto": d["orientacao"]})
+            else:
+                d.update(pendente=False, abandonado=True)
+                self._registrar({"tipo": "orientacao", "volta": volta, "evento": "não obedecida de novo: fica na janela"})
+        x = int(self.config.get("treinoVoltas") or 0)
+        if x > 0 and len(b["voltas"]) >= x:
+            self._fechar_o_bloco(volta)
+
+    def _fechar_o_bloco(self, volta: Optional[Any]) -> None:
+        """Itens 6 e 7: o debriefing do bloco (o retorno das curvas instruidas e todas as curvas com perda acima do
+        ruido, na ordem do tempo perdido) e a orientacao pelo volume: ate 60 s, a volta de delta; mais, os boxes."""
+        b, self.bloco = self.bloco, self._bloco_novo()
+        n = len(b["voltas"])
         nivel = self.config.get("nivel", E.NIVEL_PADRAO)
-        texto = E.texto_da_analise(difs, R.numero_da_curva(nome), nome, nivel, exp["medidas"], self.L, self.pontos_dos_marcos)
-        self._registrar({"tipo": "analise", "trecho": nome, "volta": volta.get("volta"), "nivel": nivel, "t": self._relogio(),
-                         "diferencas": difs, "texto": texto,
-                         "medidas": {c: pm.get(c) for c in ("freada", "virar", "minimaKmh", "apiceDaBordaM", "aceleradorCheio",
-                                                            "saidaDaBordaM")}})
-        if not texto:
-            return
-        # a decisao de 26/11 (A): so a analise de maior custo da volta vai para a voz, na linha
-        custo = sum(max(float(x.get("custoS") or 0.0), 0.0) for x in difs)
-        self._textos_da_volta[nome] = {"k": k, "texto": texto, "custoS": round(custo, 3), "nivel": nivel}
-
-    def _falar_a_analise_da_volta(self, volta: Optional[Any]) -> None:
-        """A decisao de 26/11 (A): na linha de uma volta que conta, a analise da curva que mais custou vai para a voz
-        (amador e pro: logo depois do resumo; iniciante: o relatorio da volta lenta). As outras ficam no registro."""
-        if not self._textos_da_volta:
-            return
-        nome, x = max(self._textos_da_volta.items(), key=lambda kv: kv[1]["custoS"])
-        self._registrar({"tipo": "analise da volta", "volta": volta, "trecho": nome, "custoS": x["custoS"], "texto": x["texto"],
-                         "analisadas": len(self._textos_da_volta)})
-        if x["nivel"] == "iniciante":
-            self.relatorio_lento = (self.relatorio_lento + [{"trecho": nome, "texto": x["texto"]}])[-20:]
-            return
-        m = self._mensagem(f"análise · {nome}", x["texto"], 8.0, ordem=ORDEM_DA_ANALISE)
-        # a regra do pedido 45 (C.1, item 5): a analise que nao saiu ate o carro voltar a curva sai da fila
-        m["_curvaS"] = float(self.trechos[x["k"]].entrada_s)
-        self._mensagens.append(m)
-
-    def _na_volta_lenta(self, s: float) -> None:
-        """Item 8: no nivel iniciante, a explicacao longa de cada curva do escopo a frente do carro e as analises
-        guardadas, uma vez por volta lenta."""
-        if self.config.get("nivel") != "iniciante":
-            return
-        def frente(n: str) -> float:
-            fb = self.fichas_base.get(n)
-            return ((float(fb["sPonto"]) - s) % self.L) if fb else 1e9
-        for n in sorted(self.escopo(), key=frente):
-            exp = self.explicacoes.get(n)
-            if exp is not None:
-                self._mensagens.append(self._mensagem(f"explicação · {n}", exp["textos"]["iniciante"], 30.0))
-        for item in self.relatorio_lento:
-            self._mensagens.append(self._mensagem(f"análise · {item['trecho']}", item["texto"], 30.0))
-        self.relatorio_lento = []
-
-    def _na_linha_do_treino(self, volta: Optional[Any], conta: bool) -> None:
-        """Item 7: o treino comeca na linha seguinte ao botao; conta as voltas que contam, com as analises delas."""
-        t = self.treino
-        if t is None:
-            return
-        if t["desdeAVolta"] is None:
-            t["desdeAVolta"] = volta
-            self._registrar({"tipo": "treino", "evento": "primeira linha", "volta": volta, "voltas": t["voltas"]})
-            return
-        if not conta:
-            return
-        t["feitas"] += 1
-        for nome in self.escopo():
-            t["analises"].setdefault(nome, []).append(list(self._analises_da_volta.get(nome, [])))
-        if t["feitas"] >= t["voltas"]:
-            self._fim_do_treino(volta)
-
-    def _fim_do_treino(self, volta: Optional[Any]) -> None:
-        t, self.treino = self.treino, None
-        rel = E.relatorio_do_treino(t["analises"], t["voltas"])
-        nivel = self.config.get("nivel", E.NIVEL_PADRAO)
-        itens = []
-        for c in rel:
-            exp = self.explicacoes.get(c["trecho"]) or {}
-            texto = E.texto_da_analise(c["diferencas"], R.numero_da_curva(c["trecho"]), c["trecho"], nivel,
-                                       exp.get("medidas") or {}, self.L, self.pontos_dos_marcos)
-            if texto:
-                itens.append({"trecho": c["trecho"], "texto": texto, "custoS": c["custoS"]})
+        itens: List[Dict[str, Any]] = []
+        for nome, rs in b["retornos"].items():
+            fb = self.ficha if (self.ficha is not None and nome == self.ficha["trecho"]) else self.fichas_base.get(nome)
+            if fb is None or not rs:
+                continue
+            aplicadas = sum(1 for r in rs if r.get("aplicada") is True)
+            texto = F.fala_do_retorno_do_bloco(fb, aplicadas, len(rs), rs[-1].get("conf"))
+            itens.append({"tipo": "retorno", "trecho": nome, "texto": texto})
+        curvas = []
+        for nome, ps in b["perdas"].items():
+            if not ps or sum(ps) / len(ps) <= self.ruido_por_trecho.get(nome, float("inf")):
+                continue
+            rel = E.relatorio_do_treino({nome: b["analises"].get(nome, [])}, len(b["analises"].get(nome, [])) or 1)
+            difs = rel[0]["diferencas"] if rel else []
+            exp = self.explicacoes.get(nome) or {}
+            texto = E.texto_da_curva_no_bloco(nome, R.numero_da_curva(nome), sum(ps), difs, nivel, exp.get("medidas"),
+                                              self.L, self.pontos_dos_marcos,
+                                              (exp.get("textos") or {}).get("iniciante") if nivel == "iniciante" else None)
+            curvas.append({"tipo": "curva", "trecho": nome, "perdaNoBlocoS": round(sum(ps), 3), "texto": texto})
+        curvas.sort(key=lambda c: -c["perdaNoBlocoS"])
+        itens.extend(curvas)
         volume = sum(E.duracao_estimada(i["texto"]) for i in itens)
-        ori = E.orientacao(volume) if itens else {"tipo": "nada a corrigir", "voltasLentas": 0,
-                                                   "texto": "Fim do treino. Nenhuma curva passou dos limites."}
-        self.ultimo_treino = {"volta": volta, "voltas": t["voltas"], "itens": itens, "volumeS": round(volume, 1), "orientacao": ori}
-        self._registrar({"tipo": "treino", "evento": "fim", "volta": volta, "voltas": t["voltas"], "relatorio": rel,
-                         "itens": itens, "volumeS": round(volume, 1), "orientacao": ori})
-        self._mensagens.append(self._mensagem("treino", ori["texto"], 8.0, ordem=ORDEM_DO_TREINO))
-        for i in itens:
-            self._mensagens.append(self._mensagem(f"treino · {i['trecho']}", i["texto"], 30.0, ordem=ORDEM_DO_RELATORIO))
+        tipo = "delta" if volume <= E.VOLTA_LENTA_S else "box"
+        orientacao = ("Mantenha o delta nesta volta." if tipo == "delta" else
+                      "Box, box, venha para os boxes para a análise.")
+        self.debriefing = {"tipo": tipo, "orientacao": orientacao, "itens": itens, "volumeS": round(volume, 1),
+                           "volta": self._n(volta), "voltasDoBloco": [self._n(v) for v in b["voltas"]], "pendente": True,
+                           "repetida": False,
+                           "entregue": False, "abandonado": False}
+        self._mensagens.append(self._mensagem("orientação", orientacao, 8.0, ordem=ORDEM_DO_TREINO))
+        self._registrar({"tipo": "bloco", "evento": "fim", "volta": volta, "voltas": list(b["voltas"]), "orientacao": tipo,
+                         "volumeS": round(volume, 1), "itens": [{k2: i.get(k2) for k2 in ("tipo", "trecho", "texto", "perdaNoBlocoS")}
+                                                                for i in itens]})
+
+    def _entregar_o_debriefing(self, limite_s: Optional[float], onde: str) -> None:
+        """Item 6: o debriefing vai para a fila do radio (sem a regra do pedido 45), logo atras da orientacao; na volta
+        de delta, o que cabe em 60 s; nos boxes, tudo. O resto fica na janela e no app."""
+        d = self.debriefing
+        usado = 0.0
+        ditos = 0
+        for i in d["itens"]:
+            dur = E.duracao_estimada(i["texto"])
+            if limite_s is not None and usado + dur > limite_s:
+                break
+            usado += dur
+            ditos += 1
+            # na fila, logo atras da orientacao (a ordem dos itens do relatorio, decisao (A) de 26/11): com o carro
+            # parado, o radio so fala a mensagem do engenheiro que esta na frente da fila
+            self._mensagens.append(self._mensagem(f"debriefing · {i['trecho']}", i["texto"], 30.0, ordem=ORDEM_DO_RELATORIO))
+        d.update(pendente=False, entregue=True, onde=onde, ditos=ditos)
+        self._registrar({"tipo": "debriefing", "onde": onde, "ditos": ditos, "itens": len(d["itens"]), "volumeS": round(usado, 1)})
+
+    def _debriefing_publico(self) -> Optional[Dict[str, Any]]:
+        d = self.debriefing
+        if d is None:
+            return None
+        return {k: d.get(k) for k in ("tipo", "orientacao", "volumeS", "volta", "voltasDoBloco", "pendente", "repetida",
+                                      "entregue", "abandonado", "onde", "ditos")} | {
+            "itens": [{k: i.get(k) for k in ("tipo", "trecho", "texto", "perdaNoBlocoS")} for i in d["itens"]]}
 

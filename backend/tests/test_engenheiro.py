@@ -239,12 +239,15 @@ def _engenheiro_sem_arquivos(blocos, lista, Lt=1000.0, falas=None):
     e.relogio, e.perfil, e.pedacos, e.falas = None, None, [], list(falas or [])
     e._medidas_no_plano, e._voz_liberada = set(), True
     e.retas_longas, e.foco, e.ficha, e.esperando = [], None, None, None
+    e.marcos, e.pontos_dos_marcos = None, []
     # decisoes de 22/11: as chaves, as explicacoes, o escopo e o treino
     e.config, e.config_path, e._volta_atual = dict(Engenheiro.CONFIG_PADRAO), None, (lambda: None)
     e.lados, e.explicacoes, e.fichas_base, e.contagens, e.lembretes = {}, {}, {}, [], []
     e._mensagens, e._analises_da_volta, e.relatorio_lento, e._lenta_vista = [], {}, [], False
     e._textos_da_volta = {}
-    e.treino, e.ultimo_treino = None, None
+    # decisoes de 26/11: o bloco, o debriefing, o retorno e o plano de cada curva
+    e.bloco, e.debriefing = Engenheiro._bloco_novo(), None
+    e._instruidas_na_volta, e._retornos_da_volta, e.planos_das_curvas = set(), {}, {}
     return e
 
 
@@ -332,7 +335,7 @@ def test_os_arquivos_do_engenheiro_vao_no_instalador():
     assert '"*.marcos.json"' in pacote and '"*.ruido_por_trecho.json"' in pacote
     assert '"version": "0.9.0-engenheiro"' in pacote
     manifesto = (BACKEND.parent / "tools" / "csp_app" / "radio_engenheiro" / "manifest.ini").read_text(encoding="utf-8")
-    assert "VERSION = 0.10.0" in manifesto and "FUNCTION_MAIN = engenheiro" in manifesto
+    assert "VERSION = 0.11.0" in manifesto and "FUNCTION_MAIN = engenheiro" in manifesto
 
 
 # ── as decisoes do Eduardo de 16/11 (ADR 0033, emenda) ─────────────────
@@ -804,9 +807,9 @@ def test_o_alivio_so_conta_com_10_m_ou_mais():
     assert R.maior_alivio_m(alivio, track, idx) == pytest.approx(12.0, abs=2.1)
 
 
-def test_a_ficha_uma_vez_por_volta_na_reta_longa_com_prioridade_sobre_o_feedback():
-    """Item 9: a ficha no pedaco livre que contem o fim da reta longa, 3,0 s antes do fim dele e do ponto da curva,
-    o mais tarde possivel; uma vez por volta; a reserva do bloco comeca nela."""
+def test_a_fala_no_trecho_logo_antes_da_curva_uma_vez_por_volta():
+    """Decisoes de 26/11, itens 1 a 3: a fala da curva de foco no trecho que vai da retomada da curva anterior ate a
+    acao, o mais tarde possivel, 3,0 s antes do ponto; uma vez por volta; a reserva do bloco comeca nela."""
     from core.engenheiro import plano as P
     from core.engenheiro.servico import Engenheiro
     from test_lap_origin import circular_track
@@ -815,45 +818,49 @@ def test_a_ficha_uma_vez_por_volta_na_reta_longa_com_prioridade_sobre_o_feedback
     Lt = float(track.length)
     e = _engenheiro_de_teste(track)
     cedo, total = _volta_com_perdas(track, e.trechos, {"C02": 0.30}, freada=340.0)
-    Engenheiro.na_linha(e, 1, cedo, total, conta=True)
-    ficha = next(f for f in e.falas if f["tipo"] == "ficha")
-    assert ficha["duracaoS"] == pytest.approx(3.0) and ficha["folgaS"]["C02"] >= P.FOLGA_MINIMA_S - 1e-6
-    # o pedaco livre da volta (470 a 338 m, pela linha) acaba na frenagem dele (340): a ficha acaba 3,0 s antes
-    fim_da_ficha = (ficha["sFala"] + (P.LATENCIA_NO_JOGO_S + 3.0) * 50.0) % Lt
-    assert (338.0 - fim_da_ficha) % Lt == pytest.approx(150.0, abs=6.0)
-    assert [f["tipo"] for f in e.falas] == ["ficha"]                     # o lembrete cairia no mesmo pedaco
-    assert e.ficha["planoDoLembrete"]["motivo"] == "a ficha já é dita neste pedaço livre"
-    assert e.reserva(1100.0) == pytest.approx(ficha["sFala"])            # o feedback acaba antes da ficha
-    assert e.reserva(100.0) == pytest.approx(290.0)                      # depois da ficha, o fim do bloco
+    Engenheiro.na_linha(e, 1, cedo, total, conta=True)                   # o perfil: a volta 1 (freia em 340)
+    fala = next(f for f in e.falas if f["trechos"] == ["C02"])
+    plano = e.planos_das_curvas["C02"]
+    assert fala["tipo"] == "lembrete" and plano["fala"] == "lembrete"      # sem a explicacao do nivel: o lembrete
+    assert plano["sIniDoTrecho"] == pytest.approx(0.0, abs=2.5)          # a retomada da C01 (o comeco dela)
+    assert plano["ponto"] == pytest.approx(340.0, abs=2.5)
+    # acaba 3,0 s antes da acao (340 m), pelo tempo do perfil: comeca 3,0 + 0,1 + 1,0 s antes
+    assert e.perfil.dt(fala["sFala"], plano["ponto"]) == pytest.approx(P.FOLGA_MINIMA_S + P.LATENCIA_NO_JOGO_S + 1.0, abs=0.05)
+    assert fala["folgaS"]["C02"] == pytest.approx(P.FOLGA_MINIMA_S)
+    assert e.ficha["falaDaCurva"] == "lembrete" and e.ficha["sBipes"][-1] == pytest.approx(380.0, abs=2.0)
+    assert e.reserva(1100.0) == pytest.approx(fala["sFala"])               # o feedback acaba antes da fala
     ditas = []
-    for _volta in range(2):                                              # duas voltas inteiras: uma ficha em cada
+    for _volta in range(2):                                               # duas voltas inteiras: uma fala em cada
         for s in np.arange(0.0, Lt, 20.0):
             ditas += e.no_quadro(float(s), 180.0, True, False)
-    assert [f["tipo"] for f in ditas] == ["ficha", "ficha"]
-    assert [x["tipo"] for x in e.linhas if x["tipo"] in ("ficha", "lembrete")] == ["ficha", "ficha"]
+    assert [f["tipo"] for f in ditas] == ["lembrete", "lembrete"]
 
 
-def test_o_lembrete_com_a_folga_e_o_lembrete_que_nao_cabe():
-    """Item 11: o lembrete no pedaco livre logo antes da curva, o mais tarde possivel com a folga de 3,0 s; se nao
-    couber, nao ha lembrete; no pedaco da ficha, fica so a ficha."""
+def test_o_trecho_da_fala_comeca_na_retomada_da_curva_anterior_e_nunca_antes_dela():
+    """Decisoes de 26/11, item 1: o trecho comeca na retomada da curva anterior (com o alivio da C01, depois dele);
+    com o freio pisado dentro do trecho, depois do ultimo ponto pisado; a freada da propria curva nao conta. A fala
+    acaba 3,0 s antes do ponto; se nao couber, o motivo."""
     from core.engenheiro import plano as P
-    from test_lap_origin import circular_track
 
-    track = circular_track()
+    track, g, perfil, pedacos, trechos = _pista_do_plano()                 # o alivio da C01 de 180 a 260 m
+    assert P.curva_anterior(trechos, 1) == 0 and P.curva_anterior(trechos, 0) == 1 and P.curva_seguinte(trechos, 1) == 0
+    ini = P.inicio_do_trecho_da_fala(perfil, track, trechos, 1, 380.0)
+    assert ini == pytest.approx(260.0, abs=2.5)                            # a retomada da C01, nunca antes dela
+    nao = P.planejar_no_trecho(perfil, ini, 380.0, 0.5)                    # 2,4 s de trecho < 3,0 + 0,1 + 0,5
+    assert "sFala" not in nao and nao["motivo"] == "não cabe no trecho antes da curva"
     s = np.asarray(track.s, float)
-    g = _volta_de_teste(track)
-    g["acelerador"] = np.where((s >= 180) & (s < 200), 0.5, g["acelerador"])   # um alivio de 20 m
-    perfil = P.Perfil(g, float(track.length) / 50.0, track, "teste")
-    pedacos = P.pedacos_livres(g, track)                                       # 200 a 378 m e 470 a 178 m
-    reta = {"inicio": 600.0, "fim": 1000.0}
-    pf = P.planejar_a_ficha(perfil, pedacos, reta, 380.0, 3.0)
-    assert pf["folgaS"] == pytest.approx(3.0 + 202.0 / 50.0, abs=0.1)          # 3,0 s antes do fim do pedaco (178)
-    pl = P.planejar_o_lembrete(perfil, pedacos, 380.0, 0.4, pf["pedaco"])
-    assert pl["folgaS"] == pytest.approx(3.0, abs=0.05) and pl["pedaco"] != pf["pedaco"]
-    assert pl["sFala"] == pytest.approx(380.0 - (3.0 + P.LATENCIA_NO_JOGO_S + 0.4) * 50.0, abs=2.0)
-    nao = P.planejar_o_lembrete(perfil, pedacos, 380.0, 1.0, pf["pedaco"])     # 3,0 + 0,1 + 1,0 > 3,56 s
-    assert "sFala" not in nao and nao["motivo"] == "o lembrete não cabe no pedaço livre antes da curva"
-    assert P.planejar_a_ficha(perfil, pedacos, reta, 380.0, 40.0)["motivo"] == "a ficha não cabe na reta longa"
+    total = float(track.length) / 50.0
+    g2 = _volta_de_teste(track)                                            # sem alivio na C01
+    perfil2 = P.Perfil(g2, total, track, "teste")
+    ini2 = P.inicio_do_trecho_da_fala(perfil2, track, trechos, 1, 380.0)
+    assert ini2 == pytest.approx(0.0, abs=2.5)
+    pl = P.planejar_no_trecho(perfil2, ini2, 380.0, 1.0)
+    assert pl["sFala"] == pytest.approx(380.0 - (3.0 + P.LATENCIA_NO_JOGO_S + 1.0) * 50.0, abs=2.0)
+    assert pl["folgaS"] == pytest.approx(3.0) and pl["trechoS"] == pytest.approx(380.0 / 50.0, abs=0.06)
+    assert P.planejar_no_trecho(perfil2, ini2, 380.0, 5.0)["motivo"] == "não cabe no trecho antes da curva"
+    outra = dict(g2, freio=np.where(((s >= 100) & (s < 120)) | ((s >= 380) & (s < 420)), 0.8, 0.0))
+    ini3 = P.inicio_do_trecho_da_fala(P.Perfil(outra, total, track, "teste"), track, trechos, 1, 380.0)
+    assert ini3 == pytest.approx(120.0, abs=2.5)                           # depois do freio pisado em 100 a 120 m
 
 
 def test_a_contagem_de_tres_bipes_e_a_falta_dela_nas_curvas_sem_frenagem():
@@ -1076,8 +1083,9 @@ def test_as_chaves_guardam_desligam_e_validam(tmp_path):
     assert Engenheiro.no_quadro(e, 10.0, 180.0, True, False) == [] and Engenheiro.no_quadro(e, 30.0, 180.0, True, False) == []
 
 
-def test_o_texto_do_nivel_vai_para_a_ficha_e_o_iniciante_fica_so_com_o_lembrete():
-    """Item 3: amador e pro, a ficha dita e o texto do nivel; iniciante, sem ficha na volta rapida."""
+def test_o_texto_do_nivel_depois_o_lembrete_depois_so_os_bipes():
+    """Decisoes de 26/11, itens 3 e 4: uma fala por curva, o texto do nivel; se nao couber, o lembrete; se nada
+    couber, so a contagem de bipes e a janela. O iniciante fica com o lembrete (o texto longo vai para o debriefing)."""
     from core.engenheiro.servico import Engenheiro
     from test_lap_origin import circular_track
 
@@ -1087,15 +1095,31 @@ def test_o_texto_do_nivel_vai_para_a_ficha_e_o_iniciante_fica_so_com_o_lembrete(
         Engenheiro._novo_foco(e, 1, None, "teste", None)
         Engenheiro._planejar_o_foco(e)
         assert e.ficha["escritaDoNivel"] == e.explicacoes["C02"]["textos"][nivel]
-        fichas = [f for f in e.falas if f["tipo"] == "ficha"]
+        fala = next(f for f in e.falas if f["trechos"] == ["C02"])
         if nivel == "iniciante":
-            assert fichas == [] and e.ficha["planoDaFicha"]["motivo"].startswith("nível iniciante")
+            assert fala["tipo"] == "lembrete" and e.ficha["motivoDaFala"].startswith("nível iniciante")
         else:
-            assert e.ficha["fala"] == e.explicacoes["C02"]["textos"][nivel]
+            assert fala["tipo"] == "ficha" and fala["texto"] == e.explicacoes["C02"]["textos"][nivel]
+            assert e.ficha["falaDaCurva"] == "ficha" and e.ficha["motivoDaFala"] is None
+    # o trecho da C02 tem 7,6 s: o texto do nivel de 7,0 s nao cabe (7,0 + 0,1 + 3,0), o lembrete de 1,0 s cabe
+    e, g, total = _engenheiro_que_ensina(track)
+    longo = e.explicacoes["C02"]["textos"]["amador"]
+    e._falar = lambda fala: _futuro(7.0 if fala == longo else 1.0)
+    Engenheiro._novo_foco(e, 1, None, "teste", None)
+    Engenheiro._planejar_o_foco(e)
+    assert [f["tipo"] for f in e.falas] == ["lembrete"]
+    assert e.ficha["motivoDaFala"] == "o texto do nível: não cabe no trecho antes da curva"
+    e._audios = {}
+    e._falar = lambda fala: _futuro(7.0)                                   # nada cabe: so os bipes
+    Engenheiro._planejar_o_foco(e)
+    assert e.falas == [] and e.planos_das_curvas["C02"]["fala"] == "só bipes"
+    assert [c["trecho"] for c in e.contagens] == ["C02"]
+    assert any(x["tipo"] == "plano" and x["curvas"]["C02"]["fala"] == "só bipes" for x in e.linhas)
 
 
 def test_o_escopo_algumas_curvas_e_volta_inteira():
-    """Item 5: o foco so dentro da lista; na volta inteira, o lembrete e a contagem de cada curva do escopo."""
+    """Item 5: o foco so dentro da lista; na volta inteira, a fala e a contagem de cada curva do escopo, cada uma no
+    seu trecho (decisoes de 26/11): nenhuma fala encosta na outra."""
     from core.engenheiro.servico import Engenheiro
     from test_lap_origin import circular_track
 
@@ -1108,71 +1132,137 @@ def test_o_escopo_algumas_curvas_e_volta_inteira():
     Engenheiro._planejar_o_foco(e2)
     assert Engenheiro.escopo(e2) == ["C01", "C02"]
     assert [c["trecho"] for c in e2.contagens] == ["C02"]                  # a C02 freia: tem a contagem
-    assert [x["trecho"] for x in e2.lembretes] == ["C02"]
+    assert {n: p["fala"] for n, p in e2.planos_das_curvas.items()} == {"C01": "ficha", "C02": "ficha"}
     falas = sorted(e2.falas, key=lambda f: e2.perfil.t(f["sFala"]))
     for a, b in zip(falas, falas[1:]):                                     # nenhuma fala encosta na outra
         assert e2.perfil.t(a["sFala"]) + 0.1 + a["duracaoS"] + 0.3 <= e2.perfil.t(b["sFala"]) + 1e-6
 
 
-def test_a_analise_sai_depois_da_curva_e_o_iniciante_guarda_para_a_volta_lenta():
-    """Itens 4 e 8, com a decisao de 26/11: 30 m depois da saida da curva, a passagem da volta em andamento e
-    comparada; na linha, amador: a mensagem vai para a fila logo depois do resumo; iniciante: fica para a volta lenta,
-    junto com a explicacao longa."""
-    from core.engenheiro.servico import Engenheiro
-    from test_lap_origin import circular_track
-
-    track = circular_track()
+def _volta_que_freia_cedo(track):
     pas = _volta_da_c02(track, freada=335.0, minima=95.0, cheio=490.0)
     linhas = {k: [float(x) for x in pas[k]] for k in ("elapsed", "velocidade", "acelerador", "freio", "lateral")}
-    for nivel in ("amador", "iniciante"):
-        e, g, total = _engenheiro_que_ensina(track, nivel=nivel, escopo="algumas", curvas=["C02"])
-        e._volta_atual = lambda: {"volta": 3, "pontosDaGrade": int(track.size), "linhas": linhas}
-        for s in (400.0, 520.0, 535.0):                                    # 530 = a saida (500) + 30 m
-            Engenheiro.no_quadro(e, s, 180.0, True, False)
-        assert [x["fase"] for x in e._analises_da_volta["C02"]]
-        assert any(x["tipo"] == "analise" and x["trecho"] == "C02" for x in e.linhas)
-        assert Engenheiro.tirar_mensagens(e) == [] and e.relatorio_lento == []      # nada antes da linha
-        Engenheiro._falar_a_analise_da_volta(e, 3)                             # a linha
-        msgs = Engenheiro.tirar_mensagens(e)
-        if nivel == "amador":
-            assert len(msgs) == 1 and msgs[0]["_ordem"] == 2 and msgs[0]["origem"] == "engenheiro"
-            assert msgs[0]["fala"].startswith("Dois: ")
-        else:
-            assert msgs == [] and e.relatorio_lento and e.relatorio_lento[0]["texto"].startswith("Na dois, você ")
-            Engenheiro.no_quadro(e, 600.0, 100.0, False, False, lenta=True)    # a volta lenta
-            msgs = Engenheiro.tirar_mensagens(e)
-            assert [m["titulo"] for m in msgs] == ["Engenheiro · explicação · C02", "Engenheiro · análise · C02"]
-            assert msgs[0]["fala"] == e.explicacoes["C02"]["textos"]["iniciante"] and e.relatorio_lento == []
+    return pas, float(pas["elapsed"][-1]) + 1.0, linhas
 
 
-def test_o_treino_comeca_na_linha_conta_as_voltas_e_orienta_no_fim():
-    """Item 7: o botao comeca o treino na linha seguinte; cada volta que conta guarda as analises; no fim, a
-    orientacao vai para a frente da fila e os itens do relatorio atras dela."""
+def test_o_retorno_depois_da_curva_e_a_prioridade_da_curva_seguinte():
+    """Decisoes de 26/11, item 8: a curva que recebeu a fala e medida 110 m depois da saida, na volta em andamento;
+    o retorno e tocado pelo app do jogo no trecho da curva seguinte, 3 s depois (a geracao do audio), uma vez so; se
+    nao couber antes da fala da curva seguinte, ele fica para a linha."""
+    from core.engenheiro import explicacao as E
+    from core.engenheiro.servico import Engenheiro
+    from test_lap_origin import circular_track
+
+    assert E.DEPOIS_DA_SAIDA_PARA_ANALISAR_M == 110.0
+    track = circular_track()
+    pas, tp, linhas = _volta_que_freia_cedo(track)
+    e, g, total = _engenheiro_que_ensina(track, escopo="algumas", curvas=["C02"])
+    e._volta_atual = lambda: {"volta": 3, "pontosDaGrade": int(track.size), "linhas": linhas}
+    Engenheiro._novo_foco(e, 1, None, "teste", None)
+    Engenheiro._planejar_o_foco(e)
+    ditas = []
+    for s in np.arange(0.0, 600.0, 10.0):                                 # ate 600 m: ainda sem a medida (610)
+        ditas += Engenheiro.no_quadro(e, float(s), 180.0, True, False)
+    assert [f["tipo"] for f in ditas] == ["ficha"] and e._retornos_da_volta == {}
+    for s in np.arange(600.0, 1250.0, 10.0):
+        ditas += Engenheiro.no_quadro(e, float(s), 180.0, True, False)
+    r = e._retornos_da_volta["C02"]
+    assert r["texto"] == "Dois: freou 44 metros antes do ponto." and r["aplicada"] is False
+    assert r["agendado"] and r["dito"] and r["sFala"] == pytest.approx(610.0 + 3.0 * 50.0, abs=10.0)
+    assert [f["tipo"] for f in ditas] == ["ficha", "retorno"]
+    assert all(f["tipo"] != "retorno" for f in e.falas)                    # uma vez so
+    Engenheiro.na_linha(e, 3, pas, tp, conta=True)
+    assert Engenheiro.tirar_mensagens(e) == []                             # dito depois da curva: a linha nao repete
+    # a fala da curva seguinte tem prioridade: com o carro em 1.150 m, a 2 s da fala da C01, o retorno fica para a linha
+    e._instruidas_na_volta.add("C02")
+    Engenheiro._retorno_depois_da_curva(e, "C02", 1, 1150.0)
+    assert e._retornos_da_volta["C02"]["agendado"] is False
+    assert e._retornos_da_volta["C02"]["motivo"] == "não cabe antes da fala da curva seguinte"
+
+
+def _engenheiro_com_blocos(track, voltas=3):
+    from core.engenheiro.servico import Engenheiro
+
+    e = _engenheiro_de_teste(track)
+    e.config = Engenheiro._validar({**Engenheiro.CONFIG_PADRAO, "treinoVoltas": voltas})
+    cedo, total = _volta_com_perdas(track, e.trechos, {"C01": 0.10, "C02": 0.30}, freada=340.0)
+    return e, cedo, total
+
+
+def test_o_bloco_fecha_com_o_debriefing_de_todas_as_curvas_acima_do_ruido_na_ordem_da_perda():
+    """Decisoes de 26/11, itens 5 a 7: os blocos correm desde a primeira volta que conta; na linha que fecha o bloco,
+    o debriefing tem o retorno das curvas instruidas e todas as curvas com perda acima do ruido, na ordem do tempo
+    perdido no bloco, sem numero fixo; a orientacao vai na frente da fila."""
     from core.engenheiro.servico import Engenheiro
     from test_lap_origin import circular_track
 
     track = circular_track()
-    e, g, total = _engenheiro_que_ensina(track, escopo="inteira", treinoVoltas=3)
-    Engenheiro.mudar_config(e, {"iniciarTreino": True})
-    assert e.treino["voltas"] == 3 and e.treino["desdeAVolta"] is None
-    difs = [{"fase": "frenagem", "trechoDaFase": "entrada", "valor": -45.0, "custoS": 0.4}]
-    Engenheiro.na_linha(e, 1, None, None, conta=False, motivo="saída dos boxes")   # a primeira linha
-    assert e.treino["desdeAVolta"] == 1 and e.treino["feitas"] == 0
-    for volta in (2, 3, 4):
-        e._analises_da_volta = {"C02": list(difs)}
-        Engenheiro._na_linha_do_treino(e, volta, conta=True)
-    assert e.treino is None and e.ultimo_treino["orientacao"]["tipo"] == "uma volta lenta"
+    e, cedo, total = _engenheiro_com_blocos(track)
+    for volta in (1, 2, 3):
+        Engenheiro.na_linha(e, volta, cedo, total, conta=True)
+    d = e.debriefing
+    assert d["tipo"] == "delta" and d["orientacao"] == "Mantenha o delta nesta volta." and d["voltasDoBloco"] == [1, 2, 3]
+    assert [(i["tipo"], i["trecho"]) for i in d["itens"]] == [("retorno", "C02"), ("curva", "C02"), ("curva", "C01")]
+    assert d["itens"][0]["texto"] == "Dois: aplicou em 0 de 2 voltas; na última, freou 40 metros antes do ponto."
+    assert d["itens"][1]["texto"] == "Dois: 0,9 segundo no bloco." and d["itens"][1]["perdaNoBlocoS"] == pytest.approx(0.9, abs=0.01)
+    assert d["itens"][2]["perdaNoBlocoS"] == pytest.approx(0.3, abs=0.01)
     msgs = Engenheiro.tirar_mensagens(e)
-    assert msgs[0]["fala"] == "Fim do treino. Dê uma volta lenta." and msgs[0]["_ordem"] == 0
-    assert msgs[1]["titulo"] == "Engenheiro · treino · C02" and "45 metros cedo" in msgs[1]["fala"]
-    assert any(x["tipo"] == "treino" and x.get("evento") == "fim" for x in e.linhas)
+    assert msgs[-1]["fala"] == "Mantenha o delta nesta volta." and msgs[-1]["_ordem"] == 0
+    assert e.bloco["voltas"] == []                                         # o bloco recomeca depois da orientacao
+    pub = Engenheiro.estado_publico(e)["debriefing"]
+    assert pub["tipo"] == "delta" and len(pub["itens"]) == 3 and Engenheiro.estado_publico(e)["alvoDoDeltaS"] == 8.0
+    Engenheiro.mudar_config(e, {"iniciarTreino": True})                    # o botao "treinar" recomeca o bloco
+    assert e.bloco["voltas"] == [] and any(x["tipo"] == "bloco" and x.get("evento") == "recomeçou" for x in e.linhas)
+
+
+def test_a_orientacao_pelo_volume_o_debriefing_na_volta_de_delta_e_nos_boxes(monkeypatch):
+    """Item 6: ate 60 s de debriefing, a volta de delta (o que couber em 60 s, na volta lenta); mais, os boxes (tudo,
+    com o carro parado). A volta rapida depois da orientacao: a orientacao se repete uma vez; de novo, o debriefing
+    fica so na janela e no app."""
+    from core.engenheiro import explicacao as E
+    from core.engenheiro.servico import Engenheiro
+    from test_lap_origin import circular_track
+
+    track = circular_track()
+    e, cedo, total = _engenheiro_com_blocos(track)
+    for volta in (1, 2, 3):
+        Engenheiro.na_linha(e, volta, cedo, total, conta=True)
+    Engenheiro.tirar_mensagens(e)
+    Engenheiro.no_quadro(e, 100.0, 180.0, True, False)                     # volta rapida: nada
+    assert Engenheiro.tirar_mensagens(e) == [] and e.debriefing["pendente"]
+    Engenheiro.no_quadro(e, 120.0, 150.0, True, False, lenta=True)         # a volta de delta
+    msgs = Engenheiro.tirar_mensagens(e)
+    assert [m["titulo"] for m in msgs] == ["Engenheiro · debriefing · C02"] * 2 + ["Engenheiro · debriefing · C01"]
+    assert all("_curvaS" not in m for m in msgs) and e.debriefing["entregue"] and e.debriefing["onde"] == "volta de delta"
+    assert all(m["_ordem"] == 1 for m in msgs)                             # logo atras da orientacao, na frente do resumo
+
+    monkeypatch.setattr(E, "duracao_estimada", lambda texto: 25.0)        # 3 itens x 25 s = 75 s: os boxes
+    e, cedo, total = _engenheiro_com_blocos(track)
+    for volta in (1, 2, 3):
+        Engenheiro.na_linha(e, volta, cedo, total, conta=True)
+    assert e.debriefing["tipo"] == "box" and e.debriefing["volumeS"] == pytest.approx(75.0)
+    assert Engenheiro.tirar_mensagens(e)[-1]["fala"] == "Box, box, venha para os boxes para a análise."
+    Engenheiro.no_quadro(e, 120.0, 150.0, True, False, lenta=True)         # volta lenta, mas e box: espera parar
+    assert Engenheiro.tirar_mensagens(e) == []
+    Engenheiro.na_linha(e, 4, cedo, total, conta=True)                     # nao obedeceu: repete uma vez
+    assert [m["fala"] for m in Engenheiro.tirar_mensagens(e) if m.get("_ordem") == 0] == [
+        "Box, box, venha para os boxes para a análise."] and e.debriefing["repetida"]
+    Engenheiro.no_quadro(e, 10.0, 2.0, True, False)                        # parado nos boxes: tudo
+    assert len(Engenheiro.tirar_mensagens(e)) == 3 and e.debriefing["onde"] == "boxes"
+
+    e, cedo, total = _engenheiro_com_blocos(track)                          # nao obedeceu duas vezes
+    for volta in (1, 2, 3, 4, 5):
+        Engenheiro.na_linha(e, volta, cedo, total, conta=True)
+    assert e.debriefing["abandonado"] and not e.debriefing["pendente"] and not e.debriefing["entregue"]
 
 
 def test_o_app_do_jogo_tem_as_chaves_e_as_contagens_de_varias_curvas():
     pasta = BACKEND.parent / "tools" / "csp_app" / "radio_engenheiro"
     lua = (pasta / "radio_engenheiro.lua").read_text(encoding="utf-8")
     assert "eng.desenharAsChaves = function(W, H)" in lua and "/api/radio/engenheiro/config" in lua
-    assert '{"iniciarTreino":true}' in lua and '{"pararTreino":true}' in lua
+    assert '{"iniciarTreino":true}' in lua and "· recomeçar" in lua and "'sem blocos'" in lua   # 26/11: o bloco
+    assert "eng.desenharODebriefing = function(db, d, W, fundo)" in lua and "d.alvoDoDeltaS" in lua
+    assert "'/api/radio/abrir-no-app'" in lua.split("eng.abrirNoApp = function", 1)[1].split("\nend", 1)[0]
+    assert "retorno = 'retorno · '" in lua
     assert "d.contagens" in lua and "foco.escritaDoNivel" in lua and "'Engenheiro desligado'" in lua
 
 
@@ -1193,41 +1283,58 @@ def test_o_plano_nao_e_refeito_a_cada_quadro_na_volta_inteira():
     assert sum(1 for x in e.linhas if x["tipo"] == "plano") == antes
 
 
-def test_a_analise_sai_da_fila_quando_o_carro_volta_a_curva():
-    """A regra do pedido 45 (C.1, item 5) nas analises do engenheiro: a mensagem leva o ponto da curva."""
+def test_o_retorno_da_linha_e_o_pedido_de_mais_voltas_nunca_saem_da_fila_sem_ser_ditos():
+    """Decisoes de 26/11, itens 9 a 11: na linha, o retorno da curva de foco que nao foi dito depois dela vai para a
+    fila logo depois do resumo, sem o ponto da curva (a regra do pedido 45 nao vale); com a perda do trecho dentro do
+    ruido, o pedido de mais voltas vai junto."""
     from core.engenheiro.servico import Engenheiro
     from test_lap_origin import circular_track
 
     track = circular_track()
-    pas = _volta_da_c02(track, freada=335.0, minima=95.0, cheio=490.0)
-    linhas = {k: [float(x) for x in pas[k]] for k in ("elapsed", "velocidade", "acelerador", "freio", "lateral")}
-    e, g, total = _engenheiro_que_ensina(track, escopo="algumas", curvas=["C02"])
-    e._volta_atual = lambda: {"volta": 3, "pontosDaGrade": int(track.size), "linhas": linhas}
-    for s in (400.0, 520.0, 535.0):
-        Engenheiro.no_quadro(e, s, 180.0, True, False)
-    Engenheiro._falar_a_analise_da_volta(e, 3)
+    e = _engenheiro_de_teste(track)
+    cedo, total = _volta_com_perdas(track, e.trechos, {"C02": 0.30}, freada=340.0)
+    Engenheiro.na_linha(e, 1, cedo, total, conta=True)
+    Engenheiro.na_linha(e, 2, cedo, total, conta=True)
     msgs = Engenheiro.tirar_mensagens(e)
-    assert msgs and msgs[0]["_curvaS"] == pytest.approx(430.0)
+    assert [m["fala"] for m in msgs] == ["Dois: freou 40 metros antes do ponto."]
+    assert msgs[0]["_ordem"] == 2 and "_curvaS" not in msgs[0] and msgs[0]["titulo"] == "Engenheiro · retorno · C02"
+    e.ruido_por_trecho["C02"] = 1.0                                        # a perda (0,3 s) dentro do ruido
+    Engenheiro.na_linha(e, 3, cedo, total, conta=True)
+    assert [m["fala"] for m in Engenheiro.tirar_mensagens(e)] == [
+        "Dois: freou 40 metros antes do ponto. Me dê mais três voltas nessa frenagem."]
+    assert any(x["tipo"] == "pedido de mais voltas" and x["motivo"] == "a diferença ficou dentro do ruído do trecho"
+               for x in e.linhas)
 
 
-def test_so_a_analise_que_mais_custou_na_volta_vai_para_a_voz():
-    """A decisao de 26/11 (A): cada curva e analisada e registrada, mas na linha so a de maior custo vai para a voz; a
-    volta que nao conta nao tem analise falada."""
+def test_aplicou_numa_volta_e_nao_na_outra_o_foco_fica_mais_tres_voltas():
+    """Item 11: aplicou nesta volta e nao na anterior em foco: "Me de mais tres voltas"; o foco fica por mais 3
+    voltas que contam e sai como aplicada quando aplicar em 2 seguidas."""
     from core.engenheiro.servico import Engenheiro
     from test_lap_origin import circular_track
 
     track = circular_track()
-    e, g, total = _engenheiro_que_ensina(track, escopo="inteira")
-    e._textos_da_volta = {"C01": {"k": 0, "texto": "Um: freou 20 metros cedo.", "custoS": 0.15, "nivel": "amador"},
-                          "C02": {"k": 1, "texto": "Dois: mínima 95 contra 110.", "custoS": 0.42, "nivel": "amador"}}
-    Engenheiro._falar_a_analise_da_volta(e, 4)
-    msgs = Engenheiro.tirar_mensagens(e)
-    assert [m["fala"] for m in msgs] == ["Dois: mínima 95 contra 110."]
-    falada = [x for x in e.linhas if x["tipo"] == "analise da volta"][-1]
-    assert falada["trecho"] == "C02" and falada["analisadas"] == 2
-    e._textos_da_volta = {"C01": {"k": 0, "texto": "Um: freou 20 metros cedo.", "custoS": 0.15, "nivel": "amador"}}
-    Engenheiro.na_linha(e, 5, None, None, conta=False, motivo="rodada")        # a volta que nao conta
-    assert Engenheiro.tirar_mensagens(e) == [] and e._textos_da_volta == {}
+    e = _engenheiro_de_teste(track)
+    cedo, total = _volta_com_perdas(track, e.trechos, {"C02": 0.30}, freada=340.0)
+    no_ponto, total2 = _volta_com_perdas(track, e.trechos, {"C02": 0.30}, freada=384.0)
+    Engenheiro.na_linha(e, 1, cedo, total, conta=True)
+    Engenheiro.na_linha(e, 2, cedo, total, conta=True)                      # nao aplicou
+    Engenheiro.tirar_mensagens(e)
+    conf = Engenheiro.na_linha(e, 3, no_ponto, total2, conta=True)           # aplicou: o pedido, e o foco fica
+    assert conf["aplicada"] is True and conf["pedidoDeMaisVoltas"] == "aplicou numa volta e não na outra"
+    assert e.foco["trecho"] == "C02" and e.foco["maisVoltas"] == 3
+    assert Engenheiro.tirar_mensagens(e)[0]["fala"] == "Dois: freou no ponto. Me dê mais três voltas nessa frenagem."
+    Engenheiro.na_linha(e, 4, no_ponto, total2, conta=True)                  # a segunda seguida: sai como aplicada
+    assert [x["motivo"] for x in e.linhas if x["tipo"] == "foco" and x.get("saiu")] == ["aplicada em 2 voltas seguidas"]
+
+
+def test_o_debriefing_iniciante_tem_a_explicacao_longa():
+    """Decisoes de 26/11, item 4: no iniciante, o texto longo da curva vai para o debriefing."""
+    from core.engenheiro import explicacao as E
+
+    t = E.texto_da_curva_no_bloco("C02", 2, 1.24, [], "iniciante", None, 1000.0, (), "Curva dois, à esquerda.")
+    assert t == "Dois: 1,2 segundo no bloco. Curva dois, à esquerda."
+    difs = [{"fase": "frenagem", "trechoDaFase": "entrada", "valor": -45.0, "custoS": 0.4}]
+    assert E.texto_da_curva_no_bloco("C02", 2, 2.4, difs, "amador", None, 1000.0).startswith("Dois: 2,4 segundos no bloco; ")
 
 
 def test_a_orientacao_do_treino_vai_na_frente_de_tudo_na_fila_do_radio(tmp_path):
@@ -1244,4 +1351,83 @@ def test_a_orientacao_do_treino_vai_na_frente_de_tudo_na_fila_do_radio(tmp_path)
     radio._por_na_fila_do_engenheiro({"origem": "engenheiro", "titulo": "item", "_ordem": 1})
     radio._por_na_fila_do_engenheiro({"origem": "engenheiro", "titulo": "explicacao"})
     assert [m["titulo"] for m in radio._pendentes] == ["orientacao", "item", "r", "analise", "c", "explicacao"]
+
+
+# ── as decisoes do Eduardo de 26/11 e o adendo de 28/11: a voz e o radio ──
+
+def test_a_voz_e_uma_chave_com_cache_e_a_daniel_de_reserva(tmp_path, monkeypatch):
+    """Item 13: a chave `voz` (Daniel, Azure ou Piper); o audio vai para o cache pelo texto e pela voz; se a voz
+    falhar, a fala sai na Daniel e a troca vai para o registro, sem a chave da Azure."""
+    import array
+
+    from core.engenheiro.servico import Engenheiro
+    from core.radio import vozes
+
+    assert vozes.valida("daniel") and vozes.valida("azure:pt-BR-AntonioNeural") and vozes.valida("piper:pt_BR-faber-medium@1.2")
+    assert not vozes.valida("azure:x") and not vozes.valida("rm -rf") and vozes.separar("azure:pt-BR-AntonioNeural@1.2") == (
+        "azure", "pt-BR-AntonioNeural", 1.2)
+    assert Engenheiro._validar({"voz": "piper:pt_BR-faber-medium"})["voz"] == "piper:pt_BR-faber-medium"
+    assert Engenheiro._validar({"voz": "qualquer"})["voz"] == "daniel" == Engenheiro.CONFIG_PADRAO["voz"]
+    geradas = []
+
+    def gerar(texto, voz, pasta):
+        geradas.append(voz)
+        if voz.startswith("azure"):
+            raise vozes.audio.VozIndisponivel("sem AZURE_SPEECH_KEY ou AZURE_SPEECH_REGION no ambiente")
+        return 16000, array.array("h", [1000] * 16000)
+
+    monkeypatch.setattr(vozes, "_gerar_a_voz", gerar)
+    monkeypatch.setattr(vozes, "_falhou_em", {})
+    linhas = []
+    d = vozes.falar("Box, box.", tmp_path / "a.wav", "piper:pt_BR-faber-medium", tmp_path, vinheta_antes=False,
+                    registrar=linhas.append)
+    assert d == pytest.approx(1.15) and geradas == ["piper:pt_BR-faber-medium"]
+    vozes.falar("Box, box.", tmp_path / "b.wav", "piper:pt_BR-faber-medium", tmp_path, vinheta_antes=False)
+    assert geradas == ["piper:pt_BR-faber-medium"]                         # do cache
+    vozes.falar("Box, box.", tmp_path / "c.wav", "azure:pt-BR-AntonioNeural", tmp_path, registrar=linhas.append,
+                relogio=lambda: 100.0)
+    assert geradas[-2:] == ["azure:pt-BR-AntonioNeural", "daniel"]
+    assert linhas == [{"tipo": "voz", "pedida": "azure:pt-BR-AntonioNeural", "usada": "daniel",
+                       "motivo": "sem AZURE_SPEECH_KEY ou AZURE_SPEECH_REGION no ambiente"}]
+    vozes.falar("Outra.", tmp_path / "d.wav", "azure:pt-BR-AntonioNeural", tmp_path, registrar=linhas.append,
+                relogio=lambda: 110.0)                                     # no mesmo minuto: direto na Daniel
+    assert geradas[-1] == "daniel" and "azure:pt-BR-AntonioNeural" not in geradas[-2:] and len(linhas) == 1
+
+
+def test_a_mesma_voz_para_todo_o_radio_e_a_chave_do_audio_muda_com_a_voz(tmp_path, monkeypatch):
+    import json
+
+    from core.engenheiro.servico import Engenheiro
+    from core.radio import vozes
+    from core.radio.servico import RadioDoEngenheiro
+
+    radio = RadioDoEngenheiro(tmp_path, lambda: None, lambda: None, lambda: None, lambda: {}, lambda: None, engenheiro=False)
+    assert radio._falar == radio._falar_pela_voz and radio.voz() == "daniel"
+    (tmp_path / "data" / "radio").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "data" / "radio" / "engenheiro_config.json").write_text(json.dumps({"voz": "piper:pt_BR-faber-medium"}),
+                                                                        encoding="utf-8")
+    assert radio.voz() == "piper:pt_BR-faber-medium"
+    pedidas = []
+    monkeypatch.setattr(vozes, "falar", lambda texto, destino, voz, pasta, **k: pedidas.append(voz) or 1.0)
+    radio._falar("Resumo.", tmp_path / "r.wav")
+    assert pedidas == ["piper:pt_BR-faber-medium"]
+    from test_lap_origin import circular_track
+    e = _engenheiro_de_teste(circular_track())
+    antes = e.chave("Dois: entre o 100 e o 50.")
+    e.config["voz"] = "piper:pt_BR-faber-medium"
+    assert e.chave("Dois: entre o 100 e o 50.") != antes
+
+
+def test_a_analise_das_voltas_do_radio_sai_com_o_engenheiro_ligado():
+    """Adendo de 28/11: com o engenheiro ligado, a mensagem da analise de 3 voltas nao vai para a fila; desligado,
+    ela continua; a fala do resumo nao repete a conferencia."""
+    import inspect
+
+    from core.radio.servico import RadioDoEngenheiro
+
+    fonte = inspect.getsource(RadioDoEngenheiro._analise_da_volta)
+    assert "if self._engenheiro_ligado():" in fonte and fonte.index("_engenheiro_ligado") < fonte.index(
+        "self._pendentes.append(self._nova(mensagem))")
+    linha = inspect.getsource(RadioDoEngenheiro._engenheiro_na_linha)
+    assert 'mensagem["acuracia"] = conf["texto"]' in linha and 'mensagem["falas"] =' not in linha
 
