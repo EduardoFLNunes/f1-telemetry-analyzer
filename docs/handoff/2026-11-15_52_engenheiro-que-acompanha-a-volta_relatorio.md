@@ -13,6 +13,14 @@
   - **parado antes do novo teste no jogo:** você escolhe o molde ouvindo os áudios.
 - **A decisão de 20/11 sobre o molde (a última seção):** você escolheu o **(b)**. Ela está no ADR 0033 (`e6147005`, antes do código), e o (b) é o padrão no código. **Parado antes do teste no jogo:** falta o seu "pode instalar".
 - **A atualização de 21/11 (a última seção):** o ADR (`a9f94d20`), o código, o app do jogo 0.9.0 e os testes (`72e2f0d8`), a D.1 nas 6 sessões, a D.2 e as suítes (**1085 passando**) estão feitos. **Parado antes do teste no jogo:** falta o seu "pode instalar" do app do jogo 0.9.0. O cartão novo está no fim.
+- **A atualização de 26/11, com o adendo de 28/11 (a última seção, "Continuação em 28/11"):**
+  - o ADR de 26/11 já estava commitado antes do código (`86e181d7`), e o adendo de 28/11 entrou antes do código (`178bba27`);
+  - o código, o app do jogo 0.11.0 e os testes estão em `2ff5e913`;
+  - a suíte do backend passou (**1104 testes**), com o front, o desktop e o Lua (186 variáveis locais);
+  - a D.1 foi feita nas 7 sessões, e a D.2 tem os áudios da Daniel e das 4 vozes do Piper, mais a prévia da janela;
+  - **parado antes do teste no jogo, para você escolher a voz;**
+  - **a Azure ficou de fora:** `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` não estão no ambiente, e pelo item 22 a D.2 parou aí;
+  - **há 7 efeitos das regras para a sua decisão,** o maior deles: na volta inteira, o rádio do coach quase some.
 - **A Parte E (20/11), a seção "Parte E: o teste no jogo":**
   - o teste no jogo foi feito, e a leitura E.3 está feita, com o foco na voz e no tempo;
   - **parado para a sua decisão:** nenhum código foi mudado depois do teste;
@@ -44,6 +52,13 @@
   - `72e2f0d8` atualização de 21/11: o código, o app do jogo 0.9.0, os testes e a documentação
   - `82b7b076` o relatório do ADR, do código e dos testes (parado com o jogo aberto)
   - o commit da D.1, da D.2, das suítes e deste relatório
+  - atualização de 26/11 e adendo de 28/11:
+    - `cf9c8753` o texto da atualização e a leitura do teste de 26/11 (item 1);
+    - `86e181d7` o ADR 0033 com as decisões de 26/11, antes do código;
+    - `96b80f58` a parada no meio do código (o limite de uso);
+    - `178bba27` o adendo de 28/11 no ADR 0033, antes do código, e o texto do adendo no pedido;
+    - `2ff5e913` o código, o app do jogo 0.11.0, os testes, a documentação e as licenças do Piper no ADR;
+    - o commit da D.1, da D.2, das suítes e deste relatório.
 - **Merge:** nenhum (depois do teste no jogo). **Envio:** nenhum feito por mim (os comandos estão no fim).
 - **Arquivos de handoff** (`docs/handoff/2026-11-15_52_engenheiro-que-acompanha-a-volta_…`):
   - `_relatorio.md` (este);
@@ -55,6 +70,13 @@
   - `_previa.py`, `_previa.html` e `_previa.png` (a D.2);
   - `_testes.txt` e `_conferir_lua.txt` (a D.4).
   - atualização de 21/11: `_d1_2111_contar.py` e `_d1_2111.json` (a D.1), `_d2_2111.py`, `_d2_2111.json`, `_previa_2111.html` e `_previa_2111.png` (a D.2), `_testes_2111.txt` e `_conferir_lua_2111.txt`; `_radio_offline.py` ganhou `AT_D1_REGISTRO_ANTERIOR`.
+  - atualização de 26/11 e adendo de 28/11:
+    - `_e_2611.py` e `_e_2611.json` (a leitura do item 1);
+    - `_d1_2811_contar.py` e `_d1_2811.json` (a D.1);
+    - `_d2_2811.py` e `_d2_2811.json` (os áudios das vozes);
+    - `_previa_2811.py`, `_previa_2811.html` e `_previa_2811.jpg` (a prévia da janela);
+    - `_testes_2811.txt` e `_conferir_lua_2811.txt`;
+    - o `_radio_offline.py` passou a gravar o `debriefing`, o plano de cada curva e o `entregueEm`.
 
 ## Parte 0: a pasta
 
@@ -1699,3 +1721,279 @@ Feito até aqui, sem commit (o código ainda não passa nos testes antigos):
 - `servico.py`: o plano por curva (texto do nível, lembrete ou só bipes), o retorno depois da curva, a fala da linha com o pedido de mais voltas, o bloco, o debriefing e a orientação de delta ou box. O módulo importa.
 
 Falta, na ordem do item 14: o roteador de vozes (`core/radio/vozes.py`) e a chave `voz`; o app do jogo 0.11.0; os testes; o D.1; o D.2 (a Azure precisa de `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION`, que não estão no ambiente); as suítes. Nenhuma decisão pendente além da voz, que fica para depois do D.2.
+
+### Continuação em 28/11: o adendo, o código, a D.1 e a D.2 (parado antes do teste no jogo, para a voz)
+
+#### O commit do ADR (item 19)
+
+- **A emenda de 26/11 já estava commitada antes do código:** `86e181d7`, em 26/11 às 22h27. O código começou depois: os arquivos do engenheiro foram mudados às 22h30 e às 22h35 de 26/11.
+- **O adendo de 28/11** (item 20) entrou no ADR 0033 como "Adendo de 28/11", commitado antes do código em `178bba27`, junto com o texto do adendo no pedido.
+
+#### O código (item 14.3)
+
+**A fala de cada curva no trecho logo antes dela** (`plano.py` e `servico.py`):
+- **O trecho** vai da retomada da curva anterior, no perfil, até a ação da curva.
+  - Sem retomada, ele começa na saída da curva anterior.
+  - Com o freio pisado no meio do trecho, ele começa depois do último ponto pisado. A frenagem da própria curva não conta.
+  - A conferência da pista: a retomada da curva anterior depois do ponto quer dizer que o trecho não existe.
+- **A fala termina 3,0 s antes do ponto e começa o mais tarde possível,** em uma de três formas, nesta ordem:
+  1. o texto do nível;
+  2. se ele não couber, o lembrete;
+  3. se nada couber, só os bipes.
+- **O registro:** o motivo vai para a linha `plano`, curva a curva.
+- **O iniciante** fica com o lembrete; o texto longo vai para o debriefing.
+- **A "reta longa antes" e o "pedaço livre logo antes" de 21/11 saíram.**
+
+**O retorno** (`servico.py` e `ficha.py`):
+- **A medida:** 110 m depois da saída de cada curva que teve a fala na volta, contra a instrução principal da ficha. O texto é, por exemplo, "Quatro: freou 20 metros antes do ponto.".
+- **Quando cabe:** ele vira uma fala de `tipo: "retorno"`, tocada pelo app do jogo pelo `s`, no trecho da curva seguinte, antes da fala dela.
+  - Ele começa no mais tarde entre 3 s depois da medida e o começo do trecho.
+  - Ele acaba 0,3 s antes da fala da curva seguinte, ou 3,0 s antes do ponto dela.
+  - Ele é dito uma vez só.
+- **Quando não cabe,** ele fica para a linha e para o debriefing.
+
+**A linha** (`_na_linha_que_conta`):
+- **A fala da linha** é o retorno da curva de foco, se não foi dito depois dela, mais o pedido de mais voltas. Ela vai para a fila logo depois do resumo e não expira.
+- **A ficha conferida é guardada antes da troca do foco,** para o retorno da última volta de um foco também ser dito.
+
+**O pedido de mais voltas** (`_troca_do_foco`), nos dois casos do item 11:
+- **Dentro do ruído:** a mesma volta conta para as 3 sem aplicar.
+- **Aplicou depois de não aplicar:** o foco fica `VOLTAS_A_MAIS` (3) voltas a mais. Ele sai como aplicada em 2 voltas seguidas, ou ao fim das 3.
+
+**Os blocos e o debriefing** (`_fechar_o_bloco` e `_entregar_o_debriefing`):
+- **Os blocos** de x voltas que contam começam sozinhos e recomeçam a cada orientação. O botão "treinar" recomeça o bloco.
+- **O debriefing,** nesta ordem:
+  1. o retorno do bloco de cada curva instruída ("Quatro: aplicou em 1 de 5 voltas; na última, freou 22 metros antes do ponto.");
+  2. todas as curvas com perda média acima do ruído, na ordem da perda somada no bloco, com as diferenças medidas.
+- **A orientação vem pelo volume:**
+  - **até 60 s,** "Mantenha o delta nesta volta.": o debriefing sai na volta lenta, até 60 s;
+  - **mais que isso,** "Box, box, venha para os boxes para a análise.": o debriefing sai inteiro abaixo de 5 km/h.
+- **Se você não obedecer:**
+  - na primeira vez, a orientação se repete;
+  - na segunda, o debriefing fica só na janela.
+- **Os itens do debriefing vão para a fila logo atrás da orientação,** na ordem 1, a dos itens do relatório da decisão (A).
+  - **A correção depois da primeira rodada da D.1:** eu tinha posto os itens no fim da fila.
+  - **O que isso causava:** com o carro parado, o rádio só entrega a mensagem do engenheiro que está na frente, então o debriefing nunca era dito nem nos boxes.
+
+**O rádio** (`core/radio/servico.py`):
+- **Com o engenheiro ligado,** a análise das 3 voltas não vai para a fila. Ela continua calculada para a grade e o replay, e a linha `analise das voltas` vai para o registro.
+- **A fala do resumo não repete mais a conferência:** o cartão continua com a acurácia.
+
+**A voz** (`core/radio/vozes.py`, novo):
+- **A chave `voz`** aceita `daniel`, `azure:<voz>[@taxa]` e `piper:<modelo>[@taxa]`. Ela vale para todo o rádio, porque o rádio lê a chave no `engenheiro_config.json`.
+- **O cache** guarda o áudio pelo texto e pela voz, em `data/radio/cache_de_voz/`.
+- **Se a voz falhar,** a fala sai na Daniel, e a linha `voz` vai para o registro, uma vez por minuto. A linha nunca leva a chave.
+- **A chave do áudio da fala** (a URL que o app do jogo baixa) também leva a voz.
+- **A Azure é chamada pela API REST com o `requests`.** A chave e a região vêm só das variáveis de ambiente.
+
+**O app do jogo 0.11.0** (186 variáveis locais no ponto mais cheio):
+- **O cartão** mostra o texto dito e o título pelo tipo: ficha, lembrete ou retorno.
+- **A janela "Engenheiro"** mostra a orientação, até o debriefing ser dito, e na volta lenta e nos boxes:
+  - na volta de delta, "delta +x,x s · alvo +8,0 s";
+  - nos boxes, o botão "Abrir no app · volta N".
+- **Embaixo vem a lista do debriefing.** O que não cabe vira "+ N na lista do app".
+- **As chaves:** o botão do bloco ("bloco 1 de 5 · recomeçar", ou "sem blocos") e o "±", que passa por 0, 1, 3, 5, 8 e 10 voltas.
+
+#### Os testes (item 14.4)
+
+- **O engenheiro e a referência: 70 passando** (`_testes_2811.txt`). Os testes de 21/11 e 22/11 que testavam a reta longa, o treino antigo e a análise depois da curva foram trocados pelos das regras novas:
+  - o trecho a partir da retomada anterior, nunca antes da curva anterior, e a frenagem da própria curva fora;
+  - o texto do nível, o lembrete e só os bipes, nessa ordem, e o iniciante com o lembrete;
+  - a orientação de delta e a de box pelo volume, a repetida uma vez e a que fica só na janela na segunda vez;
+  - o debriefing com todas as curvas acima do ruído, na ordem da perda, com o retorno do bloco na frente e os itens na ordem 1;
+  - o retorno depois da curva (110 m), a prioridade da curva seguinte e o retorno que vai para a linha;
+  - o retorno da linha que não expira, e o pedido de mais voltas nos dois casos;
+  - a chave `voz`, o cache, a reserva na Daniel com a linha `voz` (sem a chave), e a voz que vale para todo o rádio;
+  - a análise das voltas do rádio fora com o engenheiro ligado (conferida no código do rádio; na D.1, ela ficou fora da fila 1 a 3 vezes por sessão);
+  - o app do jogo 0.11.0 (a janela, o "Abrir no app" e o bloco).
+- **A suíte do backend: 1104 passando** (10 min 48 s), com o código antes da ordem 1 do debriefing. Depois dela, os 70 do engenheiro passaram de novo.
+- **O front:** o `tsc` sem erro e 180 testes. **O desktop:** 4 testes.
+- **O Lua:** `conferir_lua.py` dá 186 variáveis locais no ponto mais cheio, abaixo da folga de 190 (`_conferir_lua_2811.txt`).
+
+#### A D.1 (item 14.5)
+
+**As rodadas** (`_radio_offline.py`, com `_d1_2811_contar.py` e `_d1_2811.json`):
+- **As sessões:** 13/10, 18/10, 21/10, 12/11, 20/11, 21/11 e 26/11, com o rádio fora do tempo real e a voz de verdade (a Daniel).
+- **As chaves:** engenheiro ligado, amador, volta inteira, molde (b), com bloco de 1 volta e de 5 voltas. São 14 rodadas, e as 14 terminaram sem erro.
+- **O foco:** sem cadeia entre as sessões; o foco começa na primeira volta que conta de cada uma.
+- **O jogo:** o `acs.exe` estava fechado, e o cache da pista não mudou (conferido pelo hash antes e depois).
+- **A rodada que vale:** as rodadas foram feitas duas vezes. A segunda vale, porque a primeira mostrou o defeito da ordem do debriefing na fila (na seção do código). As rodadas da primeira ficaram no scratchpad.
+
+**A fala antes da ação, o plano e o retorno.** São iguais com os dois blocos, porque o bloco só muda o debriefing.
+
+| sessão | voltas que contam / da gravação | falas ditas: texto do nível / lembrete | da fala até a sua ação: mediana (mín) | < 3,0 s | antes da curva anterior | dentro dela, antes do ápice | plano médio: texto / lembrete / só bipes | retornos medidos / ditos depois da curva / sem medida | retornos na linha (ditos) | pedidos de mais voltas |
+|---|---|---|---|---:|---:|---:|---|---|---|---|
+| 13/10 | 8 / 15 | 25 / 33 | 3,14 s (1,85), 210 m | 19 de 58 | 0 | 29 | 1,7 / 2,2 / 10,2 | 44 / 32 / 12 | 4 (0) | 0 |
+| 18/10 | 9 / 16 | 35 / 27 | 3,15 s (1,35), 204 m | 22 de 60 | 0 | 21 | 2,2 / 1,8 / 9,9 | 47 / 34 / 13 | 5 (0) | 0 |
+| 21/10 | 7 / 21 | 38 / 44 | 3,06 s (2,28), 204 m | 32 de 80 | 0 | 27 | 1,7 / 2,2 / 10,1 | 61 / 44 / 17 | 6 (0) | 0 |
+| 12/11 | 5 / 10 | 18 / 16 | 3,10 s (2,23), 208 m | 10 de 33 | 0 | 10 | 1,8 / 2,0 / 10,2 | 26 / 19 / 7 | 1 (0) | 0 |
+| 20/11 | 1 / 5 | 8 / 7 | 3,24 s (2,38), 221 m | 3 de 15 | 0 | 4 | 1,6 / 1,8 / 10,6 | 11 / 8 / 3 | 0 | 0 |
+| 21/11 | 3 / 12 | 16 / 11 | 3,67 s (2,36), 231 m | 8 de 26 | 0 | 3 | 1,8 / 1,7 / 10,5 | 18 / 12 / 6 | 2 (0) | 1 (aplicou numa volta e não na outra) |
+| 26/11 | 3 / 7 | 13 / 12 | 3,34 s (2,23), 227 m | 6 de 24 | 0 | 8 | 1,9 / 2,0 / 10,1 | 20 / 13 de 14 agendados / 6 | 1 (0) | 0 |
+
+- **Nenhuma fala começou antes da curva anterior,** e nenhuma acabou depois da sua ação.
+  - **As que começaram dentro da curva anterior, antes do ápice dela:** quase todas com a curva anterior de pé embaixo no perfil, onde a retomada é o começo do trecho dela.
+  - **Os pares:** a C14 na C13, a C06 na C05 e a C12 na C11.
+- **A folga até a sua ação:** a mediana fica em 3,1 a 3,7 s, perto dos 3,0 s planejados.
+  - **Abaixo de 3,0 s:** 20 a 40% das falas, porque o planejado é pelo perfil e a sua passagem varia.
+  - **A menor folga:** 1,35 s, em 18/10.
+- **O plano:** em cada plano refeito, só cerca de 4 das 14 curvas recebem uma fala; as outras ~10 ficam só com os bipes.
+  - **O motivo:** "não cabe no trecho antes da curva", para o texto do nível e para o lembrete.
+  - **A causa:** em Interlagos, o trecho da retomada anterior até a ação é curto na maioria das curvas.
+- **O retorno:**
+  - **Depois da curva:** todo retorno medido com a medida foi agendado e dito, salvo 1 em 26/11. Nenhum ficou de fora pela fala da curva seguinte.
+  - **Sem medida:** os que ficaram "sem a medida", como "Oito: sem frenagem na volta.", foram para a linha.
+- **Os retornos da linha:** 19 foram para a fila nas 7 sessões, e **nenhum foi dito** (detalhe abaixo).
+- **A análise das 3 voltas do rádio:** ficou fora da fila 1 a 3 vezes por sessão (linha `analise das voltas` no registro).
+- **A voz:** nenhuma troca de voz no registro.
+
+**As orientações e o debriefing:**
+
+| sessão | bloco | blocos fechados | orientação | volume estimado | curvas citadas | repetidas / só na janela | debriefing na fila (parado) | itens | mensagens do debriefing ditas | orientações ditas |
+|---|---|---:|---|---|---|---|---:|---|---|---:|
+| 13/10 | 1 | 8 | box (8) | 87 a 93 s | 13 a 14 | 5 / 0 | 3 | 17 a 18 | 3 (10,8 s) | 9 |
+| 13/10 | 5 | 1 | box | 103 s | 14 | 1 / 0 | 1 | 19 | 0 | 2 |
+| 18/10 | 1 | 9 | box (9) | 77 a 100 s | 12 a 14 | 6 / 0 | 3 | 16 a 19 | 19 (113 s) | 5 |
+| 18/10 | 5 | 1 | box | 96 s | 14 | 0 / 0 | 1 | 19 | 0 | 1 |
+| 21/10 | 1 | 7 | box (7) | 72 a 96 s | 10 a 13 | 4 / 0 | 3 | 14 a 16 | 16 (101 s) | 4 |
+| 21/10 | 5 | 1 | box | 103 s | 14 | 1 / 1 | 0 | — | 0 | 0 |
+| 12/11 | 1 | 5 | box (5) | 78 a 90 s | 12 a 14 | 2 / 0 | 3 | 16 a 18 | 20 (112 s) | 3 |
+| 12/11 | 5 | 1 | box | 97 s | 14 | 0 / 0 | 1 | 19 | 19 (119 s) | 0 |
+| 20/11 | 1 | 1 | box | 82 s | 13 | 0 / 0 | 1 | 16 | 1 (5,6 s) | 1 |
+| 21/11 | 1 | 3 | box (3) | 86 a 94 s | 13 a 14 | 1 / 0 | 2 | 16 a 17 | 27 (168 s) | 2 |
+| 26/11 | 1 | 3 | box (3) | 88 a 94 s | 12 a 14 | 2 / 0 | 1 | 17 | 18 (111 s) | 0 |
+
+Com o bloco de 5 voltas, 20/11, 21/11 e 26/11 não fecharam nenhum bloco: só 1 ou 3 voltas contaram.
+
+- **Todos os blocos deram "box".** No amador, na volta inteira, o debriefing estimado ficou entre 72 e 103 s, com 10 a 14 curvas acima do ruído. A volta de delta não aconteceu em nenhuma rodada.
+- **O debriefing só é dito com o carro parado.**
+  - **As gravações são de antes desta regra:** as paradas abaixo de 5 km/h nelas não são respostas à orientação.
+  - **Quando a parada é curta,** só parte é dita. Em 13/10, com o bloco de 1, foram 3 itens dos 3 debriefings de 17 e 18 itens.
+  - **Um exemplo:** em 13/10, o primeiro "parado" foi a 4,9 km/h em s = 2392 m, na pista. Um item ainda saiu depois, com o carro a 80 km/h, quando ele chegou à frente da fila num bloco de voz.
+
+**Os segundos de fala por volta, antes e depois** (engenheiro / resto do rádio / total):
+
+| sessão | antes | origem do "antes" | depois, bloco de 1 | depois, bloco de 5 | pendentes no fim (1 / 5) |
+|---|---|---|---|---|---|
+| 13/10 | 13,4 / 3,8 / 17,1 | conferência de 26/11 depois da (A): amador, volta inteira, treino de 5 | 25,1 / 0,5 / 25,5 | 22,7 / 1,6 / 24,3 | 85 / 46 |
+| 18/10 | 4,5 / 8,0 / 12,6 | D.1 de 21/11: uma curva, molde (b) | 32,6 / 1,1 / 33,6 | 24,6 / 2,0 / 26,6 | 68 / 42 |
+| 21/10 | 7,0 / 9,3 / 16,3 | conferência de 26/11 depois da (A): pro, 3 curvas, treino de 3 | 29,1 / 2,3 / 31,4 | 23,6 / 2,8 / 26,4 | 74 / 37 |
+| 12/11 | 6,8 / 7,0 / 13,8 | D.1 de 21/11 | 33,6 / 0,0 / 33,6 | 33,3 / 0,1 / 33,4 | 49 / 14 |
+| 20/11 | 5,7 / 4,6 / 10,3 | D.1 de 21/11 | 20,6 / 0,0 / 20,6 | 18,8 / 0,6 / 19,4 | 20 / 3 |
+| 21/11 | 5,7 / 3,8 / 9,6 | D.1 de 21/11 | 29,3 / 2,5 / 31,8 | 14,8 / 3,4 / 18,2 | 18 / 8 |
+| 26/11 | 7,0 / 6,9 / 13,9 | a sessão real: o app 0.10.0 no jogo, amador, uma curva | 37,1 / 2,0 / 39,1 | 21,3 / 2,5 / 23,8 | 11 / 6 |
+
+- **O "antes" não é a mesma configuração em todas as sessões.** Só 13/10 tem as mesmas chaves, amador e volta inteira, com o código de 26/11 depois da (A). As outras são a rodada mais recente que existia de cada sessão.
+- **Na volta inteira, o engenheiro fala de 15 a 37 s por volta, e o resto do rádio cai para 0,0 a 3,4 s por volta** (antes, 3,8 a 9,3). A fila termina com 3 a 85 mensagens pendentes.
+- **Por que os retornos da linha não saem:**
+  - eles vão para a fila logo depois do resumo, como manda o item 9;
+  - o resumo é cortado pelas falas das curvas e volta para a frente da fila: em 21/11, com bloco de 5, o resumo da volta 5 saiu 4 vezes;
+  - quando ele termina, já chegou o resumo da volta seguinte.
+  - Na volta inteira, quase não sobra bloco de voz livre: as falas das 14 curvas e os retornos ocupam os trechos.
+
+#### O efeito das regras, para a sua decisão (não mudei)
+
+1. **Na volta inteira, o rádio do coach quase some, e o retorno da linha nunca é dito** (0 de 19 nas 14 rodadas). Opções:
+   - **(A)** o retorno da linha passa a ser tocado pelo app do jogo pelo `s`, como o retorno depois da curva (por exemplo, no trecho da C01, antes da fala dela);
+   - **(B)** na volta inteira, o retorno da linha vai só para o debriefing;
+   - **(C)** como está.
+2. **Na volta inteira, cerca de 10 das 14 curvas ficam só com os bipes.** O trecho da retomada anterior até a ação não comporta 3,0 s de folga mais a fala. Só relato.
+3. **No amador com volta inteira, todo bloco vira "box"** (72 a 103 s). A volta de delta só aparece com menos curvas acima do ruído, ou com o escopo de uma ou algumas curvas. Só relato.
+4. **"Nos boxes" é só "abaixo de 5 km/h", em qualquer ponto da pista.** O backend lê o `isInPit` e o `isInPitLane` do jogo (`assetto_adapter.py`), mas eles não chegam ao rádio. Opção: levar esse sinal até o rádio e usar os boxes de verdade.
+5. **O que sobra do debriefing quando o carro anda de novo** fica na frente da fila (ordem 1) e espera os blocos de voz, prendendo o resto do rádio. Opções:
+   - **(a)** como está;
+   - **(b)** os itens saem da fila quando o carro anda e ficam só na janela e no app, como o item 7 já faz com o que não cabe na volta de delta.
+6. **Com bloco de 1 volta, sem obedecer,** a orientação repetida e a do bloco novo saem na mesma linha. Em 13/10, foram duas "Box, box" com 16 s de diferença, na volta 10. Opções:
+   - **(a)** as duas, como está;
+   - **(b)** a orientação nova vale como a repetição.
+7. **A lista do debriefing no app do Windows:** a rota `GET /api/radio/engenheiro` já tem o campo `debriefing`, mas o app do Windows não tem tela para ele. Pela regra do projeto, a tela começa por uma maquete em `frontend/mockups/`. Diga se quer.
+
+#### A D.2: as vozes e a prévia da janela (item 14.6)
+
+**O Piper** (item 12):
+- **O pacote:** `piper-tts` 1.8.0, instalado no `.venv` com o que ele exigiu: `onnxruntime` 1.19.2 e `pathvalidate` 3.3.1.
+  - Primeiro baixei os pacotes para o scratchpad e conferi o que já estava instalado.
+  - Depois instalei só a partir deles, sem atualizar nada. A comparação do `pip freeze` antes e depois mostra só essas três linhas novas.
+- **Os modelos:** as 4 vozes pt_BR da lista oficial (cadu, edresson, faber e jeff), com 63 MB cada. Estão em `data/radio/piper/`, fora do git, com o MD5 conferido.
+- **As licenças,** registradas no ADR 0033:
+  - os modelos cadu, faber e jeff são CC0;
+  - o modelo edresson é CC BY 4.0;
+  - **o pacote `piper-tts` é GPL-3.0 ou posterior;** o `onnxruntime` e o `pathvalidate` são MIT.
+- **Levar o Piper no instalador** colocaria um componente GPL no pacote, e o backend empacotado teria de ser gerado de novo.
+
+**Os áudios:** estão em `data/radio/[teste] vozes 28-11/<voz>/`, fora da pasta do jogo e fora do git. Foram gerados pelo mesmo `vozes.falar` do rádio, sem a vinheta (`_d2_2811.py` e `_d2_2811.json`).
+
+| voz | C04 iniciante | C04 amador | C04 pro | lembrete | retorno | delta | box | total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Daniel (1,4x, a de hoje) | 21,1 | 7,6 | 15,4 | 2,0 | 2,6 | 1,8 | 3,2 | 53,7 |
+| Piper cadu | 21,7 | 8,5 | 16,0 | 2,4 | 2,7 | 1,9 | 3,2 | 56,4 |
+| Piper cadu 1,2x | 19,3 | 7,5 | 14,3 | 2,1 | 2,6 | 1,8 | 2,9 | 50,5 |
+| Piper edresson | 26,8 | 12,6 | 20,8 | 3,6 | 2,9 | 2,0 | 4,4 | 73,0 |
+| Piper edresson 1,2x | 23,5 | 10,9 | 18,4 | 2,5 | 2,6 | 1,8 | 4,1 | 63,7 |
+| Piper faber | 19,7 | 7,5 | 14,6 | 2,0 | 2,3 | 1,6 | 2,8 | 50,6 |
+| Piper faber 1,2x | 18,0 | 6,7 | 13,4 | 1,8 | 2,1 | 1,5 | 2,6 | 46,0 |
+| Piper jeff | 19,8 | 9,3 | 15,1 | 2,1 | 2,2 | 1,8 | 2,9 | 53,1 |
+| Piper jeff 1,2x | 17,7 | 8,4 | 13,8 | 2,0 | 2,1 | 1,6 | 2,6 | 48,1 |
+
+(segundos de cada arquivo)
+
+- **As falas,** iguais em todas as vozes:
+  - a C04 nos três níveis;
+  - o lembrete "Quatro: entre o 200 e o 100.";
+  - o retorno "Quatro: freou 20 metros antes do ponto.";
+  - "Mantenha o delta nesta volta.";
+  - "Box, box, venha para os boxes para a análise.".
+- **A 1,2x:**
+  - **o critério:** gravei todas as vozes do Piper também a 1,2x. Na velocidade normal, faber e jeff ficam abaixo da Daniel no total (50,6 e 53,1 s, contra 53,7 s); cadu e edresson passam dela.
+  - **o tempo de geração** no computador: 2 a 6 s para as 7 falas de cada voz, sem internet.
+- **O edresson-low não tem o til nasal no mapa de fonemas.** O Piper avisa "Missing phoneme" nas falas com nasal ("não", "mínima", "análise") e gera sem ele.
+- **A Azure não foi gravada,** porque `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` não estão no ambiente: conferi a existência no processo, no usuário e na máquina, sem ler o valor.
+  - Pelo item 22, ela fica para o fim da D.2, e a D.2 parou aqui.
+  - O script já está pronto: `python ../docs/handoff/2026-11-15_52_engenheiro-que-acompanha-a-volta_d2_2811.py <saida.json> --azure`, com a `pt-BR-AntonioNeural` e a `pt-BR-FranciscaNeural`, a 1,0x e a 1,2x.
+
+**A prévia da janela** (`_previa_2811.py`, `_previa_2811.html` e `_previa_2811.jpg`):
+- **O que ela mostra:** o debriefing de verdade do último bloco da rodada de 13/10 (amador, volta inteira, bloco de 5 voltas). São 19 itens: os retornos de 5 curvas e as 14 curvas, da C01 (4,7 s no bloco) à C14 (0,6 s).
+- **Como foi feita:**
+  - o app Lua não roda fora do jogo, então a prévia repete o desenho do `eng.desenharODebriefing` num SVG;
+  - a captura é do navegador do app, com a pasta servida por http (`.claude/launch.json` ganhou a entrada `previa-handoff`);
+  - o servidor foi encerrado no fim.
+- **O que se vê:**
+  - na janela de 560 × 240, cabem 7 itens; os outros 12 ficam em "+ 12 na lista do app";
+  - os 5 retornos vêm antes das curvas, como manda o item 7.
+- **Um ajuste que a prévia mostrou:** o número da volta saía "9.0" no botão "Abrir no app". O debriefing agora guarda a volta como inteiro.
+
+#### O cartão do teste no jogo (item 16)
+
+Uma linha por volta:
+
+| volta | a fala veio antes da curva certa? | entendi? | deu tempo? | o retorno depois da curva | a orientação fez sentido? | anotação |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| … | | | | | | |
+
+#### Para o backlog (item 21, sem corrigir agora)
+
+- As cinco janelas aparecem como "fora da tela" a cada 2 s, na tela de 3440 × 1440.
+- A linha "App radio_engenheiro is not allowed to load" aparece antes de o app carregar.
+
+#### O que falta (parado antes do teste no jogo)
+
+1. **A sua escolha da voz** (item 15):
+   - as opções são a Daniel, uma das 4 do Piper a 1,0x ou a 1,2x, ou a Azure, quando as variáveis estiverem no ambiente;
+   - a escolha entra no ADR 0033 e vira o padrão da chave `voz`, que hoje é a Daniel.
+2. **A Azure:** com `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` no ambiente, eu rodo `_d2_2811.py --azure`. Pelo item 22, a D.2 parou aí.
+3. **As decisões 1 a 7 acima,** se você quiser mudar alguma coisa antes do teste.
+4. **O seu "pode instalar" do app do jogo 0.11.0:**
+   - quem roda o `instalar.ps1` é você;
+   - antes do teste, eu reinicio o backend do repositório, porque o que está aberto é o de antes deste código.
+5. **O teste no jogo,** com o cartão acima.
+6. **Em espera** (item 17): o merge em `develop` e o instalador 0.9.0.
+
+**Outros pontos:**
+- **Os arquivos fora do git:** os modelos do Piper ficaram em `data/radio/piper/`; os áudios do teste, em `data/radio/[teste] vozes 28-11/`.
+- **A pasta `docs/monografia/`,** que apareceu sem commit na pasta, não é deste pedido e não foi tocada.
+
+**O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
+`git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
