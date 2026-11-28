@@ -10,7 +10,7 @@
   vinheta, pelo `core.radio.vozes` (o mesmo caminho do radio). Se uma voz falhar, a fala nao e gravada na Daniel no
   lugar dela: o erro vai para a saida.
 
-Uso (na pasta backend): python <este arquivo> <saida.json> [--azure]
+Uso (na pasta backend): python <este arquivo> <saida.json> [--azure] [--so-azure]
 """
 import json
 import os
@@ -65,6 +65,8 @@ VOZES = ["daniel"]
 for modelo in sorted((PASTA_DO_RADIO / "piper").glob("pt_BR-*.onnx")):
     VOZES += [f"piper:{modelo.stem}", f"piper:{modelo.stem}@1.2"]
 azure = {"pedida": COM_AZURE, "variaveis": bool(os.environ.get("AZURE_SPEECH_KEY") and os.environ.get("AZURE_SPEECH_REGION"))}
+if "--so-azure" in sys.argv:          # 28/11: so a Azure (as outras ja estavam gravadas)
+    VOZES = []
 if COM_AZURE and azure["variaveis"]:
     for nome in ("pt-BR-AntonioNeural", "pt-BR-FranciscaNeural"):
         VOZES += [f"azure:{nome}", f"azure:{nome}@1.2"]

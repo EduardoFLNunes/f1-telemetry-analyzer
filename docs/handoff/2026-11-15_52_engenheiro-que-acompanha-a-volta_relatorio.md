@@ -2002,5 +2002,17 @@ Uma linha por volta:
 - **Uma variável criada só num terminal** (`$env:...`) vale só naquele terminal e não chega aqui. Para valer para as sessões, ela precisa estar no usuário (Configurações do Windows, "Variáveis de ambiente", ou `[Environment]::SetEnvironmentVariable(..., 'User')`, rodado por você).
 - **Depois disso,** eu passo as duas para o processo da D.2 a partir do usuário, sem ler nem escrever o valor, e rodo `_d2_2811.py --azure`.
 
+**A Azure, 28/11, 16h43** ("Pus, rode de novo"):
+- **As duas variáveis já estão no seu usuário.** Rodei `_d2_2811.py --azure --so-azure`; a opção nova grava só as vozes da Azure, sem refazer as outras.
+- **As 4 gravações falharam antes de chegar à Azure:** `InvalidURL`, porque o endereço é montado com a região. Não há arquivo de áudio nem saída da Azure.
+- **O que conferi, só pelo formato e sem exibir os valores:**
+  - a região tem 12 caracteres, com um espaço;
+  - a chave tem 11 caracteres, com espaço;
+  - são exatamente os tamanhos de "<sua região>" e "<sua chave>", o texto de exemplo do comando que deixei.
+- **O que é esperado:**
+  - a região é o identificador da Azure, em minúsculas e sem espaço (por exemplo, `brazilsouth` ou `eastus`);
+  - a chave é a do recurso Speech, em "Chaves e Ponto de Extremidade" no portal (32 caracteres ou mais).
+- **Parado de novo,** pelo item 12.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
