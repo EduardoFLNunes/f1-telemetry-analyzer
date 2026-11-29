@@ -185,6 +185,10 @@ Pelo item 6, parei e perguntei. **O Eduardo decidiu (28/11, 22:23):** "Nível pe
 4. **Esclarecimentos que saem das regras já fixadas, sem regra nova:**
    - as voltas da base sem o `.ld` (duas pastas do Miata em Barcelona) não têm os pedais e ficam fora;
    - o `Lap Invalidated` da base não liga em nenhuma volta, então a validade fica com a cobertura, o limite de 1,20 × a referência e o box (item 4).
+5. **Esclarecimento de 28/11, 22:50 (dado duplicado, sem regra nova de estilo):**
+   - **o que aconteceu:** o mesmo `.ld` (o mesmo sha256) aparece em duas pastas de pilotos diferentes: `20240425_AR` e `20240426_M`, no GT3 em Barcelona, `stint_1`. Vi isso porque AR e M empataram exatamente no tempo relativo, na primeira leitura do nível. Nenhuma medida de estilo tinha sido calculada;
+   - **a decisão:** como não se sabe de quem é a volta, o arquivo fica fora nas duas pastas. Mantê-lo poria as mesmas passagens em dois "pilotos" e quebraria a validação deixando um piloto de fora;
+   - **a consequência:** AR e M ficam sem volta válida e saem da base. O nível segue o item 2 pela posição: com 12 pilotos, o 11º e o 12º são "iniciante".
 
 ## Consequências
 
