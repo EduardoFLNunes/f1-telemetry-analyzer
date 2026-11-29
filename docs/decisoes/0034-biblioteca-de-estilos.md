@@ -164,6 +164,28 @@ Se mais de um agrupamento for aceito no mesmo tipo de curva, a biblioteca usa o 
 - **As limitações que aparecerem** são registradas na seção do resultado, com a data, sem mudar as regras.
 - **Uma regra só muda** por uma decisão do Eduardo anterior às contas. Se isso acontecer, a mudança é registrada neste ADR como emenda, com a data e o motivo.
 
+### 12. Emenda de 28/11/2026, 22:23: o nível pelo tempo e os códigos `A_*` (antes de qualquer conta)
+
+**Por quê:** a conferência da Parte B mostrou dois problemas:
+
+- a base não liga nenhum código de piloto a um nível. Nem o cartão do conjunto, nem o `paths.yml`, nem o artigo, inclusive o apêndice, trazem esse mapa. O artigo dá só as contagens 1/4/5/5;
+- a base tem 16 códigos de pasta, e o artigo fala em 15 pilotos.
+
+Pelo item 6, parei e perguntei. **O Eduardo decidiu (28/11, 22:23):** "Nível pelo tempo, A_* um". Nenhuma medida de estilo tinha sido calculada até aqui.
+
+1. **Os códigos `A_12_123`, `A_12_312` e `A_21_231` são um piloto só,** chamado "A". A base fica com 14 pilotos, e eu sou o 15º piloto que forma grupos.
+2. **O nível de cada piloto da base é inferido pelo tempo:**
+   - para cada carro e cada pista em que o piloto tem voltas válidas (item 4), r = a melhor volta válida dele ÷ a volta de referência da base naquele carro e naquela pista;
+   - o tempo relativo do piloto é a mediana de r entre os carros e as pistas;
+   - os pilotos são ordenados do menor para o maior tempo relativo. O 1º é "profissional", do 2º ao 5º são "especialista", do 6º ao 10º são "casual" e do 11º ao 14º são "iniciante". No empate, vale a menor média de r e depois a ordem alfabética do código;
+   - **o nível leva sempre a marca** "inferido pelo tempo de volta, não confirmado pela base".
+3. **Consequências da emenda:**
+   - **o critério 8.4 ("não é nível")** passa a medir a coincidência do grupo com o desempenho (o tempo). É o teste que a literatura pede (contexto, item 4);
+   - **os percentis do item 10** são calculados por nível inferido.
+4. **Esclarecimentos que saem das regras já fixadas, sem regra nova:**
+   - as voltas da base sem o `.ld` (duas pastas do Miata em Barcelona) não têm os pedais e ficam fora;
+   - o `Lap Invalidated` da base não liga em nenhuma volta, então a validade fica com a cobertura, o limite de 1,20 × a referência e o box (item 4).
+
 ## Consequências
 
 - **O resultado vai para o capítulo 4 da monografia.** Um resultado negativo ("nenhum grupo de estilo aceito" ou "nível de desempenho") é um resultado e é relatado como tal.
