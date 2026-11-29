@@ -6,7 +6,8 @@
 - **Commits:**
   - `69d72b55` Pedido 53: o texto do pedido (a biblioteca de estilos: a clusterizacao das passagens e o KNN)
   - `248626fd` Pedido 53, Parte A: o ADR 0034 (a biblioteca de estilos: os grupos aceitos e o KNN), registrado antes de qualquer conta; a base externa fora do git
-  - o commit da Parte B, com este relatório (o hash está na seção "Os commits", no fim)
+  - `7bcefe33` Pedido 53, Parte B: a base Assetto Corsa Gym baixada e conferida (8,59 GB, CC BY 4.0); parado sem o nivel dos pilotos; o relatorio
+  - o commit que preenche este hash no relatório (o último da branch)
 - **Arquivos de handoff** (`docs/handoff/`, prefixo `2026-11-28_53_biblioteca-de-estilos_`):
   - `relatorio.md` (este);
   - `base.json`: a origem, a licença, a revisão, as datas do download, o tamanho e o sha256 de cada um dos 656 arquivos baixados, mais a conferência da Parte B.
@@ -174,7 +175,7 @@ Com 1(a) e 2(a), são 14 pilotos: 1 profissional, 4 especialistas, 5 casuais e 4
 |---|---|
 | `69d72b55` | Pedido 53: o texto do pedido (a biblioteca de estilos: a clusterizacao das passagens e o KNN) |
 | `248626fd` | Pedido 53, Parte A: o ADR 0034 (a biblioteca de estilos: os grupos aceitos e o KNN), registrado antes de qualquer conta; a base externa fora do git |
-| (o desta parada) | Pedido 53, Parte B: a base Assetto Corsa Gym baixada e conferida (8,59 GB, CC BY 4.0); parado sem o nivel dos pilotos; o relatorio |
+| `7bcefe33` | Pedido 53, Parte B: a base Assetto Corsa Gym baixada e conferida (8,59 GB, CC BY 4.0); parado sem o nivel dos pilotos; o relatorio |
 
 ## O envio ao GitHub
 
