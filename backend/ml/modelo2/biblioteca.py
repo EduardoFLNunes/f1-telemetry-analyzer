@@ -471,11 +471,11 @@ class LadoNosso:
 
 def _volta_do_modelo(principal: Path, track) -> Tuple[pd.DataFrame, Dict[str, object]]:
     """A grade do arquivo da volta do modelo, com o volante e as aceleracoes da gravacao original."""
-    from ..data.recordings import iter_laps, list_all_sessions
+    from ..data.recordings import iter_laps
+    from ..pista_teste.etapas import sessoes_da_copia
     from ..preprocessing.alignment import align_lap
     from ..preprocessing.cleaning import clean_lap
     from ..preprocessing.resampling import resample_lap
-    from .. import config
 
     path = principal / "data" / "reference_models" / "vhe_interlagos.volta_do_modelo.json"
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -484,12 +484,10 @@ def _volta_do_modelo(principal: Path, track) -> Tuple[pd.DataFrame, Dict[str, ob
     grid["grid_index"] = np.arange(len(grid))
     info = {"arquivo": str(path), "lap_id": data["lap_id"], "tempo_s": data["tempo_s"], "tempo": data["tempo"],
             "canais_da_gravacao": False}
-    roots = [principal / "data" / "recordings"]
-    app = config.installed_app_recordings_root()
-    if app is not None and app.exists():
-        roots.append(app)
+    # a gravacao fica na copia da pista (pasta do app instalado): so o modulo do pedido 47 pede as
+    # sessoes da copia (ADR 0029; `test_so_o_resultado_do_pedido_47_pede_as_sessoes_da_copia`)
     sid, seq = data["origem"]["sessao"], int(data["origem"]["sequencia"])
-    sessions = {s.session_id: s for s in list_all_sessions(roots=roots, incluir_pistas_de_teste=True)}
+    sessions = {s.session_id: s for s in sessoes_da_copia()}
     if sid in sessions:
         for lap in iter_laps(sessions[sid]):
             if lap.sequence != seq:

@@ -190,6 +190,52 @@ Pelo item 6, parei e perguntei. **O Eduardo decidiu (28/11, 22:23):** "Nível pe
    - **a decisão:** como não se sabe de quem é a volta, o arquivo fica fora nas duas pastas. Mantê-lo poria as mesmas passagens em dois "pilotos" e quebraria a validação deixando um piloto de fora;
    - **a consequência:** AR e M ficam sem volta válida e saem da base. O nível segue o item 2 pela posição: com 12 pilotos, o 11º e o 12º são "iniciante".
 
+## Resultado (pedido 53, 28/11/2026)
+
+**Os dados:**
+
+- **A base:** 749 voltas completas dos `.ld`, das quais 557 são válidas (item 4), com 12 pilotos e 5.008 passagens no vetor.
+- **O nosso lado:** 147 voltas minhas (1.392 passagens no vetor) e 14 da IA do jogo, mais a volta do modelo.
+- **Os tipos de curva:** seis, e cinco deles foram agrupados. O `media|r<50` (só a C04, só eu) ficou com "amostra insuficiente".
+- **A conferência com o pedido 38 (C.3):** o código é o mesmo. A função do pedido 38 e a nova dão o mesmo valor nas 2.016 passagens. O dado mudou: o store v2 foi regravado em 15/11 (pedido 51), e 6 das 15 medianas diferem do `estilo.json` em até 0,011. O Eduardo decidiu seguir com o store atual (28/11).
+
+**Os vereditos (item 8):**
+
+| tipo de curva | passagens (minhas) | pilotos | aceitos | escolhido | silhueta | estrutura |
+|---|---:|---:|---|---|---:|---|
+| lenta, raio de 50 a 150 m | 675 (0) | 12 | *k-means*, *k* = 3 | *k-means*, *k* = 3 | 0,264 | fraca |
+| lenta, raio abaixo de 50 m | 2.091 (465) | 13 | nenhum (silhueta ≤ 0,17) | — | — | — |
+| média, raio de 50 a 150 m | 2.917 (652) | 13 | nenhum (silhueta ≤ 0,26; no *k* = 6, um grupo de um piloto só) | — | — | — |
+| média, raio acima de 150 m | 88 (0) | 9 | nenhum (tamanho) | — | — | — |
+| rápida, raio de 50 a 150 m | 498 (144) | 13 | *k-means*, *k* de 2 a 6 | *k-means*, *k* = 3 | 0,411 | fraca |
+
+- **Nenhum agrupamento foi chamado de "nível de desempenho".** A maior informação mútua normalizada com o nível inferido foi 0,19.
+- **A mistura gaussiana não passou em nenhum tipo:** a silhueta dela fica entre −0,10 e 0,50.
+
+**O KNN (item 9):** foi aceito nos dois tipos com grupo aceito.
+
+| tipo | acurácia | classe mais frequente | intervalo de 90% |
+|---|---:|---:|---|
+| lenta, raio de 50 a 150 m | 0,898 | 0,673 | [0,846; 0,940] |
+| rápida, raio de 50 a 150 m | 0,954 | 0,735 | [0,926; 0,985] |
+
+**O meu perfil e o da IA:** só existem na C14, a única curva do nosso lado num tipo com grupo aceito.
+
+- **Eu:**
+  - 40,3% das minhas passagens ficam "não conclusivas";
+  - das conclusivas, 95,3% vão para o grupo 0;
+  - só uma sessão tem 10 passagens conclusivas ou mais, então a estabilidade não pode ser medida entre sessões.
+- **A IA do jogo:** as 14 passagens vão para o grupo 1, que tem a retomada e o acelerador pleno muito antes da mínima. Marca: pedais do controlador da IA.
+- **A volta do modelo** vai para o grupo 0.
+
+**As limitações registradas depois dos números (sem mudar as regras):**
+
+- **O grupo 1 da C14 é 77% de passagens minhas** (58 de 75).
+  - Ele passa no critério 8.5, porque o carro só é testado nas passagens da base, e a base, nesse tipo, só tem o F317.
+  - A informação mútua entre o grupo e o lado (nosso contra base) é 0,158.
+- **A base fica desequilibrada pelo limite de 1,20 × a referência:** o piloto A tem 50% das passagens da base no tipo lenta de raio abaixo de 50 m, e os iniciantes, 2%.
+- **O nível é inferido pelo tempo** (emenda, item 12), e não confirmado pela base.
+
 ## Consequências
 
 - **O resultado vai para o capítulo 4 da monografia.** Um resultado negativo ("nenhum grupo de estilo aceito" ou "nível de desempenho") é um resultado e é relatado como tal.
