@@ -15,7 +15,8 @@
   - `38a896ed` Pedido 53: a emenda do ADR 0034 (o nivel da base inferido pelo tempo e os codigos A_* como um piloto, decisao do Eduardo de 28/11), antes de qualquer conta
   - `3ef1ed4b` Pedido 53: esclarecimento no ADR 0034 (o .ld identico nas pastas de AR e de M fica fora nas duas)
   - `e5fcd5ef` Pedido 53, Partes C e D: as passagens e as 10 medidas nos dois lados (a mesma funcao, conferida contra a do pedido 38), o nivel pelo tempo, os agrupamentos, os criterios e o KNN; os testes
-  - o commit final (Partes E, F e G, as figuras, os números e este relatório): o hash está no chat e em "O envio ao GitHub"
+  - `45898489` Pedido 53, Partes E, F e G: a biblioteca e o KNN, o perfil na C14, as posições contínuas, as três figuras, o _numeros.json, o resultado no ADR 0034, a lista viva e a seção 4 do Modelo 2; a suíte e o relatório
+  - o commit que preenche este hash (o último da branch)
 - **Arquivos de handoff** (`docs/handoff/`, prefixo `2026-11-28_53_biblioteca-de-estilos_`):
   - `relatorio.md` (este);
   - `base.json`: a origem, a licença, a revisão, as datas, o tamanho e o sha256 dos 656 arquivos baixados, mais a conferência da Parte B;
