@@ -28,6 +28,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from core import demonstracao
+from core import servidor_no_windows
 from core.assisted_analysis import AssistedAnalysisService
 from core.assetto_shared_memory_gate import shared_memory_gate_status
 from core.cache.track_cache import TrackCache
@@ -89,6 +90,8 @@ REPO_ROOT = RESOURCE_ROOT
 # ADR 0033, decisoes de 02/12: o modo de demonstracao, so com AT_DEMONSTRACAO=1 (o iniciar_demonstracao.ps1).
 # A referencia do coach fica presa na volta do modelo so neste processo; nada vai para a configuracao.
 DEMONSTRACAO = demonstracao.ligada()
+# 02/12, 19h39: no Windows, uma conexao que cai no `accept` fechava o socket do servidor (Python 3.9, laco Proactor)
+servidor_no_windows.instalar()
 DEMONSTRACAO_SESSAO = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_demonstracao") if DEMONSTRACAO else None
 if DEMONSTRACAO:
     os.environ["AT_COACH_REFERENCE"] = demonstracao.REFERENCIA
