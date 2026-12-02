@@ -2280,5 +2280,64 @@ A demonstração continua rodando (o rádio e o engenheiro), mas sem capturas. A
   - se a trava do disco dispara.
 - **Para rodar:** com a janela do app fechada, abra `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_demonstracao.ps1` e depois o jogo (a pista original, o cockpit, sair dos boxes e Ctrl+C).
 
+
+## Atualização de 02/12 à tarde: a voz do engenheiro, os nomes das curvas e a instrução com a ação
+
+- **Pedido:** a seção "Atualização de 02/12, à tarde — URGENTE" no fim de `docs/prompts/2026-11-15_52_engenheiro-que-acompanha-a-volta.md`, passada pela outra sessão às 14h36.
+- **Branch:** `etapa/engenheiro`.
+- **Commits:**
+  - `c46f1628`: o texto do pedido;
+  - `af18f362`: a emenda do ADR 0033, "Decisões de 02/12 à tarde", antes do código;
+  - os seguintes estão no fim desta seção.
+
+### A causa do som (item 17), antes da correção
+
+A prova vai da fala planejada até o som, na sessão `2026-12-02_14-06-24_vhe_interlagos`.
+
+| etapa | o que mostra | de onde |
+|---|---|---|
+| planejada e "dita" pelo backend | 54 falas: 33 lembretes, 18 retornos e 3 fichas, todas com `voz: true` | o registro do engenheiro, em `data\demonstracao\radio\` |
+| gerada | 33 áudios `_aviso_`, de 1,6 a 10,8 s, gerados com o cadu (22.050 Hz) | `data\demonstracao\radio\audio\` |
+| servida ao app do jogo | 11 chaves diferentes baixadas com `200`; algumas pegaram um `404` antes, enquanto o áudio ainda estava sendo gerado | o log do backend da demonstração |
+| baixada pelo app do jogo | 11 arquivos `eng_*.wav` na pasta `voz` do app, com fala: de 1,8 a 8,7 s e volume RMS de 2.500 a 5.600, parecido com o das mensagens do rádio | lido na pasta do jogo, só leitura |
+| disparada no jogo | 54 disparos: 53 pelo "arquivo baixado" e 1 pelo endereço | o log do CSP (`custom_shaders_patch.log`) |
+| "tocou", segundo o app do jogo | as 54, todas 0,06 a 0,07 s depois do disparo | o log do CSP |
+| ouvida pelo Eduardo | nenhuma | a sua leitura de 02/12 |
+
+**O que a prova mostra:**
+1. **O áudio existe e chegou ao jogo.** Não falta arquivo, e os arquivos têm fala.
+2. **O "tocou" do app do jogo não prova o som.**
+   - **A regra:** a conferência do engenheiro aceita qualquer posição do tocador acima de 0,02 s logo depois do disparo, sem a proteção que o rádio tem.
+   - **O problema:** o tocador é o mesmo das mensagens do rádio. A posição medida pode ser a da mensagem anterior.
+   - **O indício:** a latência de 0,06 s em todas as 54 é rápida demais para um arquivo recém-trocado. É um erro meu na conferência; o relatório de 28/11 contou esse "tocou" como prova.
+3. **O caminho que toca:** as 14 mensagens do rádio tocaram pelo endereço do backend (caminho `url`), e o app guardou esse caminho como o que funciona (`voz\caminho.txt` = `url`, das 14h09). As falas do engenheiro tocaram por outro caminho, o arquivo local, que nesta sessão não tem prova nenhuma de som.
+4. **Não houve choque com o rádio:**
+   - só 1 das 54 falas começou durante uma mensagem do rádio, aos 845 s;
+   - as outras tocaram sozinhas;
+   - o caso dessa uma (a mensagem cortada se perde) é o item 19.
+5. **O que mudou desde 26/11, quando você ouviu as fichas da C04 e da C12 pelo mesmo caminho do arquivo:**
+   - o código da voz no app do jogo é o mesmo (conferi a diferença entre o 0.10.0 e o 0.11.0);
+   - mudou a voz: o Piper cadu a 22.050 Hz, antes a Daniel a 16.000 Hz;
+   - mudou a IA ao volante.
+6. **Sem o jogo, não dá para provar qual das duas mudanças cala o caminho do arquivo.** Mandei uma pergunta à sessão que passou o pedido: o que você ouviu às 14h05 (o rádio e os bipes, só os bipes, ou nada). A resposta entra aqui.
+
+**A causa, até onde a prova chega:**
+- as falas do engenheiro tocaram pelo arquivo local, um caminho sem prova de som nesta sessão;
+- a conferência do app do jogo deu "tocou" sem o som ter começado.
+
+**A correção** (ADR 0033, "Decisões de 02/12 à tarde", item 1):
+- as falas do engenheiro passam a tocar pelo mesmo caminho das mensagens do rádio, que tocou;
+- o "tocou" só vale com a posição andando depois do disparo;
+- a conferência no jogo (item 31) mede isso de novo.
+
+### Os retornos estranhos (item 28)
+
+**Não é erro de medida.** Os dois retornos ("Quatro: freou 248 metros antes do ponto." e "Seis: sem frenagem na volta.") são da mesma volta, a 7, que durou 1:48,3, contra cerca de 1:25,3 das outras. Na gravação (`data\demonstracao\gravacoes\2026-12-02_14-06-24_vhe_interlagos`), a IA estava no volante em todos os quadros dessa volta e desacelerou na Reta Oposta:
+- **na Reta Oposta:** sem acelerar desde os 900 m, a 223 km/h, ela tocou o freio (0,57) aos 1.002 m e seguiu a 120–160 km/h até a Descida do Lago;
+- **na volta anterior, para comparar:** a 6 freou aos 1.240 m, a 267 km/h;
+- **na Ferradura:** ela passou a uns 100 km/h, sem tocar o freio.
+
+A medida da frenagem e o "sem frenagem" descrevem o que a IA fez. Não sei por que a IA desacelerou nessa volta; os dados não dizem. A regra não muda.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
