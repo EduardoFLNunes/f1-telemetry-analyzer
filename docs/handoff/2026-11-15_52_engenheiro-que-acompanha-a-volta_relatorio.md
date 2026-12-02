@@ -2252,5 +2252,19 @@ Você ligou a demonstração pelo `iniciar_demonstracao.ps1` às 14h05.
 
 A demonstração continua rodando (o rádio e o engenheiro), mas sem capturas. Ao fechar a janela, ela é encerrada.
 
+### O limite das capturas (02/12, 14h22: "Subir o limite")
+
+- **O ADR primeiro:** `e55277da`, a "Emenda de 02/12, à tarde" no ADR 0033.
+- **O novo limite: 8 GB.** No ritmo medido (cerca de 190 MB por minuto), os 40 minutos usam uns 7,5 GB, e o limite que vale passa a ser o de 40 minutos.
+  - **A trava do disco:** as capturas param, com uma linha no registro, se o disco ficar com menos de 2 GB livres. O disco C: tinha 12,2 GB livres às 14h22, já contando os 2,15 GB da primeira rodada.
+  - Se quiser liberar espaço, a pasta da primeira rodada pode ser apagada por você: `data\demonstracao\capturas6-12-02_14-05-21_demonstracao`.
+- **O retorno é capturado uma vez,** quando toca no jogo, e não mais quando o engenheiro o agenda. Era um erro meu, contra o item 7.
+- **Os testes:** os 24 da demonstração passam (um teste novo, o da trava do disco). Só o módulo das capturas mudou; a suíte inteira não foi rodada de novo.
+- **Para valer, a demonstração tem de ser aberta de novo,** porque o backend que está rodando tem o código antigo:
+  1. feche a janela do app (isso encerra a demonstração);
+  2. rode de novo `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_demonstracao.ps1`;
+  3. o jogo pode continuar aberto, com a IA dirigindo.
+  - As capturas novas vão para uma pasta nova, com a hora do novo início.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`

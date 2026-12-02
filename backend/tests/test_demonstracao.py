@@ -331,7 +331,9 @@ def test_a_fala_gera_a_captura_no_comeco_e_2_s_depois(tmp_path):
 def test_o_retorno_a_orientacao_e_o_debriefing(tmp_path):
     c, relogio, _ = _capturas(tmp_path)
     c._volta = 6
-    c.no_registro({"tipo": "retorno", "trecho": "C02", "volta": 6})
+    c.no_registro({"tipo": "retorno", "trecho": "C02", "volta": 6, "texto": "Dois: freou no ponto.", "agendado": True})
+    assert not c._fila                                                     # agendado: ainda nao tocou
+    c.no_registro({"tipo": "retorno", "trecho": "C02", "fala": "Dois: freou no ponto.", "voz": True})
     c.no_registro({"tipo": "bloco", "evento": "fim", "volta": 6})
     c.no_registro({"tipo": "debriefing", "onde": "boxes"})
     _rodar_a_fila(c)
@@ -369,10 +371,13 @@ def test_a_captura_preta_e_registrada_e_para_as_capturas(tmp_path):
 
 
 def test_as_capturas_param_em_2_gb_ou_em_40_minutos(tmp_path):
+    from core import capturas_da_demonstracao as CD
+
+    assert CD.LIMITE_BYTES == 8 * 1024 ** 3 and CD.DISCO_MINIMO == 2 * 1024 ** 3        # a emenda de 02/12 a tarde
     c, relogio, registro = _capturas(tmp_path, limite_bytes=1)
     c.pedir("fundo", 1, None)
     _rodar_a_fila(c)
-    assert c.parada == "2 GB de capturas" and registro[-1][1]["porEvento"] == {"fundo": 1}
+    assert c.parada == "9.31323e-10 GB de capturas" and registro[-1][1]["porEvento"] == {"fundo": 1}
     c2, relogio2, registro2 = _capturas(tmp_path / "b")
     c2.pedir("fala", 1, "C01")
     _rodar_a_fila(c2)
@@ -404,3 +409,11 @@ def test_a_captura_nao_trava_o_laco_do_radio(tmp_path):
         assert sum(c.contagem.values()) == 20 and len(_indice(c)) == 20
     finally:
         c.encerrar("teste")
+
+
+def test_as_capturas_param_com_pouco_espaco_no_disco(tmp_path):
+    c, _, registro = _capturas(tmp_path, livre=lambda: 1024 ** 3)
+    c.pedir("fundo", 1, None)
+    _rodar_a_fila(c)
+    assert c.parada == "pouco espaço no disco" and not (c.pasta / "indice.csv").exists()
+    assert registro[-1][1]["livreBytes"] == 1024 ** 3

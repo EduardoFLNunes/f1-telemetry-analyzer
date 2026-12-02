@@ -17,6 +17,7 @@ em 40 minutos desde a primeira, ou na primeira captura preta (a tela cheia exclu
 from __future__ import annotations
 
 import csv
+import shutil
 import heapq
 import itertools
 import logging
@@ -28,7 +29,8 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
-LIMITE_BYTES = 2 * 1024 ** 3          # item 8: 2 GB
+LIMITE_BYTES = 8 * 1024 ** 3          # item 8, com a emenda de 02/12 a tarde: 8 GB (antes 2 GB)
+DISCO_MINIMO = 2 * 1024 ** 3          # emenda de 02/12 a tarde (lacuna): para com menos de 2 GB livres no disco
 LIMITE_S = 40 * 60.0                  # item 8: 40 minutos desde a primeira captura
 FUNDO_S = 20.0                        # item 7: a captura de fundo
 DEPOIS_DA_FALA_S = 2.0                # item 7: 2 s depois do comeco da fala
@@ -64,7 +66,8 @@ class CapturasDaDemonstracao:
     def __init__(self, pasta: Path, registrar: Callable[..., None],
                  capturar: Callable[[], Any] = capturar_a_tela, relogio: Callable[[], float] = time.monotonic,
                  hora: Callable[[], datetime] = datetime.now, limite_bytes: int = LIMITE_BYTES,
-                 limite_s: float = LIMITE_S, fundo_s: float = FUNDO_S):
+                 limite_s: float = LIMITE_S, fundo_s: float = FUNDO_S,
+                 livre: Optional[Callable[[], int]] = None, disco_minimo: int = DISCO_MINIMO):
         """`pasta`: `data/demonstracao/capturas/<sessao>`; `registrar(evento, **campos)`: a linha do registro."""
         self.pasta = Path(pasta)
         self._registrar = registrar
@@ -74,6 +77,8 @@ class CapturasDaDemonstracao:
         self.limite_bytes = int(limite_bytes)
         self.limite_s = float(limite_s)
         self.fundo_s = float(fundo_s)
+        self.disco_minimo = int(disco_minimo)
+        self._livre = livre or self._livre_no_disco
         self._cond = threading.Condition()
         self._fila: List[Tuple[float, int, Dict[str, Any]]] = []
         self._seq = itertools.count()
@@ -151,6 +156,12 @@ class CapturasDaDemonstracao:
         self._registrar("capturas paradas", motivo=motivo, capturas=sum(self.contagem.values()), bytes=self.bytes,
                         porEvento=dict(self.contagem), **campos)
 
+    def _livre_no_disco(self) -> int:
+        alvo = self.pasta
+        while not alvo.exists() and alvo.parent != alvo:
+            alvo = alvo.parent
+        return int(shutil.disk_usage(alvo).free)
+
     def _uma(self, pedido: Dict[str, Any]) -> None:
         if self.parada is not None:
             return
@@ -159,6 +170,10 @@ class CapturasDaDemonstracao:
             self.primeira_em = inicio
         elif inicio - self.primeira_em >= self.limite_s:
             self.parar("40 minutos de capturas", limiteS=self.limite_s)
+            return
+        livre = self._livre()
+        if livre < self.disco_minimo:
+            self.parar("pouco espaço no disco", livreBytes=livre, minimoBytes=self.disco_minimo)
             return
         hora = self._hora()
         imagem = self._capturar()
@@ -200,7 +215,7 @@ class CapturasDaDemonstracao:
             self.parar("captura preta (tela cheia exclusiva?)", arquivo=arquivo.name, media=round(media, 2),
                        desvio=round(desvio, 2))
         elif self.bytes >= self.limite_bytes:
-            self.parar("2 GB de capturas", limiteBytes=self.limite_bytes)
+            self.parar(f"{self.limite_bytes / 1024 ** 3:g} GB de capturas", limiteBytes=self.limite_bytes)
 
     # ── o que vem do radio (so poe na fila) ─────────────────────────────
 
@@ -214,7 +229,8 @@ class CapturasDaDemonstracao:
                 return                       # calada: nao tocou no jogo
             if self.pedir("fala", self._volta, trecho, detalhe=tipo):
                 self.pedir("fala+2s", self._volta, trecho, DEPOIS_DA_FALA_S, detalhe=tipo)
-        elif tipo == "retorno" and linha.get("voz") is not False:
+        elif tipo == "retorno" and "fala" in linha and linha.get("voz") is not False:
+            # emenda de 02/12 a tarde: so quando o retorno toca (a linha com a fala), e nao quando e agendado
             self.pedir("retorno", volta if volta is not None else self._volta, trecho)
         elif tipo == "orientacao" or (tipo == "bloco" and linha.get("evento") == "fim"):
             self.pedir("orientacao", volta if volta is not None else self._volta, None, JANELA_CHEIA_S)
