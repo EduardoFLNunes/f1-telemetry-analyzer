@@ -21,7 +21,7 @@
   - **parado antes do teste no jogo, para você escolher a voz;**
   - **a Azure ficou de fora:** `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` não estão no ambiente, e pelo item 22 a D.2 parou aí;
   - **há 7 efeitos das regras para a sua decisão,** o maior deles: na volta inteira, o rádio do coach quase some.
-- **A atualização de 02/12 (a última seção, o modo de demonstração):** os ADRs (`da621337`, antes do código), o código e os testes (`f97e2069`, a suíte com **1127 testes**). **Parado antes do jogo,** com a lista do item 13.
+- **A atualização de 02/12 (a última seção, o modo de demonstração):** os ADRs (`da621337`, antes do código), o código e os testes (`f97e2069`, a suíte com **1127 testes**). **Parado antes do jogo,** com a lista do item 13. A conferência do item 14 (as capturas, 290 até os 2 GB, aos 9,3 min) e as telas do item 11 estão no fim; há 4 pontos para a sua decisão.
 - **A Parte E (20/11), a seção "Parte E: o teste no jogo":**
   - o teste no jogo foi feito, e a leitura E.3 está feita, com o foco na voz e no tempo;
   - **parado para a sua decisão:** nenhum código foi mudado depois do teste;
@@ -2191,6 +2191,66 @@ Uma linha por volta:
 - **Item 14:** depois que você ligar, eu confiro as primeiras capturas: que não estão pretas, que as janelas do app do jogo aparecem e que o engenheiro fala. Depois vem a contagem das capturas por evento. A demonstração roda até o limite do item 8.
 - **Item 11:** as telas do app do Windows a 1920 × 1080, depois que houver voltas da demonstração. São elas: Ao vivo, Volta contra a referência, Sessões, Coleta, Sistema e Evolução.
 - **O merge em `develop`** continua parado, como manda o item 16.
+
+
+### A conferência do item 14 (02/12, das 14h07 às 14h20)
+
+Você ligou a demonstração pelo `iniciar_demonstracao.ps1` às 14h05.
+- **A primeira abertura:** a sessão `14-04-56` foi fechada pela janela 16 s depois, sem nenhuma captura.
+- **A sessão que vale:** `2026-12-02_14-05-21_demonstracao`. O jogo começou a gravar às 14h06 (`2026-12-02_14-06-24_vhe_interlagos`, em `data\demonstracao\gravacoes\`).
+
+- **As capturas não saem pretas:** nenhuma das 290. A média de cinza mais baixa foi 64,3, e o jogo está em janela.
+- **As janelas do app do jogo aparecem nas capturas:**
+  - a "Engenheiro" com as chaves (amador, volta inteira, bloco de 5) e, a partir da volta 5, o foco C06 com a ficha;
+  - o cartão do rádio ("Engenheiro · ficha · C01", "lembrete · C04" e "retorno · C04");
+  - o minimapa com o fantasma e o delta "para a referência";
+  - o mapa da pista.
+- **O engenheiro fala:**
+  - o registro tem as fichas e os lembretes com `voz: true` e os retornos ("Seis: freou 12 metros antes do ponto.", "Catorze: sem tirar o pé.");
+  - o foco nasceu na volta 4 (C06, "a maior perda acima do ruído (0,33 s)"), com o ruído da sessão;
+  - o bloco de 5 voltas fechou na volta 6, com a orientação "delta";
+  - o debriefing foi dito na volta de delta (volta 7, 1:48,3), com 12 itens.
+  - A voz é o cadu, sem erro.
+- **A marca no asfalto** aparece só na curva de foco, como manda o app do jogo. Na C06, das voltas 5 e 6, é uma faixa translúcida na cor do fantasma atravessando a pista perto da placa de 50 m. Nas curvas sem foco, as capturas de 2 s e 1 s antes da freada mostram a pista sem marca.
+- **As voltas da demonstração** estão na memória do backend: as voltas 2 a 9, com 1:25,2 a 1:25,4 e a volta 7 com 1:48,3.
+
+**A contagem das capturas por evento.** Elas pararam em **2 GB às 14h15m21s, aos 9,3 minutos**, com uma linha no registro:
+
+| evento | capturas |
+|---|---|
+| bipe | 120 |
+| freada-2s | 41 |
+| freada-1s | 39 |
+| fundo | 27 |
+| retorno | 23 |
+| fala | 20 |
+| fala+2s | 20 |
+| orientacao | 0 |
+| debriefing | 0 |
+| **total** | **290 (2,15 GB)** |
+
+- **O tamanho:** cada captura tem em média 7,1 MB, a 3440 × 1440.
+- **O tempo:** a captura leva 0,25 s (mediana); a primeira levou 2,9 s. O atraso entre o pedido e a tela tem mediana 0, com o máximo de 2,2 s na fila da primeira.
+
+**As telas do app do Windows (item 11), às 14h18, a 1920 × 1080:**
+- **Como foram tiradas:** por um Edge sem janela, com um perfil temporário, no front da demonstração (só leitura). Ele já foi fechado.
+- **Os arquivos:** `_tela_0212_ao-vivo.png`, `_volta.png`, `_sessoes.png`, `_coleta.png`, `_sistema.png` e `_evolucao.png`.
+- **O que cada uma mostra:**
+  - **Ao vivo:** a volta 7 contra a volta de referência, "No volante: a IA" e o rádio com "Mantenha o delta nesta volta.";
+  - **Volta:** a sessão "Demonstração · IA", com a volta 6 (1:25,338) contra a volta de referência (+0,786 s), as voltas V2 a V7 e "Sua melhor" desligado;
+  - **Evolução:** só as suas sessões. A demonstração não está no relatório nem no store.
+
+**Para a sua decisão:**
+1. **Os 2 GB chegaram antes da orientação e do debriefing.** As capturas pararam 2 s antes da captura da orientação e 32 s antes do debriefing. Por isso, não há imagem da janela "Engenheiro" cheia. Com 7 MB por captura e uns 30 pedidos por volta, os 2 GB duram umas 6 voltas. Opções:
+   - (A) uma segunda rodada só com `fala`, `freada-1s`, `retorno`, `orientacao`, `debriefing` e `fundo`, sem os bipes (120 das 290) nem os 2 s antes da freada;
+   - (B) subir o limite;
+   - (C) PNG reduzido.
+   - Qualquer uma muda o ADR (itens 7 e 8) e o código, e precisa de um novo início da demonstração.
+2. **O retorno sai duas vezes** (23 capturas em vez de cerca de 12). Uma vez quando o engenheiro o agenda e outra quando ele toca (C06: 9 capturas em 5 voltas). A correção é capturar só quando ele toca. É um erro meu, que não mexe no rádio.
+3. **A captura 1 s antes da freada da C01** faltou na passagem da volta 1 para a 2, quando a primeira captura levou 2,9 s. Nas outras 39, ela saiu.
+4. **A marca no asfalto só aparece na curva de foco,** e o foco só nasce depois de 3 voltas que contam (o ruído da sessão). Se quiser a marca mais cedo ou em todas as curvas com contagem, é uma decisão sobre o app do jogo.
+
+A demonstração continua rodando (o rádio e o engenheiro), mas sem capturas. Ao fechar a janela, ela é encerrada.
 
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
