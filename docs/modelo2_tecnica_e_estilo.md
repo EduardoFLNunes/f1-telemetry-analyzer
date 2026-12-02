@@ -467,7 +467,7 @@ Ele **mostra associação, não causa,** e não promete ganho (ADR 0004). Serve 
 | A9 | z de sessão para sessão entre −0,55 e +0,55 | −0,55 a +0,55 | não |
 | A10 | ápice ao pleno de 2,1 s para 1,2 s a 1,5 s | 2,08 s (04/10) e 2,17 s (05/10); 1,23 s (21/10) e 1,46 s (24/10) | não |
 | A11 | R² de −0,29 a 0,68, com 0,68 na C09, 0,50 na C12 e negativo na C06, C07, C11 e C13 | −0,294 a 0,676; C09 0,676; C12 0,501; negativos: C06, C07, C11 e C13 | não |
-| A12 | tempo sem pedal e uso da aderência com sinal estável na maioria das curvas | sem pedal: + em 10 de 14; uso da aderência: − em 11 ou mais de 14 | não |
+| A12 | tempo sem pedal e uso da aderência com sinal estável na maioria das curvas | sem pedal: + em 10 de 14; uso da aderência: − em 13 de 14 | não |
 | A13 | na C01, freio com o volante virado anda com um trecho mais lento | +0,30 s por desvio [+0,11; +0,39] | não |
 | A14 | 120 passagens para rotulagem | 120 | não |
 
