@@ -703,7 +703,7 @@ Esta seção é uma emenda: o texto acima dela não muda, salvo onde ela diz. El
    - **O nome** leva a hora, o evento, a volta e a curva: `HHMMSS-mmm_<evento>_v<volta>_<curva>.png`.
    - **A pasta** é `data\demonstracao\capturas\<sessão>\`, fora do git, com um `indice.csv` de uma linha por captura.
      - **(lacuna)** A sessão é a hora em que o backend da demonstração subiu.
-   - **As capturas param** em 2 GB ou em 40 minutos desde a primeira, o que vier antes, com uma linha no registro.
+   - **As capturas param** em 2 GB ou em 40 minutos desde a primeira, o que vier antes, com uma linha no registro. **Mudado em 02/12, à tarde:** o limite passou para 8 GB (ver "Emenda de 02/12, à tarde").
 9. **A captura não pode travar o rádio nem o jogo.**
    - Ela roda numa linha de execução própria, fora do laço do rádio. O laço só põe o pedido numa fila.
    - O índice guarda o tempo de cada captura e o atraso entre o pedido e a tela.
@@ -717,3 +717,12 @@ Esta seção é uma emenda: o texto acima dela não muda, salvo onde ela diz. El
     - Volta, com a volta da demonstração contra a volta de referência;
     - Sessões, Coleta de dados e Sistema;
     - Evolução, só com as sessões do Eduardo.
+
+### Emenda de 02/12, à tarde: o limite das capturas
+
+A primeira rodada (02/12, 14h05) parou em 2 GB aos 9,3 minutos, com 290 capturas de 7,1 MB em média (3440 × 1440). Ela parou antes da orientação e do debriefing. O Eduardo escolheu "Subir o limite".
+
+1. **O limite de tamanho passa de 2 GB para 8 GB (lacuna no valor).** No ritmo medido (cerca de 190 MB por minuto), os 40 minutos usam uns 7,5 GB. Assim, o limite que vale passa a ser o de 40 minutos.
+2. **(lacuna) A trava do disco:** as capturas param, com uma linha no registro, se o disco da pasta das capturas ficar com menos de 2 GB livres. Em 02/12, o disco C: tinha 12,2 GB livres.
+3. **O retorno é capturado uma vez só,** quando ele toca no jogo (a linha do registro com a fala). Antes, ele era capturado também quando o engenheiro o agendava, o que contrariava o item 7.
+4. **O resto do item 7 não muda.**
