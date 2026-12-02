@@ -849,7 +849,7 @@ A frase cita as duas medidas de maior \|z\| médio do grupo.
 ## Continuação de 02/12: o envio, o merge em `develop` e a reconferência do Modelo 2
 
 - **O pedido:** a seção "Continuação de 02/12" de `docs/prompts/2026-11-28_53_biblioteca-de-estilos.md` (o texto atualizado é o commit `0054de96`).
-- **Situação:** **parcial.** A Parte H está feita, exceto os envios, que foram recusados e ficaram como comandos. A Parte I está feita até a documentação. **Falta a suíte da Parte I e o merge dela em `develop`:** o `acs.exe` está aberto desde as 14:05, e as duas coisas esperam o jogo fechar.
+- **Situação:** **feito** (Partes H e I). Os envios foram recusados pelo controle de permissões e ficaram como comandos. A suíte da Parte I e o merge esperaram o `acs.exe` fechar (14:21) e foram feitos depois.
 - **Branches:** `etapa/biblioteca-de-estilos` e `etapa/reconferencia-modelo2`, as duas na pasta do 53. A pasta principal (o 52) e as pastas -47 e -48 só foram lidas.
 - **Commits e merges desta continuação:**
   - `0054de96` Pedido 53, continuacao de 02/12: o texto atualizado do pedido
@@ -860,7 +860,10 @@ A frase cita as duas medidas de maior \|z\| médio do grupo.
   - `30edc715` Pedido 53, Parte I: a emenda do ADR 0023 (a regra da reconferência), antes de qualquer conta
   - `769d9bbd` Pedido 53, Parte I: a reconferência do Modelo 2 no store atual, o anexo B, a nota na seção 5 e o `reconferencia.json`
   - `613dd0a6` Pedido 53, Parte I: a contagem exata do A12 na nota da seção 5
-  - o commit deste relatório (o hash está no chat)
+  - `16d8dbbd` Pedido 53, continuacao de 02/12: o relatorio (parcial, a espera do acs.exe)
+  - `b73785cc` Pedido 53, Parte I: a suite do backend (1024 passed, 41 skipped, os 4 erros de ambiente)
+  - `b2eccb53` Merge do pedido 53, Parte I: a reconferencia do Modelo 2 no store atual — em `develop`, `--no-ff`
+  - o commit deste fechamento do relatório e o merge dele em `develop` (os hashes estão no chat)
 - **Arquivos de handoff novos:**
   - `2026-11-28_53_biblioteca-de-estilos_reconferencia.json` (a Parte I: a origem, a conta nova, a comparação, o anexo A e o anexo B);
   - `2026-11-28_53_biblioteca-de-estilos_pytest_0212.txt` (a suíte da Parte I);
@@ -1035,7 +1038,13 @@ A frase cita as duas medidas de maior \|z\| médio do grupo.
 
 **I.12, as saídas:** as contas estão em `data\ml\reconferencia_modelo2\` (fora do git), e os números em `docs/handoff/2026-11-28_53_biblioteca-de-estilos_reconferencia.json`.
 
-**I.13, os testes e o merge:** **pendentes:** a suíte e o merge `--no-ff` de `etapa/reconferencia-modelo2` em `develop` esperam o `acs.exe` fechar. A branch está pronta, com os commits `30edc715`, `769d9bbd`, `613dd0a6` e este.
+**I.13, os testes e o merge:**
+
+- **A suíte na branch da Parte I** (14:22, com o `acs.exe` fechado): **1.024 passed, 41 skipped, 4 errors**, em 9 min 28 s. Os 4 erros são os mesmos 4 testes de ambiente de `tests/test_ml_service.py` (`pytest_0212.txt`).
+- **O merge:**
+  - a `develop` não estava aberta em outra pasta, e a `origin/develop` continuava em `8f18f830`;
+  - `git merge --no-ff etapa/reconferencia-modelo2`, sem conflito: `b2eccb53`.
+- **O envio:** recusado na Parte H; os comandos estão abaixo.
 
 **I.14, o que muda no texto da monografia:** **nada,** pela regra registrada. As duas observações abaixo valem para a escrita, não para a regra:
 
@@ -1076,6 +1085,6 @@ Os hashes locais estão no chat de cada etapa. Depois do envio, cada hash remoto
 
 ### O que falta
 
-1. **A suíte da Parte I e o merge dela em `develop`,** quando o `acs.exe` fechar. Sigo sozinho assim que ele fechar, e este relatório ganha o resultado.
-2. **Os envios,** por você, pelos comandos acima.
-3. **As duas observações da monografia** (A5 e B2), para a sua decisão.
+1. **Os envios,** por você, pelos comandos acima. Depois, confira com o `ls-remote` que cada hash remoto é igual ao local (`git -C C:\Users\Dokas\Desktop\f1-telemetry-analyzer-53 rev-parse develop etapa/biblioteca-de-estilos etapa/reconferencia-modelo2`).
+2. **As duas observações da monografia** (A5 e B2), para a sua decisão.
+3. **O merge do 52,** com as resoluções da H.5.
