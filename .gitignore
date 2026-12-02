@@ -94,3 +94,6 @@ data/diagnostico_m1/
 data/modelo1_por_trecho/
 # Pedido 50: a linha do projeto (laterais, genes, contas e figuras); deriva das linhas do 47 e nunca vai para o git.
 data/linha_do_projeto/
+
+# Pedido 53: a base externa Assetto Corsa Gym (CC BY 4.0), baixada do Hugging Face
+data/externo/

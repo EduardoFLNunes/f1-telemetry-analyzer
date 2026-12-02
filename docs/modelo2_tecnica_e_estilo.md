@@ -377,3 +377,60 @@ Ele **mostra associação, não causa,** e não promete ganho (ADR 0004). Serve 
 | os resultados do pedido 38 | `docs/handoff/2026-10-24_38_modelo2-erro-tecnica-e-estilo_*.json` |
 | o kit de rotulagem | `docs/handoff/2026-10-24_38_modelo2-erro-tecnica-e-estilo_kit_rotulagem.html` e `_rotulagem.csv` |
 | a precisão e a revocação, depois da rotulagem | `python -m ml.scripts.modelo2 rotulos --rotulos <o csv preenchido>` |
+
+## 4. A biblioteca de estilos (pedido 53, ADR 0034)
+
+### 4.1 O que foi feito
+
+- **A ideia:** agrupar, sem rótulos, as passagens de cada tipo de curva e usar os grupos aceitos como uma biblioteca de estilos. Um KNN classifica cada passagem nova nessa biblioteca.
+- **As regras:** foram registradas no ADR 0034 antes de qualquer conta, com a emenda de 28/11. O nível dos pilotos da base é inferido pelo tempo, e os três códigos `A_*` contam como um piloto.
+- **Os dados:**
+  - **a base externa:** o Assetto Corsa Gym (Remonda et al., 2024, CC BY 4.0), com 557 voltas válidas de 12 pilotos humanos, no Dallara F317, no BMW Z4 GT3 e no Mazda Miata, em Barcelona, Red Bull Ring e Monza;
+  - **o nosso lado:** as minhas 147 voltas;
+  - **só posicionadas:** as 14 voltas da IA do jogo e a volta do modelo.
+- **A unidade:** a passagem por uma curva.
+- **O tipo de curva:** a faixa da mínima da volta de referência (lenta, média ou rápida) × a faixa do menor raio (abaixo de 50 m, de 50 a 150 m ou acima de 150 m).
+- **As medidas:** as 10 medidas adimensionais do pedido 38, entre elas a posição da mínima, a mínima ÷ a entrada, a retomada, o ápice ao pleno, o tempo até o pico do freio e a fração sem pedal.
+  - Cada medida entra como a diferença para a volta de referência do mesmo carro, e depois como escore-z dentro do tipo de curva.
+  - No vetor de cada tipo, só ficam as medidas definidas em 80% das passagens. As do freio (7 e 8) quase sempre caem.
+- **Os métodos:** o *k-means* e a mistura gaussiana, com *k* de 2 a 6.
+- **Os critérios, todos obrigatórios:**
+  - a silhueta acima de 0,25;
+  - o Jaccard de pelo menos 0,60 deixando pilotos inteiros de fora;
+  - pelo menos 20 passagens de 3 pilotos por grupo;
+  - a informação mútua com o nível, com a sessão e com o carro abaixo de 0,50.
+
+### 4.2 O resultado
+
+| tipo de curva | curvas de Interlagos | resultado |
+|---|---|---|
+| lenta, raio abaixo de 50 m | C01, C02, C07, C08, C10 e C12 | **nenhum grupo:** a silhueta não passa de 0,17 em nenhum método |
+| média, raio de 50 a 150 m | C03, C05, C06, C09, C11 e C13 | **nenhum grupo:** a silhueta vai até 0,26, mas o único *k* acima de 0,25 tem um grupo de um piloto só |
+| média, raio abaixo de 50 m | C04 | **amostra insuficiente:** só as minhas passagens |
+| rápida, raio de 50 a 150 m | C14 | **3 grupos aceitos** (*k-means*), com estrutura fraca (0,411) |
+| lenta, raio de 50 a 150 m | nenhuma | **3 grupos aceitos** (*k-means*), com estrutura fraca (0,264), só na base |
+| média, raio acima de 150 m | nenhuma | **nenhum grupo:** os grupos são pequenos demais |
+
+- **Nenhum agrupamento coincidiu com o nível** dos pilotos: a maior informação mútua foi 0,19.
+- **O KNN, deixando um piloto de fora,** foi aceito nos dois tipos com grupos: 0,898 contra 0,673 da classe mais frequente e 0,954 contra 0,735.
+- **Na C14:**
+  - 40% das minhas passagens ficam "não conclusivas", longe da biblioteca;
+  - as conclusivas caem quase todas (95%) no grupo maior;
+  - as 14 passagens da IA caem todas no grupo de retomada e acelerador pleno muito antes da mínima. Esse grupo é 77% de passagens minhas, o que sugere que o carro e o simulador pesam;
+  - a IA e a volta do modelo têm nos pedais o comando do controlador da IA (ADR 0032, item 5).
+
+### 4.3 A leitura
+
+- **Na maior parte de Interlagos,** as passagens não formam grupos de estilo estáveis e separados. É o que a literatura antecipava para voltas de simulador (Remonda, Veas e Luzhnica, 2021).
+- **Por isso, a posição do piloto e a da IA nessas curvas fica nas medidas contínuas,** como o percentil em relação a cada nível da base. Os números estão no `_numeros.json` do pedido 53 (`parte_e.percentis_informativos`).
+- **O próximo passo** para separar o estilo do carro é gravar o piloto e a IA no F317, numa pista da base (lista viva, F2 e F3).
+
+### 4.4 Onde ficam as saídas
+
+| saída | onde |
+|---|---|
+| a base baixada | `data/externo/assetto_corsa_gym/` (fora do git), com o sha256 de cada arquivo em `docs/handoff/2026-11-28_53_biblioteca-de-estilos_base.json` |
+| o código | `backend/ml/modelo2/base_externa.py`, `biblioteca.py` e `agrupamento.py`; os scripts `ml/scripts/biblioteca_estilos.py`, `_rodar_agrupamentos_53.py`, `_biblioteca_53.py` e `_figuras_53.py` |
+| as passagens e os resultados intermediários | `data/ml/biblioteca_estilos/` (fora do git) |
+| os números do pedido | `docs/handoff/2026-11-28_53_biblioteca-de-estilos_numeros.json` |
+| as figuras | `docs/monografia/imagens/fig_4_estilo_silhueta.png`, `fig_4_estilo_grupos.png` e `fig_4_estilo_perfil.png` |
