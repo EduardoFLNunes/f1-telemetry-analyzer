@@ -2636,5 +2636,28 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
   - os mapinhas "Pista inteira".
 - **O item 13 continua o mesmo:** o instalador da 0.12.0, a demonstração e o jogo.
 
+### A conferência da rodada das 19h37 (item 31)
+
+- **A instalação:** a pasta do jogo tem a **VERSION = 0.12.0**, e os quatro arquivos (`radio_engenheiro.lua`, `manifest.ini`, `bipe.wav` e `bipe_agudo.wav`) são iguais aos do repositório. Conferi pelo hash, só lendo.
+- **A demonstração** começou às 19h37m34s (sessão `2026-12-02_19-37-32_demonstracao`), e o jogo está aberto.
+- **O backend parou de aceitar conexões às 19h39m17s.**
+  - **O que aconteceu:**
+    - às 19h39m15s, o backend viu a memória do jogo sem o processo do jogo, parou a gravação e recomeçou 2 s depois;
+    - as conexões do app do jogo caíram no meio do `accept`;
+    - o Python 3.9 no Windows (o laço Proactor do asyncio) registrou "Accept failed on a socket" (`WinError 64`) e **fechou o socket do servidor**.
+  - **O efeito:** o processo continuou vivo, gravando e capturando, mas a porta 8000 deixou de existir. As janelas do app do jogo mostram "sem backend", e o log do CSP não tem nenhuma fala. Nas duas rodadas das 14h05 isso não aconteceu.
+  - **A correção** (`d853db05`): `core/servidor_no_windows.py`, instalado no começo do `main.py`. Num erro de conexão do lado do cliente (o `WinError 64` e as conexões resetadas ou abortadas), o servidor registra um aviso e volta a aceitar. Os outros erros seguem o caminho original.
+  - **O teste** reproduz o caso: um `accept` falha com o `WinError 64`, e um cliente real é atendido depois. Sem a correção, o mesmo cenário dá "conexão recusada" (o que aconteceu às 19h39).
+- **O que já deu para conferir nas capturas desta rodada** (57 até 19h43):
+  - **a área:** só a janela do jogo (2291 × 1360, `area` = "janela do jogo");
+  - **o preto:** nenhuma captura preta;
+  - **os nomes:** o minimapa do app do jogo mostra os nomes das curvas com as setas (Mergulho, Pinheirinho, Curva do Sol, S do Senna, S do Senna segunda parte, Ferradura, Descida do Lago segunda parte);
+  - **uma janela à esquerda** cobre parte do minimapa: é um retângulo branco, como na rodada das 14h05.
+- **O som não pôde ser conferido,** porque o app do jogo ficou sem o backend.
+- **O que você faz:**
+  1. feche a janela do app; isso encerra a demonstração e fecha o backend antigo;
+  2. rode de novo `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_demonstracao.ps1`;
+  3. o jogo pode continuar aberto.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
