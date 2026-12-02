@@ -2266,5 +2266,19 @@ A demonstração continua rodando (o rádio e o engenheiro), mas sem capturas. A
   3. o jogo pode continuar aberto, com a IA dirigindo.
   - As capturas novas vão para uma pasta nova, com a hora do novo início.
 
+### A conferência da rodada com 8 GB (pedida às 14h23, conferida das 14h25 às 14h35)
+
+**A rodada nova não aconteceu.** Nada dela foi conferido.
+- **O jogo:** o `acs.exe` não apareceu na lista de processos em nenhum momento entre 14h25 e 14h35. O `log.txt` do jogo foi escrito pela última vez às 14h21.
+- **O backend:** a porta 8000 não respondeu.
+- **O registro da demonstração:** a última linha é o fim da rodada anterior, às 14h22m07s ("a janela do app foi fechada"). Não há linha de início depois dela.
+- **Os logs:** em `data\demonstracao\logs\`, não há nenhum arquivo depois das 14h22.
+- **As capturas:** só existe a pasta da primeira rodada (`2026-12-02_14-05-21_demonstracao`).
+- **Ficam sem resposta,** até a rodada nova:
+  - se as capturas passam da orientação e do debriefing;
+  - se alguma sai preta;
+  - se a trava do disco dispara.
+- **Para rodar:** com a janela do app fechada, abra `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_demonstracao.ps1` e depois o jogo (a pista original, o cockpit, sair dos boxes e Ctrl+C).
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
