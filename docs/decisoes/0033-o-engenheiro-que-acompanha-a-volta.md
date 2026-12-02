@@ -726,3 +726,97 @@ A primeira rodada (02/12, 14h05) parou em 2 GB aos 9,3 minutos, com 290 capturas
 2. **(lacuna) A trava do disco:** as capturas param, com uma linha no registro, se o disco da pasta das capturas ficar com menos de 2 GB livres. Em 02/12, o disco C: tinha 12,2 GB livres.
 3. **O retorno é capturado uma vez só,** quando ele toca no jogo (a linha do registro com a fala). Antes, ele era capturado também quando o engenheiro o agendava, o que contrariava o item 7.
 4. **O resto do item 7 não muda.**
+
+
+## Decisões de 02/12 à tarde: a voz do engenheiro, os nomes das curvas e a instrução com a ação
+
+Na demonstração das 14h05, o Eduardo viu as mensagens na janela "Engenheiro", mas não ouviu o engenheiro. Os números das curvas ("Quatro", "Seis") não dizem onde a curva fica, e o lembrete dizia só o lugar.
+
+Esta seção é uma emenda e passa na frente do resto do pedido 52. O texto acima dela não muda, salvo onde ela diz. Tudo vale para qualquer pista, carro e nível; Interlagos é só o exemplo. Onde a decisão deixava lacuna, a regra está marcada com **(lacuna)**. A causa do som está no relatório do pedido 52 (item 17), com a prova.
+
+### 1. O engenheiro fala pelo rádio
+
+1. **Tudo o que o engenheiro instrui também é dito pelo rádio, na mesma hora em que aparece:**
+   - a ficha, o texto do nível, o lembrete, o retorno e o retorno na linha;
+   - a troca de foco e o pedido de mais voltas;
+   - a orientação (delta ou boxes) e cada item do debriefing.
+   - **As linhas de estado da janela** (por exemplo, "Esperando uma volta que conte") não são ditas.
+   - **(lacuna) A troca de foco e o pedido de mais voltas** viram mensagens do engenheiro na fila do rádio, na ordem 0. A troca de foco diz "Foco agora em <curva>: <ação curta>.".
+   - **(lacuna) O caminho do som:** as falas que o app do jogo toca pelo `s` do carro (a ficha, o lembrete e o retorno) passam a tocar pelo mesmo caminho das mensagens do rádio, o endereço do backend (o caminho `url`). O arquivo baixado vira a reserva, só quando o endereço falha.
+   - **(lacuna) A conferência do som no app do jogo** só conta como "tocou" a posição do áudio que anda depois do disparo, como o rádio já faz. Antes, valia qualquer posição acima de 0,02 s, até a da mensagem anterior.
+2. **A ordem na fila:** a fala do engenheiro vai na frente da fila do rádio.
+   - O rádio espera o engenheiro terminar e só depois diz a fila dele, na ordem.
+   - **A mensagem cortada:** se uma mensagem do rádio já estava sendo dita quando a fala do engenheiro precisa começar, ela é cortada e volta para a frente da fila. Depois, ela é dita inteira, se ainda valer. **(lacuna)** "Valer" segue a regra da mensagem velha do app do jogo, contada desde que ela chegou. O corte e a volta para a fila vão para o log do app do jogo.
+3. **A conferência do som (lacuna):** o teste offline da D.1 conta, para cada fala:
+   - a planejada;
+   - a gerada: o arquivo existe, e a duração dele é a da fala, com 0,05 s de tolerância;
+   - a tocada: o disparo pelo `s`.
+
+### 2. Os nomes oficiais das curvas
+
+4. **O padrão é o nome oficial da curva** em tudo o que o piloto ouve e lê: o rádio, o engenheiro, o cartão, a janela "Engenheiro", o debriefing e as telas do app do Windows.
+   - **A numeração continua como opção:** a chave `nomesDasCurvas`, com `"nomes"` (o padrão) ou `"numeros"`, na configuração do engenheiro. A demonstração usa o padrão.
+   - **(lacuna) O arquivo:** os nomes vêm de `data/pistas/<pista>/nomes_das_curvas.json`, no repositório e fora da pasta do jogo. Ele traz, para cada curva do projeto, o nome, a curva oficial, o sentido medido e o `s` do ápice, além da fonte.
+     - Uma curva sem nome no arquivo usa o número.
+     - Uma pista sem arquivo usa a numeração.
+   - **Os nomes são sempre os completos,** sem abreviação nem apelido.
+   - **Um nome que cobre duas curvas do projeto** usa "<nome>" na primeira e "<nome>, segunda parte" na segunda.
+   - **(lacuna) Com a chave em `"numeros"`,** a fala diz o número por extenso ("Quatro"), e a escrita diz "Curva 4".
+5. **Interlagos.** A fonte é a numeração oficial de 15 curvas: Mercedes-AMG F1, "How the Interlagos corners got their names", 03/11/2025, conferida com a lista de trechos do GP de São Paulo.
+   - **A correspondência** é pela ordem na volta, pelo sentido medido pela curvatura da geometria oficial, pelo ângulo total e pela velocidade mínima da volta de referência. A tabela está no relatório.
+   - **As curvas que não batem** com a ordem e o sentido da lista ficam com o número, até a decisão do Eduardo:
+     - **C07:** à direita, logo depois da Ferradura. Pode ser a "Ferradura, segunda parte" ou a "Laranjinha".
+     - **C09:** uma dobra de 25° à direita, entre o Pinheirinho e o Bico de Pato, sem curva oficial.
+     - **C14:** pode ser a "Subida dos Boxes" sozinha ou a "Subida dos Boxes" junto com as "Arquibancadas".
+6. **O mapa com os nomes:**
+   - **Onde:** no mapa da pista inteira do app do jogo (a janela "Minimapa", e não a que acompanha o fantasma) e nos mapas da pista inteira do app do Windows.
+   - **O rótulo:** cada curva ganha o nome, com uma seta curta apontando para o ápice.
+   - **(lacuna) A posição:** o rótulo fica para fora da curva, na direção da normal do lado de fora. Se ele cobrir a pista ou outro rótulo, ele é afastado em passos até não cobrir mais.
+   - **Com a chave em `"numeros"`,** o mapa mostra os números.
+
+### 3. A instrução diz o que fazer
+
+7. **Toda fala que orienta o piloto tem duas partes, sempre:**
+   - **a referência externa:** a placa, a zebra, o marco ou o nome da curva;
+   - **a ação do piloto,** com a intensidade.
+   - **Nunca** só o lugar nem só o número.
+   - **Vale para** a ficha, o texto de cada nível, o lembrete, o retorno e os itens do debriefing.
+8. **As ações:**
+   - **Frear:** "freie forte", "freie médio" ou "freie leve", com o lugar ("entre a placa de 100 e a de 50", "antes da placa de 100", "logo depois da placa de 50" ou o marco).
+   - **Tirar o pé:** "tire o pé do acelerador", nas curvas de alívio.
+   - **Pé embaixo:** "mantenha o pé embaixo", com o nome da curva como referência.
+   - **A marcha:** "reduza para a <marcha>", quando a menor marcha da referência na curva é mais baixa que a marcha no começo da frenagem.
+   - **O meio da curva (lacuna):** "contorne controlando o freio e o acelerador", nas curvas com frenagem, para o amador e o profissional.
+   - **A saída:** "acelere no ápice" ou "acelere na saída", pela regra do acelerador cheio que já existe.
+9. **Por nível:**
+   - **o iniciante** recebe a referência e uma ação só, a mais importante: a frenagem, o alívio ou o pé embaixo;
+   - **o amador** recebe a referência e as ações: a linha, a frenagem com a intensidade, a marcha, o meio da curva e a saída;
+   - **o profissional** recebe também a velocidade mínima e os números da frenagem.
+10. **O lembrete** é "<curva>: <ação com a intensidade> <lugar>.", por exemplo "Descida do Lago: freie forte entre a placa de 200 e a de 100.".
+11. **O retorno** diz o que aconteceu e o que fazer na próxima volta: "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.".
+    - Quando a ação foi aplicada, a segunda parte é "Mantenha: <ação>.".
+    - **O item do debriefing** também termina com "Na próxima, <ação>.".
+12. **De onde sai a ação:**
+    - **A intensidade do freio** sai da desaceleração medida na volta de referência, e nunca da forma do pedal da IA (ADR 0032, item 5).
+      - **(lacuna) A medida:** a desaceleração longitudinal é `−v·dv/ds / g`, pela velocidade e pela distância da grade, com média móvel de 10 m. O pico é tomado da saída do trecho anterior até o ápice da curva.
+      - **Os limites** são relativos ao pico da volta inteira (o maior pico de todas as curvas), para valer em qualquer carro:
+        - forte, a partir de 70 % do pico da volta;
+        - médio, de 40 % a 70 %;
+        - leve, abaixo de 40 %.
+      - **No trecho em que a referência é a melhor passagem do piloto,** vale a mesma medida, na grade dele.
+    - **Frear ou não, tirar o pé ou não, a marcha e o ponto de acelerar** saem dos eventos da referência (o freio ligado ou desligado, o acelerador saindo do pleno e a marcha engatada), sem usar a forma do pedal.
+    - **A tabela de Interlagos,** com o pico e a classe de cada curva, está no relatório.
+13. **O tempo da fala:** com o texto mais longo, a regra dos 3,0 s antes do ponto continua. Se a ficha não couber, vai o lembrete, que também tem a referência e a ação. Os bipes continuam marcando o ponto.
+
+### 4. O que mais apareceu na sessão
+
+14. **Os retornos de 248 m e "sem frenagem" não são erro de medida.** Na volta 7 da sessão `2026-12-02_14-06-24`, a IA desacelerou na Reta Oposta:
+    - ela vinha sem acelerar desde os 900 m, tocou o freio (0,57) aos 1.002 m e seguiu a 120–160 km/h;
+    - na Ferradura, ela passou a uns 100 km/h sem frear;
+    - a volta durou 1:48,3, contra cerca de 1:25,3 das outras.
+    - A medida está certa, e a regra não muda.
+15. **As capturas** salvam só a área do jogo: a área interna da janela "Assetto Corsa", sem a borda e o título.
+    - **(lacuna) Sem a janela do jogo,** sai a tela inteira, com o motivo no índice.
+    - **Na lista do Eduardo (item 13):** deixar o mouse fora da barra de apps do CSP antes de sair.
+
+**O app do jogo** sobe para a 0.12.0.
