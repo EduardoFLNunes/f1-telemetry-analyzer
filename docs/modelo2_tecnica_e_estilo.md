@@ -412,10 +412,10 @@ Ele **mostra associação, não causa,** e não promete ganho (ADR 0004). Serve 
 | média, raio acima de 150 m | nenhuma | **nenhum grupo:** os grupos são pequenos demais |
 
 - **Nenhum agrupamento coincidiu com o nível** dos pilotos: a maior informação mútua foi 0,19.
-- **O KNN, deixando um piloto de fora,** foi aceito nos dois tipos com grupos: 0,898 contra 0,673 da classe mais frequente e 0,954 contra 0,735.
+- **O KNN, deixando um piloto de fora,** foi aceito nos dois tipos com grupos: 0,898 contra 0,673 da classe mais frequente e 0,958 contra 0,733 (números corrigidos em 02/12, com as fases exatas).
 - **Na C14:**
   - 40% das minhas passagens ficam "não conclusivas", longe da biblioteca;
-  - as conclusivas caem quase todas (95%) no grupo maior;
+  - as conclusivas caem quase todas (94%) no grupo maior;
   - as 14 passagens da IA caem todas no grupo de retomada e acelerador pleno muito antes da mínima. Esse grupo é 77% de passagens minhas, o que sugere que o carro e o simulador pesam;
   - a IA e a volta do modelo têm nos pedais o comando do controlador da IA (ADR 0032, item 5).
 

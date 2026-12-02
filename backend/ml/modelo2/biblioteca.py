@@ -508,6 +508,38 @@ def _volta_do_modelo(principal: Path, track) -> Tuple[pd.DataFrame, Dict[str, ob
     return grid, info
 
 
+def fases_exatas(track, corners, curvas_json: Sequence[Dict[str, object]]) -> List[CornerPhases]:
+    """As fases do pedido 38 com as posicoes exatas da grade (correcao de 02/12).
+
+    O `fases.json` guarda as posicoes com 5 casas. Os limites e o apice caem sobre pontos
+    da grade, e o `index_of` arredonda para baixo: um valor arredondado um pouco abaixo
+    desloca a janela da passagem em um ponto (em cerca de 12% das passagens do pedido 38).
+    Aqui, a, apice e e vem do `detect_corners`, m1 e m2 do `fases.middle`, e b, b_seguinte
+    e o trecho sao levados ao ponto da grade quando estao a menos de 0,02 mm dele (o
+    arredondamento de 5 casas). Cada
+    posicao exata tem de ficar a menos de 0,0001 m da gravada no `fases.json`.
+    """
+    from .fases import middle
+
+    if [c.label for c in corners] != [c["curva"] for c in curvas_json]:
+        raise SystemExit("PARADO: as curvas da geometria nao sao as 14 do pedido 38.")
+
+    def snap(x: float) -> float:
+        i = int(np.argmin(np.abs(track.s - x)))
+        return float(track.s[i]) if abs(track.s[i] - x) < 2e-5 else float(x)
+
+    out = []
+    for c, k in zip(curvas_json, corners):
+        m1, m2 = middle(track, k)
+        exact = {"a": float(k.start_s), "apice": float(k.apex_s), "e": float(k.end_s), "m1": float(m1), "m2": float(m2),
+                 "b": snap(c["b"]), "b_seguinte": snap(c["b_seguinte"])}
+        for name, value in exact.items():
+            if abs(value - float(c[name])) > 1e-4:
+                raise SystemExit(f"PARADO: a fase {name} da {c['curva']} nao bate com o fases.json do pedido 38.")
+        out.append(CornerPhases(**{**c, **exact, "trecho": tuple(snap(v) for v in c["trecho"])}))
+    return out
+
+
 def montar_nosso(principal: Path = PRINCIPAL, progress=print) -> LadoNosso:
     from ..comparison.evolution import group_sessions
     from ..data.store_v2 import load_store_v2, store_v2_meta
@@ -517,11 +549,9 @@ def montar_nosso(principal: Path = PRINCIPAL, progress=print) -> LadoNosso:
     track = load_geometry(principal / "data" / "cache" / "tracks" / "vhe_interlagos_gp_kn5_surface_interval_geometry.json")
     fases_json = json.loads((Path(__file__).resolve().parents[3] / "docs" / "handoff" /
                              "2026-10-24_38_modelo2-erro-tecnica-e-estilo_fases.json").read_text(encoding="utf-8"))
-    phases = [CornerPhases(**{**c, "trecho": tuple(c["trecho"])}) for c in fases_json["curvas"]]
     corners = detect_corners(track)
     raios = {c.label: c.min_radius_m for c in corners}
-    if [c.label for c in corners] != [p.curva for p in phases]:
-        raise SystemExit("PARADO: as curvas da geometria nao sao as 14 do pedido 38.")
+    phases = fases_exatas(track, corners, fases_json["curvas"])
     root = principal / "data" / "ml"
     meta = store_v2_meta(root)
     if not meta.get("aprovado"):
