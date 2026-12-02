@@ -744,6 +744,10 @@ Esta seção é uma emenda e passa na frente do resto do pedido 52. O texto acim
    - **(lacuna) A troca de foco e o pedido de mais voltas** viram mensagens do engenheiro na fila do rádio, na ordem 0. A troca de foco diz "Foco agora em <curva>: <ação curta>.".
    - **(lacuna) O caminho do som:** as falas que o app do jogo toca pelo `s` do carro (a ficha, o lembrete e o retorno) passam a tocar pelo mesmo caminho das mensagens do rádio, o endereço do backend (o caminho `url`). O arquivo baixado vira a reserva, só quando o endereço falha.
    - **(lacuna) A conferência do som no app do jogo** só conta como "tocou" a posição do áudio que anda depois do disparo, como o rádio já faz. Antes, valia qualquer posição acima de 0,02 s, até a da mensagem anterior.
+   - **(lacuna, depois da D.1 do som) As mensagens do engenheiro na fila do rádio saem assim que o rádio está livre.** Elas não esperam mais um bloco de voz em que caibam antes da fala planejada seguinte. A regra dos blocos (emendas de 16/11 e 20/11) continua para o feedback do rádio (o coach, o resumo e a análise).
+     - **O motivo:** na D.1 da sessão da demonstração, com as falas novas, mais longas, ocupando as retas, nenhum bloco tinha os 4,6 s da troca de foco. Ela ficou na frente da fila por 530 s e travou as 17 mensagens de trás.
+     - **Se uma fala planejada começar** enquanto a mensagem é dita, a mensagem é cortada e volta para a frente da fila (o item 2).
+   - **(lacuna) O resumo da volta** vai para a frente da fila (a regra do pedido 35), mas atrás das mensagens do engenheiro. Antes, ele passava na frente delas.
 2. **A ordem na fila:** a fala do engenheiro vai na frente da fila do rádio.
    - O rádio espera o engenheiro terminar e só depois diz a fila dele, na ordem.
    - **A mensagem cortada:** se uma mensagem do rádio já estava sendo dita quando a fala do engenheiro precisa começar, ela é cortada e volta para a frente da fila. Depois, ela é dita inteira, se ainda valer. **(lacuna)** "Valer" segue a regra da mensagem velha do app do jogo, contada desde que ela chegou. O corte e a volta para a fila vão para o log do app do jogo.
