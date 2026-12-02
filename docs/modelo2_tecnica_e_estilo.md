@@ -434,3 +434,41 @@ Ele **mostra associação, não causa,** e não promete ganho (ADR 0004). Serve 
 | as passagens e os resultados intermediários | `data/ml/biblioteca_estilos/` (fora do git) |
 | os números do pedido | `docs/handoff/2026-11-28_53_biblioteca-de-estilos_numeros.json` |
 | as figuras | `docs/monografia/imagens/fig_4_estilo_silhueta.png`, `fig_4_estilo_grupos.png` e `fig_4_estilo_perfil.png` |
+
+## 5. Reconferência de 02/12 no store atual (pedido 53, continuação; ADR 0023, emenda de 02/12)
+
+**Os resultados das seções 1 a 3 não foram reescritos.** Esta nota registra a reconferência dos números do Modelo 2 que estão na seção 4.3 da monografia.
+
+- **Por que foi feita:** a conferência C.3 do pedido 53 (28/11) apontou, por engano, que o store v2 regravado em 15/11 tinha mudado passagens do pedido 38. A causa era o `fases.json` arredondado em 5 casas, lido pelo código do 53, e foi corrigida em 02/12. A reconferência seguiu mesmo assim, pela regra registrada antes.
+- **A origem dos números:** o pedido 38, rodada 1, de 25/10:
+  - o comando foi `python -m ml.scripts.modelo2 todos`, no commit `53d563f1`;
+  - o store era o de 22/10 (sha256 `581012ea…`), que não existe mais;
+  - as saídas estão em `data/ml/modelo2/` da pasta principal, intactas (o sha256 é igual ao registrado).
+- **A conta nova** (`python -m ml.scripts.reconferencia_modelo2 rodar`):
+  - o código de hoje, que é o mesmo do 38;
+  - as mesmas 144 voltas, na ordem da origem, com os caches de fora do store da origem;
+  - o store atual, só lido. Nenhuma volta faltou ou mudou de origem.
+- **O resultado:**
+  - as 2.016 passagens são iguais em todas as colunas;
+  - as sete saídas (fases, canais e conferências, erros por sessão, técnicas, estilo, modelo leve e gabarito do kit) são iguais, sem nenhuma diferença acima de 10⁻⁹;
+  - **nenhum número muda no texto.**
+- **Uma observação sobre a ordem:** com as voltas na ordem em que o store atual as traz, os intervalos do *bootstrap* do modelo leve e o sorteio do kit mudam, porque a semente age sobre a ordem das linhas. Os valores das passagens não mudam.
+
+| item | o que a monografia afirma | valor na conta nova (store atual) | muda no texto? |
+|---|---|---|---|
+| A1 | o piloto freia na C04 de 34 m a 44 m antes da IA | −34,0 m (17/10) e −44,0 m (16/10) | não |
+| A2 | um trecho sem pedal no meio da C10 | M5 explica a C10 no meio (24/10, +0,91 s sem pedal) e na reta seguinte (16/10) | não |
+| A3 | mais deriva que a IA no meio da C01 | E3: +6,10° (5,37 desvios), 21/10 | não |
+| A4 | a IA freia forte na C02, C06 e C08, onde o piloto quase nunca freia | a IA freia em 100% das passagens; o piloto, em 4,6%, 19,2% e 7,7% | não |
+| A5 | pico do freio: 0,03 s da IA e 0,48 s do piloto | IA 0,03 s; piloto: passagens idênticas às da origem. A agregação exata do 0,48 não foi encontrada (as testadas dão 0,44 a 0,52) | não |
+| A6 | sem pedal na entrada da C04, C06, C07, C10 e C12 em 80% a 98%, contra 7% a 8% da IA | as mesmas 5 curvas; piloto 80,2% a 98,4%, IA 7,1% a 7,7% | não |
+| A7 | freio intermediário: 5,6% da IA e 13,5% do piloto | 5,63% e 13,49% | não |
+| A8 | o piloto leva mais tempo do ápice ao pleno; em V ou U, iguais | ápice ao pleno, lentas: z −0,54 (IA) e +0,16 (piloto); forma: z −0,15 e +0,03 | não |
+| A9 | z de sessão para sessão entre −0,55 e +0,55 | −0,55 a +0,55 | não |
+| A10 | ápice ao pleno de 2,1 s para 1,2 s a 1,5 s | 2,08 s (04/10) e 2,17 s (05/10); 1,23 s (21/10) e 1,46 s (24/10) | não |
+| A11 | R² de −0,29 a 0,68, com 0,68 na C09, 0,50 na C12 e negativo na C06, C07, C11 e C13 | −0,294 a 0,676; C09 0,676; C12 0,501; negativos: C06, C07, C11 e C13 | não |
+| A12 | tempo sem pedal e uso da aderência com sinal estável na maioria das curvas | sem pedal: + em 10 de 14; uso da aderência: − em 11 ou mais de 14 | não |
+| A13 | na C01, freio com o volante virado anda com um trecho mais lento | +0,30 s por desvio [+0,11; +0,39] | não |
+| A14 | 120 passagens para rotulagem | 120 | não |
+
+O anexo B (os outros números que dependem do store) e os detalhes estão em `docs/handoff/2026-11-28_53_biblioteca-de-estilos_reconferencia.json`. Nenhum item do anexo B muda: B1 e B2 foram refeitos, e B3 a B6 foram só inventariados (não leem o store atual, ou exigem treinar, ou a origem não foi encontrada).
