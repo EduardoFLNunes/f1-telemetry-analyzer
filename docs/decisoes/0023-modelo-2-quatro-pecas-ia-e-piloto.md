@@ -55,3 +55,22 @@
 - **As voltas da IA rotuladas de 04/10** não têm a guinada nem as velocidades no referencial do carro, porque foram gravadas antes do pedido 18. Os detectores que dependem desses canais ficam "não conclusivo" na IA até haver uma sessão nova da IA gravada pelo app do repositório.
 - **A biblioteca de conceitos** (o que é cada técnica, por que funciona, como se treina e como medir) é outra peça, independente desta decisão, e entra no relatório depois da sessão.
 - **Resultados negativos são aceitos e documentados.** Se um detector não passar na validação, ele não chega ao piloto.
+
+## Emenda de 02/12/2026 (pedido 53, continuação, Parte I): a reconferência dos números da monografia no store atual
+
+Registrada e commitada antes de qualquer conta da reconferência e antes do código dela.
+
+**Por quê:** a conferência C.3 do pedido 53 (28/11) apontou que o store v2 regravado em 15/11 tinha mudado algumas passagens do pedido 38. Os números do Modelo 2 na seção 4.3 da monografia vêm de contas anteriores. O Eduardo pediu a reconferência deles no store atual (02/12). Já em 02/12, antes desta emenda, a C.3 foi corrigida: a diferença vinha do `fases.json` arredondado lido pelo código do pedido 53, e não do store. A reconferência segue mesmo assim, pelas regras abaixo.
+
+1. **A mesma conta:**
+   - a mesma função, os mesmos parâmetros e o mesmo conjunto de voltas da rodada que produziu cada número;
+   - uma volta que não existe mais no store, ou que mudou de origem ou de validade, é listada, e a conta segue com as que sobraram;
+   - os caches que a origem guardou (as taxas derivadas e as voltas de fora do store) são usados como a origem os usou, copiados para fora da pasta principal;
+   - nada é gravado na pasta principal.
+2. **Antes de confiar na conta nova,** o código de hoje rodado nos dados guardados pela origem tem de dar o número antigo. Se não der, o código mudou: o item para e é registrado. Se a origem não guardou os dados de entrada (o store da época, por exemplo), isso é registrado, e a conferência usa o que existir.
+3. **Quando um número muda no texto:** quando o valor, arredondado com a mesma precisão impressa no anexo A do pedido 53, muda.
+4. **As faixas** (por exemplo, "34 m a 44 m") mudam se qualquer uma das pontas mudar.
+5. **Os conjuntos de curvas** (por exemplo, "C04, C06, C07, C10 e C12") mudam se uma curva entrar ou sair.
+6. **As afirmações de sinal** ("sinal estável na maioria das curvas") mudam se a maioria deixar de valer.
+7. **Uma origem não encontrada** é escrita como "origem não encontrada", e o número não é refeito por aproximação.
+8. **Nenhuma regra muda depois de ver os números.**
