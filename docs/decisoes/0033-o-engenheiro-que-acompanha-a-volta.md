@@ -811,6 +811,7 @@ Esta seção é uma emenda e passa na frente do resto do pedido 52. O texto acim
     - **Frear ou não, tirar o pé ou não, a marcha e o ponto de acelerar** saem dos eventos da referência (o freio ligado ou desligado, o acelerador saindo do pleno e a marcha engatada), sem usar a forma do pedal.
     - **A tabela de Interlagos,** com o pico e a classe de cada curva, está no relatório.
 13. **O tempo da fala:** com o texto mais longo, a regra dos 3,0 s antes do ponto continua. Se a ficha não couber, vai o lembrete, que também tem a referência e a ação. Os bipes continuam marcando o ponto.
+    - **A decisão do Eduardo de 02/12 (19h38), depois da D.1 do som:** "Deixar como está". Com os textos novos, 12 das 14 curvas de Interlagos ficam só com os bipes (o lembrete de uns 4 s não cabe antes da curva). Não há lembrete curto nem folga menor.
 
 ### 4. O que mais apareceu na sessão
 

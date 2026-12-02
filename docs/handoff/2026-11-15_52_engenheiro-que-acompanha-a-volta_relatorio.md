@@ -2625,5 +2625,16 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
 
 **A resposta à pergunta do som** (o que você ouviu às 14h05) ainda não chegou. A correção vale para os dois casos: o caminho do endereço é o que tocou o rádio.
 
+### A sua decisão sobre os lembretes (02/12, 19h38)
+
+- **A resposta:** "Deixar como está" (a opção C do ponto 1). Com os textos novos, 12 das 14 curvas ficam só com os bipes; não há lembrete curto nem folga menor.
+- **O registro:** está no ADR 0033, na regra 13 das "Decisões de 02/12 à tarde". O código não muda.
+- **O que continua em aberto:**
+  - as dúvidas dos nomes (C07, C09 e C14);
+  - os dois lugares da Descida do Lago;
+  - a revisão dos textos;
+  - os mapinhas "Pista inteira".
+- **O item 13 continua o mesmo:** o instalador da 0.12.0, a demonstração e o jogo.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
