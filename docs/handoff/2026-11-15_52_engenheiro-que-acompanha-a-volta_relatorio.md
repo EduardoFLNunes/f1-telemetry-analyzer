@@ -22,6 +22,7 @@
   - **a Azure ficou de fora:** `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` não estão no ambiente, e pelo item 22 a D.2 parou aí;
   - **há 7 efeitos das regras para a sua decisão,** o maior deles: na volta inteira, o rádio do coach quase some.
 - **A atualização de 02/12 (a última seção, o modo de demonstração):** os ADRs (`da621337`, antes do código), o código e os testes (`f97e2069`, a suíte com **1127 testes**). **Parado antes do jogo,** com a lista do item 13. A conferência do item 14 (as capturas, 290 até os 2 GB, aos 9,3 min) e as telas do item 11 estão no fim; há 4 pontos para a sua decisão.
+- **A atualização de 02/12 à tarde (a última seção, URGENTE):** a causa do som, os ADRs (`af18f362`, `c4459766`), o código e o app do jogo 0.12.0 (`0257223a`), a suíte (**1144 testes**). **Parado antes do jogo,** com o item 13 atualizado e 5 pontos para a sua decisão.
 - **A Parte E (20/11), a seção "Parte E: o teste no jogo":**
   - o teste no jogo foi feito, e a leitura E.3 está feita, com o foco na voz e no tempo;
   - **parado para a sua decisão:** nenhum código foi mudado depois do teste;
@@ -2338,6 +2339,291 @@ A prova vai da fala planejada até o som, na sessão `2026-12-02_14-06-24_vhe_in
 - **na Ferradura:** ela passou a uns 100 km/h, sem tocar o freio.
 
 A medida da frenagem e o "sem frenagem" descrevem o que a IA fez. Não sei por que a IA desacelerou nessa volta; os dados não dizem. A regra não muda.
+
+### Os commits desta atualização
+
+- `c46f1628`: o texto do pedido;
+- `af18f362`: a emenda do ADR 0033, "Decisões de 02/12 à tarde", antes do código;
+- `e33f95d5`: a causa do som e os retornos estranhos no relatório, antes da correção;
+- `c4459766`: duas lacunas da fila que a D.1 do som mostrou, no ADR, antes do código da entrega:
+  - a mensagem do engenheiro sai assim que o rádio está livre;
+  - o resumo fica atrás do engenheiro.
+  - **Uma ressalva:** a linha do resumo no código foi escrita antes dessa linha do ADR, mas depois do item 2 da emenda (`af18f362`), que já punha o engenheiro na frente da fila;
+- `0257223a`: o código, os testes, a D.1 do som, os textos para revisão e as suítes;
+- o commit deste relatório (o hash está na mensagem do chat).
+
+### O que mudou
+
+**1. O engenheiro dito pelo rádio:**
+- **No app do jogo 0.12.0:**
+  - a ficha, o lembrete e o retorno tocam pelo endereço do backend, o mesmo caminho das mensagens do rádio, que tocou na sessão das 14h05. O arquivo baixado vira a reserva, se a posição do áudio não andar em 1,2 s;
+  - o "tocou" só vale com a posição andando depois do disparo;
+  - a mensagem do rádio cortada por uma fala volta para a frente da fila, inteira, com uma linha no log do CSP;
+  - o título do cartão traz o nome da curva.
+- **No backend:**
+  - a troca de foco vira uma mensagem do rádio, na frente da fila: "Foco agora na Ferradura: freie forte logo depois da placa de 50.";
+  - o retorno da linha passou da ordem 2 para a 1, na frente do resumo;
+  - a mensagem do engenheiro sai assim que o rádio está livre, sem esperar um bloco de voz (veja a D.1 do som);
+  - o resumo vai para a frente da fila, mas atrás do engenheiro.
+
+**2. Os nomes das curvas:**
+- **O arquivo:** `data/pistas/vhe_interlagos/nomes_das_curvas.json`, com a fonte, a curva oficial, o sentido, o ângulo, a mínima e as dúvidas.
+- **O módulo** `core/engenheiro/nomes.py` e a chave `nomesDasCurvas` ("nomes", o padrão, ou "numeros"). A troca da chave refaz os textos e a voz.
+- **Onde o nome entra:**
+  - no rádio (o resumo e a curva da volta);
+  - no engenheiro (a ficha, os textos, o lembrete, o retorno e o debriefing);
+  - na janela "Engenheiro" e no foco;
+  - no cartão;
+  - no mapa da pista inteira do app do jogo ("Minimapa"), com a seta, e na janela que acompanha o fantasma;
+  - no app do Windows: na tabela das curvas, nos gráficos, no fantasma, no rádio da volta, na Evolução, na grade da sessão do Ao vivo, no replay e no mapa dos microssetores, que é o mapa da pista inteira, com a seta;
+  - na rota `/api/curvas/nomes`.
+- **O rótulo no mapa:**
+  - ele fica para fora da curva, e a busca tenta também direções giradas (±25°, ±50°, ±75° e ±105°);
+  - sem lugar livre, ele fica no lugar de menor custo dentro do quadro.
+  - Conferi no app do Windows (o mapa dos microssetores, a 1920 × 1080): nenhum rótulo cortado nem por cima de outro. No app do jogo, a mesma regra só é vista no jogo.
+- **Os mapinhas "Pista inteira" das telas Volta e Ao vivo** (uns 180 px) continuam sem os nomes: 14 nomes não cabem legíveis neles. Fica para a sua decisão (ponto 5 abaixo).
+
+**3. A ação com a intensidade:**
+- `core/engenheiro/acao.py`: a desaceleração pela velocidade, o pico e a classe relativos ao pico da volta, e a marcha.
+- A marcha vai na grade do engenheiro quando a volta de referência tem.
+- Os textos dos três níveis, a ficha, o lembrete, o retorno e o item do debriefing seguem a emenda (itens 7 a 11).
+
+**4. As capturas** saem só da área interna da janela "Assetto Corsa". Sem a janela, sai a tela inteira, com a coluna `area` do índice dizendo o motivo.
+- **A prova sem o jogo:** com outra janela em primeiro plano, a captura saiu só com a área interna dela (1145 × 1390).
+
+**5. Um erro meu de hoje de manhã, corrigido:**
+- **O que aconteceu:** o `conferir_lua.py` imprimia "todas existem" quando o caminho do SDK não existia, e o caminho que usei de manhã não existia. Então a frase do relatório "passa contra o SDK" não tinha sido conferida.
+- **A correção:** agora ele avisa e sai com o código 2.
+- **A conferência de verdade:** contra `extension\internal\lua-sdk\ac_apps\lib.lua`, o app 0.12.0 passa, com toda a API e todos os métodos existentes e 186 variáveis locais.
+
+### A tabela dos nomes (item 22)
+
+A correspondência foi medida na geometria oficial e na volta de referência:
+
+| curva do projeto | nome | curva oficial | sentido medido | ápice (s) | ângulo | mínima da referência |
+|---|---|---|---|---|---|---|
+| C01 | S do Senna | 1 | esquerda | 298 m | 118° | 107 km/h |
+| C02 | S do Senna, segunda parte | 2 | direita | 390 m | 80° | 108 km/h |
+| C03 | Curva do Sol | 3 | esquerda | 490 m | 101° | 132 km/h |
+| C04 | Descida do Lago | 4 | esquerda | 1.372 m | 93° | 133 km/h |
+| C05 | Descida do Lago, segunda parte | 5 | esquerda | 1.520 m | 57° | 141 km/h |
+| C06 | Ferradura | 6 | direita | 2.102 m | 127° | 175 km/h |
+| C07 | **dúvida: fica "Curva 7"** | 7 ou 8 | direita | 2.282 m | 130° | 92 km/h |
+| C08 | Pinheirinho | 9 | esquerda | 2.394 m | 170° | 97 km/h |
+| C09 | **dúvida: fica "Curva 9"** | nenhuma | direita | 2.610 m | 25° | 132 km/h |
+| C10 | Bico de Pato | 10 | direita | 2.728 m | 150° | 83 km/h (a mais lenta) |
+| C11 | Mergulho | 11 | esquerda | 2.884 m | 98° | 104 km/h |
+| C12 | Junção | 12 | esquerda | 3.222 m | 98° | 112 km/h |
+| C13 | Café | 13 | esquerda | 3.356 m | 27° | 121 km/h |
+| C14 | **dúvida: fica "Curva 14"** | 14, ou 14 e 15 | esquerda | 3.640 m | 33° | 174 km/h |
+
+**As dúvidas, para você decidir:**
+- **C07:** é a direita logo depois da Ferradura. Pode ser a "Ferradura, segunda parte" (7) ou a "Laranjinha" (8). Pela lista, a Laranjinha vem antes do Pinheirinho (C08), e entre a C06 e a C08 o projeto só tem a C07.
+- **C09:** uma dobra de 25° à direita entre o Pinheirinho e o Bico de Pato, sem curva oficial correspondente.
+- **C14:** a Subida dos Boxes sozinha, ou ela junto com as Arquibancadas. O projeto tem uma curva só depois do Café.
+
+### A tabela da intensidade (item 26)
+
+A desaceleração de pico da volta de referência, da saída do trecho anterior ao ápice. O pico da volta é 2,65 g (a C01), então:
+- forte, a partir de 1,86 g;
+- médio, de 1,06 a 1,86 g;
+- leve, abaixo de 1,06 g.
+
+| curva | nome | tipo (pelos eventos) | pico | classe | reduza para a |
+|---|---|---|---|---|---|
+| C01 | S do Senna | frenagem | 2,65 g | forte | segunda |
+| C02 | S do Senna, segunda parte | frenagem | 1,40 g | médio | — |
+| C03 | Curva do Sol | alívio | sem frenagem | — | — |
+| C04 | Descida do Lago | frenagem | 2,47 g | forte | terceira |
+| C05 | Descida do Lago, segunda parte | pé embaixo | sem frenagem | — | — |
+| C06 | Ferradura | frenagem | 2,62 g | forte | quarta |
+| C07 | Curva 7 | frenagem | 2,27 g | forte | segunda |
+| C08 | Pinheirinho | frenagem | 1,00 g | leve | — |
+| C09 | Curva 9 | pé embaixo | sem frenagem | — | — |
+| C10 | Bico de Pato | frenagem | 2,36 g | forte | primeira |
+| C11 | Mergulho | pé embaixo | sem frenagem | — | — |
+| C12 | Junção | frenagem | 2,38 g | forte | segunda |
+| C13 | Café | pé embaixo | sem frenagem | — | — |
+| C14 | Curva 14 | pé embaixo | sem frenagem | — | — |
+
+### Os textos, para você revisar (item 30)
+
+Como serão ditos, montados pelo engenheiro de verdade sobre os dados do repositório (`_textos_0212.md` e `.json`, com o roteiro `_textos_0212.py`). A ficha falada é o texto do nível escolhido; na demonstração, o amador.
+
+**C01 · S do Senna**
+
+- iniciante: S do Senna, à esquerda: freie forte entre a placa de 100 e a de 50.
+- amador: S do Senna: pela direita, freie forte entre a placa de 100 e a de 50, reduza para a segunda, contorne controlando o freio e o acelerador e acelere no ápice.
+- pro: S do Senna: freie forte 10 depois do 100, de 275 para 115 em 160 metros, reduza para a segunda. Vire no ponto de entrada, contorne controlando o freio e o acelerador, mínima 107 colado na borda. Acelere no ápice, saída na borda.
+- lembrete: S do Senna: freie forte entre a placa de 100 e a de 50.
+
+**C02 · S do Senna, segunda parte**
+
+- iniciante: S do Senna, segunda parte, à direita: freie médio no começo da zebra à direita.
+- amador: S do Senna, segunda parte: pelo meio, freie médio no começo da zebra à direita, contorne controlando o freio e o acelerador e acelere no ápice.
+- pro: S do Senna, segunda parte: freie médio no começo da zebra à direita, de 130 para 120 em 5 metros. Vire no começo da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 107 colado na borda. Acelere no ápice, saída na borda.
+- lembrete: S do Senna, segunda parte: freie médio no começo da zebra à direita.
+
+**C03 · Curva do Sol**
+
+- iniciante: Curva do Sol, à esquerda: tire o pé do acelerador antes da entrada, sem frear.
+- amador: Curva do Sol: tire o pé do acelerador antes da entrada, sem frear, contorne controlando o acelerador e acelere na saída.
+- pro: Curva do Sol: tire o pé do acelerador antes da entrada, mínima 117 ápice na zebra. Acelere na saída, saída na borda.
+- lembrete: Curva do Sol: tire o pé do acelerador antes da entrada.
+
+**C04 · Descida do Lago**
+
+- iniciante: Descida do Lago, à esquerda: freie forte quase na placa de 100.
+- amador: Descida do Lago: pelo meio, freie forte quase na placa de 100, reduza para a terceira, contorne controlando o freio e o acelerador e acelere no ápice.
+- pro: Descida do Lago: freie forte a 10 do 100, de 270 para 150 em 110 metros, reduza para a terceira. Vire 15 antes da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 133 a dois metros da borda. Acelere no ápice, saída na borda.
+- lembrete: Descida do Lago: freie forte entre a placa de 200 e a de 100.
+
+**C05 · Descida do Lago, segunda parte**
+
+- iniciante: Descida do Lago, segunda parte, à esquerda: mantenha o pé embaixo.
+- amador: Descida do Lago, segunda parte: mantenha o pé embaixo, pelo lado direito, passe perto da borda e abra na saída.
+- pro: Descida do Lago, segunda parte: mantenha o pé embaixo, a 195 por hora no ápice, a um e meio da borda, saída na borda.
+- lembrete: Descida do Lago, segunda parte: mantenha o pé embaixo.
+
+**C06 · Ferradura**
+
+- iniciante: Ferradura, à direita: freie forte logo depois da placa de 50.
+- amador: Ferradura: pelo meio, freie forte logo depois da placa de 50, reduza para a quarta, contorne controlando o freio e o acelerador e acelere no ápice.
+- pro: Ferradura: freie forte 5 depois do 50, de 235 para 180 em 175 metros, reduza para a quarta. Vire 30 antes da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 176 a dois metros da borda. Acelere no ápice, saída a 2 metros da borda.
+- lembrete: Ferradura: freie forte logo depois da placa de 50.
+
+**C07 · Curva 7**
+
+- iniciante: Sete, à direita: freie forte 35 metros antes do começo da zebra à direita.
+- amador: Sete: pela esquerda, freie forte 35 metros antes do começo da zebra à direita, reduza para a segunda, contorne controlando o freio e o acelerador e acelere na saída.
+- pro: Sete: freie forte 35 metros antes do começo da zebra à direita, de 190 para 100 em 70 metros, reduza para a segunda. Vire no começo da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 92 a um e meio da borda. Acelere na saída, saída na borda.
+- lembrete: Sete: freie forte 35 metros antes do começo da zebra à direita.
+
+**C08 · Pinheirinho**
+
+- iniciante: Pinheirinho, à esquerda: freie leve no começo da zebra à esquerda.
+- amador: Pinheirinho: pelo meio, freie leve no começo da zebra à esquerda, contorne controlando o freio e o acelerador e acelere na saída.
+- pro: Pinheirinho: freie leve no começo da zebra à esquerda, de 125 para 110 em 20 metros. Vire no começo da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 93 a um e meio da borda. Acelere na saída, saída a 3 metros da borda.
+- lembrete: Pinheirinho: freie leve no começo da zebra à esquerda.
+
+**C09 · Curva 9**
+
+- iniciante: Nove, à direita: mantenha o pé embaixo.
+- amador: Nove: mantenha o pé embaixo, pelo meio, passe perto da borda e saída a 3 da borda.
+- pro: Nove: mantenha o pé embaixo, a 165 por hora no ápice, a três metros da borda, saída a 3 metros da borda.
+- lembrete: Nove: mantenha o pé embaixo.
+
+**C10 · Bico de Pato**
+
+- iniciante: Bico de Pato, à direita: freie forte e reto 10 metros antes do começo da zebra à direita.
+- amador: Bico de Pato: pelo meio, freie forte 10 metros antes do começo da zebra à direita, reduza para a primeira, contorne controlando o freio e o acelerador e acelere na saída.
+- pro: Bico de Pato: freie forte 10 metros antes do começo da zebra à direita, reto, de 180 para 90 em 80 metros, reduza para a primeira. Vire 15 antes da zebra, contorne controlando o freio e o acelerador, mínima 83 a 4 metros da borda. Acelere na saída, saída a 4 metros da borda.
+- lembrete: Bico de Pato: freie forte 10 metros antes do começo da zebra à direita.
+
+**C11 · Mergulho**
+
+- iniciante: Mergulho, à esquerda: mantenha o pé embaixo.
+- amador: Mergulho: mantenha o pé embaixo, pelo meio, passe perto da borda e saída a 4 da borda.
+- pro: Mergulho: mantenha o pé embaixo, a 190 por hora no ápice, a dois metros da borda, saída a 4 metros da borda.
+- lembrete: Mergulho: mantenha o pé embaixo.
+
+**C12 · Junção**
+
+- iniciante: Junção, à esquerda: freie forte entre a placa de 100 e a de 50.
+- amador: Junção: pelo meio, freie forte entre a placa de 100 e a de 50, reduza para a segunda, contorne controlando o freio e o acelerador e acelere no ápice.
+- pro: Junção: freie forte 15 depois do 100, de 220 para 115 em 80 metros, reduza para a segunda. Vire no começo da zebra, contorne controlando o freio e o acelerador, mínima 112 a dois metros da borda. Acelere no ápice, saída na borda.
+- lembrete: Junção: freie forte entre a placa de 100 e a de 50.
+
+**C13 · Café**
+
+- iniciante: Café, à esquerda: mantenha o pé embaixo.
+- amador: Café: mantenha o pé embaixo, pelo lado direito, passe a 6 metros da borda e saída a 2 da borda.
+- pro: Café: mantenha o pé embaixo, a 165 por hora no ápice, a 6 metros da borda, saída a 2 metros da borda.
+- lembrete: Café: mantenha o pé embaixo.
+
+**C14 · Curva 14**
+
+- iniciante: Catorze, à esquerda: mantenha o pé embaixo.
+- amador: Catorze: mantenha o pé embaixo, pelo meio, passe perto da borda e abra na saída.
+- pro: Catorze: mantenha o pé embaixo, a 215 por hora no ápice, a dois e meio da borda, saída na borda.
+- lembrete: Catorze: mantenha o pé embaixo.
+
+**Pontos da revisão que eu vi:**
+- **A Descida do Lago tem dois lugares diferentes:** o texto do nível diz "quase na placa de 100", e o lembrete diz "entre a placa de 200 e a de 100".
+  - **Por quê:** os dois saem de regras de lugar que já existiam e são diferentes. A do texto tem o "quase na placa" (até 20 m antes dela).
+  - Não mexi sem a sua decisão.
+- **As frases de saída do amador** ("e saída a 3 da borda") seguem as formas curtas que já existiam.
+
+### A D.1 do som (item 20)
+
+A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de demonstração, com a voz da chave: o Piper cadu, com os modelos ligados à pasta temporária. O roteiro é `_d1_0212_som.py`, e a saída é `_d1_0212_som.json`.
+
+| | contagem |
+|---|---|
+| falas planejadas (ficha, lembrete e retorno) | 6 |
+| geradas, com o arquivo | 6 |
+| com a duração do arquivo igual à do plano (0,05 s) | 6 |
+| tocadas (com disparo e com arquivo) | 5 (a ficha da S do Senna foi planejada e trocada pelo lembrete antes de passar) |
+| disparos com voz | 28, todos com arquivo |
+| mensagens do engenheiro entregues pela fila | 8, todas com áudio |
+| troca para a Daniel | nenhuma |
+
+**O que a D.1 mostrou, e o que eu fiz:**
+1. **A troca de foco travava a fila inteira.**
+   - **O que aconteceu:** a mensagem do engenheiro esperava um bloco de voz em que coubesse antes da próxima fala planejada. Com as falas novas nas retas, nenhum bloco tinha os 4,6 s da troca de foco, e ela ficou 530 s na frente da fila, com 17 mensagens presas atrás.
+   - **A correção:** pelo item 1 da emenda ("na mesma hora em que aparece"), registrei a lacuna no ADR (`c4459766`) e mudei a entrega: a mensagem do engenheiro sai com o rádio livre.
+   - **O resultado:** de 4 mensagens entregues e 18 presas, a sessão passou a 22 entregues (8 do engenheiro e 12 resumos) e 6 na fila no fim: a da última linha, 4 resumos e frases do coach.
+2. **O resumo passava na frente do engenheiro.** A regra do pedido 35 põe o resumo na frente de tudo, contra o item 2 da emenda. Agora ele fica atrás das mensagens do engenheiro.
+3. **Para a sua decisão: com os textos mais longos, 12 das 14 curvas ficaram só com os bipes.**
+   - **Quem ainda fala:** só a S do Senna e a Descida do Lago (o lembrete), além da curva de foco.
+   - **Antes:** na rodada das 14h05, com os textos antigos ("Seis: logo depois do 50.", cerca de 1,6 s), a Ferradura e a 14 também recebiam o lembrete.
+   - **Por quê:** os lembretes novos têm uns 4 s e não cabem no trecho antes da curva com a folga de 3,0 s.
+   - **A regra do item 27** manda, nesse caso, só os bipes. Não mudei regra nenhuma depois de ver o número.
+   - **Opções:**
+     - (A) um lembrete curto, com a ação: "Ferradura: forte no 50.";
+     - (B) uma folga menor;
+     - (C) como está.
+4. **O debriefing não foi dito na rodada offline.** Na sessão real, ele foi dito às 14h15m53s, na volta de delta (a volta 7, lenta). Na rodada offline, a volta 7 não foi lida como a volta de delta, e eu não investiguei o porquê. A D.1 conta só as orientações (2).
+
+### O que você faz, na ordem (item 13, atualizado)
+
+1. **O instalador do app do jogo:** ele mudou para a 0.12.0, e o texto do pedido vale como o seu "pode instalar". Com o jogo fechado, na pasta do repositório:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File tools\csp_app\instalar.ps1
+   ```
+
+   Depois, eu confiro a VERSION e o hash dos arquivos na pasta do jogo, só lendo.
+2. **Feche o app** (o instalado e qualquer janela de teste) e rode:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_demonstracao.ps1
+   ```
+
+3. **O modo de vídeo:** o jogo está em janela, com 2291 × 1360 (`FULLSCREEN=0`), sem risco de tela preta.
+   - **O que é capturado:** agora só a área do jogo. Então o tamanho da janela é o tamanho das figuras.
+   - **Para figuras maiores:** ponha o jogo em janela sem borda com 3440 × 1440 no Content Manager.
+4. **No jogo:**
+   1. a pista original;
+   2. a câmera de cockpit;
+   3. sair dos boxes;
+   4. apertar Ctrl+C;
+   5. **deixar o mouse fora da barra de apps do CSP** antes de sair, para a dica "Engenheiro · Sistema de Telemetria…" não aparecer por cima da janela do fantasma.
+
+**O que eu confiro depois que você ligar (item 31):**
+- as primeiras capturas;
+- o som: no log do CSP, o "tocou (pelo endereço)" das falas e a falta de "sem som";
+- que você ouve o engenheiro.
+
+### O que precisa da sua decisão
+
+1. **Os 12 de 14 só com bipes,** com os textos novos: (A) um lembrete curto, (B) uma folga menor ou (C) como está.
+2. **As dúvidas dos nomes:** a C07, a C09 e a C14.
+3. **Os dois lugares da Descida do Lago,** no texto do nível e no lembrete.
+4. **A revisão dos textos** acima.
+5. **Os mapinhas "Pista inteira"** das telas Volta e Ao vivo, que ficaram sem nomes porque são pequenos demais.
+
+**A resposta à pergunta do som** (o que você ouviu às 14h05) ainda não chegou. A correção vale para os dois casos: o caminho do endereço é o que tocou o rádio.
 
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
