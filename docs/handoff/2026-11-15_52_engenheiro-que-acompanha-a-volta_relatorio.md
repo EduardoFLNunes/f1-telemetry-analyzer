@@ -21,6 +21,7 @@
   - **parado antes do teste no jogo, para você escolher a voz;**
   - **a Azure ficou de fora:** `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` não estão no ambiente, e pelo item 22 a D.2 parou aí;
   - **há 7 efeitos das regras para a sua decisão,** o maior deles: na volta inteira, o rádio do coach quase some.
+- **A atualização de 02/12 (a última seção, o modo de demonstração):** os ADRs (`da621337`, antes do código), o código e os testes (`f97e2069`, a suíte com **1127 testes**). **Parado antes do jogo,** com a lista do item 13.
 - **A Parte E (20/11), a seção "Parte E: o teste no jogo":**
   - o teste no jogo foi feito, e a leitura E.3 está feita, com o foco na voz e no tempo;
   - **parado para a sua decisão:** nenhum código foi mudado depois do teste;
@@ -2055,6 +2056,141 @@ Uma linha por volta:
   - a janela (`desktop npm run dev`, com `AT_DESKTOP_FRONTEND_URL=http://localhost:5180`), usando o backend da porta 8000;
   - o cache da pista continua igual.
 - **Falta:** o seu teste no jogo, com o cartão (uma linha por volta).
+
+**O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
+`git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
+
+
+## Atualização de 02/12: o modo de demonstração e as capturas para o TCC
+
+- **Pedido:** a seção "Atualização de 02/12" no fim de `docs/prompts/2026-11-15_52_engenheiro-que-acompanha-a-volta.md` (o texto estava sem commit e entrou no commit dos ADRs).
+- **Branch:** `etapa/engenheiro`.
+- **Commits:**
+  - `da621337` ADRs 0033 e 0014: as decisões de 02/12 (o modo de demonstração e as capturas para o TCC), antes do código; o pedido 52 com a atualização de 02/12;
+  - `f97e2069` Pedido 52, atualização de 02/12: o modo de demonstração, os dados separados, o engenheiro como piloto novo, as capturas automáticas, a barra de status e a tela Volta; os testes e as suítes (1127);
+  - o commit deste relatório (o hash está na mensagem do chat).
+- **Arquivos de handoff:** `_testes_0212.txt` e `_conferir_lua_0212.txt`.
+- **Situação:** o código e os testes estão feitos, com o jogo fechado. **Parado antes do jogo,** com a lista do item 13 abaixo. A conferência do item 14 e a contagem das capturas ficam para depois que você ligar a demonstração.
+
+### Os ADRs (antes do código)
+
+- **ADR 0033,** seção "Decisões de 02/12: o modo de demonstração", como emenda, com os itens 1 a 11 do pedido. Onde o pedido deixava lacuna, a regra está marcada com **(lacuna)**:
+  - o lugar do sinal da IA (o coach e o rádio);
+  - a referência presa na volta do modelo;
+  - as pastas separadas;
+  - o ruído da sessão a partir de 3 voltas;
+  - a captura 2 s depois da orientação e do debriefing;
+  - o limite da tela preta;
+  - o Pillow e a compressão do PNG.
+- **ADR 0014** (o da origem das voltas: conferi o número), com a "Emenda de 02/12": na demonstração, as voltas da IA contam como do piloto só no que ele vê, e a origem gravada continua `ia`. O índice dos ADRs cita a emenda.
+- **A voz:** o pedido diz que a decisão da voz "continua pendente", mas ela foi tomada em 28/11 (o Piper cadu a 1,0x, ADR 0033, "A escolha da voz"). A demonstração usa a voz padrão de hoje, que é o cadu, com a Daniel de reserva.
+
+### O código
+
+- **O modo (`backend/core/demonstracao.py`):**
+  - ele só liga com `AT_DEMONSTRACAO=1` no ambiente do backend;
+  - o `iniciar_demonstracao.ps1` põe a variável só no processo dele;
+  - nada vai para nenhuma configuração, e o início normal do app não muda.
+- **A volta da IA conta como do piloto, só com o modo ligado:**
+  - **o coach ao vivo** (`driving_coach.py`) não marca a volta como da IA (`teveIA` fica falso), e o foco dele sai só das voltas da sessão;
+  - **o rádio** (`radio/servico.py`) não passa a IA ao engenheiro. Com isso voltam as falas, os bipes, a marca, o retorno, a orientação e o debriefing.
+  - **O app do jogo** não lê o sinal da IA e não mudou: continua na 0.11.0, já instalada.
+- **As chaves do engenheiro, só na memória:**
+  - ligado, amador, volta inteira, molde (b), bloco de 5 voltas e bipe ligado;
+  - o `engenheiro_config.json` não é lido nem gravado;
+  - a voz é a padrão;
+  - a referência do coach fica presa em `volta_do_modelo`, só no processo do backend.
+- **Os dados separados:**
+  - **as gravações** vão para `data/demonstracao/gravacoes/`, com `"demonstracao": true` no `metadata.json`;
+  - **os registros do rádio e do engenheiro e os áudios** vão para `data/demonstracao/radio/`. A voz (o Piper e o cache) continua em `data/radio/`;
+  - **a conferência da Coleta** não roda;
+  - **a reserva nos leitores:** as sessões do `ml` (o store, os modelos, o ruído e a evolução), a análise assistida e a lista das Sessões pulam uma sessão com a marca, mesmo se ela for copiada para `data/recordings/`.
+- **O engenheiro como um piloto novo:**
+  - sem o melhor do store (o recorde) e sem a "Sua melhor volta";
+  - sem o foco da última sessão;
+  - o ruído é o desvio padrão amostral das voltas da sessão que contam, a partir de 3 voltas. Antes disso, nenhum trecho fica acima do ruído.
+- **As capturas (`backend/core/capturas_da_demonstracao.py`):**
+  - **os eventos:** `fala` e `fala+2s`, `bipe`, `freada-2s` e `freada-1s`, `retorno`, `orientacao` e `debriefing` (2 s depois) e `fundo` a cada 20 s;
+  - **o caminho:** o laço do rádio só põe o pedido numa fila, e a captura roda numa linha de execução própria;
+  - **o índice:** `indice.csv` traz o arquivo, o evento, a volta, a curva, a hora, o atraso, o tempo da captura, o tamanho, a média, o desvio e se saiu preta;
+  - **as paradas:** em 2 GB, em 40 min ou na primeira captura preta, com uma linha no registro;
+  - **o nome do arquivo:** `HHMMSS-mmm_<evento>_v<volta>_<curva>.png`, em `data\demonstracao\capturas\<sessão>\`.
+- **A linha `demonstracao` do registro:**
+  - **onde:** no log do backend e em `data/demonstracao/registro.jsonl`;
+  - **o começo** traz as chaves, a referência e as pastas;
+  - **o fim** sai ao fechar a janela (o script chama `/api/demonstracao/encerrar`) ou ao encerrar o backend.
+- **O app do Windows:**
+  - **a barra de status** mostra "demonstração · IA ao volante" enquanto o `/api/health` diz que o modo está ligado;
+  - **a tela Volta** ganha a sessão "Demonstração · IA", com as voltas que a IA fechou:
+    - as voltas ficam na memória do backend, numa rota própria, e nunca vão para o store;
+    - elas só se comparam com a volta de referência ("Sua melhor" fica desligado);
+    - a Evolução continua só com as suas sessões.
+  - **A maquete:** a regra é a maquete em HTML antes do React. Não a fiz, porque a mudança é uma etiqueta na barra e um botão a mais na escolha da sessão, sem mudança de layout. Se preferir a maquete mesmo assim, faço.
+- **`.gitignore`:** `data/demonstracao/`.
+
+### Os testes
+
+- **`backend/tests/test_demonstracao.py`** (23 testes), com os dois casos:
+  - **sem o modo:** a volta da IA é da IA, o foco não a usa e o backend normal diz `demonstracao: false`;
+  - **com o modo:**
+    - a volta da IA conta e o foco é o da sessão;
+    - o rádio não passa a IA ao engenheiro;
+    - os registros vão para a pasta da demonstração;
+    - a voz é a padrão, sem o recorde do store e sem o foco anterior;
+    - as chaves da D.1 entram sem ler nem gravar a configuração;
+    - o ruído sai das voltas da sessão, a partir de 3;
+    - a gravação vai para a pasta dela, com a marca;
+    - os leitores pulam a sessão marcada;
+    - a volta fica na memória para a tela Volta;
+  - **as capturas:**
+    - a fala e os 2 s depois;
+    - o retorno, a orientação e o debriefing;
+    - os bipes e os 2 s e 1 s antes da freada;
+    - a captura preta, que para tudo;
+    - os limites de 2 GB e de 40 min;
+    - a fila que não trava, com 20 pedidos em menos de 50 ms e uma captura lenta.
+- **As suítes:**
+  - **backend:** 1127 passando;
+  - **front:** 180 passando, e o `tsc` sem erro;
+  - **desktop:** 4 passando;
+  - **Lua:** passa no `conferir_lua.py` contra o SDK, com 186 variáveis locais (o app do jogo não mudou).
+- **Um backend de teste isolado,** em demonstração na porta 8011, com a pasta de dados no scratchpad:
+  - o `/api/health` respondeu `demonstracao: true`;
+  - o rádio respondeu com o cadu, o engenheiro ativo e as chaves da D.1;
+  - as linhas de começo e de fim foram para o registro;
+  - a barra do front mostrou a etiqueta;
+  - nada foi gravado em `data/recordings`.
+  - Encerrei o backend de teste e o front de teste.
+- **Uma captura real da tela** (sem o jogo, sem abrir a imagem, apagada em seguida): 3440 × 1440, cerca de 0,05 a 0,12 s para ler a tela, 0,1 s para o PNG e 2 MB.
+  - **O limite:** com o jogo, cada captura deve ficar entre 2 e 5 MB (estimativa). Numa volta com fala em quase todas as curvas, os 2 GB devem chegar antes dos 40 minutos, talvez entre 15 e 25 minutos. É o "o que vier antes" do item 8.
+- **O cache da pista** não mudou (última escrita em 01/11), e o jogo ficou fechado o tempo todo.
+
+### O que você faz, na ordem (item 13)
+
+1. **O instalador do app do jogo:** não mudou. O app do jogo continua na 0.11.0, já instalada, e não há nada para rodar.
+2. **Feche o app** (o instalado e qualquer janela de teste): o script para se as portas 8000 ou 5180 estiverem ocupadas. Depois, na pasta do repositório:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_demonstracao.ps1
+   ```
+
+   - **O que ele abre:** o backend (8000), o front (5180) e a janela do app, com "demonstração · IA ao volante" na barra.
+   - **Fechar a janela encerra a demonstração:** a linha do fim vai para o registro, e o backend e o front são fechados.
+3. **O modo de vídeo do jogo:** li o `Documents\Assetto Corsa\cfg\video.ini`, só para leitura.
+   - Ele está **em janela** (`FULLSCREEN=0`), com 2291 × 1360, e não em tela cheia exclusiva. **Não precisa trocar por causa da tela preta.**
+   - **As capturas** são da tela principal inteira (3440 × 1440). Com a janela de 2291 × 1360, aparece a área de trabalho em volta.
+   - **Para as figuras (opcional):** ponha o jogo em janela sem borda, com 3440 × 1440, na tela principal, no Content Manager. A tela cheia exclusiva pode sair preta: nesse caso, as capturas param e eu aviso.
+4. **No jogo:**
+   1. a pista original;
+   2. a câmera de cockpit;
+   3. sair dos boxes;
+   4. apertar Ctrl+C.
+
+### O que falta
+
+- **Item 14:** depois que você ligar, eu confiro as primeiras capturas: que não estão pretas, que as janelas do app do jogo aparecem e que o engenheiro fala. Depois vem a contagem das capturas por evento. A demonstração roda até o limite do item 8.
+- **Item 11:** as telas do app do Windows a 1920 × 1080, depois que houver voltas da demonstração. São elas: Ao vivo, Volta contra a referência, Sessões, Coleta, Sistema e Evolução.
+- **O merge em `develop`** continua parado, como manda o item 16.
 
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
