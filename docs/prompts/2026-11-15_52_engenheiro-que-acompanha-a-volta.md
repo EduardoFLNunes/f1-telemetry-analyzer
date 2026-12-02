@@ -460,3 +460,59 @@ Li a leitura do meu teste e a parada no meio do código. Ao continuar, faça tam
     - as cinco janelas aparecem como "fora da tela" a cada 2 s, na tela de 3440 × 1440;
     - a linha "App radio_engenheiro is not allowed to load" aparece antes de o app carregar.
 22. **A voz da Azure:** eu aviso quando `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` estiverem no ambiente. Até lá, siga o resto do item 14, com o Piper, e deixe a Azure para o fim da D.2. Se a D.2 chegar lá sem as variáveis, pare e me avise.
+
+## Atualização de 02/12 — O modo de demonstração e as capturas para o TCC
+
+O TCC é apresentado na semana que vem, e a monografia precisa de imagens do sistema funcionando dentro do jogo (as Figuras 1.3 e 2.8 e os slides). Não tenho tempo de dirigir. Vou pôr a IA do jogo para dirigir o meu carro (Ctrl+C) e deixar o app rodando. Hoje, com o Ctrl+C, a volta é marcada como da IA e o rádio se cala. Preciso de um **modo de demonstração**, em que o app trate essas voltas como se eu estivesse dirigindo e capture as telas sozinho.
+
+Esta atualização não muda a decisão da voz, que continua pendente, nem o teste final da Parte E. Na demonstração, use a voz padrão de hoje.
+
+Registre as decisões abaixo no ADR 0033, numa seção "Decisões de 02/12: o modo de demonstração", como emenda, e ponha uma linha no ADR da origem das voltas (confira o número). Commite os ADRs e só depois mude o código. Tudo vale para qualquer pista, carro e nível. Interlagos é só o exemplo.
+
+### O modo de demonstração
+
+1. **Desligado por padrão.** Ele só liga por um jeito explícito de iniciar, por exemplo um script `iniciar_demonstracao.ps1`, que não fica gravado em nenhuma configuração. O início normal do app nunca liga a demonstração.
+2. **Visível enquanto está ligado:** a barra de status do app do Windows mostra "demonstração · IA ao volante", e o registro do backend tem uma linha `demonstracao` no começo e no fim.
+3. **Com ele ligado,** as voltas com `isAIControlled` contam como do piloto para tudo o que o piloto vê:
+   - o rádio e o engenheiro (as falas, os bipes, a marca de frenagem no asfalto, o retorno depois da curva, a orientação e o debriefing);
+   - as janelas do app do jogo (o cartão, a janela "Engenheiro", o minimapa com o fantasma e o delta);
+   - as telas Ao vivo e Volta do app do Windows.
+4. **As chaves do engenheiro na demonstração:** as mesmas da D.1, com o engenheiro ligado, o nível amador, a volta inteira, o molde (b) e o bloco de 5 voltas.
+5. **Os dados ficam separados.** A demonstração não pode sujar nenhum resultado do TCC.
+   - **A origem gravada continua a verdadeira** (a IA), e a sessão ganha a marca `demonstracao` nos metadados.
+   - **Essas voltas não entram** no store v2 nem em nenhuma reconstrução dele, nos modelos (Modelo 1, Modelo 2, biblioteca de estilos), no ruído por trecho, na tela Evolução nem nas comparações com as minhas voltas.
+   - **O que o engenheiro tira "das voltas do piloto"** (o recorde, a melhor passagem, o ruído, o foco, os blocos) sai só das voltas da própria sessão de demonstração, como se fosse um piloto novo. O que vem da referência (a volta do modelo, os marcos e o perfil) não muda.
+   - **Nada da sessão de demonstração é escrito** no meu histórico nem em nenhum dado persistente do piloto.
+6. **Com a demonstração desligada,** tudo fica como hoje: com o Ctrl+C, a volta é da IA e o rádio se cala. Os testes cobrem os dois casos.
+
+### As capturas automáticas
+
+7. **Com a demonstração ligada,** o backend salva a tela inteira em PNG, na resolução nativa, nestes momentos:
+   - no começo de cada fala (texto do nível, lembrete e ficha) e 2 s depois;
+   - em cada bipe da contagem;
+   - 2 s e 1 s antes de cada ponto de frenagem anunciado, com a marca no asfalto;
+   - no retorno depois da curva;
+   - na orientação e no debriefing, com a janela "Engenheiro" cheia;
+   - a cada 20 s, uma captura de fundo.
+8. **O nome de cada arquivo** leva o evento, a volta, a curva e a hora. A pasta é `data\demonstracao\capturas\<sessão>\`, fora do git, com um `indice.csv` de uma linha por captura. As capturas param em 2 GB ou em 40 minutos, o que vier antes.
+9. **A captura não pode travar o rádio nem o jogo.** Ela roda fora do laço do rádio, e o tempo de cada captura vai para o índice.
+10. **A tela preta:** em tela cheia exclusiva, a captura pode sair preta.
+    - Antes de eu ligar o jogo, leia o modo de vídeo no `Documents\Assetto Corsa\cfg\video.ini` (só leitura, sem mudar nada) e me diga se preciso trocar para janela sem borda no Content Manager.
+    - Durante a sessão, se uma captura sair preta (pela média e pela variância dos pixels), registre e pare as capturas.
+11. **As telas do app do Windows,** como no pedido 51, na resolução de 1920 × 1080:
+    - a tela Ao vivo, durante uma volta da demonstração;
+    - a tela Volta, com a volta da demonstração contra a volta de referência;
+    - as telas Sessões, Coleta de dados e Sistema;
+    - a tela Evolução, só com as minhas sessões (a demonstração fica fora dela).
+
+### A ordem
+
+12. **Faça o código e os testes,** com o jogo fechado: as suítes, o `tsc` e o `conferir_lua.py`.
+13. **Pare antes do jogo.** No relatório, deixe uma lista curta do que eu faço, na ordem:
+    - o comando do instalador do app do jogo, se ele mudou. Este texto vale como o meu "pode instalar" desta versão, e quem roda o instalador sou eu;
+    - o comando que inicia o app com a demonstração;
+    - o modo de vídeo do jogo (item 10);
+    - no jogo: a pista original, a câmera de cockpit, sair dos boxes e apertar Ctrl+C.
+14. **Depois que eu ligar,** confira as primeiras capturas: que não estão pretas, que as janelas do app do jogo aparecem e que o engenheiro está falando. Se algo estiver errado, registre no relatório e me avise. A demonstração roda até o limite do item 8. Eu fecho o jogo quando voltar.
+15. **No relatório,** uma seção "Atualização de 02/12" com o commit dos ADRs, o código, os testes, a lista do item 13, a conferência do item 14 e a contagem das capturas por evento.
+16. **O merge em `develop` continua parado** até depois do teste final, como na Parte F. O envio da branch segue as regras do pedido.

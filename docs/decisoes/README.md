@@ -17,7 +17,7 @@ Formato de Michael Nygard: **Título, Status, Contexto, Decisão, Consequências
 | [0011](0011-resultado-fase-2b-e-experimento-controlado.md) | Dados observacionais não medem o efeito das instruções de controle; próximo passo é o experimento controlado | aceita |
 | [0012](0012-coach-diferenca-medida-nao-ganho-prometido.md) | O coach mostra diferença medida contra uma volta real, não "ganho possível" pela soma dos melhores trechos | aceita; refina 0004; referência padrão refinada por 0016 |
 | [0013](0013-coach-primeiro-na-geometria-oficial.md) | O coach é o primeiro a usar a geometria oficial, e o modelo dele sai da posição no mundo | aceita; implementa parte do 0002 |
-| [0014](0014-origem-das-voltas-humano-ou-ia.md) | Toda volta tem origem: humano, IA ou desconhecida | aceita |
+| [0014](0014-origem-das-voltas-humano-ou-ia.md) | Toda volta tem origem: humano, IA ou desconhecida | aceita; emenda de 02/12 (o modo de demonstração, ADR 0033) |
 | [0015](0015-equipamento-atual-do-piloto.md) | O modelo do piloto usa só voltas com o equipamento atual | aceita; complementa 0014 |
 | [0016](0016-coach-na-fase-de-aprendizado.md) | Na fase de aprendizado, a referência padrão do coach é a volta da IA | aceita; refina 0012; enquadrada por 0018 |
 | [0017](0017-modelo-fisico-do-carro.md) | Modelo físico do carro: carro e piloto separados, construído por etapas junto do que já roda | aceita |

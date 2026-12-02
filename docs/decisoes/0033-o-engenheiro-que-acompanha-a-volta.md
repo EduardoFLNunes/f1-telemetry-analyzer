@@ -635,3 +635,85 @@ Os modelos pt_BR da lista oficial do Piper (`rhasspy/piper-voices`, `voices.json
   - Isso vale para o app instalado de hoje: o backend empacotado não leva o Piper.
   - Levar o Piper no instalador é uma decisão à parte, por causa da licença GPL-3.0 do pacote.
 - **As durações das regras** (a folga, o trecho e o volume do debriefing) passam a ser medidas na voz do cadu, que é mais longa que a Daniel a 1,4x: 56,4 s contra 53,7 s nas 7 falas do teste.
+
+
+## Decisões de 02/12: o modo de demonstração
+
+O TCC precisa de imagens do sistema funcionando dentro do jogo (as Figuras 1.3 e 2.8 e os slides). O Eduardo põe a IA do jogo para dirigir o carro dele (Ctrl+C) e deixa o app rodando. Hoje, com o Ctrl+C, a volta é marcada como da IA e o rádio se cala.
+
+Esta seção é uma emenda: o texto acima dela não muda, salvo onde ela diz. Ela não muda a voz nem o teste final da Parte E. A escolha de 28/11 continua, e na demonstração sai a voz padrão (o Piper cadu, com a Daniel de reserva). Tudo vale para qualquer pista, carro e nível; Interlagos é só o exemplo. Onde a decisão deixava lacuna, a regra está marcada com **(lacuna)**.
+
+### O modo
+
+1. **Desligado por padrão.** Ele só liga pela variável `AT_DEMONSTRACAO=1` no ambiente do backend. Quem a põe é o `iniciar_demonstracao.ps1`, só no processo dele. Nada disso fica gravado em nenhuma configuração, e o início normal do app nunca liga a demonstração.
+2. **Visível enquanto está ligado:**
+   - a barra de status do app do Windows mostra "demonstração · IA ao volante";
+   - o registro do backend tem uma linha `demonstracao` no começo e no fim.
+     - **(lacuna)** O registro fica no log do backend e em `data/demonstracao/registro.jsonl`.
+     - **(lacuna)** O fim é o encerramento do backend, a rota de encerrar (o script a chama ao fechar a janela) ou o limite das capturas.
+3. **Com ele ligado, as voltas com `isAIControlled` contam como do piloto para tudo o que o piloto vê:**
+   - o rádio e o engenheiro: as falas, os bipes, a marca de frenagem no asfalto, o retorno depois da curva, a orientação e o debriefing;
+   - as janelas do app do jogo: o cartão, a janela "Engenheiro", o minimapa com o fantasma e o delta;
+   - as telas Ao vivo e Volta do app do Windows.
+   - **(lacuna)** A mudança fica nos dois pontos que leem o sinal: o coach ao vivo, que marca a volta como da IA, e o rádio, que passa o sinal de cada quadro ao engenheiro. O app do jogo não lê o sinal e não muda.
+4. **As chaves do engenheiro na demonstração** são as mesmas da D.1, só na memória: o `engenheiro_config.json` não é lido nem gravado.
+   - o engenheiro ligado;
+   - o nível amador;
+   - a volta inteira;
+   - o molde (b);
+   - o bloco de 5 voltas.
+   - **(lacuna)** A referência do coach fica presa na volta do modelo (`volta_do_modelo`), e a voz é a padrão.
+
+### Os dados separados
+
+5. **A demonstração não pode sujar nenhum resultado do TCC.**
+   - **A origem gravada continua a verdadeira (a IA),** e a sessão ganha a marca `"demonstracao": true` no `metadata.json`.
+     - **(lacuna)** A gravação vai para `data/demonstracao/gravacoes/`, fora de `data/recordings/`.
+     - **(lacuna)** Os leitores das gravações pulam a sessão com a marca, como reserva se ela for copiada para lá. São eles: as sessões do `ml` (o store v2 e as reconstruções, os modelos, o ruído e a evolução), as voltas da análise assistida e a lista das Sessões.
+   - **Essas voltas não entram** no store v2 nem em nenhuma reconstrução dele. Também ficam fora dos modelos (Modelo 1, Modelo 2 e a biblioteca de estilos), do ruído por trecho, da tela Evolução e das comparações com as voltas do Eduardo.
+   - **O que o engenheiro tira "das voltas do piloto" sai só das voltas da sessão de demonstração,** como se fosse um piloto novo:
+     - o recorde, sem o melhor do store;
+     - a melhor passagem e o perfil, sem a "Sua melhor volta";
+     - o foco, sem o foco da última sessão;
+     - os blocos, que são os da sessão;
+     - **o ruído (lacuna):** o desvio padrão amostral (ddof = 1) do tempo do trecho nas voltas da sessão que contam, pela regra do ruído do pedido 50.
+       - Ele é refeito a cada volta que conta e vale a partir de 3 voltas (`VOLTAS_PARA_O_RUIDO = 3`). Antes disso, nenhum trecho fica acima do ruído.
+       - O arquivo do ruído do Eduardo não é lido.
+     - **o foco do coach (lacuna):** só das voltas da sessão, sem as medianas do modelo do coach.
+   - **O que vem da referência não muda:** a volta do modelo, os marcos e o perfil dela.
+   - **Nada da sessão de demonstração é escrito no histórico do Eduardo** nem em nenhum dado persistente dele.
+     - **(lacuna)** Os registros do rádio e do engenheiro e os áudios vão para `data/demonstracao/radio/`.
+     - **(lacuna)** A conferência da Coleta não roda.
+     - **(lacuna)** As voltas da tela Volta ficam só na memória do backend e saem por uma rota própria.
+     - O cache de voz (`data/radio/cache_de_voz/`) é o mesmo, porque guarda o áudio de um texto, não um dado do piloto.
+6. **Com a demonstração desligada,** tudo fica como hoje: com o Ctrl+C, a volta é da IA e o rádio se cala. Os testes cobrem os dois casos.
+
+### As capturas automáticas
+
+7. **Com a demonstração ligada, o backend salva a tela inteira em PNG,** na resolução nativa, nestes momentos:
+   - **`fala`:** no começo de cada fala (o texto do nível, o lembrete ou a ficha), e **`fala+2s`** 2 s depois;
+   - **`bipe`:** em cada bipe da contagem;
+   - **`freada-2s` e `freada-1s`:** 2 s e 1 s antes de cada ponto de frenagem anunciado (as curvas com a contagem), com a marca no asfalto.
+     - **(lacuna)** O tempo até o ponto é a distância dividida pela velocidade do quadro.
+   - **`retorno`:** no retorno depois da curva;
+   - **`orientacao` e `debriefing`:** com a janela "Engenheiro" cheia.
+     - **(lacuna)** A captura sai 2 s depois do evento, porque o app do jogo lê o estado a cada 1 s.
+   - **`fundo`:** a cada 20 s.
+8. **O arquivo e o limite:**
+   - **O nome** leva a hora, o evento, a volta e a curva: `HHMMSS-mmm_<evento>_v<volta>_<curva>.png`.
+   - **A pasta** é `data\demonstracao\capturas\<sessão>\`, fora do git, com um `indice.csv` de uma linha por captura.
+     - **(lacuna)** A sessão é a hora em que o backend da demonstração subiu.
+   - **As capturas param** em 2 GB ou em 40 minutos desde a primeira, o que vier antes, com uma linha no registro.
+9. **A captura não pode travar o rádio nem o jogo.**
+   - Ela roda numa linha de execução própria, fora do laço do rádio. O laço só põe o pedido numa fila.
+   - O índice guarda o tempo de cada captura e o atraso entre o pedido e a tela.
+   - **(lacuna)** A tela é lida pelo Pillow (`ImageGrab`), que já está no ambiente do backend: nenhum pacote novo. O PNG sai com a compressão 1, a mais rápida.
+10. **A tela preta.** Em tela cheia exclusiva, a captura pode sair preta.
+    - Antes do jogo, o modo de vídeo é lido no `Documents\Assetto Corsa\cfg\video.ini`, só para leitura.
+    - Durante a sessão, uma captura preta vai para o registro, e as capturas param.
+      - **(lacuna)** É preta a captura com a média abaixo de 8 e o desvio padrão abaixo de 4. A medida é nos tons de cinza de 0 a 255, numa amostra de 1 a cada 8 pixels em cada direção.
+11. **As telas do app do Windows,** como no pedido 51, a 1920 × 1080:
+    - Ao vivo, durante uma volta da demonstração;
+    - Volta, com a volta da demonstração contra a volta de referência;
+    - Sessões, Coleta de dados e Sistema;
+    - Evolução, só com as sessões do Eduardo.
