@@ -28,6 +28,8 @@ from typing import Any, Dict, Iterator, List, Optional, Sequence
 
 import pandas as pd
 
+from core.demonstracao import sessao_marcada
+
 from .. import config
 from .samples import flatten, number
 
@@ -129,6 +131,10 @@ def list_sessions(
     for directory in sorted(base.iterdir()):
         stream = directory / PLAYER_STREAM
         if not directory.is_dir() or not stream.exists() or stream.stat().st_size == 0:
+            continue
+        # ADR 0033, decisoes de 02/12: a sessao de demonstracao (a IA no lugar do piloto, para as imagens do TCC)
+        # nunca entra no store, nos modelos, no ruido nem na evolucao
+        if sessao_marcada(directory):
             continue
         track = _session_track(directory, stream)
         if track_prefixes and not any(str(track or "").startswith(p) for p in track_prefixes):

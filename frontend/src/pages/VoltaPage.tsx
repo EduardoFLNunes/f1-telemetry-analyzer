@@ -26,6 +26,10 @@ import {
   lerGeometria,
   lerReferencias,
   lerVolta,
+  PREFIXO_DA_DEMONSTRACAO,
+  SESSAO_DA_DEMONSTRACAO,
+  sessaoDaDemonstracao,
+  useDemonstracao,
   useLeitura,
   useSessoesDoRelatorio,
   type Sessao,
@@ -64,6 +68,11 @@ function ultimaDoRelatorio(sessoes: Sessao[]): string | null {
   return todas.sort().at(-1) ?? null;
 }
 
+/** ADR 0033, decisões de 02/12: a sessão da demonstração tem nome próprio. */
+function nomeDaSessaoNaTela(id: string): string {
+  return id === SESSAO_DA_DEMONSTRACAO ? 'Demonstração · IA' : nomeDaSessao(id);
+}
+
 function SemDados({ titulo, texto }: { titulo: string; texto: string }) {
   return (
     <PainelVidro titulo={titulo}>
@@ -77,9 +86,14 @@ export const VoltaPage: React.FC<{ sub: string | null; navegar: (tela: Tela, sub
   const referencias = useLeitura('referencias', lerReferencias);
   const geometria = useLeitura('geometria', lerGeometria);
   const camadas = useLeitura('camadas', lerCamadasDaPista);
-  const [referencia, setReferencia] = useState<Referencia>('modelo');
+  const [escolhida, setReferencia] = useState<Referencia>('modelo');
+  const demonstracao = useDemonstracao();
 
-  const sessoes = relatorio.dado?.sessoes ?? [];
+  const doRelatorio = relatorio.dado?.sessoes ?? [];
+  // ADR 0033, decisões de 02/12: com a demonstração ligada, as voltas dela entram como mais uma sessão (da memória do
+  // backend); a Evolução e o relatório continuam só com as sessões do piloto.
+  const demo = useMemo(() => sessaoDaDemonstracao(demonstracao, doRelatorio[0]), [demonstracao, doRelatorio]);
+  const sessoes = useMemo(() => (demo ? [...doRelatorio, demo] : doRelatorio), [doRelatorio, demo]);
   // Pedido 45 (B.2): um número só para cada volta, o do jogo, antes de escrever os números desta tela.
   const numeros = useLeitura('numeros-do-store', () => api.getNumerosDoStore());
   if (numeros.dado) guardarNumerosDoJogo(numeros.dado);
@@ -90,6 +104,9 @@ export const VoltaPage: React.FC<{ sub: string | null; navegar: (tela: Tela, sub
     return melhorDaSessao(sessoes[sessoes.length - 1]);
   }, [sub, sessoes]);
   const sessaoDaVolta = useMemo(() => sessoes.find((s) => s.voltas.some((v) => v.volta === lapId)) ?? null, [sessoes, lapId]);
+  // a volta da demonstração só se compara com a volta de referência, nunca com as voltas do piloto
+  const daDemonstracao = Boolean(lapId && lapId.startsWith(PREFIXO_DA_DEMONSTRACAO));
+  const referencia: Referencia = daDemonstracao ? 'modelo' : escolhida;
 
   const lapModelo = referencias.dado?.volta_do_modelo?.volta ?? null;
   const lapMelhor = referencias.dado?.minha_melhor?.volta ?? null;
@@ -145,7 +162,7 @@ export const VoltaPage: React.FC<{ sub: string | null; navegar: (tela: Tela, sub
         <section className="contexto-volta" aria-label="Volta escolhida">
           <div>
             <div className="rotulo">
-              {sessaoDaVolta ? `Sessão ${nomeDaSessao(sessaoDaVolta.sessao)}` : 'Fora do relatório'}
+              {sessaoDaVolta ? `Sessão ${nomeDaSessaoNaTela(sessaoDaVolta.sessao)}` : 'Fora do relatório'}
               {lapId ? ` · volta ${numeroDaVolta(lapId)}` : ''}
             </div>
             <div className="numero-grande">{v ? tempo(v.tempoS) : '—'}</div>
@@ -175,7 +192,7 @@ export const VoltaPage: React.FC<{ sub: string | null; navegar: (tela: Tela, sub
                     if (melhor) navegar('volta', melhor);
                   }}
                 >
-                  {nomeDaSessao(s.sessao)}
+                  {nomeDaSessaoNaTela(s.sessao)}
                 </button>
               ))}
             </div>
@@ -186,7 +203,7 @@ export const VoltaPage: React.FC<{ sub: string | null; navegar: (tela: Tela, sub
               <button type="button" className="chip" aria-pressed={referencia === 'modelo'} disabled={!lapModelo} onClick={() => setReferencia('modelo')}>
                 Volta de referência · {voltaModelo.dado ? tempo(voltaModelo.dado.tempoS) : '—'}
               </button>
-              <button type="button" className="chip" aria-pressed={referencia === 'melhor'} disabled={!lapMelhor} onClick={() => setReferencia('melhor')}>
+              <button type="button" className="chip" aria-pressed={referencia === 'melhor'} disabled={!lapMelhor || daDemonstracao} onClick={() => setReferencia('melhor')}>
                 Sua melhor · {voltaMelhor.dado ? tempo(voltaMelhor.dado.tempoS) : '—'}
               </button>
             </div>
@@ -228,7 +245,9 @@ export const VoltaPage: React.FC<{ sub: string | null; navegar: (tela: Tela, sub
               <RadioDaVolta
                 frases={frases}
                 curvas={conta.curvas}
-                erro={coach.erro ?? (!coach.carregando && !replayLapId ? 'esta volta não tem a gravação ligada no store' : null)}
+                erro={coach.erro ?? (!coach.carregando && !replayLapId
+                  ? (daDemonstracao ? 'volta da demonstração: as frases do coach não ficam guardadas' : 'esta volta não tem a gravação ligada no store')
+                  : null)}
               />
             </Fantasma>
             <div className="grade-dupla">

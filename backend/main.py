@@ -27,6 +27,7 @@ import time
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from core import demonstracao
 from core.assisted_analysis import AssistedAnalysisService
 from core.assetto_shared_memory_gate import shared_memory_gate_status
 from core.cache.track_cache import TrackCache
@@ -85,6 +86,13 @@ RUNTIME_ROOT = Path(
 ).resolve()
 REPO_ROOT = RESOURCE_ROOT
 
+# ADR 0033, decisoes de 02/12: o modo de demonstracao, so com AT_DEMONSTRACAO=1 (o iniciar_demonstracao.ps1).
+# A referencia do coach fica presa na volta do modelo so neste processo; nada vai para a configuracao.
+DEMONSTRACAO = demonstracao.ligada()
+DEMONSTRACAO_SESSAO = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_demonstracao") if DEMONSTRACAO else None
+if DEMONSTRACAO:
+    os.environ["AT_COACH_REFERENCE"] = demonstracao.REFERENCIA
+
 
 def _default_repository():
     """The repository the coach reads its model from, unless the app configuration says otherwise.
@@ -124,6 +132,17 @@ opponents_config = OpponentsRuntimeConfig.from_env()
 opponents_runtime: Optional[OpponentsRuntime] = None
 recording_runtime: Optional[RecordingRuntime] = None
 recent_coaching_events: List[Dict[str, Any]] = []
+# decisoes de 02/12: as voltas da demonstracao (so na memoria, para a tela Volta) e as capturas automaticas
+voltas_da_demonstracao = demonstracao.VoltasDaDemonstracao() if DEMONSTRACAO else None
+capturas_da_demonstracao: Optional[Any] = None
+if DEMONSTRACAO:
+    from core.capturas_da_demonstracao import CapturasDaDemonstracao
+
+    capturas_da_demonstracao = CapturasDaDemonstracao(
+        demonstracao.pasta_das_capturas(RUNTIME_ROOT) / DEMONSTRACAO_SESSAO,
+        registrar=lambda evento, **campos: demonstracao.registrar(RUNTIME_ROOT, evento, sessao=DEMONSTRACAO_SESSAO,
+                                                                   **campos),
+    )
 session_repository = SessionRepository(recording_config_from_env(RUNTIME_ROOT).output_root)
 _validation_sessions_cache: List[Dict[str, Any]] = []
 _validation_sessions_cache_at = 0.0
@@ -248,6 +267,9 @@ def _ligar_o_radio() -> None:
             # repositorio, na pasta de dados e na de recursos, e a "Sua melhor volta" para a melhor passagem.
             raizes=lambda: [app_config.coach_root(), app_config.runtime_root, app_config.resource_root],
             sua_melhor_volta=_sua_melhor_volta_do_radio,
+            demonstracao=DEMONSTRACAO,
+            voltas_da_demonstracao=voltas_da_demonstracao,
+            capturas=capturas_da_demonstracao,
         )
         event_bus.subscribe(PROCESSED_FRAME, radio_do_engenheiro.on_frame)
         event_bus.subscribe(COACHING_EVENT, radio_do_engenheiro.on_coaching_event)
@@ -269,6 +291,31 @@ def _ligar_o_radio() -> None:
         event_bus.subscribe(PROCESSED_FRAME, volta_ao_vivo.on_frame)
     except Exception as error:
         logger.warning("Radio do engenheiro indisponivel: %s", error)
+
+
+_demonstracao_encerrada = False
+
+
+def encerrar_a_demonstracao(motivo: str) -> None:
+    """Decisoes de 02/12, item 2: a linha `demonstracao` do fim (uma vez so)."""
+    global _demonstracao_encerrada
+    if not DEMONSTRACAO or _demonstracao_encerrada:
+        return
+    _demonstracao_encerrada = True
+    if capturas_da_demonstracao is not None:
+        capturas_da_demonstracao.encerrar(motivo)
+    demonstracao.registrar(RUNTIME_ROOT, "fim", sessao=DEMONSTRACAO_SESSAO, motivo=motivo,
+                           capturas=None if capturas_da_demonstracao is None else capturas_da_demonstracao.estado(),
+                           voltas=len(voltas_da_demonstracao.lista()) if voltas_da_demonstracao is not None else 0)
+
+
+def estado_da_demonstracao() -> Dict[str, Any]:
+    if not DEMONSTRACAO:
+        return {"ligada": False}
+    return {"ligada": True, "rotulo": demonstracao.ROTULO, "sessao": DEMONSTRACAO_SESSAO,
+            "encerrada": _demonstracao_encerrada, "chaves": demonstracao.CHAVES_DO_ENGENHEIRO,
+            "voltas": voltas_da_demonstracao.lista() if voltas_da_demonstracao is not None else [],
+            "capturas": None if capturas_da_demonstracao is None else capturas_da_demonstracao.estado()}
 
 
 async def remember_coaching_event(event: Dict[str, Any]):
@@ -580,6 +627,8 @@ def recording_metadata() -> Dict[str, Any]:
         "carModel": source_manager.current_car_model(),
         # Which app recorded it (pedido 28): version and commit.
         **origem_app.metadata_fields(BACKEND_DIR.parent),
+        # ADR 0033, decisoes de 02/12: a marca da sessao de demonstracao (a origem das voltas continua a verdadeira)
+        **({demonstracao.MARCA: True} if DEMONSTRACAO else {}),
     }
 
 
@@ -642,8 +691,14 @@ async def _coleta_loop():
 
 
 def build_recording_runtime() -> RecordingRuntime:
+    config = recording_config_from_env(RUNTIME_ROOT)
+    if DEMONSTRACAO:
+        # decisoes de 02/12, item 5: a gravacao da demonstracao fica fora de data/recordings
+        import dataclasses
+
+        config = dataclasses.replace(config, output_root=demonstracao.pasta_das_gravacoes(RUNTIME_ROOT))
     return RecordingRuntime(
-        config=recording_config_from_env(RUNTIME_ROOT),
+        config=config,
         track_provider=current_recording_track,
         metadata_provider=recording_metadata,
         capture_gate=capture_gate_status,
@@ -1048,8 +1103,18 @@ async def lifespan(app: FastAPI):
     event_bus.subscribe(COACHING_EVENT, remember_coaching_event)
     _ligar_o_radio()
     event_bus.subscribe(PROCESSED_FRAME, coleta_monitor.on_frame)
-    coleta_task = asyncio.create_task(_coleta_loop())
-    asyncio.get_running_loop().run_in_executor(None, coleta_conferencia.concluir_pendentes)
+    if DEMONSTRACAO:
+        # decisoes de 02/12, item 5: a conferencia da Coleta nao roda na demonstracao
+        coleta_task = None
+        demonstracao.registrar(RUNTIME_ROOT, "inicio", sessao=DEMONSTRACAO_SESSAO, rotulo=demonstracao.ROTULO,
+                               chaves=demonstracao.CHAVES_DO_ENGENHEIRO, molde=demonstracao.MOLDE,
+                               referencia=demonstracao.REFERENCIA,
+                               gravacoes=str(demonstracao.pasta_das_gravacoes(RUNTIME_ROOT)),
+                               capturas=str(capturas_da_demonstracao.pasta))
+        capturas_da_demonstracao.iniciar()
+    else:
+        coleta_task = asyncio.create_task(_coleta_loop())
+        asyncio.get_running_loop().run_in_executor(None, coleta_conferencia.concluir_pendentes)
     telemetry_runtime = build_telemetry_runtime()
     loop = asyncio.get_running_loop()
     telemetry_runtime.start(loop)
@@ -1066,7 +1131,9 @@ async def lifespan(app: FastAPI):
     if recording_runtime:
         recording_runtime.stop()
         recording_runtime = None
-    coleta_task.cancel()
+    if coleta_task is not None:
+        coleta_task.cancel()
+    encerrar_a_demonstracao("o backend foi encerrado")
     event_bus.unsubscribe(PROCESSED_FRAME, coleta_monitor.on_frame)
     try:
         await asyncio.to_thread(coleta_conferencia.finalizar)

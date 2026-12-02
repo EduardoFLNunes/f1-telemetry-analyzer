@@ -38,6 +38,7 @@ from . import ficha as F
 from . import marcos as M
 from . import plano as P
 from . import regras as R
+from .. import demonstracao as DEMO
 
 logger = logging.getLogger(__name__)
 
@@ -94,10 +95,12 @@ def foco_do_registro(pasta: Optional[Path], sessao_atual: Optional[str], ruido: 
 
 
 class Engenheiro:
+    demonstracao = False          # ADR 0033, decisoes de 02/12 (o modo de demonstracao); ligado so pelo construtor
     def __init__(self, track, pista_do_radio, raizes: Callable[[], Sequence[Optional[Path]]],
                  falar_em_segundo_plano: Callable[[str], Any], registrar: Callable[[Dict[str, Any]], None],
                  relogio: Optional[Callable[[], float]] = None, molde: Optional[str] = None, bipe: Optional[bool] = None,
-                 volta_atual: Optional[Callable[[], Optional[Dict[str, Any]]]] = None, config_path: Optional[Path] = None):
+                 volta_atual: Optional[Callable[[], Optional[Dict[str, Any]]]] = None, config_path: Optional[Path] = None,
+                 demonstracao: bool = False):
         """`pista_do_radio`: a `analise.Pista` do radio; `falar_em_segundo_plano(fala)`: um futuro que devolve
         (arquivo, duracao); `registrar(linha)`: grava uma linha no `<sessao>.engenheiro.jsonl`. `molde` (a, b ou c)
         e `bipe`: sem eles, `AT_ENGENHEIRO_MOLDE` (padrao b, a escolha de 20/11) e `AT_ENGENHEIRO_BIPE` (padrao ligado)."""
@@ -112,6 +115,12 @@ class Engenheiro:
         self._registrar = registrar
         self.relogio = relogio
         self._lock = threading.RLock()
+        # ADR 0033, decisoes de 02/12: na demonstracao, as chaves da D.1 so na memoria (sem ler nem gravar a
+        # configuracao), o molde (b) e o ruido das voltas da propria sessao (um piloto novo)
+        self.demonstracao = bool(demonstracao)
+        self._tempos_da_sessao: List[Dict[str, float]] = []
+        if self.demonstracao:
+            molde, bipe, config_path = DEMO.MOLDE, True, None
         # ADR 0033, emenda de 20/11, itens 8 e 9
         molde = (molde or os.environ.get("AT_ENGENHEIRO_MOLDE") or P.MOLDE_PADRAO).strip().lower()
         self.molde = molde if molde in P.MOLDES else P.MOLDE_PADRAO
@@ -120,7 +129,8 @@ class Engenheiro:
         raizes = list(raizes())
         self.marcos = M.encontrar(raizes, PISTA)
         from .preparar import encontrar_o_ruido
-        self.ruido = encontrar_o_ruido(raizes, PISTA)
+        self.ruido = ({"formato": "demonstracao", "trechos": []} if self.demonstracao
+                      else encontrar_o_ruido(raizes, PISTA))
         dados = VM.encontrar(raizes, PISTA)
         self.motivo: Optional[str] = None
         if dados is None:
@@ -199,6 +209,9 @@ class Engenheiro:
         comeca pelo da ultima sessao nesta pista (ADR 0033, emenda de 21/11, item 5)."""
         with self._lock:
             self._sessao = sessao
+            if self.demonstracao:
+                self._tempos_da_sessao = []
+                self.ruido_por_trecho = DEMO.ruido_da_sessao(self._tempos_da_sessao)
             self.lista, self.ultima_conferencia = {}, None
             self.melhores = {}
             self._s_anterior = None
@@ -259,6 +272,10 @@ class Engenheiro:
         with self._lock:
             from core.radio.analise import medidas_da_volta
             tempos = R.tempos_dos_trechos(grade["elapsed"], total, self.track, self.trechos)
+            if self.demonstracao:
+                # decisoes de 02/12, item 5 (lacuna): o ruido sai das voltas da sessao que contam (a regra do pedido 50)
+                self._tempos_da_sessao.append({t.nome: float(x) for t, x in zip(self.trechos, tempos) if np.isfinite(x)})
+                self.ruido_por_trecho = DEMO.ruido_da_sessao(self._tempos_da_sessao)
             # a lista nova: cada trecho contra a referencia dele (item 1; ela nao vai mais para a voz)
             refs: Dict[int, Dict[str, Any]] = {k: self.referencia_do_trecho(k) for k in range(len(self.trechos))}
             medidas_por_ref: Dict[int, List[Dict[str, Any]]] = {}
@@ -536,6 +553,8 @@ class Engenheiro:
             self.contagens.append({"trecho": nome, "sBipes": bipes})
         plano = {"sAcaoPiloto": round(s_acao, 1), "ponto": round(ponto, 1), "sIniDoTrecho": round(ini, 1),
                  "sBipes": bipes, "fala": "só bipes" if escolhida is None else escolhida[0],
+                 # decisoes de 02/12, item 7: o ponto de frenagem anunciado (a marca no asfalto), para as capturas
+                 "sFreada": round(float(fb["sFreada"]), 1) if bipes else None,
                  "motivo": "; ".join(motivos) if motivos else None}
         if escolhida is not None:
             tipo, texto, pl, dur = escolhida
@@ -749,7 +768,9 @@ class Engenheiro:
     def _ler_a_config(self) -> Dict[str, Any]:
         """Item 6: as chaves guardadas em `<pasta de dados>/data/radio/engenheiro_config.json`."""
         c = dict(self.CONFIG_PADRAO)
-        if self.config_path and Path(self.config_path).is_file():
+        if self.demonstracao:
+            c.update(DEMO.CHAVES_DO_ENGENHEIRO)
+        elif self.config_path and Path(self.config_path).is_file():
             try:
                 c.update(json.loads(Path(self.config_path).read_text(encoding="utf-8")))
             except (OSError, ValueError) as erro:

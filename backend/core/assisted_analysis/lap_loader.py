@@ -14,6 +14,7 @@ from ..recording.session_repository import is_assetto_lap_counter_lag_frame
 from ..telemetry.telemetry_buffer import TelemetryBuffer
 from ..telemetry.telemetry_models import TelemetrySample
 from ..data_quality.lap_validation import validate_lap
+from ..demonstracao import sessao_marcada
 from .models import LapDescriptor
 from .utils import finite_float, finite_int, normalize_lap_dataframe
 
@@ -161,7 +162,8 @@ class LapDataLoader:
 
         laps: List[LapDescriptor] = []
         for session_dir in sorted(recordings_root.iterdir(), reverse=True):
-            if not session_dir.is_dir():
+            # ADR 0033, decisoes de 02/12: a sessao de demonstracao (a marca no metadata.json) fica fora
+            if not session_dir.is_dir() or sessao_marcada(session_dir):
                 continue
             player_path = session_dir / "player.jsonl"
             if not player_path.exists():

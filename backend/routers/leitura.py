@@ -44,6 +44,11 @@ async def get_store_numeros():
 
 @router.get("/api/store/voltas/{lap_id}")
 async def get_store_volta(lap_id: str):
+    # ADR 0033, decisoes de 02/12: a volta da demonstracao vem da memoria do backend, nunca do store
+    if lap_id.startswith(main.demonstracao.PREFIXO_DA_VOLTA):
+        if main.voltas_da_demonstracao is None:
+            return {"disponivel": False, "motivo": "o modo de demonstração está desligado"}
+        return main.voltas_da_demonstracao.volta(lap_id)
     return await asyncio.to_thread(leitor_do_store.ler_volta, _raiz(), lap_id)
 
 

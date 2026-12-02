@@ -49,6 +49,7 @@ from typing import Any, Callable, Deque, Dict, List, Optional
 import numpy as np
 
 from . import audio as audio_do_radio
+from .. import demonstracao as DEMO
 from . import vozes
 from .analise import (COBERTURA_MINIMA, VOLTAS_POR_ANALISE, Pista, analisar, causa_da_curva, cobertura, curva_da_volta,
                       grade, medidas_da_volta, teve_rodada)
@@ -111,9 +112,20 @@ class RadioDoEngenheiro:
         engenheiro: Optional[bool] = None,
         raizes: Optional[Callable[[], List[Optional[Path]]]] = None,
         sua_melhor_volta: Callable[[], Optional[Dict[str, Any]]] = lambda: None,
+        demonstracao: Optional[bool] = None,
+        voltas_da_demonstracao: Optional[Any] = None,
+        capturas: Optional[Any] = None,
     ):
+        # ADR 0033, decisoes de 02/12: o modo de demonstracao. A voz (os modelos do Piper e o cache) continua em
+        # data/radio; os registros e os audios da sessao vao para data/demonstracao/radio, longe do historico.
+        if demonstracao is None:
+            demonstracao = DEMO.ligada()
+        self.demonstracao = bool(demonstracao)
+        self._voltas_da_demonstracao = voltas_da_demonstracao
+        self._capturas = capturas
         self.pasta = Path(pasta_de_dados) / "data" / "radio"
-        self.pasta_audio = self.pasta / "audio"
+        self.pasta_do_registro = DEMO.pasta_do_radio(Path(pasta_de_dados)) if self.demonstracao else self.pasta
+        self.pasta_audio = self.pasta_do_registro / "audio"
         self._repositorio = repositorio
         self._posicao = posicao
         self._ultima_volta = ultima_volta
@@ -205,7 +217,7 @@ class RadioDoEngenheiro:
                                                   self._falar_o_aviso, self._registrar_o_engenheiro,
                                                   volta_atual=self._volta_atual,
                                                   config_path=self.pasta / "engenheiro_config.json",
-                                                  relogio=self._relogio)
+                                                  relogio=self._relogio, demonstracao=self.demonstracao)
                     self._engenheiro_erro = self._engenheiro.motivo
                 except Exception as erro:  # sem o engenheiro, o radio continua o do pedido 51
                     logger.warning("Radio sem o engenheiro: %s", erro)
@@ -214,6 +226,8 @@ class RadioDoEngenheiro:
 
     def voz(self) -> str:
         """A chave `voz` da configuracao do engenheiro (`engenheiro_config.json`), lida de novo quando o arquivo muda."""
+        if self.demonstracao:
+            return vozes.VOZ_PADRAO        # decisoes de 02/12: a voz padrao, sem ler a configuracao
         caminho = self.pasta / "engenheiro_config.json"
         try:
             marca = caminho.stat().st_mtime_ns
@@ -262,12 +276,18 @@ class RadioDoEngenheiro:
         """Pedido 52 (ADR 0033, item 10): `<pasta de dados>/data/radio/<sessao>.engenheiro.jsonl`."""
         sessao = self._sessao() or f"sem-gravacao_{datetime.now():%Y-%m-%d}"
         try:
-            self.pasta.mkdir(parents=True, exist_ok=True)
-            with (self.pasta / f"{sessao}.engenheiro.jsonl").open("a", encoding="utf-8") as saida:
+            self.pasta_do_registro.mkdir(parents=True, exist_ok=True)
+            with (self.pasta_do_registro / f"{sessao}.engenheiro.jsonl").open("a", encoding="utf-8") as saida:
                 saida.write(json.dumps({"em": datetime.fromtimestamp(self._relogio()).isoformat(timespec="seconds"),
                                         "sessao": sessao, **linha}, ensure_ascii=False) + "\n")
         except OSError as erro:
             logger.warning("Engenheiro sem registro: %s", erro)
+        if self._capturas is not None:
+            # decisoes de 02/12, item 7: as falas, o retorno, a orientacao e o debriefing (so poe na fila)
+            try:
+                self._capturas.no_registro(linha)
+            except Exception as erro:
+                logger.warning("Demonstracao sem a captura do registro: %s", erro)
 
     def janelas(self) -> List[Janela]:
         with self._lock:
@@ -377,7 +397,8 @@ class RadioDoEngenheiro:
             except (TypeError, ValueError):
                 pass
             if "isAIControlled" in frame:
-                self._ia_no_quadro = bool(frame.get("isAIControlled"))
+                # decisoes de 02/12, item 3: na demonstracao, a IA no volante conta como o piloto
+                self._ia_no_quadro = bool(frame.get("isAIControlled")) and not self.demonstracao
         with self._lock:
             volta = self._ultima_volta()
             if volta and volta.get("momento") != self._volta_vista:
@@ -407,6 +428,13 @@ class RadioDoEngenheiro:
                     # ADR 0033, decisoes de 22/11 e de 26/11: as mensagens do engenheiro na fila, pela ordem delas
                     for m in eng.tirar_mensagens():
                         self._por_na_fila_do_engenheiro(self._nova(m))
+                    if self._capturas is not None:
+                        # decisoes de 02/12, item 7: os bipes e a freada anunciada (so poe o pedido na fila)
+                        try:
+                            self._capturas.no_quadro(float(pos["s"]), self._velocidade_kmh, pos.get("volta"),
+                                                     eng.planos_das_curvas, eng.L)
+                        except Exception as erro:
+                            logger.warning("Demonstracao sem a captura do quadro: %s", erro)
             if not self._pendentes or agora < self._ocupado_ate:
                 return
             proxima = self._pendentes[0]
@@ -564,6 +592,19 @@ class RadioDoEngenheiro:
             return True        # pedido 52: a variante mais completa ja esta pronta
         return futuro is None or futuro.done() or agora - mensagem["criadaEm"] >= ESPERA_DO_AUDIO_S
 
+    def _guardar_a_volta_da_demonstracao(self, volta: Dict[str, Any]) -> None:
+        """Decisoes de 02/12, item 3: a volta da demonstracao, so na memoria, para a tela Volta (nada vai para o store)."""
+        try:
+            fechada = self._volta_fechada()
+            if not fechada or fechada.get("volta") != volta.get("volta"):
+                return
+            if cobertura(fechada["linhas"]) < COBERTURA_MINIMA:
+                return
+            geometria = getattr(getattr(self._geometria, "track", None), "geometry_id", None)
+            self._voltas_da_demonstracao.guardar(fechada, volta.get("tempoS"), geometria)
+        except Exception as erro:
+            logger.warning("Demonstracao sem a volta para a tela Volta: %s", erro)
+
     def _medidas_da_volta(self, volta: Dict[str, Any]) -> Optional[List[Dict[str, Any]]]:
         """As medidas por curva da volta que acabou de fechar, contra a referencia; None se nao der."""
         fechada = self._volta_fechada()
@@ -654,7 +695,7 @@ class RadioDoEngenheiro:
         melhor = self._melhor_s
         if conta and (melhor is None or tempo < melhor):
             try:
-                do_store = self._melhor_do_store()
+                do_store = None if self.demonstracao else self._melhor_do_store()
             except Exception:
                 do_store = None
             if do_store is not None:
@@ -690,6 +731,8 @@ class RadioDoEngenheiro:
         # primeira volta que fechava antes disso saia "sem as medidas" (13/10 e 18/10, a volta 2).
         self._pista()
         self._conferir_a_sessao()
+        if self._voltas_da_demonstracao is not None and not volta.get("teveIA"):
+            self._guardar_a_volta_da_demonstracao(volta)
         if volta.get("teveIA"):
             if self._eng() is not None:
                 self._eng().na_linha(volta.get("volta"), None, None, conta=False, motivo="a IA pilotou parte da volta")
@@ -784,7 +827,9 @@ class RadioDoEngenheiro:
         if sessao != self._sessao_da_analise:
             if self._eng() is not None:
                 try:
-                    self._eng().nova_sessao(sessao, self._sua_melhor_volta(), self._foco_anterior(sessao))
+                    # decisoes de 02/12, item 5: na demonstracao, um piloto novo (sem o store e sem a sessao anterior)
+                    sua_melhor = None if self.demonstracao else self._sua_melhor_volta()
+                    self._eng().nova_sessao(sessao, sua_melhor, self._foco_anterior(sessao))
                 except Exception as erro:
                     logger.warning("Engenheiro sem a sua melhor volta: %s", erro)
                     self._eng().nova_sessao(sessao, None, self._foco_anterior(sessao))
@@ -797,7 +842,7 @@ class RadioDoEngenheiro:
         """ADR 0033, emenda de 21/11, item 5: o foco da ultima sessao nesta pista que tenha volta que conta (o registro
         do engenheiro, na pasta do radio)."""
         eng = self._eng()
-        if eng is None:
+        if eng is None or self.demonstracao:
             return None
         try:
             from core.engenheiro.servico import foco_do_registro
@@ -1117,8 +1162,8 @@ class RadioDoEngenheiro:
         sessao = mensagem.get("sessao") or f"sem-gravacao_{datetime.now():%Y-%m-%d}"
         linha = {k: mensagem.get(k) for k in CAMPOS_DO_REGISTRO if k in mensagem}
         try:
-            self.pasta.mkdir(parents=True, exist_ok=True)
-            with (self.pasta / f"{sessao}.jsonl").open("a", encoding="utf-8") as saida:
+            self.pasta_do_registro.mkdir(parents=True, exist_ok=True)
+            with (self.pasta_do_registro / f"{sessao}.jsonl").open("a", encoding="utf-8") as saida:
                 saida.write(json.dumps(linha, ensure_ascii=False) + "\n")
         except OSError as erro:
             logger.warning("Radio sem registro: %s", erro)
@@ -1178,7 +1223,8 @@ class RadioDoEngenheiro:
                     "comprimento": self._comprimento, "pendentes": len(self._pendentes),
                     "entregues": len(self._entregues), "instancia": self.instancia,
                     "voz": self.voz(), "velocidade": self._velocidade_da_voz(),
-                    "erroDaVoz": self.erro_da_voz, "pastaDoRegistro": str(self.pasta),
+                    "erroDaVoz": self.erro_da_voz, "pastaDoRegistro": str(self.pasta_do_registro),
+                    "demonstracao": self.demonstracao,
                     "voltasValidasDaSessao": len(self._voltas_validas), "contagem": dict(self.contagem),
                     "engenheiro": {"ligado": self.engenheiro_ligado, "ativo": self._eng() is not None,
                                    "motivo": self._engenheiro_erro,
