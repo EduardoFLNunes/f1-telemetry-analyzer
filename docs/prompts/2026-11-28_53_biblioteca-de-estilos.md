@@ -134,3 +134,90 @@ Junto, um `_numeros.json` no handoff com todos os números que aparecem nas figu
   - o que foi enviado ao GitHub: a ref, o hash local e o hash no remoto;
   - os itens para o backlog.
 - Se algo do contexto não bater com o repositório ou com a base, pare e registre no relatório.
+
+## Continuação de 02/12 — O envio, o merge em `develop` e a reconferência do Modelo 2 no store atual
+
+Li o relatório. Tomei duas decisões:
+
+- **O 53 entra em `develop` agora,** sem esperar o 52. O 52 está parado na pasta principal, esperando eu escolher a voz e fazer o teste final no jogo, e o 53 não depende dele. O índice dos ADRs (0033 e 0034) fica para o merge do 52.
+- **Os números do Modelo 2 que estão na monografia são reconferidos no store atual.** A conferência C.3 mostrou que o store v2 foi regravado em 15/11 e que algumas passagens mudaram. Os números da monografia vieram de contas anteriores a essa data.
+
+Tudo continua na pasta do 53. A pasta principal está com o 52, na branch `etapa/engenheiro`, e só é lida, pelo caminho completo, como na Parte 0. As regras gerais deste pedido continuam valendo, inclusive a do `acs.exe` e a de não instalar pacotes. **Este texto atualizado** está sem commit na pasta do 53 e entra como o primeiro commit da continuação, na branch `etapa/biblioteca-de-estilos`.
+
+**Prazo:** o TCC é apresentado na semana que vem. Preciso do relatório até **quinta, 03/12**. Se a Parte I não couber no prazo, entregue a Parte H pronta e a Parte I marcada como parcial.
+
+### Parte H — O backlog, o envio e o merge em `develop`
+
+1. **O backlog:** acrescente ao `docs/backlog.md` os 6 itens do fim do relatório, no formato do arquivo e citando o pedido 53. Commit na branch `etapa/biblioteca-de-estilos`.
+2. **O envio da branch.** O pedido mandava enviar a branch depois de cada parte, e o relatório diz que nada foi enviado "como você pediu". Envie agora, com as regras do pedido: as conferências antes do primeiro envio e o `git ls-remote origin` depois.
+   - Se a trava de permissões recusar, siga com o merge local e com a Parte I. Todos os envios desta continuação ficam, então, como comandos no relatório.
+3. **O merge em `develop`, pela pasta do 53:**
+   - confira com `git worktree list` que `develop` não está aberta em outra pasta;
+   - faça `git fetch origin` e confira que a `develop` local é igual à `origin/develop`, ou só está à frente dela;
+   - registre se a `develop` ainda está em `8f18f830` e, se não estiver, o que entrou depois;
+   - na pasta do 53, troque para `develop` e faça o merge de `etapa/biblioteca-de-estilos` com commit de merge (`--no-ff`), com a mensagem "Merge do pedido 53: a biblioteca de estilos (a clusterização das passagens e o KNN)";
+   - rode a suíte do backend em `develop`. Os 4 erros de ambiente do relatório (`tests/test_ml_service.py`, sem `data/cache` na worktree) são aceitos se forem os mesmos 4 testes. Qualquer outra falha ou erro, pare;
+   - envie `develop` ao `origin`, só como avanço simples, e confira com `git ls-remote origin`. `main` e as tags não vão.
+4. **Pare e me avise, sem resolver,** se `develop` estiver aberta em outra pasta, se o remoto tiver divergido ou se o merge tiver qualquer conflito.
+5. **O que o merge do 52 vai precisar.** Sem mexer na branch `etapa/engenheiro`, deixe no relatório:
+   - os arquivos que as duas branches mudaram em comum, cada uma contra a sua base;
+   - a resolução do índice dos ADRs, com as linhas do 0033 e do 0034 na ordem certa.
+
+### Parte I — A reconferência do Modelo 2 no store atual, sem jogo
+
+6. **A branch:** `etapa/reconferencia-modelo2`, a partir de `develop` depois do merge, na pasta do 53.
+7. **Antes de qualquer conta, a regra de decisão** entra como emenda no ADR 0023 (o do Modelo 2), commitada antes do código:
+   - **a mesma conta:** a mesma função, os mesmos parâmetros e o mesmo conjunto de voltas da rodada que produziu cada número. Uma volta que não existe mais no store, ou que mudou de origem ou de validade, é listada, e a conta segue com as que sobraram;
+   - **quando um número muda no texto:** quando o valor, arredondado com a mesma precisão impressa no anexo A, muda;
+   - **as faixas** (por exemplo, "34 m a 44 m") mudam se qualquer uma das pontas mudar;
+   - **os conjuntos de curvas** (por exemplo, "C04, C06, C07, C10 e C12") mudam se uma curva entrar ou sair;
+   - **as afirmações de sinal** ("sinal estável na maioria das curvas") mudam se a maioria deixar de valer;
+   - nenhuma regra muda depois de ver os números.
+8. **Para cada item do anexo A,** encontre a origem e refaça a conta:
+   - **a origem:** o pedido, o script, o arquivo de saída, o commit, a data e o store usado. Acho que os números vêm dos pedidos 38 e 42, mas confira. Se a origem não for encontrada, escreva "origem não encontrada" e não refaça por aproximação;
+   - **antes de confiar na conta nova,** confira que o código de hoje, rodado nos dados guardados pela origem (se existirem), dá o número antigo. Se não der, o código mudou: pare nesse item e registre;
+   - **a conta nova:** no store atual, com o código da origem.
+9. **A tabela do anexo A** vai no relatório, com uma linha por item: o valor na monografia, a origem, o valor agora, a diferença e se muda no texto, sim ou não.
+10. **O anexo B, os outros números da monografia que dependem do store.** Para cada um, registre a data da conta, o store usado, se a regravação de 15/11 pode tê-lo afetado e o custo de refazer.
+    - **Refaça** só os que não exigem treinar modelo, como as contagens, as correlações e a conferência do tempo da grade.
+    - **Não treine** a LSTM geradora nem o modelo do carro. Para eles, só o inventário, com o tempo estimado.
+11. **A documentação:** não reescreva os resultados antigos.
+    - Em `docs/modelo2_tecnica_e_estilo.md`, acrescente uma nota datada, "Reconferência de 02/12 no store atual", com a tabela do anexo A.
+    - Se algum item do anexo B mudar, a nota vai no documento do componente dele.
+12. **As saídas:** as contas em `data\ml\reconferencia_modelo2\`, na pasta do 53, fora do git. Os números vão para `docs/handoff/2026-11-28_53_biblioteca-de-estilos_reconferencia.json`.
+13. **Os testes e o merge:**
+    - rode a suíte do backend, com a mesma tolerância dos 4 erros de ambiente;
+    - faça o merge de `etapa/reconferencia-modelo2` em `develop` e os envios, com as mesmas regras e as mesmas paradas da Parte H.
+14. **O relatório:** uma seção "Continuação de 02/12" no fim do relatório do 53, com:
+    - **a Parte H:** o commit do backlog, os envios (a ref, o hash local e o hash no remoto), o commit de merge, a suíte e o que o merge do 52 vai precisar;
+    - **a Parte I:** o commit do ADR 0023, a tabela do anexo A, o inventário do anexo B e a lista do que muda no texto da monografia.
+
+### Anexo A — Os números do Modelo 2 na monografia (seção 4.3)
+
+| item | o que a monografia afirma |
+|---|---|
+| A1 | O piloto freia na C04 de 34 m a 44 m antes da IA. |
+| A2 | O piloto deixa um trecho sem pedal no meio da C10. |
+| A3 | O piloto passa com mais deriva que a IA no meio da C01. |
+| A4 | A IA freia forte na C02, na C06 e na C08, onde o piloto quase nunca freia. |
+| A5 | O tempo até o pico do freio, na mediana, é 0,03 s da IA e 0,48 s do piloto. |
+| A6 | O piloto fica sem pedal na entrada da C04, C06, C07, C10 e C12 em 80% a 98% das passagens, contra 7% a 8% da IA. |
+| A7 | As amostras de freio em valores intermediários são 5,6% da IA e 13,5% do piloto. |
+| A8 | O piloto leva mais tempo do ápice ao acelerador pleno que a IA. Na forma da curva, em V ou em U, os dois são iguais. |
+| A9 | Os escores-z da assinatura do piloto, de sessão para sessão, ficam entre −0,55 e +0,55. |
+| A10 | O tempo do ápice ao acelerador pleno caiu de 2,1 s nas primeiras sessões para 1,2 s a 1,5 s nas últimas. |
+| A11 | A regressão ridge, deixando uma sessão de fora, tem R² entre −0,29 e 0,68 por curva, com 0,68 na C09, 0,50 na C12 e negativo na C06, C07, C11 e C13. |
+| A12 | Duas medidas têm sinal estável na maioria das curvas. Mais tempo sem pedal anda com um trecho mais lento, e mais uso da aderência, com um trecho mais rápido. |
+| A13 | Na C01, mais tempo de freio com o volante virado anda com um trecho mais lento. |
+| A14 | O conjunto para rotulagem tem 120 passagens. |
+
+### Anexo B — Outros números da monografia que dependem do store
+
+| item | o que a monografia afirma | seção |
+|---|---|---|
+| B1 | 150 voltas com origem conhecida em 15 sessões, 136 do piloto com o equipamento atual e 14 da IA. | 4.1 |
+| B2 | O tempo na grade de 2 m difere do tempo do jogo em no máximo 2 ms, e as 70 fases das 14 curvas somam a volta sem diferença. | 4.1 |
+| B3 | A LSTM geradora tem skill de 0,042, com 10 de 15 sessões positivas, e de −0,003 com as linhas da Fórmula 1. | 4.2 |
+| B4 | O modelo do carro, na segunda versão, tem skill de 0,487 contra a persistência a 0,5 s e de 0,207 contra a física sem correção, passa em 6 de 7 critérios, e as voltas quase não passam de 6° de deriva. | 4.2 |
+| B5 | A correlação entre o medidor e o cronômetro do jogo, nas 150 voltas, é de 0,36, e o medidor inverte a ordem entre a melhor volta do piloto e a da IA. | 4.2 |
+| B6 | A correlação de Spearman entre o medidor e o jogo, por microssetor, é de 0,48. | 4.2 |
