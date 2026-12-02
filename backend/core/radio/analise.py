@@ -121,6 +121,10 @@ def grade(linhas: Dict[str, Sequence[Optional[float]]]) -> Dict[str, np.ndarray]
         if valores is None:
             raise ValueError(f"a volta nao tem a linha {nome}")
         out[nome] = _serie(valores, interpolar=nome not in ("acelerador", "freio"))
+    # ADR 0033, decisoes de 02/12 a tarde, item 12: a marcha engatada, quando a volta tem (a volta do modelo tem)
+    marcha = next((linhas[c] for c in ("marcha", "gear") if c in linhas), None)
+    if marcha is not None and any(x is not None for x in marcha):
+        out["marcha"] = _serie(marcha, interpolar=False)
     return out
 
 

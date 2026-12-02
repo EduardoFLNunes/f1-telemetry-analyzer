@@ -241,7 +241,12 @@ def _clausula_da_minima(tipo: Optional[str], ref_kmh: float, sua_kmh: float) -> 
 
 
 def _nome_falado(codigo: Optional[str]) -> Optional[str]:
-    return f"Curva {int(codigo[1:])}" if codigo and codigo[1:].isdigit() else None
+    """ADR 0033, decisoes de 02/12 a tarde, item 4: o nome oficial da curva (ou "Curva 4", sem nome ou com a numeracao)."""
+    if not (codigo and codigo[1:].isdigit()):
+        return None
+    from core.engenheiro import nomes as N
+
+    return N.escrito(codigo)
 
 
 def causa_principal(ev: Mapping[str, Any], tipo: Optional[str]) -> Optional[Dict[str, Any]]:

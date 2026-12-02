@@ -40,6 +40,7 @@ import {
   type Pedal,
 } from './medidas';
 import { nf, numeroDaVolta, sg, tempo } from './formato';
+import { nomeDaCurva } from './nomesDasCurvas';
 import { linhaCentral, posicaoEm, rotuloDaCurva, tracadoDaVolta, transformarCamadas, type Ponto } from './projecao';
 
 type Props = {
@@ -290,7 +291,7 @@ export const Fantasma: React.FC<Props> = ({ grade: g, geometria: geo, curvas, vo
       const p = naTela(rotuloDaCurva(geo, c.apice, c.lado));
       if (p[0] > 8 && p[0] < W - 8 && p[1] > 8 && p[1] < H - 8) {
         ctx.fillStyle = 'rgba(233,237,242,0.75)';
-        rotulo(ctx, c.codigo, p[0], p[1]);
+        rotulo(ctx, nomeDaCurva(c.codigo), p[0], p[1]);
       }
     });
     const gs = naTela(fantasma);
@@ -570,7 +571,7 @@ function TituloDoFantasma({ grade: g, volta, curvas, referencia, aoVivo }: Props
   return (
     <div className="fantasma-titulo">
       <b>{aoVivo ? 'Ao vivo: volta' : 'Volta'} {numeroDaVolta(volta.lapId)} contra a {referencia === 'modelo' ? 'volta de referência' : 'sua melhor'}</b>
-      <span>{modo === 'curva' ? 'fantasma por curva' : 'fantasma na volta inteira'} · {nf(s, 0)} m{c ? ` · ${c.codigo}` : ''}</span>
+      <span>{modo === 'curva' ? 'fantasma por curva' : 'fantasma na volta inteira'} · {nf(s, 0)} m{c ? ` · ${nomeDaCurva(c.codigo)}` : ''}</span>
       {void g}
     </div>
   );
@@ -594,7 +595,7 @@ function Hud({ grade: g, volta, ref_: ref, curvas, referencia }: PropsDaLeitura)
       </div>
       <div className="hud-coluna hud-centro">
         <span className={clsx('hud-diferenca', f.diferenca > 0 ? 'cor-perda' : 'cor-ganho')}>{sg(f.diferenca, 3)} s</span>
-        <span className="hud-unidade">{modo === 'curva' ? `diferença nesta curva${f.curva ? ` (${f.curva})` : ''}` : 'diferença na volta'}</span>
+        <span className="hud-unidade">{modo === 'curva' ? `diferença nesta curva${f.curva ? ` (${nomeDaCurva(f.curva)})` : ''}` : 'diferença na volta'}</span>
       </div>
       <div className="hud-coluna">
         <span className="hud-quem">{referencia === 'modelo' ? 'Referência' : 'Sua melhor'}</span>
@@ -669,7 +670,7 @@ function Replay({ grade: g, volta, ref_: ref, curvas }: PropsDaLeitura) {
         />
       </label>
       <div className="replay-leitura dado">
-        <span>{nf(sAtual, 0)} m · {c ? c.codigo : '—'}</span>
+        <span>{nf(sAtual, 0)} m · {c ? nomeDaCurva(c.codigo) : '—'}</span>
         <span>{tempo(tm)} <span className="texto-fraco">(ref. {tempo(tr)})</span></span>
         <span className={tm - tr > 0 ? 'cor-perda' : 'cor-ganho'}>{sg(tm - tr, 3)} s</span>
         <span>{nf(valorEm(g, volta.linhas.velocidade, sAtual), 0)} km/h <span className="texto-fraco">(ref. {nf(valorEm(g, ref.linhas.velocidade, sAtual), 0)})</span></span>

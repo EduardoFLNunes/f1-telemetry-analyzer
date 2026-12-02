@@ -14,9 +14,11 @@ import { PainelVidro } from '../components/ui/base';
 import type { Tela } from '../navegacao/rotas';
 import { useSessoesDoRelatorio, type TecnicaDaCurva } from '../volta/dados';
 import { nf, nomeDaSessao, tempo } from '../volta/formato';
+import { nomeDaCurva, useNomesDasCurvas } from '../volta/nomesDasCurvas';
 import { GraficoTendencia, IntervaloDaCurva } from '../evolucao/Graficos';
 
-const codigoDaCurva = (curva: string) => curva.split('-')[0];
+// ADR 0033, decisões de 02/12 à tarde: o nome oficial da curva
+const codigoDaCurva = (curva: string) => nomeDaCurva(curva.split('-')[0]);
 
 function textoDaEmendada(t: TecnicaDaCurva): React.ReactNode {
   const e = t.freada_emendada;
@@ -32,6 +34,7 @@ function textoDaEmendada(t: TecnicaDaCurva): React.ReactNode {
 const numero = (v: number | null | undefined, casas: number) => (v === null || v === undefined ? '—' : nf(v, casas));
 
 export const EvolucaoPage: React.FC<{ navegar: (tela: Tela, sub?: string | null) => void }> = () => {
+  useNomesDasCurvas();
   const relatorio = useSessoesDoRelatorio();
   const [escolhida, setEscolhida] = useState<string | null>(null);
   const resumo = relatorio.dado?.resumo;

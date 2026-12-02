@@ -19,6 +19,8 @@ from typing import Any, Dict, List, Optional, Sequence
 
 import numpy as np
 
+from . import acao as A
+from . import nomes as N
 from . import plano as P
 from . import regras as R
 
@@ -85,7 +87,8 @@ def _m5(x: float) -> int:
 
 
 def _nome(n: Optional[int], trecho: str) -> str:
-    return P.NUMEROS.get(int(n), str(n)) if n is not None else trecho
+    """Decisoes de 02/12 a tarde, item 4: o nome oficial da curva (ou o numero por extenso)."""
+    return N.falado(trecho)
 
 
 def _cap(texto: str) -> str:
@@ -211,21 +214,21 @@ def _onde_frear(m: Dict[str, Any], L: float, pontos: Sequence[Dict[str, Any]] = 
     b = min(depois, key=lambda p: _d(p["s"], f, L)) if depois else None
     if b is not None and _d(b["s"], f, L) <= QUASE_NA_PLACA_M:
         x = _m5(_d(b["s"], f, L))
-        return {"longo": f"quase na placa de {b['valor']}", "curto": f"quase no {b['valor']}",
+        return {"longo": f"quase na placa de {b['valor']}", "curto": f"quase na placa de {b['valor']}",
                 "pro": f"a {max(x, 5)} do {b['valor']}"}
     if a is not None and _d(f, a["s"], L) <= LOGO_DEPOIS_DA_PLACA_M and b is None:
         x = _m5(_d(f, a["s"], L))
-        return {"longo": f"logo depois da placa de {a['valor']}", "curto": f"logo depois do {a['valor']}",
+        return {"longo": f"logo depois da placa de {a['valor']}", "curto": f"logo depois da placa de {a['valor']}",
                 "pro": f"{max(x, 5)} depois do {a['valor']}"}
     if a is not None and b is not None:
-        return {"longo": f"entre a placa de {a['valor']} e a de {b['valor']}", "curto": f"entre o {a['valor']} e o {b['valor']}",
+        return {"longo": f"entre a placa de {a['valor']} e a de {b['valor']}", "curto": f"entre a placa de {a['valor']} e a de {b['valor']}",
                 "pro": f"{_m5(_d(f, a['s'], L))} depois do {a['valor']}"}
     if b is not None:
         x = _m5(_d(b["s"], f, L))
-        return {"longo": f"{x} metros antes da placa de {b['valor']}", "curto": f"{x} antes do {b['valor']}",
+        return {"longo": f"{x} metros antes da placa de {b['valor']}", "curto": f"{x} metros antes da placa de {b['valor']}",
                 "pro": f"{x} antes do {b['valor']}"}
     fr = R.frase_da_acao("freie", f, list(pontos), L)
-    texto = P.frase_falada("freie", fr.get("marco"), fr.get("d"), "b", fr["frase"])
+    texto = fr["frase"]
     onde = texto[len("freie "):] if texto.startswith("freie ") else texto
     return {"longo": onde, "curto": onde, "pro": onde}
 
@@ -269,8 +272,8 @@ def _acelere(m: Dict[str, Any], L: float) -> Dict[str, Any]:
     depois = _d(float(m["aceleradorCheio"]), float(m["sMinima"]), L)
     cedo = depois <= ACELERE_CEDO_M
     return {"cedo": cedo, "depoisM": round(depois, 1),
-            "longo": "acelere cedo" if cedo else "acelere depois da mínima, quando o carro já estiver apontado,",
-            "curto": "acelere cedo" if cedo else "acelere depois da mínima",
+            "longo": "acelere no ápice" if cedo else "acelere na saída, quando o carro já estiver apontado,",
+            "curto": "acelere no ápice" if cedo else "acelere na saída",
             "pro": "gás cheio na mínima" if depois < 2.5 else f"gás cheio {_m5(depois)} metros depois da mínima"}
 
 
@@ -282,19 +285,30 @@ def _saida(m: Dict[str, Any]) -> Dict[str, str]:
             "pro": f"saída a {round(d)} metros da borda"}
 
 
-def _seguinte(tipo: Optional[str], n_seguinte: Optional[int]) -> Optional[str]:
-    if tipo is None or n_seguinte is None:
+def _seguinte(tipo: Optional[str], seguinte: Any) -> Optional[str]:
+    """O pedaco da curva seguinte. `seguinte`: o trecho ("C05", com o nome oficial) ou o numero (o jeito antigo)."""
+    if tipo is None or seguinte is None:
         return None
-    nome = P.NUMEROS.get(int(n_seguinte), str(n_seguinte))
-    return {"pé embaixo": f"a {nome} é de pé embaixo", "frenagem": f"a {nome} vem logo e tem frenagem",
-            "alívio": f"a {nome} pede só um alívio"}[tipo]
+    if isinstance(seguinte, str):
+        nome = N.falado(seguinte)
+        # "o Pinheirinho", "a Descida do Lago" (o artigo de `com_artigo`), ou "a curva cinco" sem nome
+        quem = (("o " if N.com_artigo(seguinte, "em").startswith("no ") else "a ") + nome) if N._nome(seguinte)             else f"a curva {nome.lower()}"
+    else:
+        quem = f"a {P.NUMEROS.get(int(seguinte), str(seguinte))}"
+    return {"pé embaixo": f"{quem} é de pé embaixo", "frenagem": f"{quem} vem logo e tem frenagem",
+            "alívio": f"{quem} pede só um alívio"}[tipo]
 
 
 def textos_da_curva(m: Dict[str, Any], numero: Optional[int], tipo: str, seguinte: Optional[str], L: float,
-                    pontos: Sequence[Dict[str, Any]] = ()) -> Dict[str, str]:
+                    pontos: Sequence[Dict[str, Any]] = (), acao: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
     """Os textos da curva nos tres niveis (item 3). `tipo`: frenagem, pe embaixo ou alivio (a regra da ficha);
-    `seguinte`: o pedaco da curva seguinte ("a cinco e de pe embaixo")."""
+    `seguinte`: o pedaco da curva seguinte ("a cinco e de pe embaixo"); `acao`: a intensidade e a marcha
+    (`acao.da_curva`, decisoes de 02/12 a tarde, itens 7 a 12). Toda fala tem a referencia e a acao: o iniciante, uma
+    acao so (a mais importante); o amador, as acoes; o profissional, tambem a minima e os numeros."""
     nome = _nome(numero, m["trecho"])
+    acao = acao or {}
+    intensidade = acao.get("classe") or "forte"
+    reduza = A.reduza(acao.get("marcha"))
     lado = m["lado"]
     chegada = {"meio": "pelo meio da pista", "esquerda": "pelo lado esquerdo", "direita": "pelo lado direito"}[m["chegada"]]
     ap, sa = _apice(m), _saida(m)
@@ -302,33 +316,34 @@ def textos_da_curva(m: Dict[str, Any], numero: Optional[int], tipo: str, seguint
     v5 = _m5(m["minimaKmh"])
     if tipo == "frenagem" and m.get("freada") is not None:
         fr, vi = _onde_frear(m, L, pontos), _onde_virar(m)
-        forte = "forte e reto " if m.get("reta") else "forte "
-        rolar = m["semPedalM"] >= ROLAR_M
-        ini = [f"Curva {nome}, à {lado}.", f"Venha {chegada}.", f"Freie {forte}{fr['longo']}.",
-               f"Solte o freio e vire {vi['longo']}."]
-        ini.append(f"Deixe o carro rolar sem acelerar até uns {v5} por hora, {ap['longo']}." if rolar else
-                   f"Leve o carro até uns {v5} por hora, {ap['longo']}.")
-        ini.append(f"{_cap(ac['longo'])} e {sa['longo']}" + (f", porque {seguinte}." if seguinte else "."))
+        forte = f"{intensidade} e reto " if m.get("reta") else f"{intensidade} "
+        # o iniciante: a referencia e a acao mais importante, a frenagem
+        ini = [f"{nome}, à {lado}: freie {forte}{fr['longo']}."]
         curta = {"meio": "pelo meio", "esquerda": "pela esquerda", "direita": "pela direita"}[m["chegada"]]
-        ama = (f"{_cap(nome)}: {curta}, "
-               f"freie {'forte ' if m.get('reta') else ''}{fr['curto']}, vire {vi['curto']}, mínima de {v5}, "
-               f"{ac['curto']} e {sa['curto']}.")
+        partes = [curta, f"freie {intensidade} {fr['curto']}"]
+        if reduza:
+            partes.append(reduza)
+        partes.append("contorne controlando o freio e o acelerador")
+        ama = f"{_cap(nome)}: {', '.join(partes)} e {ac['curto']}."
+        rolar = m["semPedalM"] >= ROLAR_M
         segundos = round(m["semPedalM"] / max(float(m["minimaKmh"]) / 3.6, 1.0), 1)
-        pro = (f"{_cap(nome)}: frenagem {fr['pro']}, {'reta, ' if m.get('reta') else ''}de {_m5(m['vFreadaKmh'])} para "
-               f"{_m5(m['vFimDaFrenagemKmh'])} em {_m5(m['frenagemM'])} metros. {_cap(vi['pro'])}"
+        pro = (f"{_cap(nome)}: freie {intensidade} {fr['pro']}, {'reto, ' if m.get('reta') else ''}de {_m5(m['vFreadaKmh'])} para "
+               f"{_m5(m['vFimDaFrenagemKmh'])} em {_m5(m['frenagemM'])} metros"
+               + (f", {reduza}" if reduza else "") + f". Vire {vi['curto']}"
                + (f", {segundos:.0f} segundo{'s' if segundos >= 1.5 else ''} de rolagem".replace(".", ",") if rolar else "")
-               + f", mínima {round(m['minimaKmh'])} {ap['pro']}. {_cap(ac['pro'])}, {sa['pro']}.")
+               + f", contorne controlando o freio e o acelerador, mínima {round(m['minimaKmh'])} {ap['pro']}. "
+               f"{_cap(ac['curto'])}, {sa['pro']}.")
     elif tipo == "pé embaixo":
-        ini = [f"Curva {nome}, à {lado}.", f"Venha {chegada}.", "Ela é de pé embaixo: não freie nem alivie.",
-               f"Passe a uns {_m5(_velocidade_no_apice(m))} por hora, {ap['longo']}, e {sa['longo']}" + (f"; {seguinte}." if seguinte else ".")]
-        ama = f"{_cap(nome)}: pé embaixo, {ap['curto']}, {sa['curto']}."
-        pro = f"{_cap(nome)}: pé embaixo, {ap['pro']}, {sa['pro']}."
+        ini = [f"{nome}, à {lado}: mantenha o pé embaixo."]
+        ama = f"{_cap(nome)}: mantenha o pé embaixo, {chegada.replace('pelo meio da pista', 'pelo meio')}, passe {ap['curto']} e {sa['curto']}."
+        pro = (f"{_cap(nome)}: mantenha o pé embaixo, a {_m5(_velocidade_no_apice(m))} por hora no ápice, {ap['pro']}, "
+               f"{sa['pro']}.")
     else:
-        ini = [f"Curva {nome}, à {lado}.", f"Venha {chegada}.", "Só alivie o acelerador antes de virar, sem frear.",
-               f"Deixe a velocidade cair até uns {v5} por hora, {ap['longo']}.",
-               f"{_cap(ac['longo'])} e {sa['longo']}" + (f", porque {seguinte}." if seguinte else ".")]
-        ama = f"{_cap(nome)}: só um alívio, mínima de {v5}, {ac['curto']} e {sa['curto']}."
-        pro = f"{_cap(nome)}: alívio, mínima {round(m['minimaKmh'])} {ap['pro']}. {_cap(ac['pro'])}, {sa['pro']}."
+        ini = [f"{nome}, à {lado}: tire o pé do acelerador antes da entrada, sem frear."]
+        ama = (f"{_cap(nome)}: tire o pé do acelerador antes da entrada, sem frear, contorne controlando o acelerador "
+               f"e {ac['curto']}.")
+        pro = (f"{_cap(nome)}: tire o pé do acelerador antes da entrada, mínima {round(m['minimaKmh'])} {ap['pro']}. "
+               f"{_cap(ac['curto'])}, {sa['pro']}.")
     return {"iniciante": " ".join(ini), "amador": ama, "pro": pro}
 
 
@@ -468,9 +483,10 @@ def texto_da_analise(difs: Sequence[Dict[str, Any]], numero: Optional[int], trec
         corpo = ", ".join(partes[:-1]) + " e " + partes[-1]
     # o conselho vai para a maior diferenca que e um erro (sair mais aberto que a referencia nao e)
     erro = next((x for x in difs if not (x["fase"] == "saida" and x["valor"] < 0)), None)
+    onde = _cap(N.com_artigo(trecho, "em"))
     if erro is None:
-        return f"Na {nome}, você {corpo}."
-    return f"Na {nome}, você {corpo}. Na próxima, {_conselho(erro, guia)}."
+        return f"{onde}, você {corpo}."
+    return f"{onde}, você {corpo}. Na próxima, {_conselho(erro, guia)}."
 
 
 # ── o treino (item 7) ────────────────────────────────────────────────────
@@ -531,9 +547,11 @@ def segundos_falados(x: float) -> str:
 
 def texto_da_curva_no_bloco(trecho: str, numero: Optional[int], perda_s: float, difs: Sequence[Dict[str, Any]],
                             nivel: str, ref: Optional[Dict[str, Any]], L: float, pontos: Sequence[Dict[str, Any]] = (),
-                            explicacao_longa: Optional[str] = None) -> str:
+                            explicacao_longa: Optional[str] = None, acao_curta: Optional[str] = None) -> str:
     """ADR 0033, decisoes de 26/11, item 7: uma curva do debriefing, com quanto custou no bloco e as diferencas
-    medidas (a mediana das voltas). Iniciante: a explicacao inteira da diferenca e a explicacao longa da curva."""
+    medidas (a mediana das voltas). Iniciante: a explicacao inteira da diferenca e a explicacao longa da curva.
+    Decisoes de 02/12 a tarde, item 11: o item termina com a acao ("Na proxima, freie forte ...")."""
+    fim = f" Na próxima, {acao_curta}." if acao_curta else ""
     nome = _cap(_nome(numero, trecho))
     base = f"{nome}: {segundos_falados(perda_s)} no bloco"
     if nivel == "iniciante":
@@ -544,9 +562,11 @@ def texto_da_curva_no_bloco(trecho: str, numero: Optional[int], perda_s: float, 
                 partes.append(analise)
         if explicacao_longa:
             partes.append(explicacao_longa)
+        elif acao_curta:
+            partes.append(fim.strip())
         return " ".join(partes)
     if not difs:
-        return base + "."
+        return base + "." + fim
     frases = [_frase_da_diferenca(x, nivel) for x in list(difs)[:MAXIMO_DE_DIFERENCAS]]
-    return f"{base}; {', '.join(frases)}."
+    return f"{base}; {', '.join(frases)}.{fim}"
 

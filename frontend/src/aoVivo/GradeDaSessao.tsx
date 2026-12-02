@@ -11,6 +11,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../api/client';
 import { citadasNaVolta, forcaDaCelula, tempoDeVolta, textoDaCelula, textoDaVoltaDeFora, type GradeDaSessao } from './replay';
+import { nomeDaCurva, useNomesDasCurvas } from '../volta/nomesDasCurvas';
 
 const LEITURA_MS = 5000;
 
@@ -25,7 +26,7 @@ export const TabelaDaGrade: React.FC<{ grade: GradeDaSessao }> = ({ grade }) => 
         <thead>
           <tr>
             <th style={{ textAlign: 'left', fontWeight: 600, padding: '2px 4px' }}>volta</th>
-            {grade.curvas.map((c) => <th key={c} style={{ fontWeight: 600, padding: '2px 4px' }}>{c}</th>)}
+            {grade.curvas.map((c) => <th key={c} title={nomeDaCurva(c)} style={{ fontWeight: 600, padding: '2px 4px', fontSize: 11, maxWidth: 76, whiteSpace: 'normal', lineHeight: 1.15 }}>{nomeDaCurva(c)}</th>)}
           </tr>
         </thead>
         <tbody>
@@ -61,6 +62,7 @@ export const TabelaDaGrade: React.FC<{ grade: GradeDaSessao }> = ({ grade }) => 
 };
 
 export const GradeDaSessaoAoVivo: React.FC<{ pronto: boolean }> = ({ pronto }) => {
+  useNomesDasCurvas();
   const [grade, setGrade] = useState<GradeDaSessao | null>(null);
   const [falta, setFalta] = useState(false);
 

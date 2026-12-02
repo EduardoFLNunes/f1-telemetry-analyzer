@@ -335,7 +335,7 @@ def test_os_arquivos_do_engenheiro_vao_no_instalador():
     assert '"*.marcos.json"' in pacote and '"*.ruido_por_trecho.json"' in pacote
     assert '"version": "0.9.0-engenheiro"' in pacote
     manifesto = (BACKEND.parent / "tools" / "csp_app" / "radio_engenheiro" / "manifest.ini").read_text(encoding="utf-8")
-    assert "VERSION = 0.11.0" in manifesto and "FUNCTION_MAIN = engenheiro" in manifesto
+    assert "VERSION = 0.12.0" in manifesto and "FUNCTION_MAIN = engenheiro" in manifesto
 
 
 # ── as decisoes do Eduardo de 16/11 (ADR 0033, emenda) ─────────────────
@@ -782,14 +782,16 @@ def test_a_tecnica_vem_da_melhor_passagem_do_piloto_e_sem_ela_fica_fora():
     pts = M.pontos_de_referencia(PLACAS_DA_C02)
     f = F.ficha_da_curva(1, ref, track, trechos, PLACAS_DA_C02, pts, None)
     assert f["tipo"] == F.FRENAGEM and f["tecnica"] is None
-    assert "Freie entre o 100 e o 50." in f["fala"] and "trail" not in f["fala"]
-    assert f["escrita"].startswith("Curva 2; freie entre a placa de 100 e a de 50; ")
-    assert f["lembrete"] == "Dois: entre o 100 e o 50."
+    # decisoes de 02/12 a tarde, itens 7 e 8: a referencia (a placa) e a acao com a intensidade
+    assert "Freie forte entre a placa de 100 e a de 50." in f["fala"] and "trail" not in f["fala"]
+    assert f["escrita"].startswith("Curva 2; freie forte entre a placa de 100 e a de 50; ")
+    # decisoes de 02/12 a tarde, item 10: o lembrete tem a referencia e a acao com a intensidade
+    assert f["lembrete"] == "Dois: freie forte entre a placa de 100 e a de 50." and f["acaoCurta"].startswith("freie forte")
     f = F.ficha_da_curva(1, ref, track, trechos, PLACAS_DA_C02, pts, trail)
-    assert "Freie entre o 100 e o 50, com trail braking." in f["fala"] and f["tecnicaDe"] == "sua melhor passagem"
+    assert "Freie forte entre a placa de 100 e a de 50, com trail braking." in f["fala"] and f["tecnicaDe"] == "sua melhor passagem"
     c01 = F.ficha_da_curva(0, ref, track, trechos, PLACAS_DA_C02, pts, trail)
     assert c01["tipo"] == F.PE_EMBAIXO and c01["tecnica"] == "de pé embaixo" and c01["tecnicaDe"] == "referência"
-    assert c01["lembrete"] == "Um: pé embaixo." and "Passe a 180." in c01["fala"] and c01["marca"] is None
+    assert c01["lembrete"] == "Um: mantenha o pé embaixo." and "Passe a 180." in c01["fala"] and c01["marca"] is None
 
 
 def test_o_alivio_so_conta_com_10_m_ou_mais():
@@ -977,18 +979,21 @@ def test_os_textos_dos_tres_niveis_saem_das_medidas_e_se_adaptam():
     assert m["apiceDaBordaM"] == pytest.approx(1.5, abs=0.3) and m["saidaDaBordaM"] == pytest.approx(1.0, abs=0.3)
     seguinte = E._seguinte(E.tipo_da_curva(g, track, trechos, 0), 1)
     t = E.textos_da_curva(m, 2, E.tipo_da_curva(g, track, trechos, 1), seguinte, L)
-    assert t["iniciante"] == ("Curva dois, à esquerda. Venha pelo lado direito. Freie forte e reto quase na placa de 100. "
-                              "Solte o freio e vire no começo da zebra da esquerda. Deixe o carro rolar sem acelerar até uns "
-                              "110 por hora, perto da borda de dentro. Acelere cedo e use a pista toda na saída, porque a um é "
-                              "de pé embaixo.")
-    assert t["amador"] == ("Dois: pela direita, freie forte quase no 100, vire no começo da zebra, mínima de 110, acelere "
-                           "cedo e abra na saída.")
-    assert t["pro"].startswith("Dois: frenagem a 10 do 100, reta, de 180 para ") and "mínima 11" in t["pro"]
+    # decisoes de 02/12 a tarde, item 9: o iniciante recebe a referencia e a acao mais importante; o amador, as acoes;
+    # o pro, tambem a minima e os numeros (sem `acao`, a intensidade padrao e forte)
+    assert t["iniciante"] == "Dois, à esquerda: freie forte e reto quase na placa de 100."
+    assert t["amador"] == ("Dois: pela direita, freie forte quase na placa de 100, contorne controlando o freio e o "
+                           "acelerador e acelere no ápice.")
+    assert t["pro"].startswith("Dois: freie forte a 10 do 100, reto, de 180 para ") and "mínima 11" in t["pro"]
+    ta = E.textos_da_curva(m, 2, "frenagem", seguinte, L, acao={"classe": "médio", "marcha": 3})
+    assert ta["iniciante"] == "Dois, à esquerda: freie médio e reto quase na placa de 100."
+    assert "freie médio quase na placa de 100, reduza para a terceira, contorne" in ta["amador"]
+    assert ", reduza para a terceira." in ta["pro"]
     # a referencia nova freia 50 m antes e acelera 30 m depois da minima: a frase muda sozinha
     g2 = _volta_da_c02(track, freada=340.0, cheio=485.0)
     t2 = E.textos_da_curva(E.medidas_da_curva(g2, track, trechos, 1, "esquerda", PLACA_E_ZEBRA), 2, "frenagem", seguinte, L)
-    assert "Freie forte e reto 50 metros antes da placa de 100." in t2["iniciante"]
-    assert "Acelere depois da mínima" in t2["iniciante"] and "acelere depois da mínima" in t2["amador"]
+    assert "freie forte e reto 50 metros antes da placa de 100." in t2["iniciante"]
+    assert "acelere na saída" in t2["amador"]
 
 
 def test_a_analise_depois_da_curva_diz_o_que_o_piloto_fez_diferente():
@@ -1166,12 +1171,15 @@ def test_o_retorno_depois_da_curva_e_a_prioridade_da_curva_seguinte():
     for s in np.arange(600.0, 1250.0, 10.0):
         ditas += Engenheiro.no_quadro(e, float(s), 180.0, True, False)
     r = e._retornos_da_volta["C02"]
-    assert r["texto"] == "Dois: freou 44 metros antes do ponto." and r["aplicada"] is False
+    # decisoes de 02/12 a tarde, item 11: o que aconteceu e o que fazer na proxima volta
+    assert r["texto"] == "Dois: freou 44 metros antes do ponto. Na próxima, freie forte antes da placa de 100." \
+        and r["aplicada"] is False
     assert r["agendado"] and r["dito"] and r["sFala"] == pytest.approx(610.0 + 3.0 * 50.0, abs=10.0)
     assert [f["tipo"] for f in ditas] == ["ficha", "retorno"]
     assert all(f["tipo"] != "retorno" for f in e.falas)                    # uma vez so
     Engenheiro.na_linha(e, 3, pas, tp, conta=True)
-    assert Engenheiro.tirar_mensagens(e) == []                             # dito depois da curva: a linha nao repete
+    # dito depois da curva: a linha nao repete (so a troca de foco, decisoes de 02/12 a tarde, vai para a fila)
+    assert [m["titulo"] for m in Engenheiro.tirar_mensagens(e)] == ["Engenheiro · foco · Curva 2"]
     # a fala da curva seguinte tem prioridade: com o carro em 1.150 m, a 2 s da fala da C01, o retorno fica para a linha
     e._instruidas_na_volta.add("C02")
     Engenheiro._retorno_depois_da_curva(e, "C02", 1, 1150.0)
@@ -1202,7 +1210,8 @@ def test_o_bloco_fecha_com_o_debriefing_de_todas_as_curvas_acima_do_ruido_na_ord
     d = e.debriefing
     assert d["tipo"] == "delta" and d["orientacao"] == "Mantenha o delta nesta volta." and d["voltasDoBloco"] == [1, 2, 3]
     assert [(i["tipo"], i["trecho"]) for i in d["itens"]] == [("retorno", "C02"), ("curva", "C02"), ("curva", "C01")]
-    assert d["itens"][0]["texto"] == "Dois: aplicou em 0 de 2 voltas; na última, freou 40 metros antes do ponto."
+    assert d["itens"][0]["texto"] == ("Dois: aplicou em 0 de 2 voltas; na última, freou 40 metros antes do ponto. "
+                                      "Na próxima, freie forte entre a placa de 100 e a de 50.")
     assert d["itens"][1]["texto"] == "Dois: 0,9 segundo no bloco." and d["itens"][1]["perdaNoBlocoS"] == pytest.approx(0.9, abs=0.01)
     assert d["itens"][2]["perdaNoBlocoS"] == pytest.approx(0.3, abs=0.01)
     msgs = Engenheiro.tirar_mensagens(e)
@@ -1231,7 +1240,8 @@ def test_a_orientacao_pelo_volume_o_debriefing_na_volta_de_delta_e_nos_boxes(mon
     assert Engenheiro.tirar_mensagens(e) == [] and e.debriefing["pendente"]
     Engenheiro.no_quadro(e, 120.0, 150.0, True, False, lenta=True)         # a volta de delta
     msgs = Engenheiro.tirar_mensagens(e)
-    assert [m["titulo"] for m in msgs] == ["Engenheiro · debriefing · C02"] * 2 + ["Engenheiro · debriefing · C01"]
+    # decisoes de 02/12 a tarde, item 4: o nome (aqui sem o arquivo dos nomes: "Curva 2")
+    assert [m["titulo"] for m in msgs] == ["Engenheiro · debriefing · Curva 2"] * 2 + ["Engenheiro · debriefing · Curva 1"]
     assert all("_curvaS" not in m for m in msgs) and e.debriefing["entregue"] and e.debriefing["onde"] == "volta de delta"
     assert all(m["_ordem"] == 1 for m in msgs)                             # logo atras da orientacao, na frente do resumo
 
@@ -1244,7 +1254,7 @@ def test_a_orientacao_pelo_volume_o_debriefing_na_volta_de_delta_e_nos_boxes(mon
     Engenheiro.no_quadro(e, 120.0, 150.0, True, False, lenta=True)         # volta lenta, mas e box: espera parar
     assert Engenheiro.tirar_mensagens(e) == []
     Engenheiro.na_linha(e, 4, cedo, total, conta=True)                     # nao obedeceu: repete uma vez
-    assert [m["fala"] for m in Engenheiro.tirar_mensagens(e) if m.get("_ordem") == 0] == [
+    assert [m["fala"] for m in Engenheiro.tirar_mensagens(e) if m.get("_ordem") == 0 and "Foco" not in m["fala"]] == [
         "Box, box, venha para os boxes para a análise."] and e.debriefing["repetida"]
     Engenheiro.no_quadro(e, 10.0, 2.0, True, False)                        # parado nos boxes: tudo
     assert len(Engenheiro.tirar_mensagens(e)) == 3 and e.debriefing["onde"] == "boxes"
@@ -1296,12 +1306,18 @@ def test_o_retorno_da_linha_e_o_pedido_de_mais_voltas_nunca_saem_da_fila_sem_ser
     Engenheiro.na_linha(e, 1, cedo, total, conta=True)
     Engenheiro.na_linha(e, 2, cedo, total, conta=True)
     msgs = Engenheiro.tirar_mensagens(e)
-    assert [m["fala"] for m in msgs] == ["Dois: freou 40 metros antes do ponto."]
-    assert msgs[0]["_ordem"] == 2 and "_curvaS" not in msgs[0] and msgs[0]["titulo"] == "Engenheiro · retorno · C02"
+    # decisoes de 02/12 a tarde, itens 1 e 2: a troca de foco tambem vai para a fila, na frente (ordem 0); o retorno
+    # da linha vai antes do resumo (ordem 1) e diz o que fazer na proxima volta
+    assert [m["fala"] for m in msgs] == ["Foco agora na curva 2.",
+                                         "Dois: freou 40 metros antes do ponto. Na próxima, freie forte entre a placa de "
+                                         "100 e a de 50."]
+    assert msgs[0]["_ordem"] == 0
+    assert msgs[1]["_ordem"] == 1 and "_curvaS" not in msgs[1] and msgs[1]["titulo"] == "Engenheiro · retorno · Curva 2"
     e.ruido_por_trecho["C02"] = 1.0                                        # a perda (0,3 s) dentro do ruido
     Engenheiro.na_linha(e, 3, cedo, total, conta=True)
     assert [m["fala"] for m in Engenheiro.tirar_mensagens(e)] == [
-        "Dois: freou 40 metros antes do ponto. Me dê mais três voltas nessa frenagem."]
+        "Dois: freou 40 metros antes do ponto. Na próxima, freie forte entre a placa de 100 e a de 50. Me dê mais três "
+        "voltas nessa frenagem."]
     assert any(x["tipo"] == "pedido de mais voltas" and x["motivo"] == "a diferença ficou dentro do ruído do trecho"
                for x in e.linhas)
 
@@ -1322,7 +1338,8 @@ def test_aplicou_numa_volta_e_nao_na_outra_o_foco_fica_mais_tres_voltas():
     conf = Engenheiro.na_linha(e, 3, no_ponto, total2, conta=True)           # aplicou: o pedido, e o foco fica
     assert conf["aplicada"] is True and conf["pedidoDeMaisVoltas"] == "aplicou numa volta e não na outra"
     assert e.foco["trecho"] == "C02" and e.foco["maisVoltas"] == 3
-    assert Engenheiro.tirar_mensagens(e)[0]["fala"] == "Dois: freou no ponto. Me dê mais três voltas nessa frenagem."
+    assert Engenheiro.tirar_mensagens(e)[-1]["fala"] == ("Dois: freou no ponto. Mantenha: freie forte entre a placa de "
+                                                         "100 e a de 50. Me dê mais três voltas nessa frenagem.")
     Engenheiro.na_linha(e, 4, no_ponto, total2, conta=True)                  # a segunda seguida: sai como aplicada
     assert [x["motivo"] for x in e.linhas if x["tipo"] == "foco" and x.get("saiu")] == ["aplicada em 2 voltas seguidas"]
 

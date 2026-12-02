@@ -37,6 +37,8 @@ from . import explicacao as E
 from . import ficha as F
 from . import marcos as M
 from . import plano as P
+from . import acao as A
+from . import nomes as N
 from . import regras as R
 from .. import demonstracao as DEMO
 
@@ -50,7 +52,7 @@ MARGEM_DO_RETORNO_S = 3.0         # item 8 (lacuna): a geracao do audio, a leitu
 PARADO_KMH = 5.0                  # item 6: os boxes, com o carro parado
 INTERVALO_ANTES_DA_FALA_S = 0.3   # lacuna do item 8: o retorno acaba 0,3 s antes da fala da curva seguinte
 # a decisao de 26/11: a ordem das mensagens do engenheiro na fila do radio (menor na frente; o resumo vale 2)
-ORDEM_DO_TREINO, ORDEM_DO_RELATORIO, ORDEM_DA_ANALISE = 0, 1, 2
+ORDEM_DO_TREINO, ORDEM_DO_RELATORIO, ORDEM_DA_ANALISE = 0, 1, 1   # 02/12 a tarde: a analise passou de 2 para 1
 ACAO_DA_FICHA = {F.FRENAGEM: "freie", F.PE_EMBAIXO: R.SEM_TIRAR_O_PE, F.ALIVIO: "vire"}
 
 
@@ -181,6 +183,8 @@ class Engenheiro:
         self._volta_atual = volta_atual or (lambda: None)
         self.config_path = config_path
         self.config = self._ler_a_config()
+        # decisoes de 02/12 a tarde, itens 4 e 5: os nomes oficiais das curvas (o arquivo da pista) e a chave
+        N.configurar(self.config.get("nomesDasCurvas"), N.ler(raizes, PISTA))
         self.lados = self._lados_das_curvas()
         self.explicacoes: Dict[str, Dict[str, Any]] = {}
         self.fichas_base: Dict[str, Dict[str, Any]] = {}
@@ -351,6 +355,11 @@ class Engenheiro:
         self.foco = {"trecho": t.nome, "k": k, "curva": R.numero_da_curva(t.nome), "desdeAVolta": volta,
                      "voltasEmFoco": 0, "origem": origem, "motivo": motivo}
         self._registrar({"tipo": "foco", "volta": volta, "trecho": t.nome, "origem": origem, "motivo": motivo})
+        # decisoes de 02/12 a tarde, item 1: a troca de foco tambem e dita pelo radio, na frente da fila
+        acao = (getattr(self, "fichas_base", {}).get(t.nome) or {}).get("acaoCurta")
+        texto = f"Foco agora {N.com_artigo(t.nome, 'em')}" + (f": {acao}." if acao else ".")
+        if hasattr(self, "_mensagens"):
+            self._mensagens.append(self._mensagem(f"foco · {N.escrito(t.nome)}", texto, 8.0, ordem=ORDEM_DO_TREINO))
 
     def _conferir_o_foco(self, volta: Optional[Any], grade: Dict[str, np.ndarray], total: float) -> Dict[str, Any]:
         """ADR 0033, emenda de 21/11, item 4: a conferencia da instrucao principal da ficha, com a medida do item 8."""
@@ -721,6 +730,7 @@ class Engenheiro:
                                               "sBipes", "sAcaoPiloto", "origem", "motivoDoFoco", "voltasEmFoco",
                                               "desdeAVolta")}
                 foco["falaDaCurva"] = f.get("falaDaCurva")
+                foco["nome"] = N.escrito(f.get("trecho"))          # decisoes de 02/12 a tarde, item 4
                 foco["motivoDaFala"] = f.get("motivoDaFala")
                 foco["voltasSemAplicar"] = VOLTAS_SEM_APLICAR
             esperando = None
@@ -743,13 +753,15 @@ class Engenheiro:
                     "perfil": None if self.perfil is None else self.perfil.origem,
                     "ultimaConferencia": self.ultima_conferencia, "lenta": lenta,
                     "blocos": [[b["inicio"], b["fim"]] for b in self.blocos if b.get("fim") is not None],
-                    "voltaLentaS": R.VOLTA_LENTA_S, "contagem": dict(self.contagem)}
+                    "voltaLentaS": R.VOLTA_LENTA_S, "contagem": dict(self.contagem),
+                    # decisoes de 02/12 a tarde, itens 4 a 6: os nomes (ou os numeros) para a janela, o cartao e o mapa
+                    "nomesDasCurvas": N.publico([x.nome for x in self.trechos if x.tem_curva])}
 
     # ── o engenheiro que ensina (ADR 0033, decisoes de 22/11) ───────────
 
     # decisoes de 26/11, item 13: a voz de todo o radio (a escolha do Eduardo em 28/11: o Piper cadu; a Daniel de reserva)
     CONFIG_PADRAO = {"ligado": True, "nivel": E.NIVEL_PADRAO, "escopo": "uma", "curvas": [], "treinoVoltas": E.TREINO_PADRAO,
-                     "voz": VOZES.VOZ_PADRAO}
+                     "voz": VOZES.VOZ_PADRAO, "nomesDasCurvas": N.MODO_PADRAO}
 
     @classmethod
     def _validar(cls, c: Dict[str, Any]) -> Dict[str, Any]:
@@ -763,6 +775,7 @@ class Engenheiro:
         except (TypeError, ValueError):
             out["treinoVoltas"] = E.TREINO_PADRAO
         out["voz"] = c.get("voz") if VOZES.valida(c.get("voz")) else VOZES.VOZ_PADRAO
+        out["nomesDasCurvas"] = c.get("nomesDasCurvas") if c.get("nomesDasCurvas") in N.MODOS else N.MODO_PADRAO
         return out
 
     def _ler_a_config(self) -> Dict[str, Any]:
@@ -813,6 +826,12 @@ class Engenheiro:
             if self.config["voz"] != antes.get("voz"):
                 # item 13: as falas sao geradas de novo na voz nova (e as duracoes, medidas nela)
                 self._audios, self._medidas_no_plano = {}, set()
+            if self.config["nomesDasCurvas"] != antes.get("nomesDasCurvas"):
+                # decisoes de 02/12 a tarde, item 4: os textos com o nome ou com o numero, e a voz deles de novo
+                N.configurar(self.config["nomesDasCurvas"])
+                if self.modelo is not None and self.ativo:
+                    self._preparar_as_explicacoes()
+                self._audios, self._medidas_no_plano = {}, set()
             self._planejar_o_foco()
             return self.config_publica()
 
@@ -848,6 +867,10 @@ class Engenheiro:
         marcos = (self.marcos or {}).get("marcos") or []
         curvas = [k for k, x in enumerate(self.trechos) if x.tem_curva]
         g = self.modelo["grade"]
+        # decisoes de 02/12 a tarde, item 12: a intensidade pela desaceleracao da referencia, contra o pico da volta
+        dec = A.desaceleracao(g, self.track)
+        pico_volta = A.pico_da_volta(dec, self.track, self.trechos)
+        self.modelo["picoDaVoltaG"] = pico_volta
         for k in curvas:
             x = self.trechos[k]
             try:
@@ -856,9 +879,11 @@ class Engenheiro:
                     continue
                 tipo = E.tipo_da_curva(g, self.track, self.trechos, k)
                 kn = next((j for j in curvas if j > k), curvas[0])
-                seguinte = E._seguinte(E.tipo_da_curva(g, self.track, self.trechos, kn), R.numero_da_curva(self.trechos[kn].nome))
-                textos = E.textos_da_curva(m, R.numero_da_curva(x.nome), tipo, seguinte, self.L, self.pontos_dos_marcos)
-                self.explicacoes[x.nome] = {"k": k, "medidas": m, "tipo": tipo, "textos": textos}
+                seguinte = E._seguinte(E.tipo_da_curva(g, self.track, self.trechos, kn), self.trechos[kn].nome)
+                acao = A.da_curva(g, self.track, self.trechos, k, m.get("freada"), dec=dec, pico_volta=pico_volta)
+                textos = E.textos_da_curva(m, R.numero_da_curva(x.nome), tipo, seguinte, self.L, self.pontos_dos_marcos,
+                                           acao=acao)
+                self.explicacoes[x.nome] = {"k": k, "medidas": m, "tipo": tipo, "textos": textos, "acao": acao}
                 f = F.ficha_da_curva(k, self.modelo, self.track, self.trechos, marcos, self.pontos_dos_marcos, None)
                 if f is not None:
                     self.fichas_base[x.nome] = f
@@ -965,7 +990,7 @@ class Engenheiro:
                 partes.append(F.fala_do_pedido(foco_ficha, VOLTAS_A_MAIS))
             if partes:
                 texto = " ".join(partes)
-                m = self._mensagem(f"retorno · {nome}", texto, 8.0, ordem=ORDEM_DA_ANALISE)
+                m = self._mensagem(f"retorno · {N.escrito(nome)}", texto, 8.0, ordem=ORDEM_DA_ANALISE)
                 self._mensagens.append(m)
                 self._registrar({"tipo": "retorno na linha", "volta": volta, "trecho": nome, "texto": texto,
                                  "ditoDepoisDaCurva": bool(r and r.get("dito"))})
@@ -1028,7 +1053,8 @@ class Engenheiro:
             exp = self.explicacoes.get(nome) or {}
             texto = E.texto_da_curva_no_bloco(nome, R.numero_da_curva(nome), sum(ps), difs, nivel, exp.get("medidas"),
                                               self.L, self.pontos_dos_marcos,
-                                              (exp.get("textos") or {}).get("iniciante") if nivel == "iniciante" else None)
+                                              (exp.get("textos") or {}).get("iniciante") if nivel == "iniciante" else None,
+                                              acao_curta=(self.fichas_base.get(nome) or {}).get("acaoCurta"))
             curvas.append({"tipo": "curva", "trecho": nome, "perdaNoBlocoS": round(sum(ps), 3), "texto": texto})
         curvas.sort(key=lambda c: -c["perdaNoBlocoS"])
         itens.extend(curvas)
@@ -1059,7 +1085,8 @@ class Engenheiro:
             ditos += 1
             # na fila, logo atras da orientacao (a ordem dos itens do relatorio, decisao (A) de 26/11): com o carro
             # parado, o radio so fala a mensagem do engenheiro que esta na frente da fila
-            self._mensagens.append(self._mensagem(f"debriefing · {i['trecho']}", i["texto"], 30.0, ordem=ORDEM_DO_RELATORIO))
+            self._mensagens.append(self._mensagem(f"debriefing · {N.escrito(i['trecho'])}", i["texto"], 30.0,
+                                                  ordem=ORDEM_DO_RELATORIO))
         d.update(pendente=False, entregue=True, onde=onde, ditos=ditos)
         self._registrar({"tipo": "debriefing", "onde": onde, "ditos": ditos, "itens": len(d["itens"]), "volumeS": round(usado, 1)})
 

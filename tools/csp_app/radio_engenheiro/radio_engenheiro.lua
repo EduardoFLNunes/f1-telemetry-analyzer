@@ -745,6 +745,66 @@ local function ajustarAEscala(W, H)
   mini.visivel = { x0, y0, x1, y1 }
 end
 
+-- ADR 0033, decisoes de 02/12 a tarde, item 6: o nome de cada curva para fora dela, com uma seta curta ate o apice;
+-- o rotulo e afastado em passos ate nao cobrir a pista (o contorno) nem outro rotulo e caber na janela.
+mini.nomesNaPista = function()
+  local caixas = {}
+  local pontos = {}
+  for _, contorno in ipairs(mini.pista.contornos) do
+    for j = 1, #contorno, 2 do
+      pontos[#pontos + 1] = naTela(contorno[j][1], contorno[j][2])
+    end
+  end
+  local v = mini.visivel
+  for _, c in ipairs(mini.rotulos or {}) do
+    if type(c.apice) == 'table' and type(c.fora) == 'table' and c.nome then
+      local texto = tostring(c.nome)
+      local q = naTela(c.apice[1], c.apice[2])
+      local q2 = naTela(c.apice[1] + c.fora[1] * 20, c.apice[2] + c.fora[2] * 20)
+      local fx, fy = q2.x - q.x, q2.y - q.y
+      local n = math.sqrt(fx * fx + fy * fy)
+      if n < 1e-6 then fx, fy, n = 1, 0, 1 end
+      fx, fy = fx / n, fy / n
+      local okM, tam = pcall(ui.measureDWriteText, texto, 11)
+      local w = (okM and tam and tam.x or #texto * 6) + 4
+      local h = (okM and tam and tam.y or 13) + 2
+      -- para fora primeiro; depois, girando para os dois lados; o primeiro lugar livre fica, senao o de menor custo
+      local melhor, achou = nil, false
+      for _, graus in ipairs({ 0, 25, -25, 50, -50, 75, -75, 105, -105 }) do
+        local a = math.rad(graus)
+        local dx, dy = fx * math.cos(a) - fy * math.sin(a), fx * math.sin(a) + fy * math.cos(a)
+        for passo = 0, 14 do
+          local d = 12 + passo * 6
+          local cx, cy = q.x + dx * d, q.y + dy * d
+          local x0 = dx < -0.3 and cx - w or (dx > 0.3 and cx or cx - w / 2)
+          local y0 = dy < -0.3 and cy - h or (dy > 0.3 and cy or cy - h / 2)
+          local custo = passo * 0.5 + math.abs(graus) / 25
+          local base = custo
+          if x0 < v[1] + 2 or y0 < v[2] + TOPO_DO_MINIMAPA or x0 + w > v[3] - 2 or y0 + h > v[4] - 2 then
+            custo = custo + 1e6
+          end
+          for _, b in ipairs(caixas) do
+            if x0 < b[3] and x0 + w > b[1] and y0 < b[4] and y0 + h > b[2] then custo = custo + 1000 end
+          end
+          for _, p in ipairs(pontos) do
+            if p.x > x0 - 2 and p.x < x0 + w + 2 and p.y > y0 - 2 and p.y < y0 + h + 2 then custo = custo + 20 end
+          end
+          if not melhor or custo < melhor[1] then melhor = { custo, x0, y0, cx, cy, dx, dy } end
+          if custo == base then achou = true break end
+        end
+        if achou then break end
+      end
+      if melhor then
+        local x0, y0, cx, cy, dx, dy = melhor[2], melhor[3], melhor[4], melhor[5], melhor[6], melhor[7]
+        ui.drawLine(vec2(cx - dx * 3, cy - dy * 3), vec2(q.x + dx * 4, q.y + dy * 4), CORES.rotulo, 1.2)
+        ui.drawCircleFilled(vec2(q.x + dx * 4, q.y + dy * 4), 1.8, CORES.rotulo, 8)
+        ui.dwriteDrawText(texto, 11, vec2(x0 + 2, y0 + 1), CORES.rotulo)
+        caixas[#caixas + 1] = { x0, y0, x0 + w, y0 + h }
+      end
+    end
+  end
+end
+
 local function desenharAPista(W, H)
   if mini.canvas then
     pcall(function() mini.canvas:dispose() end)
@@ -779,6 +839,7 @@ local function desenharAPista(W, H)
       local nx = q.x + 9 + 26 > mini.visivel[3] and q.x - 9 - 26 or q.x + 9
       ui.dwriteDrawText(tostring(c.curva), 11, vec2(nx, q.y - 7), CORES.perda)
     end
+    pcall(mini.nomesNaPista)
   end)
   mini.desenhado = tostring(mini.versao) .. '|' .. tostring(mini.origem)
   mini.tamanho = W .. 'x' .. H .. '|' .. table.concat(mini.visivel, ',')
@@ -1205,7 +1266,7 @@ desenharAproximado = function(dt)
   for _, c in ipairs(mini.rotulos) do
     local sx, sy = tela(tonumber(c.x) or 0, tonumber(c.z) or 0)
     if sx > 12 and sx < W - 12 and sy > TOPO_DO_MINIMAPA + 8 and sy < H - 8 then
-      rotuloCentrado(tostring(c.curva), 12, sx, sy, CORES.rotulo)
+      rotuloCentrado(tostring(c.nome or c.curva), 12, sx, sy, CORES.rotulo)
     end
   end
 
@@ -2356,6 +2417,7 @@ local eng = {
   sAnterior = nil, audios = {}, baixando = {}, disparo = nil, bipes = {}, avisouBipe = false,
   aviso = nil, avisoAte = -100,
   TITULO_DA_FALA = { ficha = 'ficha · ', lembrete = 'lembrete · ', retorno = 'retorno · ' },
+  ESPERA_PELO_ENDERECO_S = 1.2,  -- 02/12 a tarde: sem a posicao andar nesse tempo, toca o arquivo baixado
 }
 
 -- O áudio de cada fala planejada é baixado antes (ADR 0033, emenda de 20/11, item 2), para a subpasta voz.
@@ -2446,24 +2508,37 @@ end
 local function tocarOAviso(f, s)
   local t = relogio()
   if voz.tentativa then voz.tentativa = nil end
+  -- 02/12 a tarde, item 2: a mensagem do radio que estava sendo dita volta para a frente da fila, inteira
+  local cortada = estado.atual
+  if cortada and cortada.origem ~= 'aviso' and t < estado.ateQuando then
+    table.insert(estado.fila, 1, cortada)
+    log('engenheiro: a mensagem ' .. tostring(cortada.id) .. ' foi cortada e voltou para a frente da fila')
+  end
   pcall(function() if estado.player then estado.player:pause() end end)
   estado.atual = nil
   local trechos = type(f.trechos) == 'table' and f.trechos or {}
+  local nomes = {}
+  local tabela = eng.dados and type(eng.dados.nomesDasCurvas) == 'table' and eng.dados.nomesDasCurvas.curvas or {}
+  for i, tr in ipairs(trechos) do
+    nomes[i] = type(tabela[tr]) == 'table' and tabela[tr].escrito or tr
+  end
   local texto = tostring(f.texto or '')
   local m = { id = 'eng_' .. tostring(f.chave), origem = 'aviso',
-              titulo = 'Engenheiro · ' .. (eng.TITULO_DA_FALA[f.tipo] or 'ficha · ') .. table.concat(trechos, ' · '),
+              titulo = 'Engenheiro · ' .. (eng.TITULO_DA_FALA[f.tipo] or 'ficha · ') .. table.concat(nomes, ' · '),
               texto = texto, duracaoS = tonumber(f.duracaoS) or 3, recebidaEm = t }
   estado.atual = m
   estado.inicio = t
   estado.ateQuando = t + math.max(CARTAO_MINIMO_S, m.duracaoS + FOLGA_DEPOIS_DA_VOZ_S)
+  -- 02/12 a tarde, item 1: pelo endereco, o caminho das mensagens do radio; o arquivo baixado e a reserva
   local arquivo = eng.audios[tostring(f.chave)]
-  local fonte = arquivo or (type(f.audio) == 'string' and (BACKEND .. f.audio)) or nil
+  local url = type(f.audio) == 'string' and (BACKEND .. f.audio) or nil
+  local fonte = url or arquivo
   local ok, erro = false, 'sem áudio'
   if fonte then ok, erro = tocarDe(fonte) end
   eng.disparo = { t = t, s = s, chave = f.chave, trechos = (f.tipo or 'fala') .. ' ' .. table.concat(trechos, ','),
-                  arquivo = arquivo ~= nil }
+                  arquivo = arquivo, pelaUrl = fonte == url and url ~= nil }
   log('engenheiro: ' .. tostring(f.tipo or 'fala') .. ' ' .. table.concat(trechos, ',') .. ' disparada em s=' .. decimal(s, 1)
-    .. (arquivo and ' (arquivo baixado)' or ' (pelo endereço)') .. (ok and '' or (': falhou: ' .. tostring(erro))))
+    .. (fonte == url and url and ' (pelo endereço)' or ' (arquivo baixado)') .. (ok and '' or (': falhou: ' .. tostring(erro))))
 end
 
 -- Os dois sons da contagem (emenda de 21/11, item 12): `bipe.wav` e `bipe_agudo.wav`, cada um no seu player.
@@ -2514,10 +2589,18 @@ local function acompanharOsAvisos()
   local dp = eng.disparo
   if dp and not dp.tocou then
     local okT, posicao = pcall(function() return estado.player:currentTime() end)
-    if okT and type(posicao) == 'number' and posicao > 0.02 then
+    -- 02/12 a tarde, item 1: so vale a posicao que andou depois do disparo (nao a da mensagem anterior)
+    local desde = relogio() - (dp.tReinicio or dp.t)
+    if okT and type(posicao) == 'number' and posicao > 0.05 and posicao < desde + 0.3 then
       dp.tocou = true
-      log('engenheiro: ' .. dp.trechos .. ' tocou ' .. decimal(relogio() - dp.t, 2) .. ' s depois do disparo; s='
+      log('engenheiro: ' .. dp.trechos .. ' tocou ' .. decimal(relogio() - dp.t, 2) .. ' s depois do disparo'
+        .. (dp.pelaUrl and ' (pelo endereço)' or ' (arquivo baixado)') .. '; s='
         .. decimal(s, 1) .. ' (disparo em ' .. decimal(dp.s, 1) .. ')')
+    elseif dp.pelaUrl and dp.arquivo and desde > ENGC.ESPERA_PELO_ENDERECO_S then
+      dp.pelaUrl, dp.tReinicio = false, relogio()
+      local okA, erroA = tocarDe(dp.arquivo)
+      log('engenheiro: ' .. dp.trechos .. ' sem som pelo endereço em ' .. decimal(ENGC.ESPERA_PELO_ENDERECO_S, 1)
+        .. ' s; tocando o arquivo baixado' .. (okA and '' or (': falhou: ' .. tostring(erroA))))
     elseif relogio() - dp.t > ENGC.ESPERA_DO_SOM_S then
       dp.tocou = true
       log('engenheiro: ' .. dp.trechos .. ' sem som ' .. ENGC.ESPERA_DO_SOM_S .. ' s depois do disparo')
@@ -2735,7 +2818,7 @@ desenharOEngenheiro = function(dt)
     caixa(tostring(conf.texto), 20, vec2(20, 30), vec2(W - 10, fundo - 20),
       c.aplicada == true and CORES.ganho or (c.aplicada == false and CORES.perda or CORES.texto))
     if foco then
-      ui.dwriteDrawText('foco: ' .. tostring(foco.trecho) .. ' · ' .. tostring(foco.voltasEmFoco or 0) .. ' de '
+      ui.dwriteDrawText('foco: ' .. tostring(foco.nome or foco.trecho) .. ' · ' .. tostring(foco.voltasEmFoco or 0) .. ' de '
         .. tostring(foco.voltasSemAplicar or 3) .. ' voltas', 12, vec2(20, fundo - 16), CORES.apoio)
     end
     return
@@ -2760,7 +2843,7 @@ desenharOEngenheiro = function(dt)
     return
   end
   -- A ficha da curva de foco, a volta toda, no texto do nível escolhido (decisões de 22/11, item 3).
-  ui.dwriteDrawText('foco: ' .. tostring(foco.trecho) .. ' · ' .. tostring(foco.origem or ''), 12, vec2(120, 10), CORES.apoio)
+  ui.dwriteDrawText('foco: ' .. tostring(foco.nome or foco.trecho) .. ' · ' .. tostring(foco.origem or ''), 12, vec2(120, 10), CORES.apoio)
   ui.drawRectFilled(vec2(14, 26), vec2(W - 10, fundo - 20), comAlfa(CORES.vermelho, 0.18), 6)
   caixa(tostring(foco.escritaDoNivel or foco.escrita or foco.trecho), 16, vec2(20, 30), vec2(W - 70, fundo - 24), CORES.texto)
   if s and L > 0 then

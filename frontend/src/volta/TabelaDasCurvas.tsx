@@ -8,6 +8,7 @@ import React from 'react';
 import { useEstadoDaVolta } from './estado';
 import type { MedidaDaCurva } from './medidas';
 import { nf, sg, textoDaFreada, textoDaLateral, textoDaMinima } from './formato';
+import { nomeDaCurva } from './nomesDasCurvas';
 
 type Props = {
   medidas: MedidaDaCurva[];
@@ -54,7 +55,7 @@ export const TabelaDasCurvas: React.FC<Props> = ({ medidas, medianas, diferencaD
                 }}
               >
                 <th scope="row" className="dado" style={{ fontWeight: 500, whiteSpace: 'nowrap' }}>
-                  {m.codigo} · {m.lado}
+                  {nomeDaCurva(m.codigo)} · {m.lado}
                 </th>
                 <td>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

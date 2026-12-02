@@ -163,6 +163,8 @@ export const api = {
     await client.get(`/api/store/voltas/${encodeURIComponent(lapId)}`, { timeout: 60_000 })
   ).data,
   // ADR 0033, decisoes de 02/12: o modo de demonstração (as voltas dela ficam só na memória do backend)
+  // ADR 0033, decisões de 02/12 à tarde: os nomes oficiais das curvas
+  getNomesDasCurvas: async (): Promise<any> => (await client.get('/api/curvas/nomes', { timeout: 10_000 })).data,
   getDemonstracao: async (): Promise<any> => (await client.get('/api/demonstracao', { timeout: 5_000 })).data,
   getGeometriaOficial: async (): Promise<any> => (await client.get('/api/geometria/oficial', { timeout: 60_000 })).data,
 };

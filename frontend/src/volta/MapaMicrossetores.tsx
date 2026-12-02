@@ -13,6 +13,7 @@ import { interp, type Curva } from './medidas';
 import { nf, sg } from './formato';
 import { base, rotuloDaCurva, type Ponto } from './projecao';
 import type { FraseDaVolta } from './RadioDaVolta';
+import { nomeDaCurva, posicionarRotulos, rotuloNoMapa, useNomesDasCurvas } from './nomesDasCurvas';
 
 const W = 640;
 const H = 420;
@@ -74,10 +75,19 @@ export const MapaMicrossetores: React.FC<Props> = ({ geometria, curvas, microsse
   const bordas = geometria.bordasDosMicrossetores;
   const caminhosMs = useMemo(() => bordas.slice(0, -1).map((a, k) => trecho(a, bordas[k + 1])), [bordas, proj]); // eslint-disable-line react-hooks/exhaustive-deps
   const escolhida = curvas.find((c) => c.codigo === curvaEscolhida) || null;
-  const rotulos = useMemo(
-    () => curvas.map((c) => ({ c, p: proj.tela(rotuloDaCurva(geometria, c.apice, c.lado, 24)) })),
-    [curvas, geometria, proj],
-  );
+  const versaoDosNomes = useNomesDasCurvas();
+  // ADR 0033, decisões de 02/12 à tarde, item 6: o nome de cada curva para fora dela, com uma seta até o ápice
+  const rotulos = useMemo(() => {
+    const porCodigo = new Map(curvas.map((c) => [c.codigo, c]));
+    const pista: Array<[number, number]> = proj.X.filter((_, i) => i % 3 === 0).map((x, i) => [x, proj.Y[i * 3]]);
+    const pedidos = curvas.map((c) => {
+      const i = Math.round(c.apice / geometria.passoM) % geometria.x.length;
+      const a = proj.tela(base(geometria.x[i], geometria.z[i]));
+      const f = proj.tela(rotuloDaCurva(geometria, c.apice, c.lado, 24));
+      return { id: c.codigo, texto: rotuloNoMapa(c.codigo), apice: a as [number, number], fora: [f[0] - a[0], f[1] - a[1]] as [number, number] };
+    });
+    return posicionarRotulos(pedidos, pista, W, H, 12).map((r) => ({ ...r, c: porCodigo.get(r.id)! }));
+  }, [curvas, geometria, proj, versaoDosNomes]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div style={{ position: 'relative' }}>
@@ -96,16 +106,18 @@ export const MapaMicrossetores: React.FC<Props> = ({ geometria, curvas, microsse
           />
         ))}
         <rect x={proj.X[0] - 2} y={proj.Y[0] - 9} width={4} height={18} style={{ fill: 'var(--texto-1)' }} />
-        {rotulos.map(({ c, p }) => (
+        {rotulos.map(({ c, caixa, seta, texto }) => (
+          <g key={c.codigo}>
+          <line x1={seta[0]} y1={seta[1]} x2={seta[2]} y2={seta[3]} style={{ stroke: 'var(--texto-2)', strokeWidth: 1.2 }} />
+          <circle cx={seta[2]} cy={seta[3]} r={2} style={{ fill: 'var(--texto-2)' }} />
           <text
-            key={c.codigo}
-            x={p[0]}
-            y={p[1] + 4}
-            textAnchor="middle"
+            x={caixa.x + 3}
+            y={caixa.y + caixa.h - 4}
+            textAnchor="start"
             className="grafico-rotulo-curva"
             role="button"
             tabIndex={0}
-            aria-label={`Escolher a curva ${c.codigo}`}
+            aria-label={`Escolher a curva ${nomeDaCurva(c.codigo)}`}
             aria-pressed={curvaEscolhida === c.codigo}
             onClick={() => escolherCurva(c.codigo)}
             onKeyDown={(ev) => {
@@ -115,8 +127,9 @@ export const MapaMicrossetores: React.FC<Props> = ({ geometria, curvas, microsse
               }
             }}
           >
-            {c.codigo}
+            {texto}
           </text>
+          </g>
         ))}
         {(frases ?? []).map((f) => {
           const x = interp(f.s, proj.S, proj.X);

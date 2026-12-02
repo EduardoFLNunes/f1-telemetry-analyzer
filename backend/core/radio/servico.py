@@ -445,8 +445,16 @@ class RadioDoEngenheiro:
                 return
             L = float(self._comprimento or pos["comprimento"])
             s = float(pos["s"])
-            if eng is not None and proxima.get("origem") == "engenheiro" and float(self._velocidade_kmh or 0.0) < PARADO_KMH:
-                # ADR 0033, decisoes de 22/11, item 7: nos boxes, com o carro parado, o engenheiro fala sem esperar o bloco
+            if eng is not None and proxima.get("origem") == "engenheiro":
+                # ADR 0033, decisoes de 02/12 a tarde, item 1 (lacuna): a instrucao do engenheiro e dita assim que o
+                # radio esta livre, sem esperar um bloco de voz (a regra dos blocos e do feedback do radio)
+                maximo = float(proxima.get("falaMaxS") or 8.0)
+                variantes = list(proxima.get("_variantes") or [])
+                escolhida = next((x for x in variantes if x[2] <= maximo), variantes[-1] if variantes else None)
+                if escolhida is not None:
+                    k, arquivo, dur, fala = escolhida
+                    proxima.update(_falaEscolhida=k, fala=fala, duracaoS=round(dur, 2), _arquivoPronto=str(arquivo),
+                                   _saiuNaRegra="a instrução do engenheiro, com o rádio livre")
                 self._entregar(self._pendentes.popleft(), agora, pos)
                 return
             if eng is not None:
@@ -463,6 +471,14 @@ class RadioDoEngenheiro:
             if tempo_que_resta(self._janelas, s, L, self._velocidade_kmh) < duracao + FOLGA_NA_JANELA_S:
                 return
             self._entregar(self._pendentes.popleft(), agora, pos)
+
+    def _por_o_resumo_na_fila(self, nova: Dict[str, Any]) -> None:
+        """O resumo na frente da fila (pedido 35), atras das mensagens do engenheiro na ordem 0 e 1 (ADR 0033,
+        decisoes de 02/12 a tarde, item 2)."""
+        i = 0
+        while i < len(self._pendentes) and self._pendentes[i].get("_ordem") is not None                 and int(self._pendentes[i]["_ordem"]) < 2:
+            i += 1
+        self._pendentes.insert(i, nova)
 
     def _por_na_fila_do_engenheiro(self, nova: Dict[str, Any]) -> None:
         """A decisao de 26/11: a orientacao do treino (ordem 0) na frente de tudo, os itens do relatorio (1) logo atras,
@@ -763,8 +779,9 @@ class RadioDoEngenheiro:
             mensagem["_replay"] = self._replay_da_curva_da_volta(volta, pior, ref.get("tipo"))
             mensagem["_curvaDaVolta"] = pior
         # O resumo vai para a frente da fila: o que ficou da volta anterior espera ele (pedido 35;
-        # sem isto, numa sessao real, o resumo chegava uma volta atrasado).
-        self._pendentes.appendleft(self._nova(mensagem))
+        # sem isto, numa sessao real, o resumo chegava uma volta atrasado). ADR 0033, decisoes de 02/12 a tarde, item 2:
+        # atras das mensagens do engenheiro (a ordem 0 e 1), que vao na frente de tudo.
+        self._por_o_resumo_na_fila(self._nova(mensagem))
         estado, motivo = self._estado_da_volta(volta, medidas, rodada)
         self._guardar_a_volta(volta, estado, motivo, medidas)
         if conta:

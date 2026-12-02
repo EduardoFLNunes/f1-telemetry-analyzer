@@ -146,6 +146,10 @@ print(f"variaveis locais na funcao principal: {locais_no_topo} no nivel de cima,
       f"(o Lua aceita {LOCAIS_MAXIMO}; folga ate {LOCAIS_FOLGA})")
 print(f"API usada ({len(chamadas)}): {', '.join(chamadas)}")
 print(f"metodos usados ({len(metodos)}): {', '.join(metodos)}")
+if sdk and not sdk.exists():
+    # 02/12: antes, um caminho errado imprimia "todas existem" sem ter conferido nada
+    print(f"SDK do CSP nao encontrado em {sdk}: a API e os metodos NAO foram conferidos")
+    sys.exit(2)
 if sdk:
     print(f"no SDK do CSP: {'todas existem' if not faltam else 'faltam ' + ', '.join(faltam)}")
     print(f"metodos no SDK do CSP: {'todos existem' if not metodos_faltam else 'faltam ' + ', '.join(metodos_faltam)}")

@@ -38,7 +38,7 @@ O **Automobilista Telemetria** é um app de Windows (Electron e backend em Pytho
 | A volta de referência do app é a volta do modelo; a volta da IA sai do app; "da referência" e "Melhor da sessão" (pedido 51, ADR 0032) | não | sim | sim |
 | O engenheiro: a lista, o aviso antes da curva pelo marco, os blocos de voz, a janela "Engenheiro" e a marca na pista (pedido 52, ADR 0033) | não | não | sim |
 | Número da versão do app do Windows | `0.7.0-radio-que-ensina` | `0.8.0-volta-do-modelo` | `0.9.0-engenheiro` |
-| App do jogo que acompanha | 0.5.0 | 0.6.0 | 0.11.0 (as decisões de 26/11; antes, 0.10.0, a das decisões de 22/11 e do teste de 26/11; 0.9.1: a 0.7.0 foi a do teste de 20/11; a 0.8.0, a do teste de 21/11; a 0.9.0 não carregou no jogo: passou de 200 variáveis locais do Lua) |
+| App do jogo que acompanha | 0.5.0 | 0.6.0 | 0.12.0 (as decisões de 02/12 à tarde: a voz do engenheiro pelo endereço, a mensagem cortada de volta na fila e os nomes das curvas no mapa; antes, 0.11.0, as decisões de 26/11; antes, 0.10.0, a das decisões de 22/11 e do teste de 26/11; 0.9.1: a 0.7.0 foi a do teste de 20/11; a 0.8.0, a do teste de 21/11; a 0.9.0 não carregou no jogo: passou de 200 variáveis locais do Lua) |
 
 **Em 15/11/2026, 17:23, a 0.8.0 (`46e8db8`) foi instalada por cima da 0.7.0** (pedido 51): a coluna da 0.7.0 fica como histórico.
 

@@ -15,6 +15,7 @@ import { mensagemDoEvento, mensagemDoRadio, type EventoCoach, type MensagemRadio
 import { useEstadoDaVolta } from './estado';
 import { curvaEm, type Curva } from './medidas';
 import { nf } from './formato';
+import { nomeDaCurva } from './nomesDasCurvas';
 
 export type FraseDaVolta = { s: number; mensagem: MensagemRadio };
 
@@ -62,7 +63,7 @@ export const RadioDaVolta: React.FC<{ frases: FraseDaVolta[] | null; curvas: Cur
                     setS(f.s);
                   }}
                 >
-                  <span className="dado texto-fraco">{nf(f.s, 0)} m{c ? ` · ${c.codigo}` : ''}</span>
+                  <span className="dado texto-fraco">{nf(f.s, 0)} m{c ? ` · ${nomeDaCurva(c.codigo)}` : ''}</span>
                   <span>{f.mensagem.frase}</span>
                   {f.mensagem.detalhe && <span className="texto-fraco">{f.mensagem.detalhe}</span>}
                 </button>

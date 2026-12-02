@@ -8,6 +8,7 @@ import { Dica } from '../components/ui/base';
 import { useEstadoDaVolta } from './estado';
 import { curvaEm, type Curva } from './medidas';
 import { nf } from './formato';
+import { nomeDaCurva } from './nomesDasCurvas';
 
 const PL = 6;
 const PR = 52;
@@ -61,7 +62,7 @@ function Faixas({ curvas, W, H, L, rotulos }: { curvas: Curva[]; W: number; H: n
             ))}
             {rotulos && W > 520 && (
               <text x={xDe(meio, W, L)} y={11} textAnchor="middle" className="grafico-texto">
-                {c.codigo}
+                {nomeDaCurva(c.codigo)}
               </text>
             )}
           </g>

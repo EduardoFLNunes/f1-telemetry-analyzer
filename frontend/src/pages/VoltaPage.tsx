@@ -48,6 +48,7 @@ import {
 import { guardarNumerosDoJogo, nf, nomeDaSessao, numeroDaVolta, sg, tempo } from '../volta/formato';
 import { EixoDeDistancia, GraficoPorDistancia } from '../volta/Graficos';
 import { MapaMicrossetores } from '../volta/MapaMicrossetores';
+import { nomeDaCurva, useNomesDasCurvas } from '../volta/nomesDasCurvas';
 import { TabelaDasCurvas } from '../volta/TabelaDasCurvas';
 import { Fantasma } from '../volta/Fantasma';
 import { frasesDosEventos, RadioDaVolta } from '../volta/RadioDaVolta';
@@ -83,6 +84,7 @@ function SemDados({ titulo, texto }: { titulo: string; texto: string }) {
 
 export const VoltaPage: React.FC<{ sub: string | null; navegar: (tela: Tela, sub?: string | null) => void }> = ({ sub, navegar }) => {
   const relatorio = useSessoesDoRelatorio();
+  useNomesDasCurvas();
   const referencias = useLeitura('referencias', lerReferencias);
   const geometria = useLeitura('geometria', lerGeometria);
   const camadas = useLeitura('camadas', lerCamadasDaPista);
@@ -302,7 +304,7 @@ function Tracos({ conta, volta, ref_: ref, nomeRef }: { conta: Conta; volta: Vol
   const dica = (s: number) => {
     const d = tempoEm(g, volta.linhas, s) - tempoEm(g, ref.linhas, s);
     const c = curvaEm(curvas, s);
-    return `${nf(s, 0)} m · ${c ? c.codigo : '—'} · ${sg(d, 3)} s · ${nf(valorEm(g, volta.linhas.velocidade, s), 0)} km/h (ref. ${nf(valorEm(g, ref.linhas.velocidade, s), 0)})`;
+    return `${nf(s, 0)} m · ${c ? nomeDaCurva(c.codigo) : '—'} · ${sg(d, 3)} s · ${nf(valorEm(g, volta.linhas.velocidade, s), 0)} km/h (ref. ${nf(valorEm(g, ref.linhas.velocidade, s), 0)})`;
   };
   const voce = 'var(--voce)';
   const outra = 'var(--referencia)';

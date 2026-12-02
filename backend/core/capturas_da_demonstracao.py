@@ -42,15 +42,55 @@ REPETIDA_S = 3.0                      # o mesmo evento da mesma curva em menos d
 PRETA_MEDIA, PRETA_DESVIO, PRETA_PASSO = 8.0, 4.0, 8   # item 10 (lacuna)
 COMPRESSAO_DO_PNG = 1                 # item 9 (lacuna): a mais rapida
 COLUNAS = ["arquivo", "evento", "volta", "curva", "hora", "atrasoS", "capturaS", "largura", "altura", "bytes",
-           "media", "desvio", "preta", "detalhe"]
+           "media", "desvio", "preta", "detalhe", "area"]
 FALAS = ("ficha", "lembrete")
 
 
+TITULO_DO_JOGO = "Assetto Corsa"
+
+
+def area_do_jogo(titulo: str = TITULO_DO_JOGO):
+    """ADR 0033, decisoes de 02/12 a tarde, item 15: a area interna da janela do jogo, em pixels da tela
+    (esquerda, topo, direita, baixo), sem a borda e o titulo. None: sem a janela, minimizada ou fora do Windows."""
+    try:
+        import ctypes
+        from ctypes import wintypes
+    except ImportError:
+        return None
+    try:
+        user32 = ctypes.windll.user32
+    except AttributeError:
+        return None
+    try:
+        user32.SetThreadDpiAwarenessContext(ctypes.c_void_p(-4))     # por monitor (v2): pixels de verdade
+    except Exception:
+        pass
+    hwnd = user32.FindWindowW(None, titulo)
+    if not hwnd or user32.IsIconic(hwnd):
+        return None
+    r = wintypes.RECT()
+    if not user32.GetClientRect(hwnd, ctypes.byref(r)):
+        return None
+    p = wintypes.POINT(0, 0)
+    if not user32.ClientToScreen(hwnd, ctypes.byref(p)):
+        return None
+    if r.right - r.left < 100 or r.bottom - r.top < 100:
+        return None
+    return (p.x, p.y, p.x + r.right - r.left, p.y + r.bottom - r.top)
+
+
 def capturar_a_tela():
-    """A tela inteira, na resolucao nativa (o Pillow ja trata a escala do Windows)."""
+    """So a area do jogo (a janela "Assetto Corsa"); sem a janela, a tela inteira, com o motivo no indice."""
     from PIL import ImageGrab
 
-    return ImageGrab.grab(all_screens=False)
+    area = area_do_jogo()
+    if area is not None:
+        img = ImageGrab.grab(bbox=area, all_screens=True)
+        img.info["area"] = "janela do jogo"
+        return img
+    img = ImageGrab.grab(all_screens=False)
+    img.info["area"] = "tela inteira: sem a janela do jogo"
+    return img
 
 
 def medir_o_preto(imagem) -> Tuple[float, float, bool]:
@@ -202,7 +242,7 @@ class CapturasDaDemonstracao:
                  "hora": hora.isoformat(timespec="milliseconds"), "atrasoS": round(inicio - pedido["pedidaEm"], 3),
                  "capturaS": round(fim - inicio, 3), "largura": imagem.size[0], "altura": imagem.size[1],
                  "bytes": tamanho, "media": round(media, 2), "desvio": round(desvio, 2), "preta": preta,
-                 "detalhe": pedido.get("detalhe") or ""}
+                 "detalhe": pedido.get("detalhe") or "", "area": getattr(imagem, "info", {}).get("area", "")}
         self.ultima = linha
         indice = self.pasta / "indice.csv"
         novo = not indice.exists()

@@ -42,6 +42,17 @@ async def get_store_numeros():
     return numeros_do_store(_raiz())
 
 
+@router.get("/api/curvas/nomes")
+async def get_nomes_das_curvas():
+    """ADR 0033, decisoes de 02/12 a tarde, itens 4 a 6: o nome de cada curva (ou o numero, com a chave
+    `nomesDasCurvas` em "numeros"), para as tabelas e os mapas do app do Windows."""
+    from core.engenheiro import nomes as N
+
+    if not N._estado["nomes"]:
+        N.configurar(nomes=N.ler([_raiz(), main.RUNTIME_ROOT, main.RESOURCE_ROOT], arquivos.PISTA))
+    return N.publico([f"C{k:02d}" for k in range(1, 15)])
+
+
 @router.get("/api/store/voltas/{lap_id}")
 async def get_store_volta(lap_id: str):
     # ADR 0033, decisoes de 02/12: a volta da demonstracao vem da memoria do backend, nunca do store

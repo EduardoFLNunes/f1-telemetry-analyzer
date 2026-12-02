@@ -18,6 +18,8 @@ from typing import Any, Dict, List, Optional, Sequence
 import numpy as np
 
 from . import plano as P
+from . import acao as A
+from . import nomes as N
 from . import regras as R
 
 FREIO_PISADO = 0.10                 # item 7: o freio pisado (o mesmo limite do ADR 0030)
@@ -80,16 +82,16 @@ def onde_frear(s_freada: float, placas: Sequence[Dict[str, Any]], de: float, ate
     depois = [p for p in zona if p not in antes]
     a = max(antes, key=lambda p: (float(p["s"]) - de) % L) if antes else None
     b = min(depois, key=lambda p: (float(p["s"]) - de) % L) if depois else None
+    # ADR 0033, decisoes de 02/12 a tarde, item 8: o lugar sempre com a placa ("onde"), na fala e na escrita
     if a and b:
-        return {"texto": f"freie entre a placa de {a['valor']} e a de {b['valor']}",
-                "falado": f"freie entre o {a['valor']} e o {b['valor']}", "lembrete": f"entre o {a['valor']} e o {b['valor']}"}
-    if b:
-        return {"texto": f"freie antes da placa de {b['valor']}", "falado": f"freie antes do {b['valor']}",
-                "lembrete": f"antes do {b['valor']}"}
-    if a and (s_freada - float(a["s"])) % L <= LOGO_DEPOIS_DA_PLACA_M:
-        return {"texto": f"freie logo depois da placa de {a['valor']}", "falado": f"freie logo depois do {a['valor']}",
-                "lembrete": f"logo depois do {a['valor']}"}
-    return None
+        onde = f"entre a placa de {a['valor']} e a de {b['valor']}"
+    elif b:
+        onde = f"antes da placa de {b['valor']}"
+    elif a and (s_freada - float(a["s"])) % L <= LOGO_DEPOIS_DA_PLACA_M:
+        onde = f"logo depois da placa de {a['valor']}"
+    else:
+        return None
+    return {"texto": f"freie {onde}", "falado": f"freie {onde}", "lembrete": onde, "onde": onde}
 
 
 def _maiuscula(texto: str) -> str:
@@ -109,7 +111,7 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
     g = ref["grade"]
     s = np.asarray(track.s, float)
     n = R.numero_da_curva(t.nome)
-    nome = P.NUMEROS.get(int(n), str(n)) if n is not None else t.nome
+    nome = N.falado(t.nome)                      # decisoes de 02/12 a tarde, item 4: o nome oficial
     lado = lado_da_curva(track, t)
     pts = R.pontos_do_trecho(g, float(ref["tempoS"]), track, trechos, k)
     freada = pts["freada"]
@@ -134,8 +136,11 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
         frenagem = onde_frear(float(freada), placas, R.inicio_da_busca_da_freada(trechos, k), float(t.apice_s), L)
         if frenagem is None:
             f = R.frase_da_acao("freie", float(freada), pontos_dos_marcos, L)
-            texto = P.frase_falada("freie", f.get("marco"), f.get("d"), "b", f["frase"])
-            frenagem = {"texto": texto, "falado": texto, "lembrete": texto}
+            onde = f["frase"][len("freie "):] if f["frase"].startswith("freie ") else f["frase"]
+            frenagem = {"texto": f["frase"], "falado": f["frase"], "lembrete": onde, "onde": onde}
+    # a intensidade e a marcha (decisoes de 02/12 a tarde, item 12): pela desaceleracao da referencia
+    acao = A.da_curva(g, track, trechos, k, None if freada is None else float(freada),
+                      pico_volta=ref.get("picoDaVoltaG"))
     # a linha (item 6)
     i0 = int(track.index_of(float(freada) if freada is not None else float(t.entrada_s) - ANTES_DA_ENTRADA_M))
     larg_esq = np.asarray(getattr(track, "width_left", np.full(len(s), 6.0)), float)
@@ -165,16 +170,29 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
         idx = _indices(track, float(t.entrada_s) - ANTES_DA_ENTRADA_M, float(t.saida_s))
         v = float(np.nanmin(vel[idx])) if len(idx) else float(vel[ia])
     v5 = int(5 * round(v / 5.0))
-    # o texto
-    cabeca_f = f"Curva {nome}, à {lado}." if lado else f"Curva {nome}."
-    cabeca_e = f"Curva {n}, à {lado}" if lado else f"Curva {n}"
+    # o texto: a referencia externa e a acao com a intensidade (decisoes de 02/12 a tarde, itens 7 e 8)
+    escrito = N.escrito(t.nome)
+    cabeca_f = f"{nome}, à {lado}." if lado else f"{nome}."
+    cabeca_e = f"{escrito}, à {lado}" if lado else escrito
     fala, escrita = [cabeca_f], [cabeca_e]
     if frenagem:
-        fala.append(_maiuscula(frenagem["falado"]) + (f", {tecnica}." if tecnica else "."))
-        escrita.append(frenagem["texto"] + (f", {tecnica}" if tecnica else ""))
+        curta = f"{A.freie(acao['classe'])} {frenagem['onde']}"
+        fala.append(_maiuscula(curta) + (f", {tecnica}." if tecnica else "."))
+        escrita.append(curta + (f", {tecnica}" if tecnica else ""))
+        reduza = A.reduza(acao["marcha"])
+        if reduza:
+            fala.append(_maiuscula(reduza) + ".")
+            escrita.append(reduza)
+        fala.append("Contorne controlando o freio e o acelerador.")
+        escrita.append("contorne controlando o freio e o acelerador")
+    elif tipo == PE_EMBAIXO:
+        curta = "mantenha o pé embaixo"
+        fala.append("Mantenha o pé embaixo.")
+        escrita.append(curta)
     else:
-        fala.append(_maiuscula(tecnica) + ".")
-        escrita.append(tecnica)
+        curta = "tire o pé do acelerador antes da entrada"
+        fala.append("Tire o pé do acelerador antes da entrada, sem frear.")
+        escrita.append("tire o pé do acelerador antes da entrada, sem frear")
     if movimento:
         m = " e ".join(movimento)
         fala.append(_maiuscula(m) + ".")
@@ -185,11 +203,8 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
     else:
         fala.append(f"Mínima de {v5}.")
         escrita.append(f"mínima de {v5} km/h")
-    # o lembrete (item 11)
-    if frenagem:
-        lembrete = frenagem["lembrete"]
-    else:
-        lembrete = "pé embaixo" if tipo == PE_EMBAIXO else "só um alívio"
+    # o lembrete (item 11, com a acao: decisoes de 02/12 a tarde, item 10)
+    lembrete = curta
     # o ponto da ficha: a frenagem da referencia (a marca e o ultimo bipe); sem frenagem, a entrada
     s_ponto = float(freada) if freada is not None else float(t.entrada_s)
     marca = None
@@ -204,7 +219,9 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
         "sEntrada": round(float(t.entrada_s), 1), "frenagem": None if frenagem is None else frenagem["texto"],
         "ladoDaEntrada": lado_entrada, "zebra": zebra, "velocidadeKmh": v5, "refMinimaKmh": pts.get("minimaKmh"),
         "fala": " ".join(fala), "escrita": "; ".join(escrita) + ".",
-        "lembrete": f"{_maiuscula(nome)}: {lembrete}." if n is not None else _maiuscula(lembrete) + ".",
+        "lembrete": f"{nome}: {lembrete}.",
+        "acaoCurta": curta, "intensidade": acao["classe"] if frenagem else None, "picoG": acao["picoG"],
+        "picoDaVoltaG": acao["picoDaVoltaG"], "marcha": acao["marcha"],
         "marca": marca,
     }
 
@@ -230,8 +247,8 @@ def lista_de_fichas(ref: Dict[str, Any], track, trechos: Sequence[Any], marcos: 
 
 def texto_da_conferencia(ficha: Dict[str, Any], conf: Dict[str, Any]) -> str:
     """A conferencia do foco em uma frase curta (o cartao e a voz do resumo da volta):
-    "Curva 1: freou 12 m antes do ponto"."""
-    nome = f"Curva {ficha['curva']}" if ficha.get("curva") is not None else ficha["trecho"]
+    "S do Senna: freou 12 m antes do ponto"."""
+    nome = N.escrito(ficha["trecho"])
     if conf.get("aplicada") is None:
         return f"{nome}: {conf.get('motivo') or 'sem medida'}"
     if ficha["tipo"] == FRENAGEM:
@@ -248,9 +265,15 @@ def texto_da_conferencia(ficha: Dict[str, Any], conf: Dict[str, Any]) -> str:
 
 
 def _nome_falado(ficha: Dict[str, Any]) -> str:
-    n = ficha.get("curva")
-    nome = P.NUMEROS.get(int(n), str(n)) if n is not None else ficha["trecho"]
-    return f"{nome[0].upper()}{nome[1:]}"
+    return N.falado(ficha["trecho"])
+
+
+def proxima_acao(ficha: Dict[str, Any], aplicada: Optional[bool]) -> str:
+    """Decisoes de 02/12 a tarde, item 11: o que fazer na proxima volta ("Na proxima, freie forte ...")."""
+    acao = ficha.get("acaoCurta")
+    if not acao:
+        return ""
+    return f"Mantenha: {acao}." if aplicada is True else f"Na próxima, {acao}."
 
 
 def fala_do_retorno(ficha: Dict[str, Any], conf: Dict[str, Any]) -> str:
@@ -259,7 +282,8 @@ def fala_do_retorno(ficha: Dict[str, Any], conf: Dict[str, Any]) -> str:
     texto = texto_da_conferencia(ficha, conf)
     resto = texto.split(": ", 1)[1] if ": " in texto else texto
     resto = resto.replace(" m ", " metros ").replace(" km/h", " quilômetros por hora")
-    return f"{_nome_falado(ficha)}: {resto}."
+    seguinte = proxima_acao(ficha, conf.get("aplicada"))
+    return f"{_nome_falado(ficha)}: {resto}." + (f" {seguinte}" if seguinte else "")
 
 
 def fala_do_pedido(ficha: Dict[str, Any], voltas: int) -> str:
@@ -276,6 +300,7 @@ def fala_do_retorno_do_bloco(ficha: Dict[str, Any], aplicadas: int, voltas: int,
     base = f"{_nome_falado(ficha)}: aplicou em {aplicadas} de {voltas} {'volta' if voltas == 1 else 'voltas'}"
     if ultima is None or ultima.get("aplicada") is not False:
         return base + "."
-    detalhe = fala_do_retorno(ficha, ultima).split(": ", 1)[1].rstrip(".")
-    return f"{base}; na última, {detalhe}."
+    detalhe = texto_da_conferencia(ficha, ultima).split(": ", 1)[1].replace(" m ", " metros ")
+    seguinte = proxima_acao(ficha, False)
+    return f"{base}; na última, {detalhe}." + (f" {seguinte}" if seguinte else "")
 
