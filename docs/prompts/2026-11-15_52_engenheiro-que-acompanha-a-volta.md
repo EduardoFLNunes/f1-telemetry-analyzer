@@ -516,3 +516,91 @@ Registre as decisões abaixo no ADR 0033, numa seção "Decisões de 02/12: o mo
 14. **Depois que eu ligar,** confira as primeiras capturas: que não estão pretas, que as janelas do app do jogo aparecem e que o engenheiro está falando. Se algo estiver errado, registre no relatório e me avise. A demonstração roda até o limite do item 8. Eu fecho o jogo quando voltar.
 15. **No relatório,** uma seção "Atualização de 02/12" com o commit dos ADRs, o código, os testes, a lista do item 13, a conferência do item 14 e a contagem das capturas por evento.
 16. **O merge em `develop` continua parado** até depois do teste final, como na Parte F. O envio da branch segue as regras do pedido.
+
+## Atualização de 02/12, à tarde — URGENTE: a voz do engenheiro, os nomes das curvas e a instrução com a ação
+
+Rodei a demonstração das 14h05 às 14h21 e achei três problemas que precisam ser corrigidos antes das capturas do TCC. **Esta atualização passa na frente de tudo** do pedido 52, inclusive do teste final. As capturas de hoje não servem para o TCC: a demonstração vai ser rodada de novo depois destas correções.
+
+Registre as decisões abaixo no ADR 0033, numa seção "Decisões de 02/12 à tarde", como emenda, commitada antes do código. Tudo vale para qualquer pista, carro e nível. Interlagos é só o exemplo.
+
+### 1. O engenheiro fala junto com o rádio
+
+Na pista, eu vi as mensagens na janela "Engenheiro", mas não ouvi o engenheiro. O relatório da conferência diz que ele fala porque o registro tem `voz: true`, mas isso é o que o backend mandou, não o que eu ouvi. A pasta `data\demonstracao\radio\audio\` só tem 3 arquivos, das 14h05.
+
+17. **Ache a causa com a prova do som,** e não só com o registro do backend:
+    - para cada fala da sessão `2026-12-02_14-06-24_vhe_interlagos`, se o áudio foi gerado, onde ficou e se o app do jogo o baixou e o tocou (o registro do app do jogo e os logs do CSP);
+    - registre a causa no relatório antes de corrigir.
+18. **Tudo o que o engenheiro instrui também é dito pelo rádio, na mesma hora em que aparece:** a ficha, o texto do nível, o lembrete, o retorno, o retorno na linha, a troca de foco, o pedido de mais voltas, a orientação (delta ou boxes) e cada item do debriefing.
+    - As linhas de estado da janela (por exemplo, "Esperando uma volta que conte") não são ditas.
+19. **A ordem:** a fala do engenheiro vai na frente da fila do rádio.
+    - O rádio espera o engenheiro terminar e só depois diz a fila dele, na ordem.
+    - Uma mensagem do rádio que já estava sendo dita quando a fala do engenheiro precisa começar é cortada e volta para a frente da fila, para ser dita inteira depois, se ainda valer. Hoje ela é cortada e se perde (as linhas `corte` do registro).
+20. **A conferência do som:** o teste offline da D.1 precisa provar, para cada fala, que o arquivo de áudio existe e tem a duração da fala. No relatório, a contagem de falas planejadas, geradas e tocadas.
+
+### 2. Os nomes oficiais das curvas
+
+O engenheiro diz "Um", "Quatro", "Seis", e o mapa mostra C04 e C06. O piloto não sabe onde fica a "Quatro". As curvas têm nomes oficiais, e eles são os nomes técnicos da pista.
+
+21. **O padrão passa a ser o nome oficial da curva** em tudo o que o piloto ouve e lê: o rádio, o engenheiro, o cartão, a janela "Engenheiro", o debriefing e as telas do app do Windows.
+    - **A numeração continua como opção** (uma chave na configuração, por exemplo `nomes_das_curvas: "nomes"` ou `"numeros"`). O padrão é `"nomes"`.
+    - **Os nomes vêm de um arquivo de dados da pista,** no repositório e fora da pasta do jogo, com o nome de cada curva, a fonte e a correspondência com o número do projeto. Uma pista sem nomes no arquivo usa a numeração.
+    - **Os nomes são sempre os completos,** sem abreviação nem apelido.
+22. **Interlagos, pela numeração oficial de 15 curvas** (fonte: Mercedes-AMG F1, "How the Interlagos corners got their names", 03/11/2025, https://www.mercedesamgf1.com/news/how-the-interlagos-corners-got-their-names; conferida com a lista de trechos do GP de São Paulo, https://f1saopaulo.com.br/en/interlagos-en/):
+
+    | curva oficial | nome | sentido |
+    |---|---|---|
+    | 1 e 2 | S do Senna | esquerda e direita |
+    | 3 | Curva do Sol | esquerda |
+    | reta | Reta Oposta | — |
+    | 4 e 5 | Descida do Lago | esquerda |
+    | 6 e 7 | Ferradura | direita |
+    | 8 | Laranjinha | direita |
+    | 9 | Pinheirinho | esquerda |
+    | 10 | Bico de Pato | direita |
+    | 11 | Mergulho | — |
+    | 12 | Junção | — |
+    | 13 | Café | esquerda |
+    | 14 | Subida dos Boxes | esquerda |
+    | 15 | Arquibancadas | esquerda |
+    | reta | Reta de Largada | — |
+
+    - **A correspondência com as 14 curvas do projeto** (C01 a C14) é sua, com prova: a ordem na volta, o sentido de cada curva pela curvatura da geometria oficial e a posição `s`. Ponha no relatório uma tabela com C01 a C14, o nome, a curva oficial, o sentido medido e o `s`.
+    - **Um nome que cobre duas curvas do projeto** (por exemplo, o S do Senna, a Descida do Lago e a Ferradura) usa o nome na primeira e "<nome>, segunda parte" na segunda. Se a geometria juntar duas curvas oficiais numa só do projeto, ela usa o nome das duas.
+    - **Se alguma curva do projeto não bater** com a ordem e o sentido da lista, não chute: registre a dúvida no relatório e use o número nela até eu decidir.
+23. **O mapa com os nomes:** no mapa que mostra a pista inteira (o do app do jogo, e não a janela que acompanha o fantasma) e nos mapas da pista inteira do app do Windows, cada curva ganha o nome, com uma seta curta apontando para ela.
+    - Os nomes não podem cobrir a pista nem uns aos outros, e precisam ser legíveis no tamanho da janela.
+    - Com a chave em `"numeros"`, o mapa mostra os números.
+
+### 3. A instrução diz o que fazer
+
+Hoje o lembrete diz só o lugar ("Quatro: entre o 200 e o 100.", "Seis: logo depois do 50."), e a ficha diz a ação sem a intensidade ("freie entre o 100 e o 50"). O piloto precisa ouvir o que fazer.
+
+24. **Toda fala que orienta o piloto tem duas partes, sempre:**
+    - **a referência externa:** o ponto da pista, como a placa de 100, a de 50, a zebra, o marco ou o nome da curva;
+    - **a ação do piloto,** com a intensidade: freie forte, freie médio ou freie leve; tire o pé do acelerador; reduza para a marcha certa; contorne controlando o freio e o acelerador; acelere no ápice ou na saída; mantenha o pé embaixo.
+    - **Exemplo de ficha** (só o formato; os valores saem da referência): "Descida do Lago: pelo meio, freie forte entre a placa de 100 e a de 50, reduza para a terceira, contorne controlando o freio e o acelerador e acelere na saída."
+    - **Exemplo de lembrete:** "Descida do Lago: freie forte na placa de 100."
+    - **Nunca** só o lugar ("entre o 200 e o 100") nem só o número.
+25. **Vale para todas as falas que orientam:** a ficha, o texto de cada nível (iniciante, amador e profissional), o lembrete, o retorno e os itens do debriefing.
+    - **O retorno** diz o que aconteceu e o que fazer na próxima volta: "Ferradura: freou 12 metros cedo. Na próxima, freie forte na placa de 50."
+    - **O item do debriefing** também termina com a ação.
+    - **O iniciante** recebe a referência e uma ação só, a mais importante da curva. O profissional pode receber a marcha e a velocidade mínima.
+26. **De onde sai a ação:**
+    - **a intensidade do freio** sai da desaceleração medida na volta de referência (a aceleração longitudinal do carro), nunca da forma do pedal da IA (ADR 0032, item 5). Num trecho em que a referência é a minha melhor passagem, os meus pedais podem ser usados;
+    - **frear ou não, tirar o pé ou não, a marcha e o ponto de acelerar** saem dos eventos da referência (o freio ligado ou desligado, o acelerador saindo do pleno, a marcha engatada), sem usar a forma do pedal;
+    - **os limites de forte, médio e leve** ficam no ADR antes do código, e cada curva de Interlagos vai para uma tabela no relatório, com a desaceleração de pico e a classe.
+27. **O tempo da fala:** com o texto mais longo, a regra dos 3,0 s antes do ponto continua. Se a ficha não couber, vai o lembrete, que também tem a referência e a ação. Os bipes continuam marcando o ponto.
+
+### 4. O que mais apareceu na sessão
+
+28. **Retornos estranhos:** "Quatro: freou 248 metros antes do ponto." e "Seis: sem frenagem na volta.", com a IA dirigindo. Confira se é erro de medida (a janela da curva, a volta cruzando a linha ou outra causa) e corrija se for. Explique no relatório.
+29. **As capturas:**
+    - salve só a área do jogo (a janela do Assetto Corsa), e não a tela inteira com a área de trabalho e a barra de tarefas;
+    - a dica "Engenheiro · Sistema de Telemetria…" apareceu por cima da janela do fantasma, porque o mouse ficou parado na barra de apps do CSP. Na lista do que eu faço (item 13), acrescente: deixar o mouse fora da barra de apps do CSP antes de sair.
+
+### A ordem
+
+30. **Faça o código e os testes** com o jogo fechado. Ponha no relatório, **para eu revisar o texto:** a tabela das 14 curvas com o nome, e a ficha, o texto de cada nível e o lembrete de cada curva, como serão ditos. Não pare por causa da revisão: siga para o item 31.
+31. **Pare antes do jogo,** com a lista do item 13 atualizada. Eu rodo a demonstração de novo e você confere as primeiras capturas e o som, como no item 14.
+32. **No relatório,** uma seção "Atualização de 02/12 à tarde" com a causa do som, o commit do ADR, a tabela dos nomes, a tabela da intensidade, os textos, o retorno estranho, os testes e a conferência.
+33. **Prazo:** preciso das capturas novas até **sexta, 04/12**.
