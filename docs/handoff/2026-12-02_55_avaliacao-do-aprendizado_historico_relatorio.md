@@ -9,7 +9,7 @@
   - `5e75120d` Pedido 55, Parte D e consistencia: o relatorio (a tabela, as respostas, a conferencia com a tela Evolucao e as sugestoes de texto);
   - `fbb7e538` Pedido 55, Parte D e consistencia: o comeco de outubro com as anotacoes (decisao do Eduardo, 03/12 14h49);
   - `1c37aca6` Pedido 55, Parte D e consistencia: o hash fbb7e538 no relatorio;
-  - o commit da comparação com e sem o sistema (o hash está na mensagem do chat).
+  - `a99ffc4b` Pedido 55, Parte D e consistencia: com e sem o sistema no jogo (pedido do Eduardo, 03/12 15h18).
 - **Merges:** nenhum.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico.json` (os números);
