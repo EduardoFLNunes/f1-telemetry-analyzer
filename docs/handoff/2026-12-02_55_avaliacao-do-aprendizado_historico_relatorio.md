@@ -1,10 +1,12 @@
 # Pedido 55, Parte D e estudo da consistência: relatório
 
 - **Responde a:** `docs/prompts/2026-12-02_55_avaliacao-do-aprendizado.md`, Parte D (itens 1 a 6), e ao estudo da consistência pedido pelo Eduardo em 03/12, 14h20 (ADR 0035, emendas de 03/12). Feito por uma sessão aberta pela coordenação do pedido 55.
+- **Refeito com a decisão do Eduardo de 03/12, 14h49:** "Com as anotações". Veja a seção logo abaixo.
 - **Pasta e branch:** `C:\Users\Dokas\Desktop\f1-telemetry-analyzer-55`, `etapa/avaliacao-do-aprendizado`.
 - **Commits:**
   - `d0e900c6` Pedido 55, Parte D e consistencia: os scripts historico_55_, os numeros e as duas figuras;
-  - o commit deste relatório (o hash está na mensagem do chat).
+  - `5e75120d` Pedido 55, Parte D e consistencia: o relatorio (a tabela, as respostas, a conferencia com a tela Evolucao e as sugestoes de texto);
+  - o commit desta versão, com a decisão das anotações: os scripts, o JSON, as figuras e este relatório refeitos (o hash está na mensagem do chat).
 - **Merges:** nenhum.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico.json` (os números);
@@ -13,17 +15,33 @@
   - `backend/ml/scripts/historico_55_ler.py`, `historico_55_analise.py` e `historico_55_figuras.py` (os scripts).
 - **Não mexi** no relatório principal do 55 nem no ADR 0035, que são da coordenação.
 
+## A decisão do Eduardo: o começo de outubro com as anotações
+
+- **A decisão é do Eduardo** (03/12, 14h49, pela coordenação): "Com as anotações". Vale a versão da tela Evolução no começo de outubro.
+- **O que muda:** a regra do item 2 da Parte D, só para este histórico. As voltas de 04/10 a 13/10 contam como minhas quando o store as conta como minhas pelas anotações do Eduardo:
+  - a anotação de sessão (`docs/experimentos/anotacoes_de_sessao.csv`, fonte `anotacao_sessao`): as seis sessões do app instalado de 05/10 a 13/10, gravadas sem o sinal;
+  - os rótulos volta a volta de 04/10 (`docs/experimentos/2026-10-04_rotulos_por_volta.csv`, fonte `anotacao`).
+- **Essas voltas têm a origem pela anotação do piloto, e não pelo `isAIControlled`.** O resto continua pelo `isAIControlled`.
+- **A conta antiga, só pelo sinal,** continua no JSON, no bloco `so_pelo_indicador`, e nas tabelas "sem as anotadas" abaixo, para comparar.
+- **A rodada contra a volta do modelo** (a segunda decisão) fica como estava.
+
 ## As respostas, primeiro
 
-1. **Mais voltas limpas:** 17/10 (2), com **14 limpas de 19 completas** (74%). Depois vêm 16/10, com 11 de 15 (73%), e 17/10, com 11 de 17 (65%). **A maior taxa** entre as sessões com pelo menos 5 completas é a de **07/11: 6 de 8 (75%)**. São todas sessões de outubro e começo de novembro, antes do engenheiro.
-2. **A taxa de limpas e as voltas na faixa não aumentaram com o engenheiro.** Contra as sessões de antes de 20/11:
-   - a taxa de limpas foi de 64% (87 de 136 completas) para 47% (8 de 17). A diferença é de −16,9 pontos, com o intervalo de 95% de −41,2 a +8,1. Ele contém o zero, então **não há diferença confirmada**, e a estimativa aponta para baixo;
-   - as voltas na faixa foram de 35% para 41%. A diferença é de +5,9 pontos, com o intervalo de −17,6 a +30,1. **Não há diferença confirmada.**
-3. **Contra as sessões só com o rádio** (18/10 a 12/11, sem o engenheiro), o resultado é o mesmo:
+1. **Mais voltas limpas e maior taxa:** 11/10, com **16 limpas de 18 completas (89%)**. É a sessão com mais limpas e também a de maior taxa. A origem das voltas dela vem da anotação do piloto.
+   - Mais limpas, depois dela: 17/10 (2), com 14 de 19 (74%), e 04/10 e 16/10, com 11 cada.
+   - Maior taxa com pelo menos 5 completas, depois dela: 05/10 (2), com 10 de 12 (83%), e 07/11, com 6 de 8 (75%).
+   - Sem as anotadas, a resposta era 17/10 (2) em limpas e 07/11 em taxa.
+   - São todas sessões de outubro e começo de novembro, antes do engenheiro.
+2. **A taxa de limpas e as voltas na faixa não aumentaram com o engenheiro.** Contra as sessões de antes de 20/11, já com as anotadas:
+   - a taxa de limpas foi de 66% (141 de 215 completas) para 47% (8 de 17). A diferença é de −18,5 pontos, com o intervalo de 95% de −43,5 a +6,4. Ele contém o zero, então **não há diferença confirmada**, e a estimativa aponta para baixo;
+   - as voltas na faixa foram de 40% para 41%. A diferença é de +0,7 ponto, com o intervalo de −22,8 a +25,2. **Não há diferença confirmada.**
+   - Sem as anotadas, era o mesmo resultado: −16,9 pontos (−41,2 a +8,1) e +5,9 pontos (−17,6 a +30,1).
+3. **Contra as sessões só com o rádio** (18/10 a 12/11, sem o engenheiro), o resultado é o mesmo, e as anotadas não entram nessa conta:
    - a taxa de limpas foi de 59% para 47% (−12,0 pontos, de −38,8 a +14,5);
-   - as voltas na faixa ficaram em 41% nos dois grupos (+0,3 pontos, de −25,0 a +26,8).
+   - as voltas na faixa ficaram em 41% nos dois grupos (+0,3 ponto, de −25,0 a +26,8).
    - **Nenhuma das duas medidas separa o engenheiro do rádio.**
 4. **A amostra do engenheiro é pequena:** 17 voltas completas em quatro sessões (20/11, 21/11, 22/11 e 26/11). Eram sessões de desenvolvimento do pedido 52, com o engenheiro em teste e várias rodadas. Os intervalos são largos. O resultado é **"não confirmado"**, e não "piorou".
+5. **Com ou sem as anotadas, nenhuma resposta muda de sinal nem de veredito.** A única diferença confirmada continua a ser a mediana das limpas, mais rápida com o rádio do que antes dele: 1,617 s com as anotadas e 2,226 s sem elas.
 
 ## Como foi feito
 
@@ -37,7 +55,8 @@
 - **O leitor:** `ml.data.inventory.read_session`, com o código desta pasta. O `config.repo_root()` aponta para a pasta principal só dentro do processo do script, sem mudar o código.
 - **Nada foi gravado** nas pastas das gravações. O script compara a lista dos arquivos de cada pasta (nome, tamanho e data) antes e depois da leitura, e pararia se algo mudasse. Nada mudou. O resultado parcial de cada gravação ficou no scratchpad desta sessão, fora do repositório.
 - **O inventário pronto** (`data\ml\lap_inventory.parquet`, de 30/09) não cobre as sessões novas. Por isso, li todas as gravações de novo, em cerca de 8 minutos.
-- **O `acs.exe`:** conferido antes de cada gravação e antes da conta. Estava fechado o tempo todo, das 14h29 às 14h40.
+- **O `acs.exe`:** conferido antes de cada gravação e antes de cada conta. Estava fechado o tempo todo, das 14h29 às 14h40 e na conta refeita das 14h51.
+- **As anotações:** `docs\experimentos\anotacoes_de_sessao.csv` e `docs\experimentos\2026-10-04_rotulos_por_volta.csv`, lidos da pasta principal, as mesmas que o store v2 usa.
 
 ### As gravações
 
@@ -48,9 +67,10 @@
 
 ### As regras
 
-- **Minha:** a volta com a origem `humano` pelo `isAIControlled` em todas as amostras (o indicador, sem anotação nem detector).
-  - Sem o sinal, a volta é "desconhecida" e fica em coluna à parte.
-  - Com a IA em toda a volta, ela é "IA". Com a IA em parte da volta, é "mista".
+- **Minha:** a volta com a origem `humano`.
+  - **De 04/10 a 13/10, onde o Eduardo anotou,** a origem vem da anotação dele, como no store (decisão de 03/12, 14h49). A anotação de sessão vale para a sessão inteira. O rótulo volta a volta de 04/10 vale quando difere do sinal.
+  - **No resto,** a origem vem do `isAIControlled` em todas as amostras (o indicador, sem detector).
+  - Com a IA em toda a volta, ela é "IA". Com a IA em parte da volta, é "mista". Sem sinal e sem anotação, seria "desconhecida". Com a decisão, não sobrou nenhuma.
 - **Completa:** minha, começa e termina na linha e não passa pelo box.
   - "Começa e termina na linha" quer dizer que a volta cobre a pista inteira, com no máximo 6 m sem amostra, o portão do inventário. A volta de saída começa nos boxes e fica fora por esse portão.
   - O box é o portão do store v2 (`ai_detector.pit_lap`). Ele tira a volta de entrada e qualquer passagem pelos boxes.
@@ -83,13 +103,13 @@ As voltas válidas por origem contam as voltas válidas, únicas e fora do box. 
 
 | sessão | gravações | equipamento | ferramentas no jogo | grupo | válidas: minha / IA / mista / desconhecida | minha melhor | minha mediana |
 |---|---|---|---|---|---|---|---|
-| 2026-10-04 | 02h24, 03h21, 03h35, 03h36, 03h40, 03h42, 04h22 | atual | nenhuma | sem ferramenta no jogo | 10 / 16 / 0 / 0 | 1:29,390 | 1:33,231 |
-| 2026-10-05 | 23h51 de 04/10 (app instalado) | atual | nenhuma | sem ferramenta no jogo | 0 / 0 / 0 / 7 | — | — |
-| 2026-10-05-2 | 20h33 (app instalado) | atual | nenhuma | sem ferramenta no jogo | 0 / 0 / 0 / 11 | — | — |
-| 2026-10-09 | 23h56 de 08/10 (app instalado) | atual | nenhuma | sem ferramenta no jogo | 0 / 0 / 0 / 4 | — | — |
-| 2026-10-10 | 09h57 (app instalado) | atual | nenhuma | sem ferramenta no jogo | 0 / 0 / 0 / 12 | — | — |
-| 2026-10-11 | 14h16, 14h19 (app instalado) | atual | nenhuma | sem ferramenta no jogo | 0 / 0 / 0 / 16 | — | — |
-| 2026-10-13 | 19h24 (app instalado) | atual | nenhuma | sem ferramenta no jogo | 0 / 0 / 0 / 9 | — | — |
+| 2026-10-04 | 02h24, 03h21, 03h35, 03h36, 03h40, 03h42, 04h22 | atual | nenhuma | sem ferramenta no jogo (1 volta pela anotação) | 11 / 13 / 2 / 0 | 1:29,390 | 1:33,458 |
+| 2026-10-05 | 23h51 de 04/10 (app instalado) | atual | nenhuma | sem ferramenta no jogo, origem pela anotação | 7 / 0 / 0 / 0 | 1:30,218 | 1:31,396 |
+| 2026-10-05-2 | 20h33 (app instalado) | atual | nenhuma | sem ferramenta no jogo, origem pela anotação | 11 / 0 / 0 / 0 | 1:30,629 | 1:32,596 |
+| 2026-10-09 | 23h56 de 08/10 (app instalado) | atual | nenhuma | sem ferramenta no jogo, origem pela anotação | 4 / 0 / 0 / 0 | 1:30,614 | 1:32,849 |
+| 2026-10-10 | 09h57 (app instalado) | atual | nenhuma | sem ferramenta no jogo, origem pela anotação | 12 / 0 / 0 / 0 | 1:30,313 | 1:32,206 |
+| 2026-10-11 | 14h16, 14h19 (app instalado) | atual | nenhuma | sem ferramenta no jogo, origem pela anotação | 16 / 0 / 0 / 0 | 1:27,594 | 1:29,547 |
+| 2026-10-13 | 19h24 (app instalado) | atual | nenhuma | sem ferramenta no jogo, origem pela anotação | 9 / 0 / 0 / 0 | 1:29,768 | 1:30,365 |
 | 2026-10-16 | 23h24 de 15/10 | atual | nenhuma | sem ferramenta no jogo | 11 / 0 / 0 / 0 | 1:27,014 | 1:30,861 |
 | 2026-10-17 | 01h02 | atual | nenhuma | sem ferramenta no jogo | 12 / 0 / 0 / 0 | 1:27,619 | 1:31,200 |
 | 2026-10-17-2 | 16h17 (app instalado) | atual | nenhuma | sem ferramenta no jogo | 16 / 0 / 0 / 0 | 1:28,132 | 1:31,750 |
@@ -109,14 +129,10 @@ As voltas válidas por origem contam as voltas válidas, únicas e fora do box. 
 | 2026-12-03 | 13h30 | atual | nenhuma: o app do jogo fora da pasta (ADR 0035) | linha de base 1 (sem retorno) | 5 / 0 / 0 / 0 | retido | retido |
 
 - **O equipamento:** todas as 37 gravações são de 04/10 em diante, com o volante e os pedais de 01/10 (ADR 0015). Nenhuma gravação do equipamento anterior tem o carro registrado.
-- **As voltas da IA (Ctrl+C):** só em 04/10 (16 válidas, 25 no total entre IA e mistas) e em 22/10 (a única válida é da IA). Ficam fora de tudo.
-- **As desconhecidas** (05/10 a 13/10, app instalado sem o sinal): o Eduardo anotou que pilotou todas, e o store as conta como dele pela anotação. Aqui elas ficam à parte, pelo item 2 da Parte D. A melhor e a mediana delas, só como descrição, por sessão:
-  - 05/10: 7 voltas, 1:30,218 e 1:31,396;
-  - 05/10-2: 10 voltas, 1:30,629 e 1:32,596;
-  - 09/10: 4 voltas, 1:30,614 e 1:32,849;
-  - 10/10: 11 voltas, 1:30,313 e 1:32,206;
-  - 11/10: 16 voltas, 1:27,594 e 1:29,547;
-  - 13/10: 7 voltas, 1:29,768 e 1:30,365.
+- **A coluna "minha"** conta as válidas, únicas e fora do box. A melhor e a mediana usam só as que contam no store, por isso o número de voltas delas pode ser menor (05/10-2: 10 de 11; 10/10: 11 de 12; 13/10: 7 de 9, com o relógio não conferido ou suspeito).
+- **As voltas da IA (Ctrl+C):** só em 04/10 (13 válidas da IA e 2 mistas, pelos rótulos volta a volta do Eduardo) e em 22/10 (a única válida é da IA). Ficam fora de tudo.
+- **Em 04/10,** os rótulos volta a volta mudam a origem de três voltas válidas em relação ao sinal: uma passa a minha (e conta no store) e duas passam a mistas. Pelo sinal, eram 10 minhas e 16 da IA.
+- **As sessões de 05/10 a 13/10** foram gravadas pelo app instalado, sem o sinal. Pelo sinal, todas as voltas delas seriam desconhecidas. Pela decisão do Eduardo, contam como dele pela anotação de sessão.
 
 ### As ferramentas no jogo, por data
 
@@ -136,7 +152,8 @@ A data é a do commit da versão do app do jogo (`tools/csp_app/radio_engenheiro
 ## Parte D, item 3: os números conferidos
 
 - **A minha melhor volta de todas é 1:26,568, em 24/10** (sessão `2026-10-24_13-43-32_vhe_interlagos`, a volta de ordem 3). Ela é limpa e bate com a tela Evolução.
-- **8 voltas minhas, das que contam, ficaram abaixo de 1:28,000,** em 6 sessões:
+- **12 voltas minhas, das que contam, ficaram abaixo de 1:28,000,** em 7 sessões:
+  - 11/10: 4 voltas (1:27,594, 1:27,666, 1:27,795 e 1:27,917), pela anotação;
   - 16/10: 2 voltas (1:27,014 e 1:27,438);
   - 17/10: 1 volta (1:27,619);
   - 21/10: 1 volta (1:26,876);
@@ -147,12 +164,13 @@ A data é a do commit da versão do app do jogo (`tools/csp_app/radio_engenheiro
 
 | período | sessões | voltas | melhor | mediana |
 |---|---|---|---|---|
-| primeira semana de outubro (01/10 a 07/10) | só 04/10 tem o sinal | 10 | 1:29,390 | 1:33,231 |
+| primeira semana de outubro (01/10 a 07/10) | 04/10, 05/10 e 05/10 (2) | 28 | 1:29,390 | 1:32,746 |
 | fim de outubro (21/10 a 31/10) | 21/10 e 24/10 | 17 | 1:26,568 | 1:28,841 |
 | novembro (01/11 a 30/11) | 01/11 a 26/11 (7 sessões) | 26 | 1:27,884 | 1:31,263 |
 
-- Na primeira semana, as sessões de 05/10 só têm voltas desconhecidas (melhor 1:30,218). Elas não entram na linha acima.
-- Do começo ao fim de outubro, a melhor caiu 2,822 s e a mediana 4,390 s. Em novembro, a melhor e a mediana ficaram mais altas que no fim de outubro.
+- Na primeira semana, 18 das 28 voltas têm a origem pela anotação do Eduardo (as de 05/10 e uma de 04/10).
+- Sem as anotadas, a primeira semana seria só 04/10: 10 voltas, 1:29,390 e mediana 1:33,231. A melhor não muda.
+- Do começo ao fim de outubro, a melhor caiu 2,822 s e a mediana 3,905 s. Em novembro, a melhor e a mediana ficaram mais altas que no fim de outubro.
 
 ## Parte D, item 4: a figura
 
@@ -162,7 +180,7 @@ A data é a do commit da versão do app do jogo (`tools/csp_app/radio_engenheiro
 - **As cores e os marcadores:** o grupo de ferramentas de cada sessão.
 - **As linhas verticais:** a chegada do rádio, do minimapa, da freada no minimapa e do engenheiro com a marca no asfalto. O eixo diz que o equipamento é o de 01/10.
 - **A linha tracejada:** a volta do modelo, 1:24,552.
-- **As sessões só com voltas desconhecidas** aparecem em cinza, como "sem o sinal de origem, fora da conta".
+- **As sessões com a origem pela anotação do piloto** (05/10 a 13/10) aparecem na cor do grupo "sem ferramenta", com um marcador próprio, o hexágono, e a legenda "Sem ferramenta, origem pela anotação do piloto". A sessão de 04/10 fica com o marcador comum, porque só uma das 11 voltas dela vem da anotação.
 - **A linha de base 1** não aparece, porque os tempos dela estão retidos.
 
 ## O estudo da consistência
@@ -171,15 +189,21 @@ A data é a do commit da versão do app do jogo (`tools/csp_app/radio_engenheiro
 
 | sessão | grupo | completas | limpas | taxa de limpas | completas com rodada | mediana das completas | melhor limpa | desvio das limpas (s) | IQR das limpas (s) | na faixa |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 04/10 | sem ferramenta no jogo | 16 | 10 | 62% | 6 | 1:35,276 | 1:29,390 | 2,522 | 2,554 | 6/16 (38%) |
+| 04/10 | sem ferramenta no jogo (rótulos de 04/10) | 18 | 11 | 61% | 7 | 1:35,276 | 1:29,390 | 2,397 | 2,201 | 6/18 (33%) |
+| 05/10 | sem ferramenta, pela anotação | 13 | 7 | 54% | 5 | 1:32,818 | 1:30,218 | 1,205 | 1,834 | 7/13 (54%) |
+| 05/10 (2) | sem ferramenta, pela anotação | 12 | 10 | 83% | 1 | 1:33,523 | 1:30,629 | 3,537 | 3,033 | 5/12 (42%) |
+| 09/10 | sem ferramenta, pela anotação | 6 | 3 | 50% | 3 | 1:34,886 | 1:30,614 | 1,528 | 1,527 | 2/6 (33%) |
+| 10/10 | sem ferramenta, pela anotação | 17 | 10 | 59% | 7 | 1:32,651 | 1:30,313 | 1,276 | 1,770 | 8/17 (47%) |
+| 11/10 | sem ferramenta, pela anotação | 18 | **16** | **89%** | 2 | 1:29,653 | 1:27,594 | 1,263 | 2,463 | 11/18 (61%) |
+| 13/10 | sem ferramenta, pela anotação | 11 | 7 | 64% | 2 | 1:31,697 | 1:29,768 | 0,980 | 1,120 | 6/11 (55%) |
 | 16/10 | sem ferramenta no jogo | 15 | 11 | 73% | 4 | 1:31,794 | 1:27,014 | 3,439 | 3,764 | 4/15 (27%) |
 | 17/10 | sem ferramenta no jogo | 17 | 11 | 65% | 5 | 1:33,016 | 1:27,619 | 2,238 | 3,158 | 4/17 (24%) |
-| 17/10 (2) | sem ferramenta no jogo | 19 | **14** | 74% | 4 | 1:32,034 | 1:28,132 | 1,974 | 2,205 | 6/19 (32%) |
+| 17/10 (2) | sem ferramenta no jogo | 19 | 14 | 74% | 4 | 1:32,034 | 1:28,132 | 1,974 | 2,205 | 6/19 (32%) |
 | 18/10 | rádio (uma gravação não confirmada) | 14 | 9 | 64% | 5 | 1:32,062 | 1:29,061 | 1,581 | 1,115 | 7/14 (50%) |
 | 21/10 | rádio, sem engenheiro | 15 | 8 | 53% | 7 | 1:30,793 | 1:26,876 | 1,362 | 1,984 | 6/15 (40%) |
 | 24/10 | rádio, sem engenheiro | 14 | 8 | 57% | 5 | 1:29,270 | 1:26,568 | 0,988 | 1,307 | 7/14 (50%) |
 | 01/11 | rádio, sem engenheiro | 11 | 6 | 55% | 5 | 1:36,400 | 1:29,433 | 2,614 | 2,949 | 2/11 (18%) |
-| 07/11 | rádio (uma gravação não confirmada) | 8 | 6 | **75%** | 2 | 1:31,947 | 1:28,247 | 4,545 | 3,975 | 3/8 (38%) |
+| 07/11 | rádio (uma gravação não confirmada) | 8 | 6 | 75% | 2 | 1:31,947 | 1:28,247 | 4,545 | 3,975 | 3/8 (38%) |
 | 12/11 | rádio, sem engenheiro | 7 | 4 | 57% | 2 | 1:31,342 | 1:27,963 | 1,565 | 2,070 | 3/7 (43%) |
 | 20/11 | engenheiro | 3 | 1 | 33% | 2 | 1:42,054 | 1:32,075 | — | — | 1/3 (33%) |
 | 21/11 | engenheiro | 7 | 4 | 57% | 3 | 1:36,568 | 1:31,185 | 2,253 | 2,021 | 2/7 (29%) |
@@ -187,11 +211,31 @@ A data é a do commit da versão do app do jogo (`tools/csp_app/radio_engenheiro
 | 26/11 | engenheiro | 3 | 2 | 67% | 0 | 1:27,972 | 1:27,884 | 1,111 | 0,786 | 3/3 (100%) |
 | 03/12 | linha de base 1 (sem retorno) | 9 | 4 | 44% | 5 | retido | retido | retido | retido | retido |
 
-As sessões de 05/10 a 13/10 não têm nenhuma volta `humano` pelo sinal e ficam fora desta tabela.
+- **Em 04/10, pelo sinal só,** eram 16 completas, 10 limpas (62%), desvio 2,522, IQR 2,554 e 6/16 na faixa.
+- **As sessões de 05/10 a 13/10** entram pela anotação. Pelo sinal só, ficariam fora desta tabela.
 
 ### As comparações (bootstrap, semente 55, 10.000 reamostragens)
 
 Diferença = grupo com o engenheiro (ou o mais novo) menos o outro. Para a mediana, a diferença é o outro menos o mais novo, positiva quando o mais novo foi mais rápido.
+
+**Com as anotadas** (a conta principal, pela decisão do Eduardo):
+
+| comparação | medida | antes | depois | diferença | intervalo de 95% | resultado |
+|---|---|---|---|---|---|---|
+| engenheiro (17 completas) contra todas as de antes de 20/11 (215) | taxa de limpas | 66% | 47% | −18,5 pontos | −43,5 a +6,4 | não confirmado |
+| | voltas na faixa | 40% | 41% | +0,7 ponto | −22,8 a +25,2 | não confirmado |
+| | mediana das completas | 1:32,300 | 1:36,568 | −4,268 s | −18,740 a +1,086 | não confirmado |
+| | mediana das limpas | 1:30,741 | 1:31,630 | −0,889 s | −2,953 a +1,242 | não confirmado |
+| engenheiro (17) contra o rádio sem o engenheiro (66) | taxa de limpas | 59% | 47% | −12,0 pontos | −38,8 a +14,5 | não confirmado |
+| | voltas na faixa | 41% | 41% | +0,3 ponto | −25,0 a +26,8 | não confirmado |
+| | mediana das completas | 1:31,635 | 1:36,568 | −4,933 s | −19,860 a +1,568 | não confirmado |
+| | mediana das limpas | 1:29,520 | 1:31,630 | −2,110 s | −4,148 a +0,043 | não confirmado |
+| rádio sem o engenheiro (66) contra sem ferramenta no jogo (146) | taxa de limpas | 68% | 59% | −9,4 pontos | −23,4 a +4,5 | não confirmado |
+| | voltas na faixa | 40% | 41% | +0,5 ponto | −13,8 a +14,7 | não confirmado |
+| | mediana das completas | 1:32,592 | 1:31,635 | +0,957 s | −2,319 a +2,538 | não confirmado |
+| | mediana das limpas | 1:31,137 | 1:29,520 | **+1,617 s** | **+0,594 a +2,422** | **mais rápido com o rádio** |
+
+**Sem as anotadas** (só pelo `isAIControlled`, a conta da primeira versão deste relatório):
 
 | comparação | medida | antes | depois | diferença | intervalo de 95% | resultado |
 |---|---|---|---|---|---|---|
@@ -199,16 +243,15 @@ Diferença = grupo com o engenheiro (ou o mais novo) menos o outro. Para a media
 | | voltas na faixa | 35% | 41% | +5,9 pontos | −17,6 a +30,1 | não confirmado |
 | | mediana das completas | 1:32,640 | 1:36,568 | −3,928 s | −18,740 a +1,455 | não confirmado |
 | | mediana das limpas | 1:30,402 | 1:31,630 | −1,228 s | −3,379 a +0,938 | não confirmado |
-| engenheiro (17) contra o rádio sem o engenheiro (66) | taxa de limpas | 59% | 47% | −12,0 pontos | −38,8 a +14,5 | não confirmado |
-| | voltas na faixa | 41% | 41% | +0,3 pontos | −25,0 a +26,8 | não confirmado |
-| | mediana das completas | 1:31,635 | 1:36,568 | −4,933 s | −19,860 a +1,568 | não confirmado |
-| | mediana das limpas | 1:29,520 | 1:31,630 | −2,110 s | −4,148 a +0,043 | não confirmado |
+| engenheiro (17) contra o rádio sem o engenheiro (66) | todas as medidas | | | | | igual à tabela de cima |
 | rádio sem o engenheiro (66) contra sem ferramenta no jogo (67) | taxa de limpas | 69% | 59% | −9,6 pontos | −26,0 a +7,0 | não confirmado |
 | | voltas na faixa | 30% | 41% | +11,1 pontos | −5,5 a +27,5 | não confirmado |
 | | mediana das completas | 1:33,016 | 1:31,635 | +1,381 s | −1,903 a +3,945 | não confirmado |
 | | mediana das limpas | 1:31,746 | 1:29,520 | **+2,226 s** | **+0,763 a +2,861** | **mais rápido com o rádio** |
 
-- **A única diferença confirmada** é a mediana das voltas limpas, 2,226 s mais rápida nas sessões com o rádio do que nas de antes dele. Ela não separa o rádio da prática: as sessões com o rádio são todas posteriores.
+- **As anotadas não mudam nenhum veredito.** Elas entram só no grupo "sem ferramenta no jogo", que passa de 67 para 146 completas.
+- **O que elas mudam:** o "antes" fica mais limpo (taxa de 64% para 66%) e mais na faixa (de 35% para 40%). A vantagem do rádio na mediana das limpas cai de 2,226 s para 1,617 s, porque 11/10 e 13/10, já rápidas, entram no "antes".
+- **A única diferença confirmada** continua a ser a mediana das voltas limpas, mais rápida nas sessões com o rádio do que nas de antes dele. Ela não separa o rádio da prática: as sessões com o rádio são todas posteriores.
 - **"As voltas aumentaram depois do engenheiro?"** Não. Nas sessões com o engenheiro houve menos limpas, em proporção, e a diferença não é confirmada.
 
 ### As causas misturadas
@@ -217,7 +260,8 @@ Diferença = grupo com o engenheiro (ou o mais novo) menos o outro. Para a media
 - **O equipamento:** todas as sessões com o sinal são do equipamento atual. A troca de 01/10 não entra nas comparações, mas a adaptação ao volante novo cai nas primeiras semanas, que são o grupo "sem ferramenta".
 - **As versões do sistema:** as sessões do engenheiro (20/11 a 26/11) eram testes do pedido 52. O app do jogo mudou entre elas, de 0.7.0 a 0.10.0, com versões novas no mesmo dia dos testes, falas a corrigir e o foco na Descida do Lago (C04). Não é o engenheiro corrigido de 02/12.
 - **As sessões curtas:** as quatro sessões do engenheiro somam 17 completas. A de 20/11 tem 3, e a de 22/11 tem 4.
-- **As voltas com a IA (Ctrl+C):** ficam fora, como as sem o sinal (05/10 a 13/10). Isso tira do "antes" seis sessões de outubro.
+- **As voltas com a IA (Ctrl+C):** ficam fora. Só pesam em 04/10.
+- **A origem pela anotação:** as seis sessões de 05/10 a 13/10 só entram pela palavra do piloto, sem o sinal do jogo. Por isso as comparações aparecem com e sem elas.
 - **As condições:** as sessões antigas não têm a conferência do preset (clima, temperatura). A linha de base 1 teve garoa.
 - **A medida foi escolhida depois de ver dados:** a consistência entrou depois de o Eduardo saber a contagem da linha de base 1 (ADR 0035, emendas de 03/12).
 
@@ -225,18 +269,15 @@ Diferença = grupo com o engenheiro (ou o mais novo) menos o outro. Para a media
 
 **O número principal bate:** a melhor volta é 1:26,568, em 24/10, a mesma da tela.
 
-**Também batem, sessão a sessão** (o mesmo número de voltas, a mesma melhor e a mesma mediana): 16/10, 17/10, 17/10-2, 18/10, 21/10, 24/10, 01/11, 07/11 e 12/11.
+**Com as anotações, batem todas as 16 sessões da tela,** de 04/10 a 12/11: o mesmo número de voltas, a mesma melhor e a mesma mediana.
 
-**As diferenças e as causas (registradas, como pede o item 6):**
+**A diferença que sobra (registrada, como pede o item 6):**
 
-| sessão da tela | tela Evolução | aqui, pelo `isAIControlled` | causa |
+| sessão da tela | tela Evolução | aqui | causa |
 |---|---|---|---|
-| 04/10 | 11 voltas, 1:29,390, mediana 1:33,458 | 10 voltas, 1:29,390, mediana 1:33,231 | uma volta sem o sinal, que o store conta como `humano` pela anotação volta a volta de 04/10 (fonte `anotacao`) |
-| 05/10, 05/10-2, 09/10, 10/10, 11/10, 13/10 | 7, 10, 4, 11, 16 e 7 voltas | nenhuma minha; as mesmas voltas como desconhecidas, com a mesma melhor e a mesma mediana da tela | gravadas pelo app instalado sem o sinal; o store as conta como `humano` pela anotação de sessão do Eduardo (fonte `anotacao_sessao`) |
 | 20/11 em diante | não aparecem | aparecem | a tela usa o store v2 de 18/11; as sessões depois disso não estão nele |
 
-- **Por isso, a tela mostra o começo de outubro com mais sessões que esta análise.** Os tempos são os mesmos. A diferença está só em quais voltas contam como minhas.
-- **Precisa de decisão** (abaixo): qual das duas versões do começo de outubro vai para a monografia.
+- **Na primeira versão deste relatório,** só pelo sinal, o começo de outubro não batia: 04/10 tinha 10 voltas em vez de 11, e 05/10 a 13/10 não tinham nenhuma volta minha. A decisão do Eduardo resolveu isso.
 
 ## Sugestões de texto para a monografia
 
@@ -244,23 +285,22 @@ Frases curtas, sem ponto e vírgula nem dois-pontos no meio do texto.
 
 **A evolução durante o desenvolvimento (Parte D):**
 
-> Durante o desenvolvimento, o piloto dirigiu 37 sessões gravadas em Interlagos com o mesmo carro. Todas usaram o volante e os pedais adotados em 1.º de outubro. Só entram as voltas em que o sinal do jogo confirma que o piloto dirigia. A melhor volta caiu de 1:29,390, em 4 de outubro, para 1:26,568, em 24 de outubro. A mediana das voltas que contam caiu de 1:33,231 para 1:28,841 no mesmo período. Oito voltas ficaram abaixo de 1:28,000, em seis sessões. Em novembro, a melhor volta foi 1:27,884 e a mediana subiu para 1:31,263. A volta do modelo, de 1:24,552, ficou cerca de 2 s à frente da melhor volta do piloto.
+> Durante o desenvolvimento, o piloto dirigiu 37 sessões gravadas em Interlagos com o mesmo carro. Todas usaram o volante e os pedais adotados em 1.º de outubro. Nas sessões de 5 a 13 de outubro, o jogo não gravou quem dirigia, e a origem das voltas vem da anotação do próprio piloto. A melhor volta caiu de 1:29,390, na primeira semana de outubro, para 1:26,568, em 24 de outubro. A mediana das voltas que contam caiu de 1:32,746 para 1:28,841 no mesmo período. Doze voltas ficaram abaixo de 1:28,000, em sete sessões. Em novembro, a melhor volta foi 1:27,884 e a mediana subiu para 1:31,263. A volta do modelo, de 1:24,552, ficou cerca de 2 s à frente da melhor volta do piloto.
 
 > Essa evolução descreve o desempenho do piloto enquanto o sistema era construído. Ela não pode ser atribuída ao sistema. O piloto acumulou horas de pista no mesmo período. Ele também se adaptava ao equipamento novo. O próprio sistema mudou de versão quase toda semana. Separar esses efeitos é o papel do protocolo da seção de avaliação.
 
 **A consistência:**
 
-> A consistência foi medida pela taxa de voltas limpas. Uma volta limpa é completa, válida e sem rodada. A taxa ficou entre 53% e 75% nas sessões de outubro e novembro sem o engenheiro. Nas quatro sessões de teste do engenheiro, ela foi de 47%. A diferença não foi confirmada, porque o intervalo de 95% vai de menos 41 a mais 8 pontos. A fração de voltas a até 1,5 s da mediana também não mudou de forma confirmada. As sessões do engenheiro eram testes curtos de uma versão ainda em ajuste. Por isso, o resultado não confirma nem descarta um efeito do engenheiro sobre a consistência.
+> A consistência foi medida pela taxa de voltas limpas. Uma volta limpa é completa, válida e sem rodada. A taxa ficou entre 50% e 89% nas sessões de outubro e novembro sem o engenheiro. Nas quatro sessões de teste do engenheiro, ela foi de 47%. A diferença não foi confirmada, porque o intervalo de 95% vai de menos 44 a mais 6 pontos. A fração de voltas a até 1,5 s da mediana também não mudou de forma confirmada. As sessões do engenheiro eram testes curtos de uma versão ainda em ajuste. Por isso, o resultado não confirma nem descarta um efeito do engenheiro sobre a consistência.
 
-> A única diferença confirmada foi a mediana das voltas limpas nas sessões com o rádio. Ela ficou 2,2 s abaixo da mediana das sessões anteriores ao rádio. Essas sessões vieram depois, com mais prática. A diferença, então, não pode ser atribuída ao rádio.
+> A única diferença confirmada foi a mediana das voltas limpas nas sessões com o rádio. Ela ficou 1,6 s abaixo da mediana das sessões anteriores ao rádio. Sem as voltas de origem anotada, a diferença seria de 2,2 s. Essas sessões vieram depois, com mais prática. A diferença, então, não pode ser atribuída ao rádio.
 
-## O que precisa de decisão
+## As decisões
 
-1. **O começo de outubro na monografia:**
-   - **pela regra do item 2 da Parte D** (só o sinal): a primeira semana tem só a sessão de 04/10 (1:29,390, mediana 1:33,231);
-   - **pela tela Evolução** (com as anotações do Eduardo): ela tem também 05/10 a 13/10 (1:30,218 a 1:27,594 de melhor por sessão).
-   - Recomendo o texto pela regra do item 2, com uma frase dizendo que as sessões de 5 a 13 de outubro ficaram fora por não terem o sinal.
-2. **A rodada contra a volta do modelo:** a regra do rádio contra a volta do modelo, para valer igual em todas as sessões. Se a coordenação preferir só o resumo do rádio, as sessões de antes de 18/10 ficam sem a regra.
+1. **O começo de outubro:** decidido pelo Eduardo em 03/12, 14h49, "Com as anotações". Feito nesta versão.
+2. **A rodada contra a volta do modelo:** fica como estava, pela coordenação. A regra vale igual em todas as sessões.
+
+Não sobra decisão aberta neste relatório.
 
 ## O que foi enviado ao GitHub
 
@@ -270,4 +310,4 @@ Nada. O `git push` é recusado pelo controle de permissões desta sessão. O com
 git -C C:\Users\Dokas\Desktop\f1-telemetry-analyzer-55 push -u origin etapa/avaliacao-do-aprendizado
 ```
 
-Conferido nos commits deste relatório: só scripts, um JSON de 109 KB, duas figuras PNG (131 e 157 KB) e este texto. Nada acima de 50 MB, nenhum segredo, nenhuma gravação, nada de `data\` e nenhum `.ai`.
+Conferido nos commits deste relatório: só scripts, um JSON de 124 KB, duas figuras PNG (168 e 158 KB) e este texto. Nada acima de 50 MB, nenhum segredo, nenhuma gravação, nada de `data\` e nenhum `.ai`.

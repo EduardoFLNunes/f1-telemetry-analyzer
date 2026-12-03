@@ -1,8 +1,8 @@
 {
  "pedido": "55, Parte D e estudo da consistência (03/12)",
- "gerado_em": "2026-12-03T14:39:07",
+ "gerado_em": "2026-12-03T14:51:32",
  "regras": {
-  "minha": "origem humano pelo isAIControlled de todas as amostras (o indicador, sem anotação nem detector)",
+  "minha": "origem humano pela anotação do piloto onde ele anotou (anotação de sessão de 04/10 23h51 a 13/10 e rótulos volta a volta de 04/10), e pelo isAIControlled no resto: a decisão do Eduardo de 03/12, 14h49 ('Com as anotações'). A conta só pelo isAIControlled está em so_pelo_indicador",
   "completa": "minha, cobre a pista (faltam no máximo 6 m) e não passa pelo box (ai_detector.pit_lap)",
   "limpa": "completa, válida e única no store v2, relógio conferido e não suspeito, equipamento atual, sem rodada",
   "rodada": "alguma das 14 curvas perdeu mais de 5.0 s contra a volta do modelo (1:24,552)",
@@ -1564,26 +1564,27 @@
    "desconhecidas_mediana_s": null,
    "voltas_gravadas": 53,
    "voltas_validas_por_origem": {
-    "humano": 10,
-    "ia": 16,
-    "misturada": 0,
+    "humano": 11,
+    "ia": 13,
+    "misturada": 2,
     "desconhecida": 0
    },
-   "voltas_ia_ou_mistas_todas": 25,
-   "minhas_que_contam_no_store": 10,
+   "voltas_ia_ou_mistas_todas": 21,
+   "que_contam_pela_anotacao": 1,
+   "minhas_que_contam_no_store": 11,
    "melhor_store_s": 89.39,
-   "mediana_store_s": 93.231,
-   "completas": 16,
-   "limpas": 10,
-   "taxa_limpas": 0.625,
-   "completas_com_rodada": 6,
+   "mediana_store_s": 93.458,
+   "completas": 18,
+   "limpas": 11,
+   "taxa_limpas": 0.6111,
+   "completas_com_rodada": 7,
    "mediana_completas_s": 95.276,
    "melhor_limpa_s": 89.39,
-   "mediana_limpas_s": 93.231,
-   "desvio_limpas_s": 2.522,
-   "iqr_limpas_s": 2.554,
+   "mediana_limpas_s": 93.458,
+   "desvio_limpas_s": 2.397,
+   "iqr_limpas_s": 2.201,
    "voltas_na_faixa": 6,
-   "fracao_na_faixa": 0.375,
+   "fracao_na_faixa": 0.3333,
    "minhas_abaixo_de_1_28": 0,
    "gravacoes": [
     {
@@ -1678,31 +1679,32 @@
    "grupo": "sem ferramenta no jogo"
   },
   "2026-10-05": {
-   "desconhecidas_validas": 7,
-   "desconhecidas_melhor_s": 90.218,
-   "desconhecidas_mediana_s": 91.396,
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
    "voltas_gravadas": 16,
    "voltas_validas_por_origem": {
-    "humano": 0,
+    "humano": 7,
     "ia": 0,
     "misturada": 0,
-    "desconhecida": 7
+    "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
-   "minhas_que_contam_no_store": 0,
-   "melhor_store_s": null,
-   "mediana_store_s": null,
-   "completas": 0,
-   "limpas": 0,
-   "taxa_limpas": null,
-   "completas_com_rodada": 0,
-   "mediana_completas_s": null,
-   "melhor_limpa_s": null,
-   "mediana_limpas_s": null,
-   "desvio_limpas_s": null,
-   "iqr_limpas_s": null,
-   "voltas_na_faixa": null,
-   "fracao_na_faixa": null,
+   "que_contam_pela_anotacao": 7,
+   "minhas_que_contam_no_store": 7,
+   "melhor_store_s": 90.218,
+   "mediana_store_s": 91.396,
+   "completas": 13,
+   "limpas": 7,
+   "taxa_limpas": 0.5385,
+   "completas_com_rodada": 5,
+   "mediana_completas_s": 92.818,
+   "melhor_limpa_s": 90.218,
+   "mediana_limpas_s": 91.396,
+   "desvio_limpas_s": 1.205,
+   "iqr_limpas_s": 1.834,
+   "voltas_na_faixa": 7,
+   "fracao_na_faixa": 0.5385,
    "minhas_abaixo_de_1_28": 0,
    "gravacoes": [
     {
@@ -1725,31 +1727,32 @@
    "grupo": "sem ferramenta no jogo"
   },
   "2026-10-05-2": {
-   "desconhecidas_validas": 10,
-   "desconhecidas_melhor_s": 90.629,
-   "desconhecidas_mediana_s": 92.596,
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
    "voltas_gravadas": 25,
    "voltas_validas_por_origem": {
-    "humano": 0,
+    "humano": 11,
     "ia": 0,
     "misturada": 0,
-    "desconhecida": 11
+    "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
-   "minhas_que_contam_no_store": 0,
-   "melhor_store_s": null,
-   "mediana_store_s": null,
-   "completas": 0,
-   "limpas": 0,
-   "taxa_limpas": null,
-   "completas_com_rodada": 0,
-   "mediana_completas_s": null,
-   "melhor_limpa_s": null,
-   "mediana_limpas_s": null,
-   "desvio_limpas_s": null,
-   "iqr_limpas_s": null,
-   "voltas_na_faixa": null,
-   "fracao_na_faixa": null,
+   "que_contam_pela_anotacao": 10,
+   "minhas_que_contam_no_store": 10,
+   "melhor_store_s": 90.629,
+   "mediana_store_s": 92.596,
+   "completas": 12,
+   "limpas": 10,
+   "taxa_limpas": 0.8333,
+   "completas_com_rodada": 1,
+   "mediana_completas_s": 93.523,
+   "melhor_limpa_s": 90.629,
+   "mediana_limpas_s": 92.596,
+   "desvio_limpas_s": 3.537,
+   "iqr_limpas_s": 3.033,
+   "voltas_na_faixa": 5,
+   "fracao_na_faixa": 0.4167,
    "minhas_abaixo_de_1_28": 0,
    "gravacoes": [
     {
@@ -1772,31 +1775,32 @@
    "grupo": "sem ferramenta no jogo"
   },
   "2026-10-09": {
-   "desconhecidas_validas": 4,
-   "desconhecidas_melhor_s": 90.614,
-   "desconhecidas_mediana_s": 92.849,
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
    "voltas_gravadas": 10,
    "voltas_validas_por_origem": {
-    "humano": 0,
+    "humano": 4,
     "ia": 0,
     "misturada": 0,
-    "desconhecida": 4
+    "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
-   "minhas_que_contam_no_store": 0,
-   "melhor_store_s": null,
-   "mediana_store_s": null,
-   "completas": 0,
-   "limpas": 0,
-   "taxa_limpas": null,
-   "completas_com_rodada": 0,
-   "mediana_completas_s": null,
-   "melhor_limpa_s": null,
-   "mediana_limpas_s": null,
-   "desvio_limpas_s": null,
-   "iqr_limpas_s": null,
-   "voltas_na_faixa": null,
-   "fracao_na_faixa": null,
+   "que_contam_pela_anotacao": 4,
+   "minhas_que_contam_no_store": 4,
+   "melhor_store_s": 90.614,
+   "mediana_store_s": 92.849,
+   "completas": 6,
+   "limpas": 3,
+   "taxa_limpas": 0.5,
+   "completas_com_rodada": 3,
+   "mediana_completas_s": 94.886,
+   "melhor_limpa_s": 90.614,
+   "mediana_limpas_s": 92.03,
+   "desvio_limpas_s": 1.528,
+   "iqr_limpas_s": 1.527,
+   "voltas_na_faixa": 2,
+   "fracao_na_faixa": 0.3333,
    "minhas_abaixo_de_1_28": 0,
    "gravacoes": [
     {
@@ -1819,31 +1823,32 @@
    "grupo": "sem ferramenta no jogo"
   },
   "2026-10-10": {
-   "desconhecidas_validas": 11,
-   "desconhecidas_melhor_s": 90.313,
-   "desconhecidas_mediana_s": 92.206,
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
    "voltas_gravadas": 21,
    "voltas_validas_por_origem": {
-    "humano": 0,
+    "humano": 12,
     "ia": 0,
     "misturada": 0,
-    "desconhecida": 12
+    "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
-   "minhas_que_contam_no_store": 0,
-   "melhor_store_s": null,
-   "mediana_store_s": null,
-   "completas": 0,
-   "limpas": 0,
-   "taxa_limpas": null,
-   "completas_com_rodada": 0,
-   "mediana_completas_s": null,
-   "melhor_limpa_s": null,
-   "mediana_limpas_s": null,
-   "desvio_limpas_s": null,
-   "iqr_limpas_s": null,
-   "voltas_na_faixa": null,
-   "fracao_na_faixa": null,
+   "que_contam_pela_anotacao": 11,
+   "minhas_que_contam_no_store": 11,
+   "melhor_store_s": 90.313,
+   "mediana_store_s": 92.206,
+   "completas": 17,
+   "limpas": 10,
+   "taxa_limpas": 0.5882,
+   "completas_com_rodada": 7,
+   "mediana_completas_s": 92.651,
+   "melhor_limpa_s": 90.313,
+   "mediana_limpas_s": 91.873,
+   "desvio_limpas_s": 1.276,
+   "iqr_limpas_s": 1.77,
+   "voltas_na_faixa": 8,
+   "fracao_na_faixa": 0.4706,
    "minhas_abaixo_de_1_28": 0,
    "gravacoes": [
     {
@@ -1866,32 +1871,33 @@
    "grupo": "sem ferramenta no jogo"
   },
   "2026-10-11": {
-   "desconhecidas_validas": 16,
-   "desconhecidas_melhor_s": 87.594,
-   "desconhecidas_mediana_s": 89.547,
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
    "voltas_gravadas": 24,
    "voltas_validas_por_origem": {
-    "humano": 0,
+    "humano": 16,
     "ia": 0,
     "misturada": 0,
-    "desconhecida": 16
+    "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
-   "minhas_que_contam_no_store": 0,
-   "melhor_store_s": null,
-   "mediana_store_s": null,
-   "completas": 0,
-   "limpas": 0,
-   "taxa_limpas": null,
-   "completas_com_rodada": 0,
-   "mediana_completas_s": null,
-   "melhor_limpa_s": null,
-   "mediana_limpas_s": null,
-   "desvio_limpas_s": null,
-   "iqr_limpas_s": null,
-   "voltas_na_faixa": null,
-   "fracao_na_faixa": null,
-   "minhas_abaixo_de_1_28": 0,
+   "que_contam_pela_anotacao": 16,
+   "minhas_que_contam_no_store": 16,
+   "melhor_store_s": 87.594,
+   "mediana_store_s": 89.547,
+   "completas": 18,
+   "limpas": 16,
+   "taxa_limpas": 0.8889,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 89.653,
+   "melhor_limpa_s": 87.594,
+   "mediana_limpas_s": 89.547,
+   "desvio_limpas_s": 1.263,
+   "iqr_limpas_s": 2.463,
+   "voltas_na_faixa": 11,
+   "fracao_na_faixa": 0.6111,
+   "minhas_abaixo_de_1_28": 4,
    "gravacoes": [
     {
      "id": "2026-10-11_14-16-34_vhe_interlagos",
@@ -1925,31 +1931,32 @@
    "grupo": "sem ferramenta no jogo"
   },
   "2026-10-13": {
-   "desconhecidas_validas": 7,
-   "desconhecidas_melhor_s": 89.768,
-   "desconhecidas_mediana_s": 90.365,
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
    "voltas_gravadas": 15,
    "voltas_validas_por_origem": {
-    "humano": 0,
+    "humano": 9,
     "ia": 0,
     "misturada": 0,
-    "desconhecida": 9
+    "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
-   "minhas_que_contam_no_store": 0,
-   "melhor_store_s": null,
-   "mediana_store_s": null,
-   "completas": 0,
-   "limpas": 0,
-   "taxa_limpas": null,
-   "completas_com_rodada": 0,
-   "mediana_completas_s": null,
-   "melhor_limpa_s": null,
-   "mediana_limpas_s": null,
-   "desvio_limpas_s": null,
-   "iqr_limpas_s": null,
-   "voltas_na_faixa": null,
-   "fracao_na_faixa": null,
+   "que_contam_pela_anotacao": 7,
+   "minhas_que_contam_no_store": 7,
+   "melhor_store_s": 89.768,
+   "mediana_store_s": 90.365,
+   "completas": 11,
+   "limpas": 7,
+   "taxa_limpas": 0.6364,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 91.697,
+   "melhor_limpa_s": 89.768,
+   "mediana_limpas_s": 90.365,
+   "desvio_limpas_s": 0.98,
+   "iqr_limpas_s": 1.12,
+   "voltas_na_faixa": 6,
+   "fracao_na_faixa": 0.5455,
    "minhas_abaixo_de_1_28": 0,
    "gravacoes": [
     {
@@ -1983,6 +1990,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 11,
    "melhor_store_s": 87.014,
    "mediana_store_s": 90.861,
@@ -2030,6 +2038,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 11,
    "melhor_store_s": 87.619,
    "mediana_store_s": 91.2,
@@ -2077,6 +2086,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 15,
    "melhor_store_s": 88.132,
    "mediana_store_s": 91.75,
@@ -2124,6 +2134,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 9,
    "melhor_store_s": 89.061,
    "mediana_store_s": 90.271,
@@ -2189,6 +2200,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 9,
    "melhor_store_s": 86.876,
    "mediana_store_s": 89.52,
@@ -2242,6 +2254,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 1,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 0,
    "melhor_store_s": null,
    "mediana_store_s": null,
@@ -2310,6 +2323,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 3,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 0,
    "melhor_store_s": null,
    "mediana_store_s": null,
@@ -2365,6 +2379,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 8,
    "melhor_store_s": 86.568,
    "mediana_store_s": 88.58,
@@ -2436,6 +2451,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 6,
    "melhor_store_s": 89.433,
    "mediana_store_s": 91.635,
@@ -2491,6 +2507,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 7,
    "melhor_store_s": 88.247,
    "mediana_store_s": 90.364,
@@ -2562,6 +2579,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 4,
    "melhor_store_s": 87.963,
    "mediana_store_s": 90.207,
@@ -2617,6 +2635,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 1,
    "melhor_store_s": 92.075,
    "mediana_store_s": 92.075,
@@ -2674,6 +2693,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 4,
    "melhor_store_s": 91.185,
    "mediana_store_s": 93.296,
@@ -2731,6 +2751,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 2,
    "melhor_store_s": 90.403,
    "mediana_store_s": 94.487,
@@ -2805,6 +2826,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 2,
    "melhor_store_s": 87.884,
    "mediana_store_s": 88.67,
@@ -2862,6 +2884,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 0,
    "melhor_store_s": null,
    "mediana_store_s": null,
@@ -2936,6 +2959,7 @@
     "desconhecida": 0
    },
    "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
    "minhas_que_contam_no_store": 4,
    "melhor_store_s": "retido até a análise da prática (ADR 0035, item 12)",
    "mediana_store_s": "retido até a análise da prática (ADR 0035, item 12)",
@@ -2985,10 +3009,22 @@
  "respostas": {
   "mais_limpas": [
    {
+    "sessao": "2026-10-11",
+    "limpas": 16,
+    "completas": 18,
+    "taxa": 0.8889
+   },
+   {
     "sessao": "2026-10-17-2",
     "limpas": 14,
     "completas": 19,
     "taxa": 0.7368
+   },
+   {
+    "sessao": "2026-10-04",
+    "limpas": 11,
+    "completas": 18,
+    "taxa": 0.6111
    },
    {
     "sessao": "2026-10-16",
@@ -3001,21 +3037,21 @@
     "limpas": 11,
     "completas": 17,
     "taxa": 0.6471
-   },
-   {
-    "sessao": "2026-10-04",
-    "limpas": 10,
-    "completas": 16,
-    "taxa": 0.625
-   },
-   {
-    "sessao": "2026-10-18",
-    "limpas": 9,
-    "completas": 14,
-    "taxa": 0.6429
    }
   ],
   "maior_taxa_com_5_ou_mais_completas": [
+   {
+    "sessao": "2026-10-11",
+    "limpas": 16,
+    "completas": 18,
+    "taxa": 0.8889
+   },
+   {
+    "sessao": "2026-10-05-2",
+    "limpas": 10,
+    "completas": 12,
+    "taxa": 0.8333
+   },
    {
     "sessao": "2026-11-07",
     "limpas": 6,
@@ -3033,18 +3069,6 @@
     "limpas": 11,
     "completas": 15,
     "taxa": 0.7333
-   },
-   {
-    "sessao": "2026-10-17",
-    "limpas": 11,
-    "completas": 17,
-    "taxa": 0.6471
-   },
-   {
-    "sessao": "2026-10-18",
-    "limpas": 9,
-    "completas": 14,
-    "taxa": 0.6429
    }
   ],
   "comparacoes": [
@@ -3060,6 +3084,12 @@
     ],
     "sessoes_a": [
      "2026-10-04",
+     "2026-10-05",
+     "2026-10-05-2",
+     "2026-10-09",
+     "2026-10-10",
+     "2026-10-11",
+     "2026-10-13",
      "2026-10-16",
      "2026-10-17",
      "2026-10-17-2",
@@ -3077,46 +3107,46 @@
      "2026-11-26"
     ],
     "taxa_limpas": {
-     "n_a": 136,
+     "n_a": 215,
      "n_b": 17,
-     "a": 0.6397,
+     "a": 0.6558,
      "b": 0.4706,
-     "diferenca": -0.1691,
+     "diferenca": -0.1852,
      "ic95": [
-      -0.4118,
-      0.0809
+      -0.4345,
+      0.064
      ],
      "veredito": "sem diferença (o intervalo contém o zero)"
     },
     "voltas_na_faixa": {
-     "n_a": 136,
+     "n_a": 215,
      "n_b": 17,
-     "a": 0.3529,
+     "a": 0.4047,
      "b": 0.4118,
-     "diferenca": 0.0588,
+     "diferenca": 0.0071,
      "ic95": [
-      -0.1765,
-      0.3015
+      -0.2282,
+      0.2517
      ],
      "veredito": "sem diferença (o intervalo contém o zero)"
     },
     "mediana_completas": {
-     "mediana_a_s": 92.64,
+     "mediana_a_s": 92.3,
      "mediana_b_s": 96.568,
-     "diferenca_s": -3.928,
+     "diferenca_s": -4.268,
      "ic95_s": [
       -18.74,
-      1.455
+      1.086
      ],
      "veredito": "sem diferença (o intervalo contém o zero)"
     },
     "mediana_limpas": {
-     "mediana_a_s": 90.402,
+     "mediana_a_s": 90.741,
      "mediana_b_s": 91.63,
-     "diferenca_s": -1.228,
+     "diferenca_s": -0.889,
      "ic95_s": [
-      -3.379,
-      0.938
+      -2.953,
+      1.242
      ],
      "veredito": "sem diferença (o intervalo contém o zero)"
     }
@@ -3198,6 +3228,12 @@
     ],
     "sessoes_a": [
      "2026-10-04",
+     "2026-10-05",
+     "2026-10-05-2",
+     "2026-10-09",
+     "2026-10-10",
+     "2026-10-11",
+     "2026-10-13",
      "2026-10-16",
      "2026-10-17",
      "2026-10-17-2"
@@ -3211,46 +3247,46 @@
      "2026-11-12"
     ],
     "taxa_limpas": {
-     "n_a": 67,
+     "n_a": 146,
      "n_b": 66,
-     "a": 0.6866,
+     "a": 0.6849,
      "b": 0.5909,
-     "diferenca": -0.0957,
+     "diferenca": -0.094,
      "ic95": [
-      -0.2603,
-      0.0697
+      -0.2343,
+      0.0452
      ],
      "veredito": "sem diferença (o intervalo contém o zero)"
     },
     "voltas_na_faixa": {
-     "n_a": 67,
+     "n_a": 146,
      "n_b": 66,
-     "a": 0.2985,
+     "a": 0.4041,
      "b": 0.4091,
-     "diferenca": 0.1106,
+     "diferenca": 0.005,
      "ic95": [
-      -0.0547,
-      0.2754
+      -0.1378,
+      0.1467
      ],
      "veredito": "sem diferença (o intervalo contém o zero)"
     },
     "mediana_completas": {
-     "mediana_a_s": 93.016,
+     "mediana_a_s": 92.592,
      "mediana_b_s": 91.635,
-     "diferenca_s": 1.381,
+     "diferenca_s": 0.957,
      "ic95_s": [
-      -1.903,
-      3.945
+      -2.319,
+      2.538
      ],
      "veredito": "sem diferença (o intervalo contém o zero)"
     },
     "mediana_limpas": {
-     "mediana_a_s": 91.746,
+     "mediana_a_s": 91.137,
      "mediana_b_s": 89.52,
-     "diferenca_s": 2.226,
+     "diferenca_s": 1.617,
      "ic95_s": [
-      0.763,
-      2.861
+      0.594,
+      2.422
      ],
      "veredito": "b mais rápido"
     }
@@ -3266,8 +3302,9 @@
    "limpa": true
   },
   "abaixo_de_1_28": {
-   "voltas": 8,
+   "voltas": 12,
    "por_sessao": {
+    "2026-10-11": 4,
     "2026-10-16": 2,
     "2026-10-17": 1,
     "2026-10-21": 1,
@@ -3297,12 +3334,28 @@
      "tempo": "1:27,438"
     },
     {
+     "lap_id": "2026-10-11_14-19-52_vhe_interlagos#0019",
+     "tempo": "1:27,594"
+    },
+    {
      "lap_id": "2026-10-17_01-02-22_vhe_interlagos#0019",
      "tempo": "1:27,619"
     },
     {
+     "lap_id": "2026-10-11_14-19-52_vhe_interlagos#0018",
+     "tempo": "1:27,666"
+    },
+    {
+     "lap_id": "2026-10-11_14-19-52_vhe_interlagos#0020",
+     "tempo": "1:27,795"
+    },
+    {
      "lap_id": "2026-11-26_21-49-14_vhe_interlagos#0003",
      "tempo": "1:27,884"
+    },
+    {
+     "lap_id": "2026-10-11_14-19-52_vhe_interlagos#0011",
+     "tempo": "1:27,917"
     },
     {
      "lap_id": "2026-11-12_22-57-03_vhe_interlagos#0007",
@@ -3313,14 +3366,16 @@
   "primeira_semana_de_outubro": {
    "de": "2026-10-01",
    "ate_antes_de": "2026-10-08",
-   "voltas": 10,
+   "voltas": 28,
    "sessoes": [
-    "2026-10-04"
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-05-2"
    ],
    "melhor_s": 89.39,
-   "mediana_s": 93.231,
+   "mediana_s": 92.746,
    "melhor": "1:29,390",
-   "mediana": "1:33,231"
+   "mediana": "1:32,746"
   },
   "fim_de_outubro": {
    "de": "2026-10-21",
@@ -3352,6 +3407,599 @@
    "mediana_s": 91.263,
    "melhor": "1:27,884",
    "mediana": "1:31,263"
+  }
+ },
+ "so_pelo_indicador": {
+  "nota": "a mesma conta so com o isAIControlled (sem as anotacoes), para comparar",
+  "respostas": {
+   "mais_limpas": [
+    {
+     "sessao": "2026-10-17-2",
+     "limpas": 14,
+     "completas": 19,
+     "taxa": 0.7368
+    },
+    {
+     "sessao": "2026-10-16",
+     "limpas": 11,
+     "completas": 15,
+     "taxa": 0.7333
+    },
+    {
+     "sessao": "2026-10-17",
+     "limpas": 11,
+     "completas": 17,
+     "taxa": 0.6471
+    },
+    {
+     "sessao": "2026-10-04",
+     "limpas": 10,
+     "completas": 16,
+     "taxa": 0.625
+    },
+    {
+     "sessao": "2026-10-18",
+     "limpas": 9,
+     "completas": 14,
+     "taxa": 0.6429
+    }
+   ],
+   "maior_taxa_com_5_ou_mais_completas": [
+    {
+     "sessao": "2026-11-07",
+     "limpas": 6,
+     "completas": 8,
+     "taxa": 0.75
+    },
+    {
+     "sessao": "2026-10-17-2",
+     "limpas": 14,
+     "completas": 19,
+     "taxa": 0.7368
+    },
+    {
+     "sessao": "2026-10-16",
+     "limpas": 11,
+     "completas": 15,
+     "taxa": 0.7333
+    },
+    {
+     "sessao": "2026-10-17",
+     "limpas": 11,
+     "completas": 17,
+     "taxa": 0.6471
+    },
+    {
+     "sessao": "2026-10-18",
+     "limpas": 9,
+     "completas": 14,
+     "taxa": 0.6429
+    }
+   ],
+   "comparacoes": [
+    {
+     "comparacao": "engenheiro contra todas as sessões de antes de 20/11",
+     "grupo_a": [
+      "sem ferramenta no jogo",
+      "rádio, sem engenheiro",
+      "não confirmado"
+     ],
+     "grupo_b": [
+      "engenheiro"
+     ],
+     "sessoes_a": [
+      "2026-10-04",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-17-2",
+      "2026-10-18",
+      "2026-10-21",
+      "2026-10-24",
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-12"
+     ],
+     "sessoes_b": [
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-26"
+     ],
+     "taxa_limpas": {
+      "n_a": 136,
+      "n_b": 17,
+      "a": 0.6397,
+      "b": 0.4706,
+      "diferenca": -0.1691,
+      "ic95": [
+       -0.4118,
+       0.0809
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "voltas_na_faixa": {
+      "n_a": 136,
+      "n_b": 17,
+      "a": 0.3529,
+      "b": 0.4118,
+      "diferenca": 0.0588,
+      "ic95": [
+       -0.1765,
+       0.3015
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_completas": {
+      "mediana_a_s": 92.64,
+      "mediana_b_s": 96.568,
+      "diferenca_s": -3.928,
+      "ic95_s": [
+       -18.74,
+       1.455
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_limpas": {
+      "mediana_a_s": 90.402,
+      "mediana_b_s": 91.63,
+      "diferenca_s": -1.228,
+      "ic95_s": [
+       -3.379,
+       0.938
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     }
+    },
+    {
+     "comparacao": "engenheiro contra as sessões com o rádio sem o engenheiro",
+     "grupo_a": [
+      "rádio, sem engenheiro"
+     ],
+     "grupo_b": [
+      "engenheiro"
+     ],
+     "sessoes_a": [
+      "2026-10-18",
+      "2026-10-21",
+      "2026-10-24",
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-12"
+     ],
+     "sessoes_b": [
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-26"
+     ],
+     "taxa_limpas": {
+      "n_a": 66,
+      "n_b": 17,
+      "a": 0.5909,
+      "b": 0.4706,
+      "diferenca": -0.1203,
+      "ic95": [
+       -0.3877,
+       0.1453
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "voltas_na_faixa": {
+      "n_a": 66,
+      "n_b": 17,
+      "a": 0.4091,
+      "b": 0.4118,
+      "diferenca": 0.0027,
+      "ic95": [
+       -0.2496,
+       0.2683
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_completas": {
+      "mediana_a_s": 91.635,
+      "mediana_b_s": 96.568,
+      "diferenca_s": -4.933,
+      "ic95_s": [
+       -19.86,
+       1.568
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_limpas": {
+      "mediana_a_s": 89.52,
+      "mediana_b_s": 91.63,
+      "diferenca_s": -2.11,
+      "ic95_s": [
+       -4.148,
+       0.043
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     }
+    },
+    {
+     "comparacao": "rádio sem o engenheiro contra as sessões sem ferramenta no jogo",
+     "grupo_a": [
+      "sem ferramenta no jogo"
+     ],
+     "grupo_b": [
+      "rádio, sem engenheiro"
+     ],
+     "sessoes_a": [
+      "2026-10-04",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-17-2"
+     ],
+     "sessoes_b": [
+      "2026-10-18",
+      "2026-10-21",
+      "2026-10-24",
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-12"
+     ],
+     "taxa_limpas": {
+      "n_a": 67,
+      "n_b": 66,
+      "a": 0.6866,
+      "b": 0.5909,
+      "diferenca": -0.0957,
+      "ic95": [
+       -0.2603,
+       0.0697
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "voltas_na_faixa": {
+      "n_a": 67,
+      "n_b": 66,
+      "a": 0.2985,
+      "b": 0.4091,
+      "diferenca": 0.1106,
+      "ic95": [
+       -0.0547,
+       0.2754
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_completas": {
+      "mediana_a_s": 93.016,
+      "mediana_b_s": 91.635,
+      "diferenca_s": 1.381,
+      "ic95_s": [
+       -1.903,
+       3.945
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_limpas": {
+      "mediana_a_s": 91.746,
+      "mediana_b_s": 89.52,
+      "diferenca_s": 2.226,
+      "ic95_s": [
+       0.763,
+       2.861
+      ],
+      "veredito": "b mais rápido"
+     }
+    }
+   ]
+  },
+  "parte_d_item_3": {
+   "melhor_de_todas": {
+    "lap_id": "2026-10-24_13-43-32_vhe_interlagos#0003",
+    "sessao": "2026-10-24",
+    "tempo_s": 86.568,
+    "tempo": "1:26,568",
+    "limpa": true
+   },
+   "abaixo_de_1_28": {
+    "voltas": 8,
+    "por_sessao": {
+     "2026-10-16": 2,
+     "2026-10-17": 1,
+     "2026-10-21": 1,
+     "2026-10-24": 2,
+     "2026-11-12": 1,
+     "2026-11-26": 1
+    },
+    "tempos": [
+     {
+      "lap_id": "2026-10-24_13-43-32_vhe_interlagos#0003",
+      "tempo": "1:26,568"
+     },
+     {
+      "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0017",
+      "tempo": "1:26,876"
+     },
+     {
+      "lap_id": "2026-10-15_23-24-50_vhe_interlagos#0008",
+      "tempo": "1:27,014"
+     },
+     {
+      "lap_id": "2026-10-24_13-26-12_vhe_interlagos#0003",
+      "tempo": "1:27,382"
+     },
+     {
+      "lap_id": "2026-10-15_23-24-50_vhe_interlagos#0007",
+      "tempo": "1:27,438"
+     },
+     {
+      "lap_id": "2026-10-17_01-02-22_vhe_interlagos#0019",
+      "tempo": "1:27,619"
+     },
+     {
+      "lap_id": "2026-11-26_21-49-14_vhe_interlagos#0003",
+      "tempo": "1:27,884"
+     },
+     {
+      "lap_id": "2026-11-12_22-57-03_vhe_interlagos#0007",
+      "tempo": "1:27,963"
+     }
+    ]
+   },
+   "primeira_semana_de_outubro": {
+    "de": "2026-10-01",
+    "ate_antes_de": "2026-10-08",
+    "voltas": 10,
+    "sessoes": [
+     "2026-10-04"
+    ],
+    "melhor_s": 89.39,
+    "mediana_s": 93.231,
+    "melhor": "1:29,390",
+    "mediana": "1:33,231"
+   },
+   "fim_de_outubro": {
+    "de": "2026-10-21",
+    "ate_antes_de": "2026-11-01",
+    "voltas": 17,
+    "sessoes": [
+     "2026-10-21",
+     "2026-10-24"
+    ],
+    "melhor_s": 86.568,
+    "mediana_s": 88.841,
+    "melhor": "1:26,568",
+    "mediana": "1:28,841"
+   },
+   "novembro": {
+    "de": "2026-11-01",
+    "ate_antes_de": "2026-12-01",
+    "voltas": 26,
+    "sessoes": [
+     "2026-11-01",
+     "2026-11-07",
+     "2026-11-12",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-26"
+    ],
+    "melhor_s": 87.884,
+    "mediana_s": 91.263,
+    "melhor": "1:27,884",
+    "mediana": "1:31,263"
+   }
+  },
+  "sessoes": {
+   "2026-10-04": {
+    "minhas_que_contam_no_store": 10,
+    "melhor_store_s": 89.39,
+    "mediana_store_s": 93.231,
+    "completas": 16,
+    "limpas": 10,
+    "taxa_limpas": 0.625,
+    "fracao_na_faixa": 0.375
+   },
+   "2026-10-05": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-05-2": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-09": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-10": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-11": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-13": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-16": {
+    "minhas_que_contam_no_store": 11,
+    "melhor_store_s": 87.014,
+    "mediana_store_s": 90.861,
+    "completas": 15,
+    "limpas": 11,
+    "taxa_limpas": 0.7333,
+    "fracao_na_faixa": 0.2667
+   },
+   "2026-10-17": {
+    "minhas_que_contam_no_store": 11,
+    "melhor_store_s": 87.619,
+    "mediana_store_s": 91.2,
+    "completas": 17,
+    "limpas": 11,
+    "taxa_limpas": 0.6471,
+    "fracao_na_faixa": 0.2353
+   },
+   "2026-10-17-2": {
+    "minhas_que_contam_no_store": 15,
+    "melhor_store_s": 88.132,
+    "mediana_store_s": 91.75,
+    "completas": 19,
+    "limpas": 14,
+    "taxa_limpas": 0.7368,
+    "fracao_na_faixa": 0.3158
+   },
+   "2026-10-18": {
+    "minhas_que_contam_no_store": 9,
+    "melhor_store_s": 89.061,
+    "mediana_store_s": 90.271,
+    "completas": 14,
+    "limpas": 9,
+    "taxa_limpas": 0.6429,
+    "fracao_na_faixa": 0.5
+   },
+   "2026-10-21": {
+    "minhas_que_contam_no_store": 9,
+    "melhor_store_s": 86.876,
+    "mediana_store_s": 89.52,
+    "completas": 15,
+    "limpas": 8,
+    "taxa_limpas": 0.5333,
+    "fracao_na_faixa": 0.4
+   },
+   "2026-10-21 (sem volta válida)": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-22": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-24": {
+    "minhas_que_contam_no_store": 8,
+    "melhor_store_s": 86.568,
+    "mediana_store_s": 88.58,
+    "completas": 14,
+    "limpas": 8,
+    "taxa_limpas": 0.5714,
+    "fracao_na_faixa": 0.5
+   },
+   "2026-11-01": {
+    "minhas_que_contam_no_store": 6,
+    "melhor_store_s": 89.433,
+    "mediana_store_s": 91.635,
+    "completas": 11,
+    "limpas": 6,
+    "taxa_limpas": 0.5455,
+    "fracao_na_faixa": 0.1818
+   },
+   "2026-11-07": {
+    "minhas_que_contam_no_store": 7,
+    "melhor_store_s": 88.247,
+    "mediana_store_s": 90.364,
+    "completas": 8,
+    "limpas": 6,
+    "taxa_limpas": 0.75,
+    "fracao_na_faixa": 0.375
+   },
+   "2026-11-12": {
+    "minhas_que_contam_no_store": 4,
+    "melhor_store_s": 87.963,
+    "mediana_store_s": 90.207,
+    "completas": 7,
+    "limpas": 4,
+    "taxa_limpas": 0.5714,
+    "fracao_na_faixa": 0.4286
+   },
+   "2026-11-20": {
+    "minhas_que_contam_no_store": 1,
+    "melhor_store_s": 92.075,
+    "mediana_store_s": 92.075,
+    "completas": 3,
+    "limpas": 1,
+    "taxa_limpas": 0.3333,
+    "fracao_na_faixa": 0.3333
+   },
+   "2026-11-21": {
+    "minhas_que_contam_no_store": 4,
+    "melhor_store_s": 91.185,
+    "mediana_store_s": 93.296,
+    "completas": 7,
+    "limpas": 4,
+    "taxa_limpas": 0.5714,
+    "fracao_na_faixa": 0.2857
+   },
+   "2026-11-22": {
+    "minhas_que_contam_no_store": 2,
+    "melhor_store_s": 90.403,
+    "mediana_store_s": 94.487,
+    "completas": 4,
+    "limpas": 1,
+    "taxa_limpas": 0.25,
+    "fracao_na_faixa": 0.25
+   },
+   "2026-11-26": {
+    "minhas_que_contam_no_store": 2,
+    "melhor_store_s": 87.884,
+    "mediana_store_s": 88.67,
+    "completas": 3,
+    "limpas": 2,
+    "taxa_limpas": 0.6667,
+    "fracao_na_faixa": 1.0
+   },
+   "2026-12-02 (sem volta válida)": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-12-03": {
+    "minhas_que_contam_no_store": 4,
+    "melhor_store_s": "retido até a análise da prática (ADR 0035, item 12)",
+    "mediana_store_s": "retido até a análise da prática (ADR 0035, item 12)",
+    "completas": 9,
+    "limpas": 4,
+    "taxa_limpas": 0.4444,
+    "fracao_na_faixa": "retido até a análise da prática (ADR 0035, item 12)"
+   }
   }
  },
  "conferencia_da_rodada_com_o_radio": {
@@ -3488,10 +4136,10 @@
      "melhor_s": 89.39,
      "mediana_s": 93.458
     },
-    "aqui_isAIControlled": {
-     "voltas": 10,
+    "aqui": {
+     "voltas": 11,
      "melhor_s": 89.39,
-     "mediana_s": 93.231
+     "mediana_s": 93.458
     },
     "store_v2": {
      "voltas": 11,
@@ -3502,7 +4150,7 @@
       "anotacao": 1
      }
     },
-    "bate": false
+    "bate": true
    },
    {
     "sessao": "2026-10-05",
@@ -3511,10 +4159,10 @@
      "melhor_s": 90.218,
      "mediana_s": 91.396
     },
-    "aqui_isAIControlled": {
-     "voltas": 0,
-     "melhor_s": null,
-     "mediana_s": null
+    "aqui": {
+     "voltas": 7,
+     "melhor_s": 90.218,
+     "mediana_s": 91.396
     },
     "store_v2": {
      "voltas": 7,
@@ -3524,7 +4172,7 @@
       "anotacao_sessao": 7
      }
     },
-    "bate": false
+    "bate": true
    },
    {
     "sessao": "2026-10-05-2",
@@ -3533,10 +4181,10 @@
      "melhor_s": 90.629,
      "mediana_s": 92.596
     },
-    "aqui_isAIControlled": {
-     "voltas": 0,
-     "melhor_s": null,
-     "mediana_s": null
+    "aqui": {
+     "voltas": 10,
+     "melhor_s": 90.629,
+     "mediana_s": 92.596
     },
     "store_v2": {
      "voltas": 10,
@@ -3546,7 +4194,7 @@
       "anotacao_sessao": 10
      }
     },
-    "bate": false
+    "bate": true
    },
    {
     "sessao": "2026-10-09",
@@ -3555,10 +4203,10 @@
      "melhor_s": 90.614,
      "mediana_s": 92.849
     },
-    "aqui_isAIControlled": {
-     "voltas": 0,
-     "melhor_s": null,
-     "mediana_s": null
+    "aqui": {
+     "voltas": 4,
+     "melhor_s": 90.614,
+     "mediana_s": 92.849
     },
     "store_v2": {
      "voltas": 4,
@@ -3568,7 +4216,7 @@
       "anotacao_sessao": 4
      }
     },
-    "bate": false
+    "bate": true
    },
    {
     "sessao": "2026-10-10",
@@ -3577,10 +4225,10 @@
      "melhor_s": 90.313,
      "mediana_s": 92.206
     },
-    "aqui_isAIControlled": {
-     "voltas": 0,
-     "melhor_s": null,
-     "mediana_s": null
+    "aqui": {
+     "voltas": 11,
+     "melhor_s": 90.313,
+     "mediana_s": 92.206
     },
     "store_v2": {
      "voltas": 11,
@@ -3590,7 +4238,7 @@
       "anotacao_sessao": 11
      }
     },
-    "bate": false
+    "bate": true
    },
    {
     "sessao": "2026-10-11",
@@ -3599,10 +4247,10 @@
      "melhor_s": 87.594,
      "mediana_s": 89.547
     },
-    "aqui_isAIControlled": {
-     "voltas": 0,
-     "melhor_s": null,
-     "mediana_s": null
+    "aqui": {
+     "voltas": 16,
+     "melhor_s": 87.594,
+     "mediana_s": 89.547
     },
     "store_v2": {
      "voltas": 16,
@@ -3612,7 +4260,7 @@
       "anotacao_sessao": 16
      }
     },
-    "bate": false
+    "bate": true
    },
    {
     "sessao": "2026-10-13",
@@ -3621,10 +4269,10 @@
      "melhor_s": 89.768,
      "mediana_s": 90.365
     },
-    "aqui_isAIControlled": {
-     "voltas": 0,
-     "melhor_s": null,
-     "mediana_s": null
+    "aqui": {
+     "voltas": 7,
+     "melhor_s": 89.768,
+     "mediana_s": 90.365
     },
     "store_v2": {
      "voltas": 7,
@@ -3634,7 +4282,7 @@
       "anotacao_sessao": 7
      }
     },
-    "bate": false
+    "bate": true
    },
    {
     "sessao": "2026-10-16",
@@ -3643,7 +4291,7 @@
      "melhor_s": 87.014,
      "mediana_s": 90.861
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 11,
      "melhor_s": 87.014,
      "mediana_s": 90.861
@@ -3665,7 +4313,7 @@
      "melhor_s": 87.619,
      "mediana_s": 91.2
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 11,
      "melhor_s": 87.619,
      "mediana_s": 91.2
@@ -3687,7 +4335,7 @@
      "melhor_s": 88.132,
      "mediana_s": 91.75
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 15,
      "melhor_s": 88.132,
      "mediana_s": 91.75
@@ -3709,7 +4357,7 @@
      "melhor_s": 89.061,
      "mediana_s": 90.271
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 9,
      "melhor_s": 89.061,
      "mediana_s": 90.271
@@ -3731,7 +4379,7 @@
      "melhor_s": 86.876,
      "mediana_s": 89.52
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 9,
      "melhor_s": 86.876,
      "mediana_s": 89.52
@@ -3753,7 +4401,7 @@
      "melhor_s": 86.568,
      "mediana_s": 88.58
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 8,
      "melhor_s": 86.568,
      "mediana_s": 88.58
@@ -3775,7 +4423,7 @@
      "melhor_s": 89.433,
      "mediana_s": 91.635
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 6,
      "melhor_s": 89.433,
      "mediana_s": 91.635
@@ -3797,7 +4445,7 @@
      "melhor_s": 88.247,
      "mediana_s": 90.364
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 7,
      "melhor_s": 88.247,
      "mediana_s": 90.364
@@ -3819,7 +4467,7 @@
      "melhor_s": 87.963,
      "mediana_s": 90.207
     },
-    "aqui_isAIControlled": {
+    "aqui": {
      "voltas": 4,
      "melhor_s": 87.963,
      "mediana_s": 90.207

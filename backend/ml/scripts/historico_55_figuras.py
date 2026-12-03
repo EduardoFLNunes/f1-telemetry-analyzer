@@ -37,6 +37,10 @@ GRUPOS = {
     "não confirmado": ("#7a7a7a", "D", "Ferramentas não confirmadas"),
     "linha de base 1 (sem retorno)": ("#4d4d4d", "D", "Linha de base 1, sem retorno"),
 }
+# As sessoes do comeco de outubro cuja origem vem da anotacao do piloto, e nao do
+# `isAIControlled` (decisao do Eduardo, 03/12 14h49): a mesma cor do grupo, com um
+# marcador proprio na evolucao e hachura na consistencia.
+ANOTADA = ("h", "Sem ferramenta, origem pela anotação do piloto")
 TEXTO = "#222222"
 GRADE = "#d9d9d9"
 
@@ -75,6 +79,12 @@ def grupo_principal(sessao):
     return "não confirmado"
 
 
+def anotada(sessao):
+    """A maior parte das voltas que contam vem da anotacao do piloto."""
+    contam = sessao.get("minhas_que_contam_no_store") or 0
+    return contam > 0 and 2 * (sessao.get("que_contam_pela_anotacao") or 0) > contam
+
+
 def tempo(v):
     return v if isinstance(v, (int, float)) else None
 
@@ -86,6 +96,8 @@ def figura_evolucao(dados, destino: Path):
         x = data_da_sessao(nome, s)
         g = grupo_principal(s)
         cor, marcador, rotulo = GRUPOS[g]
+        if anotada(s):
+            g, (marcador, rotulo) = "anotada", ANOTADA
         melhor, mediana = tempo(s["melhor_store_s"]), tempo(s["mediana_store_s"])
         if melhor is not None:
             ax.plot([x, x], [melhor, mediana], color=cor, lw=1.0, alpha=0.6, zorder=2)
@@ -132,7 +144,7 @@ def figura_evolucao(dados, destino: Path):
 
 def figura_consistencia(dados, destino: Path):
     itens = [(n, s) for n, s in sorted(dados["sessoes"].items()) if s["completas"] >= 1]
-    fig, eixos = plt.subplots(2, 1, figsize=(16 / 2.54, 11 / 2.54), sharex=True)
+    fig, eixos = plt.subplots(2, 1, figsize=(16 / 2.54, 12 / 2.54), sharex=True)
     xs = list(range(len(itens)))
     for ax, campo, rotulo in ((eixos[0], "taxa_limpas", "Taxa de voltas limpas (%)"),
                               (eixos[1], "fracao_na_faixa", "Voltas na faixa de 1,5 s (%)")):
@@ -140,13 +152,20 @@ def figura_consistencia(dados, destino: Path):
         for x, (nome, s) in zip(xs, itens):
             g = grupo_principal(s)
             cor, marcador, legenda = GRUPOS[g]
+            hachura = None
+            if anotada(s):
+                g, legenda, hachura = "anotada", ANOTADA[1], "////"
             v = s[campo]
             if not isinstance(v, (int, float)):
                 ax.text(x, 3, "retido" if isinstance(v, str) else "s/ limpa", ha="center", va="bottom", rotation=90,
                         fontsize=7, color="#666666")
                 continue
-            ax.bar(x, 100 * v, width=0.72, color=cor, edgecolor="white", linewidth=1.0,
-                   label=legenda if g not in vistos else None)
+            if hachura:
+                ax.bar(x, 100 * v, width=0.72, color="white", edgecolor=cor, hatch=hachura, linewidth=1.0,
+                       label=legenda if g not in vistos else None)
+            else:
+                ax.bar(x, 100 * v, width=0.72, color=cor, edgecolor="white", linewidth=1.0,
+                       label=legenda if g not in vistos else None)
             vistos.add(g)
             if campo == "taxa_limpas":
                 ax.text(x, 100 * v + 1.5, f"{s['limpas']}/{s['completas']}", ha="center", va="bottom", fontsize=6.5,
@@ -162,12 +181,13 @@ def figura_consistencia(dados, destino: Path):
     if corte is not None:
         for ax in eixos:
             ax.axvline(corte - 0.5, color="#555555", lw=0.8, ls="--")
-    eixos[0].legend(loc="upper left", fontsize=7.5, frameon=False, ncol=2, bbox_to_anchor=(0, 1.18))
+    alcas, rotulos = eixos[0].get_legend_handles_labels()
+    fig.legend(alcas, rotulos, loc="upper center", fontsize=7.5, frameon=False, ncol=2, bbox_to_anchor=(0.5, 1.0))
     eixos[1].set_xticks(xs)
     eixos[1].set_xticklabels([f"{n[8:10]}/{n[5:7]}" + (" (2)" if n.endswith("-2") else "") for n, _s in itens],
                              rotation=60, ha="right", fontsize=8)
     eixos[1].set_xlabel("Sessão (2026)")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.87))
     fig.savefig(destino, dpi=300)
     plt.close(fig)
 

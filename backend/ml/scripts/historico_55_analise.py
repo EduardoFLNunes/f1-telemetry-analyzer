@@ -7,8 +7,14 @@ cada volta e grava os numeros.
 As regras (pedido 55 e ADR 0035, emendas de 03/12):
 
 * **minha:** origem `humano` pelo `isAIControlled` de todas as amostras da volta
-  (o indicador, sem anotacao nem detector). Sem o sinal, `desconhecida`; com a IA
-  em parte da volta, `misturada`; so a IA, `ia`. So as minhas entram nas contas;
+  (o indicador). Sem o sinal, `desconhecida`; com a IA em parte da volta,
+  `misturada`; so a IA, `ia`. So as minhas entram nas contas;
+* **a decisao do Eduardo de 03/12, 14h49 ("Com as anotacoes"):** no historico, a
+  origem e a da tela Evolucao. Onde o piloto anotou, vale a anotacao dele: a
+  anotacao de sessao (`docs/experimentos/anotacoes_de_sessao.csv`, de 04/10 23h51 a
+  13/10) e os rotulos volta a volta de 04/10
+  (`docs/experimentos/2026-10-04_rotulos_por_volta.csv`). No resto, o indicador. A
+  conta principal usa essa origem; a conta so pelo indicador sai junto, para comparar;
 * **completa:** minha, comeca e termina na linha (a volta cobre a pista inteira:
   faltam no maximo 6 m, o portao do inventario) e nao passa pelo box (o portao do
   store v2). Fica fora a volta de saida e a de entrada. Entra com ou sem rodada,
@@ -69,6 +75,9 @@ STORE_V2 = PRINCIPAL / "data" / "ml" / "laps_grid_v2_meta.json"   # a lista das 
 MASCARADAS = ("2026-12-03_13-30-55_vhe_interlagos",)
 CAMPOS_DE_TEMPO = ("desconhecidas_melhor_s", "desconhecidas_mediana_s", "melhor_store_s", "mediana_store_s", "mediana_completas_s", "melhor_limpa_s", "mediana_limpas_s",
                    "desvio_limpas_s", "iqr_limpas_s", "voltas_na_faixa", "fracao_na_faixa", "minhas_abaixo_de_1_28")
+
+ANOTACOES_DE_SESSAO = PRINCIPAL / "docs" / "experimentos" / "anotacoes_de_sessao.csv"
+ROTULOS_DE_04_10 = PRINCIPAL / "docs" / "experimentos" / "2026-10-04_rotulos_por_volta.csv"
 
 # A chegada de cada ferramenta ao jogo (o app do jogo, tools/csp_app), pelo commit da versao,
 # o merge e a primeira gravacao com o registro dela. Ver o relatorio.
@@ -143,10 +152,27 @@ def ferramentas_da_gravacao(sid: str, gravacao: dict) -> dict:
 
 # ------------------------------------------------------------ as voltas ---
 
-def classificar(inv: pd.DataFrame) -> pd.DataFrame:
+def origem_historico(inv: pd.DataFrame) -> tuple:
+    """A origem da tela Evolucao: a anotacao de sessao, o rotulo volta a volta de 04/10, o indicador."""
+    sessao = pd.read_csv(ANOTACOES_DE_SESSAO, dtype=str, keep_default_na=False).set_index("sessao")["origem"]
+    rotulo = pd.read_csv(ROTULOS_DE_04_10, dtype=str, keep_default_na=False).set_index("lap_id")["origem"]
+    ind = inv["origem_indicador"].fillna("desconhecida")
+    origem, fonte = [], []
+    for lap, sid, o in zip(inv["lap_id"], inv["session_id"], ind):
+        if sid in sessao.index:
+            origem.append(sessao[sid]); fonte.append("anotacao_sessao")
+        elif lap in rotulo.index and rotulo[lap] != o:
+            origem.append(rotulo[lap]); fonte.append("anotacao")
+        else:
+            origem.append(o); fonte.append("indicador" if o != "desconhecida" else None)
+    return pd.Series(origem, index=inv.index), pd.Series(fonte, index=inv.index)
+
+
+def classificar(inv: pd.DataFrame, coluna: str) -> pd.DataFrame:
     v = inv.copy()
     v["origem_ind"] = v["origem_indicador"].fillna("desconhecida")
-    v["minha"] = v["origem_ind"] == "humano"
+    v["origem_usada"] = v[coluna]
+    v["minha"] = v["origem_usada"] == "humano"
     perdas = v["perdas"].apply(lambda p: max(p) if isinstance(p, list) and p else np.nan)
     v["perda_max_s"] = perdas
     v["rodada"] = perdas > PERDA_DE_RODADA_S
@@ -170,20 +196,22 @@ def resumo_sessao(g: pd.DataFrame) -> dict:
     store = g[g["conta_no_store"]]
     t_c, t_l, t_s = completas["tempo_s"].to_numpy(float), limpas["tempo_s"].to_numpy(float), store["tempo_s"].to_numpy(float)
     validas = g[g["valida_unica_sem_box"]]
-    origem = validas["origem_ind"].value_counts().to_dict()
+    origem = validas["origem_usada"].value_counts().to_dict()
     med_l = float(np.median(t_l)) if t_l.size else np.nan
     faixa = (np.abs(t_c - med_l) <= FAIXA_S) if t_l.size else np.array([])
     q = np.percentile(t_l, [25, 75]) if t_l.size >= 2 else [np.nan, np.nan]
     # as de origem desconhecida (sem o sinal) que passariam no resto da selecao: coluna a parte
     relogio = g["relogio_verificado"].fillna(False).astype(bool) & ~g["relogio_suspeito"].fillna(True).astype(bool)
-    desc = g[(g["origem_ind"] == "desconhecida") & g["valida_unica_sem_box"] & relogio]["tempo_s"].dropna().to_numpy(float)
+    desc = g[(g["origem_usada"] == "desconhecida") & g["valida_unica_sem_box"] & relogio]["tempo_s"].dropna().to_numpy(float)
     return {
         "desconhecidas_validas": int(desc.size),
         "desconhecidas_melhor_s": numero(desc.min()) if desc.size else None,
         "desconhecidas_mediana_s": numero(np.median(desc)) if desc.size else None,
         "voltas_gravadas": int(len(g)),
         "voltas_validas_por_origem": {k: int(origem.get(k, 0)) for k in ("humano", "ia", "misturada", "desconhecida")},
-        "voltas_ia_ou_mistas_todas": int(g["origem_ind"].isin(["ia", "misturada"]).sum()),
+        "voltas_ia_ou_mistas_todas": int(g["origem_usada"].isin(["ia", "misturada"]).sum()),
+        "que_contam_pela_anotacao": int(store["origem_fonte_hist"].isin(["anotacao", "anotacao_sessao"]).sum())
+        if "origem_fonte_hist" in store else 0,
         "minhas_que_contam_no_store": int(len(store)),
         "melhor_store_s": numero(t_s.min()) if t_s.size else None,
         "mediana_store_s": numero(np.median(t_s)) if t_s.size else None,
@@ -260,9 +288,9 @@ def conferir_evolucao(v: pd.DataFrame, sessoes: dict) -> dict:
         nome = s["sessao"]
         minhas = sessoes.get(nome)
         linha = {"sessao": nome, "evolucao": {"voltas": s["voltas"], "melhor_s": s["melhor_s"], "mediana_s": s["mediana_s"]},
-                 "aqui_isAIControlled": None, "store_v2": None}
+                 "aqui": None, "store_v2": None}
         if minhas is not None:
-            linha["aqui_isAIControlled"] = {"voltas": minhas["minhas_que_contam_no_store"],
+            linha["aqui"] = {"voltas": minhas["minhas_que_contam_no_store"],
                                             "melhor_s": minhas["melhor_store_s"], "mediana_s": minhas["mediana_store_s"]}
         if store is not None:
             ids = set(v[v["sessao"] == nome]["lap_id"])
@@ -273,7 +301,7 @@ def conferir_evolucao(v: pd.DataFrame, sessoes: dict) -> dict:
                 linha["store_v2"] = {"voltas": int(len(st)), "melhor_s": numero(st["lap_time_s"].min()),
                                      "mediana_s": numero(st["lap_time_s"].median()),
                                      "fontes_da_origem": st["origem_fonte"].fillna("?").value_counts().to_dict()}
-        aqui = linha["aqui_isAIControlled"] or {}
+        aqui = linha["aqui"] or {}
         linha["bate"] = (aqui.get("voltas") == s["voltas"] and aqui.get("melhor_s") is not None
                          and abs(aqui["melhor_s"] - s["melhor_s"]) < 0.0015
                          and abs(aqui["mediana_s"] - s["mediana_s"]) < 0.0015)
@@ -281,34 +309,8 @@ def conferir_evolucao(v: pd.DataFrame, sessoes: dict) -> dict:
     return {"arquivo": str(EVOLUCAO), "store_da_tela": evol.get("store"), "sessoes": linhas}
 
 
-# ------------------------------------------------------------------ main ---
-
-def main():
-    trabalho, saida = Path(sys.argv[1]), Path(sys.argv[2])
-    if acs_aberto():
-        raise SystemExit("PARADO: o acs.exe esta aberto; rode de novo quando ele fechar")
-    inv, gravacoes, fora = carregar(trabalho)
-    periodos = {}
-    for sid in gravacoes:
-        g = inv[inv["session_id"] == sid]
-        ini = pd.to_numeric(g["inicio_epoch_s"], errors="coerce").min()
-        fim = pd.to_numeric(g["fim_epoch_s"], errors="coerce").max()
-        periodos[sid] = {"inicio": recording_start(sid).isoformat(),
-                         "duracao_s": float(fim - ini) if np.isfinite(ini) and np.isfinite(fim) else 0.0}
-    # Como a tela Evolucao: so as gravacoes com alguma volta valida (as que entram no store)
-    # formam e dao nome as sessoes. Uma gravacao sem volta valida entra na sessao de que fica a
-    # ate 3 h; sem nenhuma por perto, fica numa sessao propria, marcada.
-    com_valida = set(inv[inv["valid"].astype(bool)]["session_id"])
-    sessao_de = group_sessions({s: p for s, p in periodos.items() if s in com_valida})
-    for sid in sorted(set(periodos) - com_valida):
-        ini = datetime.fromisoformat(periodos[sid]["inicio"])
-        perto = [o for o in com_valida
-                 if abs((datetime.fromisoformat(periodos[o]["inicio"]) - ini).total_seconds()) <= 3 * 3600
-                 + max(periodos[o]["duracao_s"], periodos[sid]["duracao_s"])]
-        sessao_de[sid] = sessao_de[sorted(perto)[0]] if perto else f"{sid[:10]} (sem volta válida)"
-    v = classificar(inv)
+def calcular(v, sessao_de, info, gravacoes, periodos):
     v["sessao"] = v["session_id"].map(sessao_de)
-    info = {sid: ferramentas_da_gravacao(sid, gravacoes[sid]) for sid in gravacoes}
     v["grupo"] = v["session_id"].map(lambda s: info[s]["grupo"])
 
     # a marca "na faixa": a mediana das limpas da sessao
@@ -368,6 +370,45 @@ def main():
         "novembro": janela("2026-11-01", "2026-12-01"),
     }
 
+    respostas = {"mais_limpas": [{"sessao": k, "limpas": s["limpas"], "completas": s["completas"],
+                                  "taxa": s["taxa_limpas"]} for k, s in mais_limpas],
+                 "maior_taxa_com_5_ou_mais_completas": [{"sessao": k, "limpas": s["limpas"], "completas": s["completas"],
+                                                         "taxa": s["taxa_limpas"]} for k, s in maior_taxa],
+                 "comparacoes": comparacoes}
+    return v, sessoes, respostas, item3
+
+
+# ------------------------------------------------------------------ main ---
+
+def main():
+    trabalho, saida = Path(sys.argv[1]), Path(sys.argv[2])
+    if acs_aberto():
+        raise SystemExit("PARADO: o acs.exe esta aberto; rode de novo quando ele fechar")
+    inv, gravacoes, fora = carregar(trabalho)
+    periodos = {}
+    for sid in gravacoes:
+        g = inv[inv["session_id"] == sid]
+        ini = pd.to_numeric(g["inicio_epoch_s"], errors="coerce").min()
+        fim = pd.to_numeric(g["fim_epoch_s"], errors="coerce").max()
+        periodos[sid] = {"inicio": recording_start(sid).isoformat(),
+                         "duracao_s": float(fim - ini) if np.isfinite(ini) and np.isfinite(fim) else 0.0}
+    # Como a tela Evolucao: so as gravacoes com alguma volta valida (as que entram no store)
+    # formam e dao nome as sessoes. Uma gravacao sem volta valida entra na sessao de que fica a
+    # ate 3 h; sem nenhuma por perto, fica numa sessao propria, marcada.
+    com_valida = set(inv[inv["valid"].astype(bool)]["session_id"])
+    sessao_de = group_sessions({s: p for s, p in periodos.items() if s in com_valida})
+    for sid in sorted(set(periodos) - com_valida):
+        ini = datetime.fromisoformat(periodos[sid]["inicio"])
+        perto = [o for o in com_valida
+                 if abs((datetime.fromisoformat(periodos[o]["inicio"]) - ini).total_seconds()) <= 3 * 3600
+                 + max(periodos[o]["duracao_s"], periodos[sid]["duracao_s"])]
+        sessao_de[sid] = sessao_de[sorted(perto)[0]] if perto else f"{sid[:10]} (sem volta válida)"
+    inv["origem_hist"], inv["origem_fonte_hist"] = origem_historico(inv)
+    info = {sid: ferramentas_da_gravacao(sid, gravacoes[sid]) for sid in gravacoes}
+    v, sessoes, respostas, item3 = calcular(classificar(inv, "origem_hist"), sessao_de, info, gravacoes, periodos)
+    _v_ind, sessoes_ind, respostas_ind, item3_ind = calcular(classificar(inv, "origem_ind"), sessao_de, info, gravacoes,
+                                                             periodos)
+
     # a rodada pela regra do radio contra os resumos gravados (onde existem)
     conferencia_rodada = []
     for sid in sorted(gravacoes):
@@ -390,14 +431,17 @@ def main():
                                            "rodada_no_radio": par[0][1], "perda_max_s": numero(r.perda_max_s)})
     concordam = sum(1 for c in conferencia_rodada if c["rodada_aqui"] == c["rodada_no_radio"])
 
-    voltas_out = v[["lap_id", "session_id", "sessao", "grupo", "sequence", "lap_number", "origem_ind", "valid",
+    voltas_out = v[["lap_id", "session_id", "sessao", "grupo", "sequence", "lap_number", "origem_ind", "origem_hist",
+                    "origem_fonte_hist", "valid",
                     "reasons", "box", "completa", "conta_no_store", "limpa", "rodada", "perda_max_s", "tempo_s",
                     "tempo_jogo_s", "relogio_suspeito", "duplicada_de", "na_faixa"]].copy()
     resultado = {
         "pedido": "55, Parte D e estudo da consistência (03/12)",
         "gerado_em": datetime.now().isoformat(timespec="seconds"),
         "regras": {
-            "minha": "origem humano pelo isAIControlled de todas as amostras (o indicador, sem anotação nem detector)",
+            "minha": ("origem humano pela anotação do piloto onde ele anotou (anotação de sessão de 04/10 23h51 a 13/10 e "
+                      "rótulos volta a volta de 04/10), e pelo isAIControlled no resto: a decisão do Eduardo de 03/12, 14h49 "
+                      "('Com as anotações'). A conta só pelo isAIControlled está em so_pelo_indicador"),
             "completa": f"minha, cobre a pista (faltam no máximo {LIMITE_FALTAM_M:.0f} m) e não passa pelo box (ai_detector.pit_lap)",
             "limpa": "completa, válida e única no store v2, relógio conferido e não suspeito, equipamento atual, sem rodada",
             "rodada": f"alguma das 14 curvas perdeu mais de {PERDA_DE_RODADA_S:.1f} s contra a volta do modelo (1:24,552)",
@@ -409,12 +453,15 @@ def main():
         "ferramentas": FERRAMENTAS,
         "gravacoes_fora": fora,
         "sessoes": sessoes,
-        "respostas": {"mais_limpas": [{"sessao": k, "limpas": s["limpas"], "completas": s["completas"],
-                                       "taxa": s["taxa_limpas"]} for k, s in mais_limpas],
-                      "maior_taxa_com_5_ou_mais_completas": [{"sessao": k, "limpas": s["limpas"], "completas": s["completas"],
-                                                              "taxa": s["taxa_limpas"]} for k, s in maior_taxa],
-                      "comparacoes": comparacoes},
+        "respostas": respostas,
         "parte_d_item_3": item3,
+        "so_pelo_indicador": {
+            "nota": "a mesma conta so com o isAIControlled (sem as anotacoes), para comparar",
+            "respostas": respostas_ind, "parte_d_item_3": item3_ind,
+            "sessoes": {k: {c: x[c] for c in ("minhas_que_contam_no_store", "melhor_store_s", "mediana_store_s",
+                                              "completas", "limpas", "taxa_limpas", "fracao_na_faixa")}
+                        for k, x in sessoes_ind.items()},
+        },
         "conferencia_da_rodada_com_o_radio": {"voltas_pareadas": len(conferencia_rodada), "concordam": concordam,
                                               "discordam": [c for c in conferencia_rodada if c["rodada_aqui"] != c["rodada_no_radio"]]},
         "conferencia_tela_evolucao": conferir_evolucao(v, sessoes),
@@ -427,8 +474,11 @@ def main():
     for nome in mascaradas:
         for campo in CAMPOS_DE_TEMPO:
             publico["sessoes"][nome][campo] = "retido até a análise da prática (ADR 0035, item 12)"
-    publico["respostas"]["comparacoes"] = [c for c in publico["respostas"]["comparacoes"]
-                                           if not any(g.startswith("linha de base") for g in c["grupo_b"] + c["grupo_a"])]
+        for campo in ("melhor_store_s", "mediana_store_s", "fracao_na_faixa"):
+            publico["so_pelo_indicador"]["sessoes"][nome][campo] = "retido até a análise da prática (ADR 0035, item 12)"
+    for bloco in (publico["respostas"], publico["so_pelo_indicador"]["respostas"]):
+        bloco["comparacoes"] = [c for c in bloco["comparacoes"]
+                                if not any(g.startswith("linha de base") for g in c["grupo_b"] + c["grupo_a"])]
     publico["conferencia_da_rodada_com_o_radio"]["discordam"] = [
         c for c in publico["conferencia_da_rodada_com_o_radio"]["discordam"]
         if not any(c["lap_id"].startswith(m) for m in MASCARADAS)]
