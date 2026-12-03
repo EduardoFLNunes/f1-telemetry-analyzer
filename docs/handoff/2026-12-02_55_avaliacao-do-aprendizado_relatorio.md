@@ -166,9 +166,78 @@ Registrei a decisão no ADR 0035, seção "Emenda de 03/12", antes da próxima s
 - **Uma limitação, registrada no ADR:** a medida da consistência entrou depois de você saber a contagem da linha de base 1 (4 limpas de 11 gravadas), sem nenhum tempo. Além disso, a consistência não tem controle por curva. Por isso, uma melhora nela não separa o engenheiro da familiaridade com a pista.
 - **A garoa:** pela emenda, ela não tira a sessão. Para as fases serem comparáveis, as sessões seguintes devem repetir a condição da linha de base 1 (`sol_32_drizzle`, pista a 25 °C). Se forem diferentes, a diferença entra como limitação.
 
+## A sua decisão de 03/12, 14h20: uma linha de base e o desempenho com o engenheiro
+
+Registrada no ADR 0035, seção "Emenda de 03/12, 14h20", antes de qualquer sessão com o engenheiro:
+
+- **A linha de base é a linha de base 1.** A 2 é opcional: só se for feita na mesma tarde, logo antes da prática, sem retorno.
+- **Uma pergunta nova: o tempo abaixa com o engenheiro ligado?** É a linha de base contra a prática.
+  - **A medida principal** é a mediana do tempo das voltas completas, com ou sem rodada. Ela junta o nível e a consistência.
+  - **As medidas de apoio:**
+    - a taxa de voltas limpas;
+    - a dispersão das voltas limpas;
+    - as voltas na faixa: a fração das voltas completas a até 1,500 s da mediana das limpas da fase, que mede "se manter em 1:26 a 1:28";
+    - a melhor volta.
+- **O aprendizado** continua sendo a pergunta da retenção, pelo menos 24 horas depois da prática.
+- **As limitações, registradas no ADR:**
+  - as medidas desta emenda entraram depois de você ver a faixa dos seus tempos na linha de base 1 (cerca de 1:30 a 1:31);
+  - na prática no mesmo dia, a familiaridade e o cansaço entram junto com o engenheiro.
+- **O backend do terminal** foi encerrado às 14h21, a seu pedido (a árvore `21488` e `20552`). A porta 8000 ficou livre. A aba do terminal continua aberta e pode ser fechada.
+
+## O roteiro dos testes de hoje à tarde (03/12)
+
+**Para as três fases:** o mesmo preset da linha de base 1, ou seja, o clima `sol_32_drizzle` (garoa), a pista a 25 °C, a mesma câmera e as mesmas assistências. Nunca o Ctrl+C.
+
+### Bloco A (opcional): a linha de base 2, cerca de 20 minutos
+
+1. **O app do jogo** já está fora da pasta do jogo. Não rode nada.
+2. **Abra o backend sem o engenheiro,** num terminal:
+
+   ```powershell
+   Set-Location C:\Users\Dokas\Desktop\f1-telemetry-analyzer; $env:AT_ENGENHEIRO = 'desligado'; .\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir backend
+   ```
+
+3. **No jogo:** cerca de 10 voltas.
+4. **Saia do jogo** e feche o terminal do backend (a janela inteira).
+
+### Bloco B: a prática com o engenheiro, até 40 minutos
+
+1. **Com o jogo fechado, ponha o app do jogo de volta** (a 0.12.0, com a correção do 52):
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Dokas\Desktop\f1-telemetry-analyzer\tools\csp_app\instalar.ps1
+   ```
+
+2. **Abra o backend com o engenheiro,** num terminal novo, sem a variável do bloco A:
+
+   ```powershell
+   Set-Location C:\Users\Dokas\Desktop\f1-telemetry-analyzer; .\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir backend
+   ```
+
+   O engenheiro fica como está no `engenheiro_config.json`: ligado, nível amador, escopo "uma" (a curva de foco que ele escolher), bloco de 8 voltas.
+3. **No jogo:**
+   - ligue a janela "Engenheiro" na barra de apps do jogo e deixe o mouse fora da barra depois;
+   - **pelo menos 15 voltas;**
+   - siga o que ele disser.
+4. **Saia do jogo, feche o terminal do backend e me avise:** "terminei a prática".
+5. **Eu confiro e calculo:**
+   - a conferência: se gravou, as voltas completas e as limpas, a origem, o preset, e as falas e bipes tocados;
+   - **a resposta da pergunta nova:** a linha de base contra a prática, com os intervalos.
+
+### Bloco C: a retenção, amanhã (04/12), pelo menos 24 horas depois do fim da prática
+
+1. **Com o jogo fechado, tire o app do jogo:**
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Dokas\Desktop\f1-telemetry-analyzer\tools\csp_app\remover.ps1
+   ```
+
+2. **Abra o backend sem o engenheiro** (o comando do bloco A).
+3. **Cerca de 10 voltas,** com o mesmo preset, e me avise. A análise do aprendizado (a Parte C) sai em seguida.
+
 ## O que falta
 
-- **A linha de base** (hoje), com a conferência de cada sessão.
+- **A prática** (hoje à tarde) e a **retenção** (04/12), com a conferência de cada sessão.
 - **A prática,** depois da sua confirmação do item 7, e a **retenção,** pelo menos 24 horas depois.
 - **A Parte C,** depois da retenção (prazo: segunda, 07/12).
 - **A Parte D,** que começa com o `acs.exe` fechado e para enquanto você dirige.

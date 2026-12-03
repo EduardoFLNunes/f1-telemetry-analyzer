@@ -151,6 +151,25 @@ Onde a decisão deixava lacuna, a regra está marcada com **(lacuna)**.
    - A consistência não tem controle por curva. Por isso, uma melhora nela não separa o engenheiro da familiaridade, e o texto diz isso.
 6. **O tamanho das sessões** continua como orientação: cerca de 10 voltas na linha de base e na retenção, e pelo menos 15 na prática.
 
+## Emenda de 03/12, 14h20: uma linha de base, o desempenho com o engenheiro e a consistência do tempo
+
+**A decisão do Eduardo** (03/12, 14h20): "Não vejo sentido em seguir com essa base 2, a não ser que a gente consiga seguir ela junto com o segundo teste, que é com o engenheiro. […] por mais que ele não tenha tido um ganho do 1.24, mas ele se mantém 1.27, 1.26, 1.28, é um ganho. Hoje a gente viu que sem o engenheiro ficou rodando ali ao redor de 1.30, 1.31. Então, eu vou fazer o teste com o engenheiro e vou verificar se esse tempo abaixa."
+
+**O que ele sabia quando decidiu:** a contagem da linha de base 1 e a faixa dos tempos dela, que ele viu no jogo (cerca de 1:30 a 1:31). As medidas desta emenda foram fixadas depois disso e antes de qualquer sessão com o engenheiro. Isso fica registrado como limitação.
+
+1. **A linha de base** é a linha de base 1. **(lacuna) A linha de base 2 é opcional:** se for feita, é na mesma tarde, logo antes da prática, com o mesmo arranjo sem retorno (o app do jogo fora da pasta e o backend com `AT_ENGENHEIRO=desligado`). Se for feita, ela entra na linha de base. Se não for, a linha de base tem uma sessão só, e o relatório diz isso.
+2. **Uma segunda pergunta: o desempenho com o engenheiro ligado** (a linha de base contra a prática). Ela mede o efeito do sistema enquanto ele está ligado, e não o aprendizado. O aprendizado continua sendo a pergunta da retenção (itens 8 e 9).
+   - **(lacuna) A medida principal** é a mediana do tempo das voltas completas (com ou sem rodada) em cada fase. Ela junta o nível e a consistência: uma volta com rodada puxa a mediana para cima.
+   - **A diferença** é a mediana da linha de base menos a da prática, positiva quando a prática foi mais rápida. O intervalo de 95% sai do bootstrap do item 8 (semente 55, voltas sorteadas por fase, 10.000 reamostragens, percentis). **Passa** quando o intervalo fica todo acima de zero.
+   - **(lacuna) As medidas de apoio,** cada uma com o seu intervalo pelo mesmo bootstrap:
+     - a taxa de voltas limpas (a emenda anterior, item 4);
+     - a dispersão das voltas limpas: o desvio padrão e a amplitude interquartil dos tempos;
+     - **as voltas na faixa:** a fração das voltas completas que fica a até 1,500 s da mediana das voltas limpas da própria fase. É a medida de "ele se mantém num tempo parecido";
+     - a melhor volta limpa de cada fase, como descrição.
+   - **A curva de foco e o controle** (itens 6 e 9) valem também aqui: a mesma conta por trecho, na prática contra a linha de base, separa a curva instruída das outras.
+   - **(lacuna) O que impede atribuir ao engenheiro:** a prática vem depois da linha de base, então a familiaridade com a pista no mesmo dia, o cansaço e a mudança da pista ao longo da tarde entram junto. O texto diz isso.
+3. **A retenção** continua: uma sessão sem o engenheiro, pelo menos 24 horas depois da última prática. Se ela não for feita até o prazo do pedido, a pergunta do aprendizado fica "não executada", e o relatório traz só a pergunta do item 2.
+
 ## Consequências
 
 - **A conclusão vale para um piloto,** com o equipamento e o carro de hoje.
