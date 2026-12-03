@@ -2710,5 +2710,29 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
 - **Sem o jogo, não há o que conferir:** o som do engenheiro na 0.12.1 continua sem prova.
 - **Se as voltas foram dadas** com outro jeito de abrir o jogo ou em outra instalação, elas não passaram por esta pasta do jogo nem por este backend.
 
+**A rodada com a 0.12.1 (03/12, de 09h16 às 09h23; sessão `2026-12-03_09-16-19_demonstracao`):**
+- **O jogo rodou,** e o log do CSP é de 09h23.
+- **As falas do engenheiro:**
+  - 7 disparos, todos pelo endereço: o lembrete da Descida do Lago (3), o retorno da Descida do Lago (2) e o lembrete do S do Senna (2);
+  - cada um com o "tocou" de verdade (a posição do áudio andando depois do disparo), de 0,12 a 0,35 s depois;
+  - nenhum "sem som" e nenhum erro no log.
+- **Os bipes:** 54.
+- **O acompanhamento continuou** depois da primeira fala: na 0.12.0, ele parava ali.
+- **O rádio:** 2 mensagens ("voz: url tocou"), e 1 mensagem cortada por uma fala voltou para a frente da fila.
+- **As capturas:** 120 em 5,8 min:
+
+  | evento | capturas |
+  |---|---|
+  | bipe | 54 |
+  | fundo | 18 |
+  | freada-2s | 18 |
+  | freada-1s | 18 |
+  | fala | 5 |
+  | fala+2s | 5 |
+  | retorno | 2 |
+
+- **As voltas da demonstração na memória:** a 2 e a 3.
+- **Falta:** a sua confirmação de que ouviu o engenheiro.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
