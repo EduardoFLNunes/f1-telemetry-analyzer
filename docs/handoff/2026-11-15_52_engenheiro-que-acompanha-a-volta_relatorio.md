@@ -2734,5 +2734,13 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
 - **As voltas da demonstração na memória:** a 2 e a 3.
 - **Falta:** a sua confirmação de que ouviu o engenheiro.
 
+**A confirmação do som (03/12, 09h24):** "Ouvi o engenheiro". Com isso, a causa do item 17 fica confirmada: as falas tocadas pelo endereço do backend chegam ao piloto.
+- **O que segue:** a demonstração continua rodando até o limite das capturas (40 minutos), para as figuras do TCC.
+- **Ainda dependem de você:**
+  - as dúvidas dos nomes (C07, C09 e C14);
+  - os dois lugares da Descida do Lago;
+  - a revisão dos textos;
+  - os mapinhas "Pista inteira".
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
