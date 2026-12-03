@@ -219,7 +219,7 @@ def test_o_app_do_jogo_toca_o_engenheiro_pelo_endereco_e_devolve_a_mensagem_cort
     assert "posicao < desde + 0.3" in lua                                          # o "tocou" de verdade
     assert "mini.nomesNaPista = function()" in lua and "pcall(mini.nomesNaPista)" in lua
     manifest = (REPO / "tools" / "csp_app" / "radio_engenheiro" / "manifest.ini").read_text("utf-8")
-    assert "VERSION = 0.12.0" in manifest
+    assert "VERSION = 0.12.1" in manifest
 
 
 def test_o_conferidor_do_lua_avisa_quando_o_sdk_nao_existe(tmp_path):
@@ -295,3 +295,33 @@ def test_a_instrucao_do_engenheiro_sai_com_o_radio_livre_sem_esperar_o_bloco(tmp
     radio.on_frame(QUADRO)
     entregues = radio.desde(0)["mensagens"]
     assert [m["titulo"] for m in entregues] == ["Engenheiro · foco · Ferradura"] and entregues[0]["duracaoS"] == 4.6
+
+
+def test_toda_constante_do_engenheiro_usada_no_lua_existe():
+    """03/12: em 02/12 a 0.12.0 lia `ENGC.ESPERA_PELO_ENDERECO_S`, que estava na tabela `eng`: o nil quebrou o
+    acompanhamento das falas e dos bipes depois da primeira fala, sem log. Toda constante (MAIUSCULA) lida de `ENGC` ou
+    de `eng` tem de estar na tabela ou ser atribuida depois (`eng.X = ...`)."""
+    import re
+
+    lua = (REPO / "tools" / "csp_app" / "radio_engenheiro" / "radio_engenheiro.lua").read_text("utf-8")
+
+    def definidas(nome):
+        i = lua.index(f"local {nome} = {{")
+        prof, j = 0, i
+        for k in range(i, len(lua)):
+            if lua[k] == "{":
+                prof += 1
+            elif lua[k] == "}":
+                prof -= 1
+                if prof == 0:
+                    j = k
+                    break
+        bloco = lua[i:j]
+        dentro = set(re.findall(r"^\s{2}([A-Za-z_]+)\s*=", bloco, re.M))
+        depois = set(re.findall(rf"^{nome}\.([A-Za-z_]+)\s*=", lua, re.M))
+        return dentro | depois
+
+    for nome in ("ENGC", "eng"):
+        usadas = set(re.findall(rf"{nome}\.([A-Z][A-Z_]+)", lua))
+        assert usadas - definidas(nome) == set(), (nome, usadas - definidas(nome))
+    assert "pcall(acompanharOsAvisos)" in lua                         # o erro vai para o log, uma vez

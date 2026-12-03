@@ -335,7 +335,7 @@ def test_os_arquivos_do_engenheiro_vao_no_instalador():
     assert '"*.marcos.json"' in pacote and '"*.ruido_por_trecho.json"' in pacote
     assert '"version": "0.9.0-engenheiro"' in pacote
     manifesto = (BACKEND.parent / "tools" / "csp_app" / "radio_engenheiro" / "manifest.ini").read_text(encoding="utf-8")
-    assert "VERSION = 0.12.0" in manifesto and "FUNCTION_MAIN = engenheiro" in manifesto
+    assert "VERSION = 0.12.1" in manifesto and "FUNCTION_MAIN = engenheiro" in manifesto
 
 
 # ── as decisoes do Eduardo de 16/11 (ADR 0033, emenda) ─────────────────
@@ -907,7 +907,7 @@ def test_o_app_do_jogo_toca_a_ficha_e_a_contagem_pelo_s_e_mostra_o_foco():
     pasta = BACKEND.parent / "tools" / "csp_app" / "radio_engenheiro"
     lua = (pasta / "radio_engenheiro.lua").read_text(encoding="utf-8")
     assert "function tocarOAviso" in lua and "function acompanharOsAvisos" in lua
-    assert "setInterval(acompanharOsAvisos, 0)" in lua                 # a cada quadro, pelo s do carro
+    assert "local ok, erro = pcall(acompanharOsAvisos)" in lua and "end, 0)" in lua   # a cada quadro, protegido
     corpo = lua.split("function tocarOAviso", 1)[1].split("\nend", 1)[0]
     assert "estado.atual = nil" in corpo                                # o cartao que estava na tela sai
     assert "foco.sBipes" in lua and "'bipe_agudo.wav'" in lua and "'bipe.wav'" in lua

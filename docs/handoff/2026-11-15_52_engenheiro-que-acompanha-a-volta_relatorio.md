@@ -2659,5 +2659,39 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
   2. rode de novo `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar_demonstracao.ps1`;
   3. o jogo pode continuar aberto.
 
+### A conferência da rodada das 19h47 (item 31), lida em 03/12 às 00h05
+
+- **A rodada:** de 19h47m56s a 20h20m04s (sessão `2026-12-02_19-47-55_demonstracao`), com 18 voltas, encerrada pela janela do app.
+- **O backend ficou estável:** nenhum erro no `accept`, nenhum traceback.
+- **As capturas:** 936 em 31,4 min (4,1 GB), todas da janela do jogo e nenhuma preta.
+
+  | evento | capturas |
+  |---|---|
+  | bipe | 441 |
+  | freada-2s | 147 |
+  | freada-1s | 147 |
+  | fundo | 95 |
+  | fala | 40 |
+  | fala+2s | 40 |
+  | retorno | 21 |
+  | orientacao | 4 |
+  | debriefing | 1 |
+
+  - **A do debriefing** (`195934-182_debriefing_v08_pista.png`) mostra o carro nos boxes, o cartão "Engenheiro · debriefing · Descida do Lago", a janela "Engenheiro" cheia, com os nomes das curvas, e o minimapa com os nomes e as setas.
+  - **Um detalhe da imagem:** a barra de tarefas do Windows aparece na faixa de baixo, porque a janela do jogo (2291 × 1360) passa por trás dela. Para as figuras, a janela sem borda em 3440 × 1440 resolve.
+- **O rádio tocou 62 mensagens** pelo endereço ("voz: url tocou").
+- **O engenheiro calou depois da primeira fala. O erro foi meu, na 0.12.0.**
+  - **O que o log mostra:** o app disparou o lembrete da Descida do Lago aos 130,7 s, "pelo endereço", e depois disso não houve mais nenhuma fala, nenhum bipe, nem "tocou" ou "sem som" do engenheiro em 30 minutos.
+  - **A causa:** a constante `ESPERA_PELO_ENDERECO_S`, da reserva pelo arquivo baixado, ficou na tabela `eng`, mas o código a lê de `ENGC`, onde ela não existia. Logo depois do primeiro disparo, a comparação com esse `nil` deu erro. A função que acompanha o carro e toca as falas e os bipes falhou a partir dali, em todos os quadros. O CSP não registrou o erro.
+  - **A conferência do Lua não pega esse engano:** ela confere o léxico, os blocos, a API e os métodos, não os campos das tabelas.
+  - **A correção, no app do jogo 0.12.1:**
+    - a constante foi para `ENGC`;
+    - a função do engenheiro roda protegida, e o primeiro erro vai para o log do CSP;
+    - um teste novo confere que toda constante lida de `ENGC` ou de `eng` está definida. Rodado contra a 0.12.0 (`0257223a`), ele acusa a `ESPERA_PELO_ENDERECO_S`.
+  - **As suítes:** os testes do engenheiro passam (87), e o Lua passa na conferência contra o SDK, com 186 variáveis locais.
+- **O que falta:**
+  1. o seu "pode instalar" da 0.12.1 (você roda `powershell -NoProfile -ExecutionPolicy Bypass -File tools\instalar.ps1` em `tools\csp_app`, com o jogo fechado);
+  2. uma rodada nova da demonstração, para conferir o som do engenheiro.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`

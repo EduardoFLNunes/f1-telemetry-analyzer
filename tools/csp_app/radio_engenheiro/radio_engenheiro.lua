@@ -2404,6 +2404,7 @@ local ENGC = {
   SALTO_M = 200,              -- o carro andou mais que isto num quadro (boxes, reinício): nada dispara
   ESPERA_DO_SOM_S = 3,        -- o disparo sem som depois disto vai para o log como falha
   VOLUME_DO_BIPE = 1.0,
+  ESPERA_PELO_ENDERECO_S = 1.2,  -- 02/12 a tarde: sem a posicao andar nesse tempo, toca o arquivo baixado
 }
 
 local FALTA_NA_MARCA = conferir({
@@ -2417,7 +2418,6 @@ local eng = {
   sAnterior = nil, audios = {}, baixando = {}, disparo = nil, bipes = {}, avisouBipe = false,
   aviso = nil, avisoAte = -100,
   TITULO_DA_FALA = { ficha = 'ficha · ', lembrete = 'lembrete · ', retorno = 'retorno · ' },
-  ESPERA_PELO_ENDERECO_S = 1.2,  -- 02/12 a tarde: sem a posicao andar nesse tempo, toca o arquivo baixado
 }
 
 -- O áudio de cada fala planejada é baixado antes (ADR 0033, emenda de 20/11, item 2), para a subpasta voz.
@@ -3020,7 +3020,14 @@ else
     setInterval(function() pcall(vigiarOsBoxes) end, 0.5)
     -- Pedido 52: a lista do engenheiro, a voz dos avisos e o bipe pelo s do carro (a cada quadro) e a marca.
     setInterval(lerOEngenheiro, ENGC.PERIODO_S)
-    setInterval(acompanharOsAvisos, 0)
+    -- 03/12: protegido; o primeiro erro vai para o log (em 02/12, um erro aqui calou as falas e os bipes sem log)
+    setInterval(function()
+      local ok, erro = pcall(acompanharOsAvisos)
+      if not ok and not eng.avisouErro then
+        eng.avisouErro = true
+        log('engenheiro: erro ao acompanhar as falas e os bipes: ' .. tostring(erro))
+      end
+    end, 0)
     if MARCA_3D then
       local okR = pcall(render.on, 'main.track.transparent', function()
         local ok, erro = pcall(desenharAMarca)
