@@ -6,7 +6,8 @@
 - **Commits:**
   - `d0e900c6` Pedido 55, Parte D e consistencia: os scripts historico_55_, os numeros e as duas figuras;
   - `5e75120d` Pedido 55, Parte D e consistencia: o relatorio (a tabela, as respostas, a conferencia com a tela Evolucao e as sugestoes de texto);
-  - o commit desta versão, com a decisão das anotações: os scripts, o JSON, as figuras e este relatório refeitos (o hash está na mensagem do chat).
+  - `fbb7e538` Pedido 55, Parte D e consistencia: o comeco de outubro com as anotacoes (decisao do Eduardo, 03/12 14h49);
+  - o commit que grava este hash no relatório (o hash dele está na mensagem do chat).
 - **Merges:** nenhum.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico.json` (os números);
