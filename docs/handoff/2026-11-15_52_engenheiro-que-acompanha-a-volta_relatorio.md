@@ -2703,5 +2703,12 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
 - **Depois da segunda,** a pasta do jogo tem a **VERSION = 0.12.1**, e os quatro arquivos são iguais aos do repositório. Conferi pelo hash, só lendo.
 - **A demonstração** está ligada desde 00h35m24s (sessão `2026-12-03_00-35-24_demonstracao`), e o backend responde. O jogo ainda não estava aberto às 00h52.
 
+**A rodada depois da 0.12.1 (lida em 03/12 às 09h15): o jogo não rodou.**
+- **Os logs do jogo** (`log.txt`, `py_log.txt` e `custom_shaders_patch.log`, em `Documents\Assetto Corsa\logs`) param em 02/12 às 20h20, na rodada anterior.
+- **A demonstração das 00h35 às 01h27** (sessão `2026-12-03_00-35-24_demonstracao`) terminou pela janela, com 0 capturas e 0 voltas.
+- **A última gravação** em `data\demonstracao\gravacoes` é a de 02/12 às 19h57.
+- **Sem o jogo, não há o que conferir:** o som do engenheiro na 0.12.1 continua sem prova.
+- **Se as voltas foram dadas** com outro jeito de abrir o jogo ou em outra instalação, elas não passaram por esta pasta do jogo nem por este backend.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
