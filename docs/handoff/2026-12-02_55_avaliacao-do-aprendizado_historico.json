@@ -1,6 +1,6 @@
 {
  "pedido": "55, Parte D e estudo da consistência (03/12)",
- "gerado_em": "2026-12-03T14:51:32",
+ "gerado_em": "2026-12-03T15:21:06",
  "regras": {
   "minha": "origem humano pela anotação do piloto onde ele anotou (anotação de sessão de 04/10 23h51 a 13/10 e rótulos volta a volta de 04/10), e pelo isAIControlled no resto: a decisão do Eduardo de 03/12, 14h49 ('Com as anotações'). A conta só pelo isAIControlled está em so_pelo_indicador",
   "completa": "minha, cobre a pista (faltam no máximo 6 m) e não passa pelo box (ai_detector.pit_lap)",
@@ -3290,6 +3290,83 @@
      ],
      "veredito": "b mais rápido"
     }
+   },
+   {
+    "comparacao": "com o sistema no jogo (18/10 em diante) contra sem o sistema (antes de 18/10)",
+    "grupo_a": [
+     "sem o sistema (antes de 18/10)"
+    ],
+    "grupo_b": [
+     "com o sistema no jogo (18/10 em diante)"
+    ],
+    "sessoes_a": [
+     "2026-10-04",
+     "2026-10-05",
+     "2026-10-05-2",
+     "2026-10-09",
+     "2026-10-10",
+     "2026-10-11",
+     "2026-10-13",
+     "2026-10-16",
+     "2026-10-17",
+     "2026-10-17-2"
+    ],
+    "sessoes_b": [
+     "2026-10-18",
+     "2026-10-21",
+     "2026-10-24",
+     "2026-11-01",
+     "2026-11-07",
+     "2026-11-12",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-26"
+    ],
+    "taxa_limpas": {
+     "n_a": 146,
+     "n_b": 86,
+     "a": 0.6849,
+     "b": 0.5698,
+     "diferenca": -0.1152,
+     "ic95": [
+      -0.2445,
+      0.0142
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "voltas_na_faixa": {
+     "n_a": 146,
+     "n_b": 86,
+     "a": 0.4041,
+     "b": 0.407,
+     "diferenca": 0.0029,
+     "ic95": [
+      -0.1285,
+      0.1328
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_completas": {
+     "mediana_a_s": 92.592,
+     "mediana_b_s": 92.573,
+     "diferenca_s": 0.019,
+     "ic95_s": [
+      -3.17,
+      1.935
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_limpas": {
+     "mediana_a_s": 91.137,
+     "mediana_b_s": 89.714,
+     "diferenca_s": 1.423,
+     "ic95_s": [
+      0.392,
+      2.29
+     ],
+     "veredito": "b mais rápido"
+    }
    }
   ]
  },
@@ -3680,6 +3757,77 @@
       "ic95_s": [
        0.763,
        2.861
+      ],
+      "veredito": "b mais rápido"
+     }
+    },
+    {
+     "comparacao": "com o sistema no jogo (18/10 em diante) contra sem o sistema (antes de 18/10)",
+     "grupo_a": [
+      "sem o sistema (antes de 18/10)"
+     ],
+     "grupo_b": [
+      "com o sistema no jogo (18/10 em diante)"
+     ],
+     "sessoes_a": [
+      "2026-10-04",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-17-2"
+     ],
+     "sessoes_b": [
+      "2026-10-18",
+      "2026-10-21",
+      "2026-10-24",
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-12",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-26"
+     ],
+     "taxa_limpas": {
+      "n_a": 67,
+      "n_b": 86,
+      "a": 0.6866,
+      "b": 0.5698,
+      "diferenca": -0.1168,
+      "ic95": [
+       -0.2678,
+       0.0392
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "voltas_na_faixa": {
+      "n_a": 67,
+      "n_b": 86,
+      "a": 0.2985,
+      "b": 0.407,
+      "diferenca": 0.1085,
+      "ic95": [
+       -0.0443,
+       0.2595
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_completas": {
+      "mediana_a_s": 93.016,
+      "mediana_b_s": 92.573,
+      "diferenca_s": 0.443,
+      "ic95_s": [
+       -2.762,
+       3.186
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_limpas": {
+      "mediana_a_s": 91.746,
+      "mediana_b_s": 89.714,
+      "diferenca_s": 2.032,
+      "ic95_s": [
+       0.535,
+       2.683
       ],
       "veredito": "b mais rápido"
      }

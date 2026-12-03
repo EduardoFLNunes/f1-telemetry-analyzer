@@ -115,7 +115,7 @@ def figura_evolucao(dados, destino: Path):
     ax.axhline(VOLTA_DO_MODELO_S, color="#555555", lw=1.0, ls="--", zorder=1)
     x0, x1 = datetime(2026, 10, 2), datetime(2026, 12, 4)
     ax.text(x1, VOLTA_DO_MODELO_S - 0.25, "Volta do modelo, 1:24,552", ha="right", va="top", fontsize=8.5, color=TEXTO)
-    marcas = [("2026-10-18 09:34", "Rádio"), ("2026-10-21 10:24", "Minimapa"),
+    marcas = [("2026-10-18 09:34", "Rádio, início do sistema no jogo"), ("2026-10-21 10:24", "Minimapa"),
               ("2026-10-22 09:18", "Freada no minimapa"), ("2026-11-20 19:06", "Engenheiro e marca no asfalto")]
     for i, (d, r) in enumerate(marcas):
         xd = datetime.fromisoformat(d)
@@ -170,17 +170,23 @@ def figura_consistencia(dados, destino: Path):
             if campo == "taxa_limpas":
                 ax.text(x, 100 * v + 1.5, f"{s['limpas']}/{s['completas']}", ha="center", va="bottom", fontsize=6.5,
                         color=TEXTO)
-        ax.set_ylim(0, 105)
+        ax.set_ylim(0, 112 if campo == "taxa_limpas" else 105)
         ax.set_ylabel(rotulo)
         ax.grid(axis="y", color=GRADE, lw=0.5)
         ax.set_axisbelow(True)
         ax.yaxis.set_major_formatter(FuncFormatter(virgula))
         for lado in ("top", "right"):
             ax.spines[lado].set_visible(False)
-    corte = next((x for x, (_n, s) in zip(xs, itens) if grupo_principal(s) == "engenheiro"), None)
-    if corte is not None:
+    # O sistema no jogo conta a partir do primeiro teste do radio no jogo (18/10, ADR 0021);
+    # o engenheiro, a partir de 20/11.
+    cortes = [(next((x for x, (n, _s) in zip(xs, itens) if n >= "2026-10-18"), None), "Sistema no jogo"),
+              (next((x for x, (_n, s) in zip(xs, itens) if grupo_principal(s) == "engenheiro"), None), "Engenheiro")]
+    for corte, nome in cortes:
+        if corte is None:
+            continue
         for ax in eixos:
             ax.axvline(corte - 0.5, color="#555555", lw=0.8, ls="--")
+        eixos[0].text(corte - 0.4, 103, nome, ha="left", va="bottom", fontsize=7.5, color=TEXTO)
     alcas, rotulos = eixos[0].get_legend_handles_labels()
     fig.legend(alcas, rotulos, loc="upper center", fontsize=7.5, frameon=False, ncol=2, bbox_to_anchor=(0.5, 1.0))
     eixos[1].set_xticks(xs)

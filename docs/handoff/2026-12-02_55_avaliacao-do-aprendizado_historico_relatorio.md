@@ -2,12 +2,14 @@
 
 - **Responde a:** `docs/prompts/2026-12-02_55_avaliacao-do-aprendizado.md`, Parte D (itens 1 a 6), e ao estudo da consistência pedido pelo Eduardo em 03/12, 14h20 (ADR 0035, emendas de 03/12). Feito por uma sessão aberta pela coordenação do pedido 55.
 - **Refeito com a decisão do Eduardo de 03/12, 14h49:** "Com as anotações". Veja a seção logo abaixo.
+- **Completado pelo pedido do Eduardo no chat desta sessão, 03/12, 15h18:** a comparação com e sem o sistema no jogo, a regra do sinal explicada, a linha de base de hoje e as gravações de maio a agosto. Veja a seção "Com e sem o sistema".
 - **Pasta e branch:** `C:\Users\Dokas\Desktop\f1-telemetry-analyzer-55`, `etapa/avaliacao-do-aprendizado`.
 - **Commits:**
   - `d0e900c6` Pedido 55, Parte D e consistencia: os scripts historico_55_, os numeros e as duas figuras;
   - `5e75120d` Pedido 55, Parte D e consistencia: o relatorio (a tabela, as respostas, a conferencia com a tela Evolucao e as sugestoes de texto);
   - `fbb7e538` Pedido 55, Parte D e consistencia: o comeco de outubro com as anotacoes (decisao do Eduardo, 03/12 14h49);
-  - o commit que grava este hash no relatório (o hash dele está na mensagem do chat).
+  - `1c37aca6` Pedido 55, Parte D e consistencia: o hash fbb7e538 no relatorio;
+  - o commit da comparação com e sem o sistema (o hash está na mensagem do chat).
 - **Merges:** nenhum.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico.json` (os números);
@@ -25,6 +27,73 @@
 - **Essas voltas têm a origem pela anotação do piloto, e não pelo `isAIControlled`.** O resto continua pelo `isAIControlled`.
 - **A conta antiga, só pelo sinal,** continua no JSON, no bloco `so_pelo_indicador`, e nas tabelas "sem as anotadas" abaixo, para comparar.
 - **A rodada contra a volta do modelo** (a segunda decisão) fica como estava.
+
+## Com e sem o sistema (pedido do Eduardo, 03/12, 15h18)
+
+### O que o Eduardo pediu
+
+- Separar as voltas feitas sem o sistema das feitas com ele.
+- O sistema conta a partir de quando um ADR deu as visões funcionando dentro do jogo. Antes disso, eram construção e voltas de teste. Depois, todas as voltas entram.
+- Registrar que a sessão de hoje (03/12) foi feita sem o sistema: sem o engenheiro, sem o app do jogo, só o piloto, o volante e o simulador.
+- Incluir as gravações de maio em diante, que ficaram fora por não terem o carro registrado.
+
+### A data de início do sistema: 18/10
+
+- **O ADR 0020** (15/10) decidiu fazer o app dentro do jogo. Ele ainda não funcionava.
+- **O ADR 0021** (18/10) parte do primeiro teste do rádio dentro do jogo, na sessão de 18/10 às 12h38. É o primeiro registro do sistema funcionando no jogo.
+- **Depois vieram** o minimapa com o fantasma (21/10), a freada no minimapa (22/10) e o engenheiro com a marca no asfalto (20/11).
+- **Antes de 18/10, nada aparecia dentro do jogo.** O coach existia só no app do Windows, fora da tela do jogo. Por isso, o começo de outubro fica "sem o sistema".
+- **A melhor volta de todas** (1:26,568, 24/10) veio seis dias depois do rádio e dois a três dias depois do minimapa. O rádio já estava ligado nessa sessão (o registro `data/radio/2026-10-24_*.jsonl` existe).
+
+### A regra do sinal
+
+- **O sinal é o `isAIControlled`.** É um campo que o próprio jogo publica a cada instante, dizendo se quem dirige o carro é a IA do jogo ou o piloto.
+- **A regra do sinal:** uma volta é do piloto quando esse campo diz "piloto" em todas as amostras da volta. Se diz "IA" em toda a volta, ela é da IA. Se muda no meio, ela é mista.
+- **O backend grava esse campo desde 03/10** (ADR 0014). As gravações do app instalado de 05/10 a 13/10 não o têm. Nelas vale a anotação do Eduardo, pela decisão de 14h49.
+- **Por que importa:** o Eduardo usava o Ctrl+C, a IA do jogo, em várias sessões. Sem o sinal, não se sabe quem dirigiu.
+
+### As gravações de maio a agosto: não entraram, e o motivo
+
+- **São 125 gravações** de 26/05 a 19/08, mais uma vazia de 11/10. Nenhuma tem o carro registrado. Também não têm o sinal, porque são anteriores a 03/10.
+- **O store v2 tem 552 voltas válidas delas,** todas de origem "desconhecida" e com o equipamento anterior.
+- **527 dessas 552 voltas são mais rápidas que a melhor volta do Eduardo** em todo o histórico (1:26,568). Em sete das nove datas, a mediana fica entre 1:25,0 e 1:26,3. É o ritmo da IA do jogo, cuja melhor volta gravada é 1:24,829 (ADR 0031).
+- **O próprio Eduardo registrou** (ADR 0014) que usou a IA nas sessões de 14/06 a 19/06, 20/06 e 09/08, que somam 115 das 122 voltas válidas daquela época.
+- **O ADR 0015 registrou** que, nessas sessões, o freio vai de 0 a 0,99 de uma vez. Isso combina com a IA ou com um controle sem pedal analógico, e não com os pedais de 01/10.
+- **Por isso, elas não entram como voltas do piloto.** Entrariam como se o Eduardo, antes do sistema, fosse 3 a 5 s mais rápido do que é hoje. Na verdade, quem dirigia era a IA. O problema não é o carro: é quem dirigia e com que equipamento.
+- **Se o Eduardo ainda quiser incluí-las,** a forma honesta é numa linha à parte, "maio a agosto, equipamento anterior, origem desconhecida", só como descrição e fora das comparações.
+
+### A sessão de hoje (03/12): sem o sistema, e por que os tempos não foram mostrados
+
+- **Ela está registrada como sem o sistema.** É a linha de base 1 do protocolo: o app do jogo fora da pasta do jogo e o backend com o engenheiro desligado. No JSON, ela tem o grupo `linha de base 1 (sem retorno)` e fica fora do grupo "com o sistema".
+- **A análise dela já foi rodada.** As contagens são 11 voltas gravadas, 9 completas, 4 limpas e 5 com rodada.
+- **Os tempos dela não foram mostrados por causa do ADR 0035,** que o próprio Eduardo aceitou em 02/12:
+  - item 1: entre a linha de base e a prática, e entre a prática e a retenção, o Eduardo não vê os números das sessões. A conferência de cada sessão diz só quantas voltas contam e a origem;
+  - item 11: nenhuma regra muda depois de ver os números.
+- **O motivo da regra:** se o piloto souber o tempo da linha de base antes da prática e da retenção, ele pode tentar bater esse número. Aí a comparação mede o esforço para bater a marca, e não o efeito do sistema. É o que torna a linha de base uma medida "às cegas".
+- **Os tempos estão calculados e guardados** fora do repositório, no arquivo completo do scratchpad. Eles podem ser abertos quando o Eduardo decidir. Abrir agora tira o "às cegas" da avaliação, e o relatório do 55 teria de dizer isso.
+
+### A comparação: com o sistema (18/10 a 26/11) contra sem o sistema (04/10 a 17/10)
+
+Mesmas regras e mesmo bootstrap das outras comparações. A sessão de hoje fica fora dos dois grupos.
+
+| medida | sem o sistema | com o sistema | diferença | intervalo de 95% | resultado |
+|---|---|---|---|---|---|
+| voltas completas | 146 | 86 | | | |
+| taxa de limpas | 68% | 57% | −11,5 pontos | −24,5 a +1,4 | não confirmado |
+| voltas na faixa | 40% | 41% | +0,3 ponto | −12,9 a +13,3 | não confirmado |
+| mediana das completas | 1:32,592 | 1:32,573 | +0,019 s | −3,170 a +1,935 | não confirmado |
+| mediana das limpas | 1:31,137 | 1:29,714 | **+1,423 s** | **+0,392 a +2,290** | **mais rápido com o sistema** |
+| melhor volta | 1:27,014 (16/10) | 1:26,568 (24/10) | 0,446 s | | descrição |
+
+Sem as anotadas (só pelo sinal), o "sem o sistema" tem 67 completas, e a mediana das limpas fica **2,032 s** mais rápida com o sistema (+0,535 a +2,683). A taxa de limpas e a faixa continuam não confirmadas.
+
+**O que isso diz:**
+
+- **Os segundos:** com o sistema, a volta limpa típica ficou de 1,4 a 2,0 s mais rápida. É uma diferença confirmada pelo bootstrap.
+- **A consistência:** não melhorou de forma confirmada. A taxa de limpas até caiu, de 68% para 57%, mas o intervalo contém o zero. A faixa ficou igual.
+- **A melhor volta** melhorou 0,446 s. A melhor de antes do sistema (1:27,014) é de 16/10, dois dias antes do rádio.
+- **O ganho não pode ser atribuído só ao sistema.** As sessões com o sistema são todas posteriores, com mais horas de pista e mais adaptação ao volante novo. É para separar isso que existem a linha de base, a prática e a retenção do protocolo.
+- **Sobre os 2 s numa corrida:** a conta vale para a volta limpa típica, não para todas as voltas. A mediana de todas as voltas completas, com as rodadas e as saídas de pista, não mudou (1:32,592 contra 1:32,573).
 
 ## As respostas, primeiro
 
@@ -289,6 +358,10 @@ Frases curtas, sem ponto e vírgula nem dois-pontos no meio do texto.
 > Durante o desenvolvimento, o piloto dirigiu 37 sessões gravadas em Interlagos com o mesmo carro. Todas usaram o volante e os pedais adotados em 1.º de outubro. Nas sessões de 5 a 13 de outubro, o jogo não gravou quem dirigia, e a origem das voltas vem da anotação do próprio piloto. A melhor volta caiu de 1:29,390, na primeira semana de outubro, para 1:26,568, em 24 de outubro. A mediana das voltas que contam caiu de 1:32,746 para 1:28,841 no mesmo período. Doze voltas ficaram abaixo de 1:28,000, em sete sessões. Em novembro, a melhor volta foi 1:27,884 e a mediana subiu para 1:31,263. A volta do modelo, de 1:24,552, ficou cerca de 2 s à frente da melhor volta do piloto.
 
 > Essa evolução descreve o desempenho do piloto enquanto o sistema era construído. Ela não pode ser atribuída ao sistema. O piloto acumulou horas de pista no mesmo período. Ele também se adaptava ao equipamento novo. O próprio sistema mudou de versão quase toda semana. Separar esses efeitos é o papel do protocolo da seção de avaliação.
+
+**Com e sem o sistema (pedido de 03/12, 15h18):**
+
+> O sistema passou a funcionar dentro do jogo em 18 de outubro, com o primeiro teste do rádio. As sessões anteriores, de 4 a 17 de outubro, foram de construção e teste, sem nenhum retorno no jogo. Com o sistema, a mediana das voltas limpas ficou 1,4 s mais rápida, com intervalo de 95% de 0,4 a 2,3 s. A taxa de voltas limpas não aumentou de forma confirmada. As sessões com o sistema vieram depois, com mais prática no volante novo. Por isso, a diferença descreve o desempenho durante o uso, e não prova que o sistema causou o ganho.
 
 **A consistência:**
 

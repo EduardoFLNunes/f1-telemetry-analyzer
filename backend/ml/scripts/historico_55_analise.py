@@ -73,6 +73,9 @@ STORE_V2 = PRINCIPAL / "data" / "ml" / "laps_grid_v2_meta.json"   # a lista das 
 # linha de base 1 entra no arquivo do repositorio so com as contagens (que ele ja conhece); os
 # tempos dela ficam no arquivo da pasta de trabalho, fora do repositorio.
 MASCARADAS = ("2026-12-03_13-30-55_vhe_interlagos",)
+INICIO_DO_SISTEMA = "2026-10-18"       # o primeiro teste do radio no jogo (ADR 0021)
+SEM_SISTEMA = "sem o sistema (antes de 18/10)"
+COM_SISTEMA = "com o sistema no jogo (18/10 em diante)"
 CAMPOS_DE_TEMPO = ("desconhecidas_melhor_s", "desconhecidas_mediana_s", "melhor_store_s", "mediana_store_s", "mediana_completas_s", "melhor_limpa_s", "mediana_limpas_s",
                    "desvio_limpas_s", "iqr_limpas_s", "voltas_na_faixa", "fracao_na_faixa", "minhas_abaixo_de_1_28")
 
@@ -347,6 +350,20 @@ def calcular(v, sessao_de, info, gravacoes, periodos):
         comparar(v, ["rádio, sem engenheiro"], ["engenheiro"], "engenheiro contra as sessões com o rádio sem o engenheiro"),
         comparar(v, ["sem ferramenta no jogo"], ["rádio, sem engenheiro"], "rádio sem o engenheiro contra as sessões sem ferramenta no jogo"),
         comparar(v, ["engenheiro"], ["linha de base 1 (sem retorno)"], "linha de base 1 (03/12, sem retorno) contra as sessões com o engenheiro"),
+    ]
+    # O sistema no jogo, pelo pedido do Eduardo de 03/12 (15h18): conta a partir do primeiro
+    # teste do radio no jogo (18/10, ADR 0021). Antes disso, so construcao e voltas de teste,
+    # "sem o sistema". A linha de base 1 (03/12) e sem o sistema, mas fica a parte.
+    v_sis = v.copy()
+    v_sis["grupo"] = [
+        "linha de base 1 (sem retorno)" if s in MASCARADAS
+        else (COM_SISTEMA if s >= INICIO_DO_SISTEMA else SEM_SISTEMA)
+        for s in v_sis["session_id"]
+    ]
+    comparacoes += [
+        comparar(v_sis, [SEM_SISTEMA], [COM_SISTEMA], "com o sistema no jogo (18/10 em diante) contra sem o sistema (antes de 18/10)"),
+        comparar(v_sis, [SEM_SISTEMA], ["linha de base 1 (sem retorno)"], "linha de base 1 (03/12, sem o sistema) contra sem o sistema (antes de 18/10)"),
+        comparar(v_sis, [COM_SISTEMA], ["linha de base 1 (sem retorno)"], "linha de base 1 (03/12, sem o sistema) contra com o sistema (18/10 em diante)"),
     ]
 
     # Parte D, item 3 (sem as sessoes do protocolo, que ficam para a Parte C)
