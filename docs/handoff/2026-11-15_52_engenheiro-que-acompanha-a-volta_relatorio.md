@@ -2698,5 +2698,10 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
 - **Quem roda o `instalar.ps1` é você.** Na pasta do repositório: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\csp_app\instalar.ps1`.
 - **Depois da instalação,** eu confiro a VERSION e o hash dos arquivos na pasta do jogo, só lendo.
 
+**A instalação da 0.12.1 (03/12, 00h52):**
+- **A primeira tentativa** (00h40) não copiou nada: a pasta do jogo continuou na 0.12.0. O instalador sai sem copiar quando a resposta a "Continuar? (s/n)" não é `s`.
+- **Depois da segunda,** a pasta do jogo tem a **VERSION = 0.12.1**, e os quatro arquivos são iguais aos do repositório. Conferi pelo hash, só lendo.
+- **A demonstração** está ligada desde 00h35m24s (sessão `2026-12-03_00-35-24_demonstracao`), e o backend responde. O jogo ainda não estava aberto às 00h52.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
