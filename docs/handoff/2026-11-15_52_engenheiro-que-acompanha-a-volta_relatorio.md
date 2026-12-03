@@ -2693,5 +2693,10 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
   1. o seu "pode instalar" da 0.12.1 (com o jogo fechado, você roda, na pasta do repositório: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\csp_app\instalar.ps1`);
   2. uma rodada nova da demonstração, para conferir o som do engenheiro.
 
+**O "pode instalar" da 0.12.1 (03/12, 00h13):** a sua resposta foi "Pode instalar".
+- **O que conferi antes:** o `acs.exe` está fechado, a pasta do jogo tem a 0.12.0, e o repositório está na 0.12.1.
+- **Quem roda o `instalar.ps1` é você.** Na pasta do repositório: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\csp_app\instalar.ps1`.
+- **Depois da instalação,** eu confiro a VERSION e o hash dos arquivos na pasta do jogo, só lendo.
+
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
 `git -C C:/Users/Dokas/Desktop/f1-telemetry-analyzer push origin etapa/engenheiro`
