@@ -2690,7 +2690,7 @@ A prova rodou na sessão da demonstração (`2026-12-02_14-06-24`), no modo de d
     - um teste novo confere que toda constante lida de `ENGC` ou de `eng` está definida. Rodado contra a 0.12.0 (`0257223a`), ele acusa a `ESPERA_PELO_ENDERECO_S`.
   - **As suítes:** os testes do engenheiro passam (87), e o Lua passa na conferência contra o SDK, com 186 variáveis locais.
 - **O que falta:**
-  1. o seu "pode instalar" da 0.12.1 (você roda `powershell -NoProfile -ExecutionPolicy Bypass -File tools\instalar.ps1` em `tools\csp_app`, com o jogo fechado);
+  1. o seu "pode instalar" da 0.12.1 (com o jogo fechado, você roda, na pasta do repositório: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\csp_app\instalar.ps1`);
   2. uma rodada nova da demonstração, para conferir o som do engenheiro.
 
 **O envio** (o `git push` é recusado pelo controle de permissões; o comando fica aqui):
