@@ -125,6 +125,33 @@ Não parei, porque as regras do protocolo estão inteiras no item 1 do contexto 
 
 Ela usa o engenheiro corrigido do pedido 52 (a voz, os nomes das curvas e a instrução com a ação). Antes da primeira prática, preciso da sua confirmação de que **ouviu o engenheiro falar no jogo**, por exemplo na demonstração que está rodando agora.
 
+## A conferência da linha de base 1 (03/12, das 14h11 às 14h25)
+
+- **O aviso:** "terminei a linha de base 1" (03/12, perto das 13h51).
+- **O que estava aberto:**
+  - o `acs.exe` fechado;
+  - o backend da pasta principal sozinho, na porta 8000, sem a janela nem o front;
+  - o app do jogo fora da pasta do jogo: a pasta `apps\lua\radio_engenheiro` não existe, conferido só lendo.
+- **A gravação:** `2026-12-03_13-30-55_vhe_interlagos`, em `data\recordings` da pasta principal, das 13h30m55 às 13h51m28 (20,5 min).
+  - O carro é o `rss_formula_rss_3_v6_2026`.
+  - O código que gravou é o `f0b0c00f`, com mudanças locais (o 52).
+  - O registro do rádio tem só os resumos que o backend gerou. Sem o app do jogo, nada foi tocado.
+- **A leitura:** com o leitor do store v2 (`read_session` e a seleção padrão), pelo código da pasta do 55, só lendo. A pasta da gravação continuou com os mesmos 4 arquivos (o leitor não grava o índice). O script e a tabela volta a volta estão no scratchpad desta sessão, fora do repositório, para você não ver os tempos antes da Parte C.
+- **O resultado:**
+  - **11 voltas gravadas, todas com origem `humano`** pelo `isAIControlled` (nenhum quadro da IA);
+  - **4 voltas contam:** válidas e únicas no store, com o relógio conferido e sem relógio suspeito. Três delas têm resumo no rádio sem rodada. A quarta não tem resumo no registro do rádio, e conta pelo store;
+  - **as outras 7 não contam:** a volta de saída, a de entrada, voltas com o carro parado ou fora da pista, e uma volta com relógio suspeito.
+- **Pelo ADR 0035, item 4, a sessão não cumpre o tamanho:** são 4 voltas que contam, contra as 10 pedidas. Ela fica **registrada e fora** da análise (item 11).
+- **O preset** (cópia em `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_preset_lb1.json`):
+  - pista `vhe_interlagos` `gp`, carro `rss_formula_rss_3_v6_2026`, acerto padrão, aderência fixa (`SESSION_START=100`, `RANDOMNESS=0`), `SUN_ANGLE=-16`;
+  - assistências: ABS 1 e controle de tração 1, as outras em 0, iguais às de 02/12;
+  - **clima `sol_32_drizzle`** (garoa, do Sol) e **pista a 25 °C**, com o ar a 26 °C. Na sessão da demonstração de 02/12 (19h38), a pista estava a 37 °C.
+
+### O que precisa da sua decisão (antes de qualquer número da análise)
+
+1. **A linha de base 1 fica fora** pelo item 4. Pelo item 11, com menos de duas sessões válidas o veredito é "não conclusivo". **Uma sessão nova só entra por decisão sua, agora,** antes de ver qualquer número. Você ainda não viu nenhum tempo.
+2. **A garoa:** pelo item 3, a referência do preset é a cópia desta primeira sessão. Se a garoa não foi de propósito, a referência precisa ser a condição de sempre (sem chuva), por uma emenda ao ADR antes da próxima sessão. Se foi de propósito, todas as sessões seguintes precisam ser com garoa e a pista a 25 °C.
+
 ## O que falta
 
 - **A linha de base** (hoje), com a conferência de cada sessão.
