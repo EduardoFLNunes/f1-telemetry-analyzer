@@ -141,16 +141,30 @@ Ela usa o engenheiro corrigido do pedido 52 (a voz, os nomes das curvas e a inst
   - **11 voltas gravadas, todas com origem `humano`** pelo `isAIControlled` (nenhum quadro da IA);
   - **4 voltas contam:** válidas e únicas no store, com o relógio conferido e sem relógio suspeito. Três delas têm resumo no rádio sem rodada. A quarta não tem resumo no registro do rádio, e conta pelo store;
   - **as outras 7 não contam:** a volta de saída, a de entrada, voltas com o carro parado ou fora da pista, e uma volta com relógio suspeito.
-- **Pelo ADR 0035, item 4, a sessão não cumpre o tamanho:** são 4 voltas que contam, contra as 10 pedidas. Ela fica **registrada e fora** da análise (item 11).
+- **Pelo ADR 0035, item 4, a sessão não cumpria o tamanho:** são 4 voltas que contam, contra as 10 pedidas. **Pela emenda de 03/12 (abaixo), ela entra.** Das 11 voltas gravadas, 9 são completas (todas menos a de saída e a de entrada nos boxes), e 4 delas são limpas.
 - **O preset** (cópia em `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_preset_lb1.json`):
   - pista `vhe_interlagos` `gp`, carro `rss_formula_rss_3_v6_2026`, acerto padrão, aderência fixa (`SESSION_START=100`, `RANDOMNESS=0`), `SUN_ANGLE=-16`;
   - assistências: ABS 1 e controle de tração 1, as outras em 0, iguais às de 02/12;
   - **clima `sol_32_drizzle`** (garoa, do Sol) e **pista a 25 °C**, com o ar a 26 °C. Na sessão da demonstração de 02/12 (19h38), a pista estava a 37 °C.
 
-### O que precisa da sua decisão (antes de qualquer número da análise)
+### As duas decisões que eu pedi
 
-1. **A linha de base 1 fica fora** pelo item 4. Pelo item 11, com menos de duas sessões válidas o veredito é "não conclusivo". **Uma sessão nova só entra por decisão sua, agora,** antes de ver qualquer número. Você ainda não viu nenhum tempo.
-2. **A garoa:** pelo item 3, a referência do preset é a cópia desta primeira sessão. Se a garoa não foi de propósito, a referência precisa ser a condição de sempre (sem chuva), por uma emenda ao ADR antes da próxima sessão. Se foi de propósito, todas as sessões seguintes precisam ser com garoa e a pista a 25 °C.
+1. **A linha de base 1 fica fora** pelo item 4? Pelo item 11, com menos de duas sessões válidas o veredito é "não conclusivo".
+2. **A garoa:** pelo item 3, a referência do preset é a cópia desta primeira sessão. Se a garoa não foi de propósito, a referência precisaria ser a condição de sempre (sem chuva).
+
+### A sua decisão (03/12, 14h16): todas as voltas e a consistência
+
+> "Pode contabilizar […] pode passar a ignorar tudo isso. Considere também todas as voltas. […] o nosso sistema também tem que ajudar o piloto a criar consistência. Então, se em 10 voltas o piloto não conseguiu ter 6 voltas limpas, isso também tem que entrar."
+
+Registrei a decisão no ADR 0035, seção "Emenda de 03/12", antes da próxima sessão:
+
+- **Nenhuma sessão fica fora** pelo tamanho nem pelo preset. As diferenças são registradas como limitação. A linha de base 1 entra.
+- **A conta do tempo dos trechos sai duas vezes:**
+  - a principal, com todas as voltas completas (com ou sem rodada);
+  - a secundária, só com as limpas, que é a conta original.
+- **A consistência** é a taxa de voltas limpas sobre as voltas completas. Ela vira uma segunda linha do veredito ("mais consistente", "sem diferença" ou "menos consistente"), com o intervalo de 95% pelo mesmo bootstrap.
+- **Uma limitação, registrada no ADR:** a medida da consistência entrou depois de você saber a contagem da linha de base 1 (4 limpas de 11 gravadas), sem nenhum tempo. Além disso, a consistência não tem controle por curva. Por isso, uma melhora nela não separa o engenheiro da familiaridade com a pista.
+- **A garoa:** pela emenda, ela não tira a sessão. Para as fases serem comparáveis, as sessões seguintes devem repetir a condição da linha de base 1 (`sol_32_drizzle`, pista a 25 °C). Se forem diferentes, a diferença entra como limitação.
 
 ## O que falta
 

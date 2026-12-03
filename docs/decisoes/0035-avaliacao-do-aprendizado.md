@@ -126,6 +126,31 @@ Para cada curva instruída e para a soma delas:
   - se o preset bate com a referência;
   - nenhum tempo de volta nem de trecho é dito ao Eduardo antes da análise da Parte C.
 
+## Emenda de 03/12: todas as voltas e a consistência
+
+**A decisão do Eduardo** (03/12, 14h16, depois da conferência da linha de base 1): "Pode contabilizar […] Considere também todas as voltas […] o nosso sistema também tem que ajudar o piloto a criar consistência. Então, se em 10 voltas o piloto não conseguiu ter 6 voltas limpas, isso também tem que entrar."
+
+**O que ele sabia quando decidiu:** só a contagem da linha de base 1 (11 voltas gravadas, 4 limpas). Nenhum tempo de volta nem de trecho. A medida da consistência foi acrescentada **depois** de ele saber essa contagem. Isso fica registrado como limitação, e o relatório e a monografia dizem isso.
+
+Onde a decisão deixava lacuna, a regra está marcada com **(lacuna)**.
+
+1. **Nenhuma sessão fica fora** pelo tamanho (item 4) nem pelo preset (item 3). O tamanho e as diferenças de preset são registrados e descritos como limitação. A linha de base 1 (`2026-12-03_13-30-55`) entra.
+2. **(lacuna) "Todas as voltas"** quer dizer todas as **voltas completas**: as que começam e terminam ao cruzar a linha, de origem `humano`, com ou sem rodada, saída de pista ou carro parado. A volta de saída e a de entrada nos boxes não são completas e ficam fora. A volta com a IA, ou desconhecida, continua fora (ADR 0014).
+3. **A conta do tempo dos trechos** (itens 5 a 9) é feita duas vezes, e o relatório traz as duas:
+   - **(lacuna) a principal,** com todas as voltas completas. O ruído do trecho e o da soma saem das voltas completas da linha de base;
+   - **(lacuna) a secundária,** só com as voltas limpas, que é a conta original do item 12.
+   - O trecho sem medida numa volta (por exemplo, a gravação cortada) fica fora só naquela volta.
+4. **(lacuna) A consistência** é a taxa de voltas limpas: as voltas limpas (as que contam pelo item 12) divididas pelas voltas completas, em cada fase.
+   - **A diferença** é a taxa da retenção menos a da linha de base, positiva quando o Eduardo ficou mais consistente.
+   - **O intervalo de 95%** sai do mesmo bootstrap do item 8 (semente 55, as voltas completas sorteadas por fase, 10.000 reamostragens, percentis).
+   - **Passa** quando o intervalo fica todo acima de zero.
+   - A taxa de cada sessão da prática é relatada como descrição.
+5. **(lacuna) O veredito** ganha uma segunda linha, independente da primeira:
+   - **tempo nos trechos:** efeito do engenheiro, familiaridade ou não conclusivo, como no item 9, pela conta principal;
+   - **consistência:** "mais consistente" quando a diferença passa no item 4 desta emenda; "sem diferença" quando o intervalo contém o zero; "menos consistente" quando fica todo abaixo de zero.
+   - A consistência não tem controle por curva. Por isso, uma melhora nela não separa o engenheiro da familiaridade, e o texto diz isso.
+6. **O tamanho das sessões** continua como orientação: cerca de 10 voltas na linha de base e na retenção, e pelo menos 15 na prática.
+
 ## Consequências
 
 - **A conclusão vale para um piloto,** com o equipamento e o carro de hoje.
