@@ -4,7 +4,10 @@
 - **Branch:** `etapa/avaliacao-do-aprendizado`.
 - **Commits:**
   - `0e2f9f8b` Pedido 55, a prática contra a linha de base 1: o script, o JSON, o relatório e a proposta de pedido futuro da Junção.
-  - o commit seguinte só põe este hash no relatório.
+  - `fd286a8b` o hash no relatório;
+  - `c57757c8` a retenção no seco (decisão de 23h09, depois sem efeito);
+  - `e2c77fd2` a retenção não será feita (decisão de 23h20);
+  - o commit seguinte, "a validação dos ganhos das duas sessões de 03/12", traz a seção "A validação dos ganhos" e `backend/ml/scripts/pratica_55_validacao.py`.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_relatorio.md` (este);
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica.json` (a conta inteira, volta a volta);
@@ -119,6 +122,46 @@ Em segundos. O ruído é o desvio padrão da linha de base. Ele fica grande nas 
   - o ganho relativo da C12 é de −15,3% e o do controle é de +67,5%;
   - a diferença entre os dois é de −82,8 pontos (−350,2 a −25,1). O intervalo fica todo abaixo de zero;
   - pela regra do item 9, o veredito é "não conclusivo". Mas o sinal diz que **a curva de foco melhorou menos que as outras**. O ganho da prática não veio da instrução da curva de foco.
+
+## A validação dos ganhos (pedido do Eduardo, 03/12, 23h21: "avalie as duas sessões realizadas hoje e valide os ganhos")
+
+Três conferências, só com as voltas destas duas sessões e com o histórico do 55 (`historico_completo.json`, fora do repositório).
+
+### 1. Um teste diferente do bootstrap: a permutação exata
+
+Juntei as voltas das duas sessões e testei todas as formas de dividi-las em dois grupos do mesmo tamanho. O p mostra que fração dessas divisões dá uma diferença de mediana igual ou maior que a medida. Ele não depende de sorteio.
+
+| voltas | linha de base 1 | prática | diferença da mediana | p unilateral exato |
+|---|---|---|---|---|
+| limpas (4 e 4) | 1:30,979; 1:31,057; 1:32,602; 1:38,828 | 1:27,600; 1:27,793; 1:28,818; 1:30,241 | 3,524 s | **0,029** (70 divisões) |
+| completas (9 e 7) | as 4 limpas e mais 5 com rodada | as 4 limpas e mais 3 com rodada | 8,850 s | 0,112 (11.440 divisões) |
+
+- **As 4 limpas da prática foram todas mais rápidas que as 4 limpas da linha de base.** O ganho na volta limpa se confirma pelos dois métodos.
+- **Com todas as voltas, o ganho não se confirma** pelos dois métodos. As rodadas aconteceram nas duas sessões: 5 de 9 na linha de base e 3 de 7 na prática.
+
+### 2. As duas sessões no histórico
+
+A mediana das voltas limpas das sessões com 3 limpas ou mais, de 04/10 a 03/12, em 19 sessões:
+
+- **A prática (1:28,305) é a melhor mediana de limpas de todas as sessões.** As seguintes são 24/10 (1:28,580) e 21/10 (1:29,030). A melhor volta dela (1:27,600) não é a melhor de todas, que é 1:26,568, de 24/10.
+- **A linha de base 1 (1:31,830) fica no 13.º lugar,** no meio das sessões sem ferramenta no jogo de outubro (de 1:29,547 a 1:33,458). Ela está perto do seu nível de antes do sistema (mediana de 1:31,137, no estudo com e sem o sistema). Com garoa, não ficou fora da sua faixa de sempre.
+- **Contra o histórico com o sistema** (mediana das limpas de 1:29,714, de 18/10 a 26/11), a prática ficou 1,4 s mais rápida. É o mesmo tamanho do ganho do sistema no histórico (1,4 s).
+
+### 3. O efeito do tempo seco, pelas curvas de controle
+
+- **As curvas sem instrução também ficaram mais rápidas.** São C03, C05, C09, C11 e C13. A soma delas caiu 1,105 s (−2,051 a 7,361 s), com um ganho relativo de 45%.
+- **O ganho espalhado pela pista inteira** combina com uma causa que vale para todas as curvas, como o tempo seco e a familiaridade. Não combina com a instrução de uma curva.
+- **A curva de foco, a Junção, foi a única que piorou** entre as curvas que mais perdiam na linha de base.
+
+### O resultado da validação
+
+| pergunta | resposta |
+|---|---|
+| A prática foi mais rápida nas voltas limpas? | **Sim, confirmado** pelo bootstrap (1,5 a 10,5 s) e pela permutação exata (p = 0,029). |
+| E contando todas as voltas, com as rodadas? | **Não confirmado** (bootstrap e permutação). |
+| Ficou mais consistente? | **Não confirmado** (taxa de limpas, faixa e desvio). |
+| O ganho é grande para você? | **Sim:** é a melhor mediana de limpas das 19 sessões do histórico. |
+| O ganho veio do engenheiro? | **Não dá para dizer.** A curva de foco não melhorou, as curvas de controle melhoraram, e o tempo mudou de garoa para seco entre as sessões. |
 
 ## O que impede atribuir ao engenheiro
 
