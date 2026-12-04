@@ -7,7 +7,8 @@
   - `fd286a8b` o hash no relatório;
   - `c57757c8` a retenção no seco (decisão de 23h09, depois sem efeito);
   - `e2c77fd2` a retenção não será feita (decisão de 23h20);
-  - o commit seguinte, "a validação dos ganhos das duas sessões de 03/12", traz a seção "A validação dos ganhos" e `backend/ml/scripts/pratica_55_validacao.py`.
+  - `b97c1672` a validação dos ganhos (seção "A validação dos ganhos" e `backend/ml/scripts/pratica_55_validacao.py`);
+  - o commit seguinte, "o ganho com o app para a monografia", traz a figura `fig_4_pratica_sem_e_com_o_app.png`, o script dela e a seção "Para a monografia".
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_relatorio.md` (este);
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica.json` (a conta inteira, volta a volta);
@@ -162,6 +163,39 @@ A mediana das voltas limpas das sessões com 3 limpas ou mais, de 04/10 a 03/12,
 | Ficou mais consistente? | **Não confirmado** (taxa de limpas, faixa e desvio). |
 | O ganho é grande para você? | **Sim:** é a melhor mediana de limpas das 19 sessões do histórico. |
 | O ganho veio do engenheiro? | **Não dá para dizer.** A curva de foco não melhorou, as curvas de controle melhoraram, e o tempo mudou de garoa para seco entre as sessões. |
+
+## Para a monografia: o ganho de tempo com o app (pedido do Eduardo, 03/12, 23h28)
+
+**O pedido:** "a primeira sessão foi gravada sem o engenheiro e o app, praticamente apenas o jogo, e a segunda sessão foi com o engenheiro e o app. O foco é mostrar o ganho de tempo que o piloto teve com o uso do app para colocar na monografia."
+
+**Como as duas sessões entram:**
+- **sem o app:** a linha de base 1. O app do jogo estava fora da pasta do jogo e o backend rodou só para gravar (`AT_ENGENHEIRO=desligado`). Não houve voz, bipe, marca, minimapa nem janela. Foi só o jogo;
+- **com o app:** a prática. O app do jogo 0.12.1 e o backend estavam com o engenheiro ligado. Houve rádio, minimapa, marca no asfalto e engenheiro. Nas voltas 2 a 6 do rádio, ele deu bipes e falas na Junção. Da volta 7 em diante, deu bipes em oito curvas e falas em cinco.
+
+**A figura:** `docs/monografia/imagens/fig_4_pratica_sem_e_com_o_app.png` (script `backend/ml/scripts/pratica_55_figura.py`). Cada volta completa é um ponto: cheio quando a volta é limpa, vazado quando teve rodada. A linha de cada sessão é a mediana das voltas limpas.
+
+**Os números para o texto:**
+
+| | sem o app | com o app | ganho |
+|---|---|---|---|
+| mediana das voltas limpas | 1:31,830 | 1:28,305 | **3,524 s (3,8%)**, confirmado |
+| melhor volta limpa | 1:30,979 | 1:27,600 | 3,379 s (3,7%) |
+| distância da mediana das limpas para a volta de referência (1:24,552) | 7,28 s | 3,75 s | **caiu 48%** |
+| voltas limpas / completas | 4 de 9 (44%) | 4 de 7 (57%) | não confirmado |
+
+**Sugestão de texto (seção de resultados):**
+
+> Para medir o efeito do aplicativo no tempo de volta, o piloto fez duas sessões em Interlagos no mesmo dia, com o mesmo carro, o mesmo acerto e o mesmo equipamento. Na primeira, sem o aplicativo, o jogo rodou sozinho: o retorno do sistema foi desligado e só a telemetria foi gravada. Na segunda, com o aplicativo, o piloto teve o rádio, o minimapa, a marca de frenagem no asfalto e o engenheiro virtual.
+>
+> Com o aplicativo, a mediana das voltas limpas caiu de 1:31,830 para 1:28,305, um ganho de 3,5 s (3,8%). O intervalo de 95% por bootstrap foi de 1,5 a 10,5 s. Um teste de permutação exata confirmou o resultado (p = 0,029): as quatro voltas limpas com o aplicativo foram mais rápidas que as quatro sem ele. A melhor volta limpa caiu de 1:30,979 para 1:27,600. A distância para a volta de referência (1:24,552) caiu quase pela metade, de 7,3 s para 3,8 s. A mediana de 1:28,305 foi a melhor das 19 sessões registradas desde outubro. A sessão sem o aplicativo ficou na faixa das sessões anteriores ao sistema (Figura X).
+>
+> O resultado concorda com o histórico do piloto. Nas 24 sessões de outubro e novembro, as voltas limpas com o sistema no jogo foram 1,4 s mais rápidas que as de antes dele (intervalo de 95% de 0,4 a 2,3 s).
+>
+> O ganho apareceu nas voltas limpas. Contando todas as voltas, inclusive as com rodada, a diferença não foi confirmada, e a taxa de voltas limpas também não mudou de forma confirmada (de 44% para 57%). O aplicativo reduziu o tempo das voltas bem feitas, mas não evitou as rodadas.
+
+**Sugestão de texto (limitações), para o texto não prometer mais do que a medida mostra (ADR 0012):**
+
+> A comparação tem limites. As duas sessões tiveram condições de pista diferentes: garoa na primeira e pista seca na segunda. A sessão com o aplicativo veio depois da outra, no mesmo dia. As configurações do engenheiro mudaram no meio da sessão. Foram poucas voltas: nove completas sem o aplicativo e sete com ele. A curva em que o engenheiro concentrou a instrução, a Junção, não melhorou. As curvas sem instrução melhoraram junto com as demais. Por isso, o ganho medido é o do piloto com o aplicativo ligado, e não pode ser atribuído só a uma ferramenta dele. O teste de retenção, sem o aplicativo um dia depois, não foi feito. O estudo não mede quanto do ganho o piloto mantém sem o sistema.
 
 ## O que impede atribuir ao engenheiro
 
