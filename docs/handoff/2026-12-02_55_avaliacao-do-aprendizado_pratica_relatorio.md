@@ -3,7 +3,8 @@
 - **Pedido que responde:** o pedido 55 (`docs/prompts/2026-12-02_55_avaliacao-do-aprendizado.md`). A pergunta é a do desempenho com o engenheiro ligado (ADR 0035, emenda de 03/12, 14h20, item 2), pedida pelo Eduardo no chat às 23h01: "realize uma validação com a volta com a sessão sem o engenheiro, para a gente verificar se houve ganho ou não".
 - **Branch:** `etapa/avaliacao-do-aprendizado`.
 - **Commits:**
-  - `<hash>` Pedido 55, a prática contra a linha de base 1: o script, o JSON, o relatório e a proposta de pedido futuro da Junção.
+  - `0e2f9f8b` Pedido 55, a prática contra a linha de base 1: o script, o JSON, o relatório e a proposta de pedido futuro da Junção.
+  - o commit seguinte só põe este hash no relatório.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_relatorio.md` (este);
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica.json` (a conta inteira, volta a volta);
