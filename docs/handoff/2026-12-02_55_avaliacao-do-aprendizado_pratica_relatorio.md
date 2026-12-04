@@ -134,8 +134,11 @@ Em segundos. O ruído é o desvio padrão da linha de base. Ele fica grande nas 
 
 ## O que falta
 
-- **A retenção:** sem o engenheiro, a partir de 04/12 por volta das 23h05 (24 horas depois do fim da prática; a conta exata usa o último quadro da gravação), com o app do jogo fora (`remover.ps1`) e o backend com `AT_ENGENHEIRO=desligado`.
-- **O preset da retenção: seco, como a prática.** É a decisão do Eduardo, no chat, em 03/12 às 23h09 ("Seco, como a prática"), tomada depois de ele ver os números desta análise.
+- **A retenção não será feita.** É a decisão do Eduardo, no chat, em 03/12 às 23h20: "pule esse teste de 24h". Pela emenda de 03/12, 14h20, item 3:
+  - **a pergunta do aprendizado** (retenção contra linha de base, itens 8 e 9) fica **"não executada"**;
+  - **o relatório do 55 traz só a pergunta do desempenho com o engenheiro ligado,** que é este relatório;
+  - **a monografia diz** que o efeito medido é o do sistema ligado, e não o aprendizado que fica depois. A decisão do preset da retenção (23h09, logo abaixo) ficou sem efeito.
+- **(Sem efeito: a retenção não será feita.) O preset da retenção: seco, como a prática.** É a decisão do Eduardo, no chat, em 03/12 às 23h09 ("Seco, como a prática"), tomada depois de ele ver os números desta análise.
   - **Na retenção:** `sol_04_windy`, pista a 29 °C, ar a 26 °C. O resto fica igual à linha de base 1 e à prática.
   - **A conferência da retenção** compara o `race.ini` com a prática (`sol_04_windy`, `ROAD=29`), e não com a cópia da linha de base 1.
   - **A consequência:** a retenção fica comparável com a prática. Contra a linha de base 1, que foi com garoa, a diferença de tempo entra junto na pergunta do aprendizado (itens 8 e 9). O relatório da Parte C tem de dizer isso. Uma linha de base nova no seco não entra, pelo item 11, porque os números já foram vistos.
