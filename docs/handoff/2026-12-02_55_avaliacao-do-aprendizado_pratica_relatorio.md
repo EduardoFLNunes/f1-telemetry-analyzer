@@ -8,7 +8,7 @@
   - `c57757c8` a retenção no seco (decisão de 23h09, depois sem efeito);
   - `e2c77fd2` a retenção não será feita (decisão de 23h20);
   - `b97c1672` a validação dos ganhos (seção "A validação dos ganhos" e `backend/ml/scripts/pratica_55_validacao.py`);
-  - `bd284c57` o ganho com o app para a monografia (a figura `fig_4_pratica_sem_e_com_o_app.png`, o script dela e a seção "Para a monografia");
+  - `bd284c57` o ganho com o app para a monografia (a figura `fig_4_pratica_sem_e_com_o_sistema.png`, o script dela e a seção "Para a monografia");
   - o commit dos ajustes de 03/12, 23h34: o texto abre pela medida principal, o intervalo das limpas marcado como instável (4 voltas por fase), a limitação do retorno da Junção pelo primeiro toque no pedal, a figura `fig_4_pratica_por_curva.png` e os ajustes do histórico (item 1). O hash está no chat.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_relatorio.md` (este);
@@ -175,7 +175,7 @@ A mediana das voltas limpas das sessões com 3 limpas ou mais, de 04/10 a 03/12,
 
 **A figura por curva (ajuste de 23h34):** `docs/monografia/imagens/fig_4_pratica_por_curva.png` (script `backend/ml/scripts/pratica_55_figura_por_curva.py`). Para cada curva, a mediana da perda na prática menos a da linha de base, com negativo = ganho, e o intervalo de 95%. As instruídas ficam em verde, as de controle em azul, e a Junção, a curva de foco, aparece destacada. Os intervalos que passam da escala terminam numa seta, com o valor escrito.
 
-**A figura:** `docs/monografia/imagens/fig_4_pratica_sem_e_com_o_app.png` (script `backend/ml/scripts/pratica_55_figura.py`). Cada volta completa é um ponto: cheio quando a volta é limpa, vazado quando teve rodada. A linha de cada sessão é a mediana das voltas limpas.
+**A figura:** `docs/monografia/imagens/fig_4_pratica_sem_e_com_o_sistema.png` (script `backend/ml/scripts/pratica_55_figura.py`). Cada volta completa é um ponto: cheio quando a volta é limpa, vazado quando teve rodada. A linha de cada sessão é a mediana das voltas limpas.
 
 **Os números para o texto:**
 

@@ -1,4 +1,4 @@
-"""Pedido 55: a figura da monografia com a diferenca por curva, a pratica menos a linha de base 1.
+"""Pedido 55: a figura da monografia com a diferenca por curva, a sessao com o sistema menos a sem retorno.
 
 Para cada uma das 14 curvas, a mediana da perda contra a volta do modelo na pratica menos a
 da linha de base 1 (negativo = ganho na pratica), com o intervalo de 95% do bootstrap
@@ -78,7 +78,7 @@ def main():
     ax.set_xlim(-LIMITE, LIMITE)
     ax.set_ylim(-0.6, len(curvas) - 0.4)
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"{v:.1f}".replace(".", ",").replace("-", "−")))
-    ax.set_xlabel("Prática menos linha de base, mediana da perda na curva (s)\nnegativo = mais rápido com o app")
+    ax.set_xlabel("Com o sistema menos sem o retorno, mediana da perda na curva (s)\nnegativo = mais rápido com o sistema")
     ax.grid(axis="x", color=GRADE, lw=0.5)
     ax.set_axisbelow(True)
     for lado in ("top", "right"):

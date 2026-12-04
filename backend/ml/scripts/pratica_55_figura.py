@@ -1,4 +1,4 @@
-"""Pedido 55: a figura da monografia com as duas sessoes de 03/12 (sem o app e com o app).
+"""Pedido 55: a figura da monografia com as duas sessoes de 03/12 (sem o retorno do sistema e com o sistema).
 
 Cada volta completa e um ponto: as limpas cheias, as com rodada vazadas (as acima do eixo
 ficam numa faixa no topo, com o tempo escrito). A linha de cada sessao e a mediana das
@@ -40,9 +40,9 @@ def m_ss(s, casas=3):
 def main():
     d = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     fases = [
-        ("Sem o app\n(linha de base, só o jogo)", SEM,
+        ("Sem o retorno do sistema\n(só o jogo, garoa)", SEM,
          [v for v in d["voltas"]["linha_de_base"] if v["completa"]]),
-        ("Com o app\n(rádio, minimapa e engenheiro)", COM,
+        ("Com o sistema\n(rádio, minimapa e engenheiro, pista seca)", COM,
          [v for v in d["voltas"]["pratica"] if v["completa"] and not v.get("fora_pelo_piloto")]),
     ]
     fig, ax = plt.subplots(figsize=(16 / 2.54, 10 / 2.54))
