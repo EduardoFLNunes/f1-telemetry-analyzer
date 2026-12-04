@@ -8,7 +8,8 @@
   - `c57757c8` a retenção no seco (decisão de 23h09, depois sem efeito);
   - `e2c77fd2` a retenção não será feita (decisão de 23h20);
   - `b97c1672` a validação dos ganhos (seção "A validação dos ganhos" e `backend/ml/scripts/pratica_55_validacao.py`);
-  - o commit seguinte, "o ganho com o app para a monografia", traz a figura `fig_4_pratica_sem_e_com_o_app.png`, o script dela e a seção "Para a monografia".
+  - `bd284c57` o ganho com o app para a monografia (a figura `fig_4_pratica_sem_e_com_o_app.png`, o script dela e a seção "Para a monografia");
+  - o commit dos ajustes de 03/12, 23h34: o texto abre pela medida principal, o intervalo das limpas marcado como instável (4 voltas por fase), a limitação do retorno da Junção pelo primeiro toque no pedal, a figura `fig_4_pratica_por_curva.png` e os ajustes do histórico (item 1). O hash está no chat.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_relatorio.md` (este);
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica.json` (a conta inteira, volta a volta);
@@ -74,7 +75,7 @@ As regras das voltas são as de `historico_55_analise.py`: completa, limpa e rod
 | medida | linha de base 1 | prática | diferença | intervalo de 95% | resultado |
 |---|---|---|---|---|---|
 | **mediana das completas (principal)** | 1:39,091 | 1:30,241 | 8,850 s | −8,072 a 38,586 s | não passa |
-| mediana das limpas | 1:31,830 | 1:28,305 | 3,524 s | 1,489 a 10,523 s | **a prática mais rápida** |
+| mediana das limpas (secundária) | 1:31,830 | 1:28,305 | 3,524 s | 1,489 a 10,523 s | **a prática mais rápida**, com só 4 voltas por fase (intervalo instável) |
 | taxa de limpas | 44% (4/9) | 57% (4/7) | +12,7 pontos | −38,1 a +63,5 | sem diferença |
 | voltas na faixa de 1,5 s | 33% | 43% | +9,5 pontos | −38,1 a +60,3 | sem diferença |
 | desvio padrão das limpas | 3,717 s | 1,210 s | 2,507 s | −1,210 a 3,918 s | sem diferença |
@@ -172,6 +173,8 @@ A mediana das voltas limpas das sessões com 3 limpas ou mais, de 04/10 a 03/12,
 - **sem o app:** a linha de base 1. O app do jogo estava fora da pasta do jogo e o backend rodou só para gravar (`AT_ENGENHEIRO=desligado`). Não houve voz, bipe, marca, minimapa nem janela. Foi só o jogo;
 - **com o app:** a prática. O app do jogo 0.12.1 e o backend estavam com o engenheiro ligado. Houve rádio, minimapa, marca no asfalto e engenheiro. Nas voltas 2 a 6 do rádio, ele deu bipes e falas na Junção. Da volta 7 em diante, deu bipes em oito curvas e falas em cinco.
 
+**A figura por curva (ajuste de 23h34):** `docs/monografia/imagens/fig_4_pratica_por_curva.png` (script `backend/ml/scripts/pratica_55_figura_por_curva.py`). Para cada curva, a mediana da perda na prática menos a da linha de base, com negativo = ganho, e o intervalo de 95%. As instruídas ficam em verde, as de controle em azul, e a Junção, a curva de foco, aparece destacada. Os intervalos que passam da escala terminam numa seta, com o valor escrito.
+
 **A figura:** `docs/monografia/imagens/fig_4_pratica_sem_e_com_o_app.png` (script `backend/ml/scripts/pratica_55_figura.py`). Cada volta completa é um ponto: cheio quando a volta é limpa, vazado quando teve rodada. A linha de cada sessão é a mediana das voltas limpas.
 
 **Os números para o texto:**
@@ -187,15 +190,15 @@ A mediana das voltas limpas das sessões com 3 limpas ou mais, de 04/10 a 03/12,
 
 > Para medir o efeito do aplicativo no tempo de volta, o piloto fez duas sessões em Interlagos no mesmo dia, com o mesmo carro, o mesmo acerto e o mesmo equipamento. Na primeira, sem o aplicativo, o jogo rodou sozinho: o retorno do sistema foi desligado e só a telemetria foi gravada. Na segunda, com o aplicativo, o piloto teve o rádio, o minimapa, a marca de frenagem no asfalto e o engenheiro virtual.
 >
-> Com o aplicativo, a mediana das voltas limpas caiu de 1:31,830 para 1:28,305, um ganho de 3,5 s (3,8%). O intervalo de 95% por bootstrap foi de 1,5 a 10,5 s. Um teste de permutação exata confirmou o resultado (p = 0,029): as quatro voltas limpas com o aplicativo foram mais rápidas que as quatro sem ele. A melhor volta limpa caiu de 1:30,979 para 1:27,600. A distância para a volta de referência (1:24,552) caiu quase pela metade, de 7,3 s para 3,8 s. A mediana de 1:28,305 foi a melhor das 19 sessões registradas desde outubro. A sessão sem o aplicativo ficou na faixa das sessões anteriores ao sistema (Figura X).
+> A medida principal, definida antes das sessões, foi a mediana do tempo de todas as voltas completas, inclusive as com rodada. Ela caiu de 1:39,091 sem o aplicativo para 1:30,241 com ele, mas a diferença não foi confirmada. O intervalo de 95% por bootstrap foi de −8,1 a 38,6 s, e o teste de permutação exata deu p = 0,112. As rodadas aconteceram nas duas sessões, cinco em nove voltas sem o aplicativo e três em sete com ele, e espalharam demais os tempos. A taxa de voltas limpas também não mudou de forma confirmada (de 44% para 57%).
 >
-> O resultado concorda com o histórico do piloto. Nas 24 sessões de outubro e novembro, as voltas limpas com o sistema no jogo foram 1,4 s mais rápidas que as de antes dele (intervalo de 95% de 0,4 a 2,3 s).
+> Numa medida secundária, a mediana das voltas limpas, o aplicativo coincidiu com um ganho. Ela caiu de 1:31,830 para 1:28,305, ou seja, 3,5 s (3,8%), com intervalo de 95% de 1,5 a 10,5 s. O teste de permutação exata deu p = 0,029, porque as quatro voltas limpas com o aplicativo foram mais rápidas que as quatro sem ele. Esse intervalo vem de apenas quatro voltas por sessão e por isso é instável: uma volta a mais ou a menos pode mudá-lo bastante. A melhor volta limpa caiu de 1:30,979 para 1:27,600. A distância da mediana das voltas limpas para a volta de referência (1:24,552) caiu de 7,3 s para 3,8 s. A mediana de 1:28,305 foi a melhor das 19 sessões registradas desde outubro. A sessão sem o aplicativo ficou na faixa das sessões anteriores ao sistema (Figura X).
 >
-> O ganho apareceu nas voltas limpas. Contando todas as voltas, inclusive as com rodada, a diferença não foi confirmada, e a taxa de voltas limpas também não mudou de forma confirmada (de 44% para 57%). O aplicativo reduziu o tempo das voltas bem feitas, mas não evitou as rodadas.
+> O histórico do piloto aponta na mesma direção. Nas 24 sessões de outubro e novembro, as voltas limpas com o sistema no jogo foram 1,4 s mais rápidas que as de antes dele, com intervalo de 95% de 0,4 a 2,3 s. Essa comparação é exploratória.
 
 **Sugestão de texto (limitações), para o texto não prometer mais do que a medida mostra (ADR 0012):**
 
-> A comparação tem limites. As duas sessões tiveram condições de pista diferentes: garoa na primeira e pista seca na segunda. A sessão com o aplicativo veio depois da outra, no mesmo dia. As configurações do engenheiro mudaram no meio da sessão. Foram poucas voltas: nove completas sem o aplicativo e sete com ele. A curva em que o engenheiro concentrou a instrução, a Junção, não melhorou. As curvas sem instrução melhoraram junto com as demais. Por isso, o ganho medido é o do piloto com o aplicativo ligado, e não pode ser atribuído só a uma ferramenta dele. O teste de retenção, sem o aplicativo um dia depois, não foi feito. O estudo não mede quanto do ganho o piloto mantém sem o sistema.
+> A comparação tem limites. As duas sessões tiveram condições de pista diferentes: garoa na primeira e pista seca na segunda. A sessão com o aplicativo veio depois da outra, no mesmo dia. As configurações do engenheiro mudaram no meio da sessão. Foram poucas voltas: nove completas sem o aplicativo e sete com ele. A curva em que o engenheiro concentrou a instrução, a Junção, não melhorou. As curvas sem instrução melhoraram junto com as demais. O retorno do engenheiro na Junção pode ter medido a freada pelo primeiro toque no pedal, e não pela frenagem forte. Nesse caso, ele pediu ao piloto uma correção maior do que a necessária. Por isso, o ganho medido é o do piloto com o aplicativo ligado, e não pode ser atribuído só a uma ferramenta dele. O teste de retenção, sem o aplicativo um dia depois, não foi feito. O estudo não mede quanto do ganho o piloto mantém sem o sistema.
 
 ## O que impede atribuir ao engenheiro
 
@@ -203,11 +206,12 @@ A mediana das voltas limpas das sessões com 3 limpas ou mais, de 04/10 a 03/12,
 2. **A ordem:** a prática veio depois da linha de base, no mesmo dia. A familiaridade com a pista entra junto (emenda das 14h20, item 2).
 3. **As chaves mudaram** na volta 7. Da troca em diante, nove curvas receberam instrução, e só cinco ficaram de controle.
 4. **O tamanho:** 7 voltas completas e 4 limpas na prática, contra pelo menos 15 voltas que contam no ADR.
-5. **Os tempos foram ouvidos no jogo.** O rádio diz o tempo de cada volta durante a prática. Ver números depois da prática não muda a prática já feita. Mas agora a retenção começa sabendo os tempos da linha de base e da prática. Isso fica registrado como limitação.
+5. **O retorno da curva de foco pode ter medido a freada pelo primeiro toque no pedal.** Na Junção, o engenheiro conta a freada quando o freio passa de 0,15. O Eduardo encostava no pedal 10 a 33 m antes da frenagem forte. Os avisos "freou X m antes do ponto" podem ter pedido uma correção maior do que a necessária, o que ajuda a explicar a Junção sem ganho. Veja `docs/handoff/2026-12-03_55_proposta_pedido_futuro_freada_da_juncao.md`.
+6. **Os tempos foram ouvidos no jogo.** O rádio diz o tempo de cada volta durante a prática. Ver números depois da prática não muda a prática já feita. Mas agora a retenção começa sabendo os tempos da linha de base e da prática. Isso fica registrado como limitação.
 
 ## Para a monografia (sugestão de texto)
 
-> Na prática com o engenheiro ligado, a mediana das voltas limpas ficou 3,5 s mais rápida que na linha de base (intervalo de 95% por bootstrap de 1,5 a 10,5 s), e a melhor volta limpa caiu de 1:30,979 para 1:27,600. A medida principal, a mediana de todas as voltas completas, não teve diferença confirmada, porque as rodadas aconteceram nas duas fases. A consistência também não mudou de forma confirmada. A curva de foco do engenheiro não melhorou, enquanto curvas sem instrução melhoraram. A linha de base foi feita com garoa e a prática com pista seca, e as chaves do engenheiro mudaram no meio da prática. Por isso o ganho medido não pode ser atribuído ao engenheiro.
+> Na prática com o engenheiro ligado, a medida principal, a mediana de todas as voltas completas, não teve diferença confirmada (de 1:39,091 para 1:30,241, intervalo de 95% de −8,1 a 38,6 s), porque as rodadas aconteceram nas duas fases. A consistência também não mudou de forma confirmada. Numa medida secundária, a mediana das voltas limpas ficou 3,5 s mais rápida (intervalo de 1,5 a 10,5 s), e a melhor volta limpa caiu de 1:30,979 para 1:27,600. Esse intervalo vem de quatro voltas por fase e por isso é instável. A curva de foco do engenheiro não melhorou, enquanto curvas sem instrução melhoraram. O retorno na curva de foco pode ter medido a freada pelo primeiro toque no pedal. A linha de base foi feita com garoa e a prática com pista seca, e as chaves do engenheiro mudaram no meio da prática. Por isso o ganho medido não pode ser atribuído ao engenheiro.
 
 ## O que falta
 

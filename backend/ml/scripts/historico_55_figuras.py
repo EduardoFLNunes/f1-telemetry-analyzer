@@ -28,6 +28,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.ticker import FuncFormatter  # noqa: E402
 
 VOLTA_DO_MODELO_S = 84.551581
+LINHA_128_S = 88.0
 # A paleta categorica validada (dataviz, validate_palette.js: PASS; contraste com o branco
 # abaixo de 3:1, por isso cada grupo tem tambem um marcador proprio e a legenda).
 GRUPOS = {
@@ -115,6 +116,9 @@ def figura_evolucao(dados, destino: Path):
     ax.axhline(VOLTA_DO_MODELO_S, color="#555555", lw=1.0, ls="--", zorder=1)
     x0, x1 = datetime(2026, 10, 2), datetime(2026, 12, 4)
     ax.text(x1, VOLTA_DO_MODELO_S - 0.25, "Volta do modelo, 1:24,552", ha="right", va="top", fontsize=8.5, color=TEXTO)
+    # a marca de 1:28,000 (as voltas abaixo dela estao contadas no texto da Parte D)
+    ax.axhline(LINHA_128_S, color="#8a8a8a", lw=0.6, ls="-", zorder=1)
+    ax.text(x1, LINHA_128_S + 0.12, "1:28,000", ha="right", va="bottom", fontsize=8, color=TEXTO)
     marcas = [("2026-10-18 09:34", "Rádio, início do sistema no jogo"), ("2026-10-21 10:24", "Minimapa"),
               ("2026-10-22 09:18", "Freada no minimapa"), ("2026-11-20 19:06", "Engenheiro e marca no asfalto")]
     for i, (d, r) in enumerate(marcas):
@@ -129,7 +133,7 @@ def figura_evolucao(dados, destino: Path):
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d/%m"))
     ax.grid(axis="y", color=GRADE, lw=0.5)
     ax.set_ylabel("Tempo de volta (M:SS)")
-    ax.set_xlabel("Data da sessão (2026); volante e pedais novos desde 01/10")
+    ax.set_xlabel("Data da sessão (2026), com volante e pedais novos desde 01/10")
     for lado in ("top", "right"):
         ax.spines[lado].set_visible(False)
     from matplotlib.lines import Line2D
@@ -167,10 +171,11 @@ def figura_consistencia(dados, destino: Path):
                 ax.bar(x, 100 * v, width=0.72, color=cor, edgecolor="white", linewidth=1.0,
                        label=legenda if g not in vistos else None)
             vistos.add(g)
-            if campo == "taxa_limpas":
-                ax.text(x, 100 * v + 1.5, f"{s['limpas']}/{s['completas']}", ha="center", va="bottom", fontsize=6.5,
-                        color=TEXTO)
-        ax.set_ylim(0, 112 if campo == "taxa_limpas" else 105)
+            # a contagem em cima de cada barra, nos dois paineis
+            conta = (f"{s['limpas']}/{s['completas']}" if campo == "taxa_limpas"
+                     else f"{s['voltas_na_faixa']}/{s['completas']}")
+            ax.text(x, 100 * v + 1.5, conta, ha="center", va="bottom", fontsize=6.5, color=TEXTO)
+        ax.set_ylim(0, 112)
         ax.set_ylabel(rotulo)
         ax.grid(axis="y", color=GRADE, lw=0.5)
         ax.set_axisbelow(True)

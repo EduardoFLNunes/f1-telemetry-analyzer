@@ -9,8 +9,11 @@
   - `5e75120d` Pedido 55, Parte D e consistencia: o relatorio (a tabela, as respostas, a conferencia com a tela Evolucao e as sugestoes de texto);
   - `fbb7e538` Pedido 55, Parte D e consistencia: o comeco de outubro com as anotacoes (decisao do Eduardo, 03/12 14h49);
   - `1c37aca6` Pedido 55, Parte D e consistencia: o hash fbb7e538 no relatorio;
-  - `a99ffc4b` Pedido 55, Parte D e consistencia: com e sem o sistema no jogo (pedido do Eduardo, 03/12 15h18).
+  - `a99ffc4b` Pedido 55, Parte D e consistencia: com e sem o sistema no jogo (pedido do Eduardo, 03/12 15h18);
+  - `f7b3ad31` o hash a99ffc4b no relatorio;
+  - o commit dos ajustes de 03/12, 23h34 (item 1 do pedido de ajustes): as duas figuras, "37 gravações, em 21 sessões" e as análises marcadas como exploratórias. O hash está no relatório da prática e no chat.
 - **Merges:** nenhum.
+- **Ajustes de 03/12, 23h34:** a figura da evolução sem o ponto e vírgula no eixo X e com a linha de 1:28,000; a de consistência com a contagem nos dois painéis; o texto com "37 gravações, em 21 sessões com voltas do piloto"; a consistência e a comparação com e sem o sistema marcadas como exploratórias.
 - **Arquivos de handoff gerados:**
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico.json` (os números);
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico_relatorio.md` (este relatório);
@@ -75,6 +78,8 @@
 ### A comparação: com o sistema (18/10 a 26/11) contra sem o sistema (04/10 a 17/10)
 
 Mesmas regras e mesmo bootstrap das outras comparações. A sessão de hoje fica fora dos dois grupos.
+
+> **Análise exploratória.** Esta comparação e o estudo da consistência foram definidos depois de ver dados: a consistência entrou depois de o Eduardo saber a contagem da linha de base 1 (ADR 0035, emenda de 03/12, 14h16), e a comparação com e sem o sistema foi pedida às 15h18, depois da primeira versão deste relatório. No total são **4 comparações de grupos** (engenheiro contra antes de 20/11, engenheiro contra o rádio, rádio contra sem ferramenta, com contra sem o sistema), **cada uma com 4 medidas** (taxa de limpas, voltas na faixa, mediana das completas, mediana das limpas): **16 intervalos** na conta principal. A conta só pelo sinal repete as mesmas 16 perguntas, e as 3 comparações com a linha de base 1 (mais 12 intervalos) foram calculadas e retidas. **Não houve correção para comparações múltiplas:** cada intervalo de 95% vale sozinho. Com 16 intervalos, é de esperar perto de um resultado "confirmado" só pelo acaso, mesmo sem efeito nenhum. Os resultados confirmados devem ser lidos como hipóteses, não como prova.
 
 | medida | sem o sistema | com o sistema | diferença | intervalo de 95% | resultado |
 |---|---|---|---|---|---|
@@ -286,6 +291,8 @@ A data é a do commit da versão do app do jogo (`tools/csp_app/radio_engenheiro
 
 ### As comparações (bootstrap, semente 55, 10.000 reamostragens)
 
+> **Análise exploratória.** Esta comparação e o estudo da consistência foram definidos depois de ver dados: a consistência entrou depois de o Eduardo saber a contagem da linha de base 1 (ADR 0035, emenda de 03/12, 14h16), e a comparação com e sem o sistema foi pedida às 15h18, depois da primeira versão deste relatório. No total são **4 comparações de grupos** (engenheiro contra antes de 20/11, engenheiro contra o rádio, rádio contra sem ferramenta, com contra sem o sistema), **cada uma com 4 medidas** (taxa de limpas, voltas na faixa, mediana das completas, mediana das limpas): **16 intervalos** na conta principal. A conta só pelo sinal repete as mesmas 16 perguntas, e as 3 comparações com a linha de base 1 (mais 12 intervalos) foram calculadas e retidas. **Não houve correção para comparações múltiplas:** cada intervalo de 95% vale sozinho. Com 16 intervalos, é de esperar perto de um resultado "confirmado" só pelo acaso, mesmo sem efeito nenhum. Os resultados confirmados devem ser lidos como hipóteses, não como prova.
+
 Diferença = grupo com o engenheiro (ou o mais novo) menos o outro. Para a mediana, a diferença é o outro menos o mais novo, positiva quando o mais novo foi mais rápido.
 
 **Com as anotadas** (a conta principal, pela decisão do Eduardo):
@@ -333,7 +340,7 @@ Diferença = grupo com o engenheiro (ou o mais novo) menos o outro. Para a media
 - **As voltas com a IA (Ctrl+C):** ficam fora. Só pesam em 04/10.
 - **A origem pela anotação:** as seis sessões de 05/10 a 13/10 só entram pela palavra do piloto, sem o sinal do jogo. Por isso as comparações aparecem com e sem elas.
 - **As condições:** as sessões antigas não têm a conferência do preset (clima, temperatura). A linha de base 1 teve garoa.
-- **A medida foi escolhida depois de ver dados:** a consistência entrou depois de o Eduardo saber a contagem da linha de base 1 (ADR 0035, emendas de 03/12).
+- **A medida foi escolhida depois de ver dados:** a consistência entrou depois de o Eduardo saber a contagem da linha de base 1 (ADR 0035, emendas de 03/12). Por isso o estudo é exploratório, com 16 intervalos sem correção para comparações múltiplas (veja o quadro no começo de "As comparações").
 
 ## Parte D, item 6: a conferência com a tela Evolução
 
@@ -355,17 +362,17 @@ Frases curtas, sem ponto e vírgula nem dois-pontos no meio do texto.
 
 **A evolução durante o desenvolvimento (Parte D):**
 
-> Durante o desenvolvimento, o piloto dirigiu 37 sessões gravadas em Interlagos com o mesmo carro. Todas usaram o volante e os pedais adotados em 1.º de outubro. Nas sessões de 5 a 13 de outubro, o jogo não gravou quem dirigia, e a origem das voltas vem da anotação do próprio piloto. A melhor volta caiu de 1:29,390, na primeira semana de outubro, para 1:26,568, em 24 de outubro. A mediana das voltas que contam caiu de 1:32,746 para 1:28,841 no mesmo período. Doze voltas ficaram abaixo de 1:28,000, em sete sessões. Em novembro, a melhor volta foi 1:27,884 e a mediana subiu para 1:31,263. A volta do modelo, de 1:24,552, ficou cerca de 2 s à frente da melhor volta do piloto.
+> Durante o desenvolvimento, o piloto fez 37 gravações em Interlagos com o mesmo carro, em 21 sessões com voltas do piloto. Todas usaram o volante e os pedais adotados em 1.º de outubro. Nas sessões de 5 a 13 de outubro, o jogo não gravou quem dirigia, e a origem das voltas vem da anotação do próprio piloto. A melhor volta caiu de 1:29,390, na primeira semana de outubro, para 1:26,568, em 24 de outubro. A mediana das voltas que contam caiu de 1:32,746 para 1:28,841 no mesmo período. Doze voltas ficaram abaixo de 1:28,000, em sete sessões. Em novembro, a melhor volta foi 1:27,884 e a mediana subiu para 1:31,263. A volta do modelo, de 1:24,552, ficou cerca de 2 s à frente da melhor volta do piloto.
 
 > Essa evolução descreve o desempenho do piloto enquanto o sistema era construído. Ela não pode ser atribuída ao sistema. O piloto acumulou horas de pista no mesmo período. Ele também se adaptava ao equipamento novo. O próprio sistema mudou de versão quase toda semana. Separar esses efeitos é o papel do protocolo da seção de avaliação.
 
 **Com e sem o sistema (pedido de 03/12, 15h18):**
 
-> O sistema passou a funcionar dentro do jogo em 18 de outubro, com o primeiro teste do rádio. As sessões anteriores, de 4 a 17 de outubro, foram de construção e teste, sem nenhum retorno no jogo. Com o sistema, a mediana das voltas limpas ficou 1,4 s mais rápida, com intervalo de 95% de 0,4 a 2,3 s. A taxa de voltas limpas não aumentou de forma confirmada. As sessões com o sistema vieram depois, com mais prática no volante novo. Por isso, a diferença descreve o desempenho durante o uso, e não prova que o sistema causou o ganho.
+> O sistema passou a funcionar dentro do jogo em 18 de outubro, com o primeiro teste do rádio. As sessões anteriores, de 4 a 17 de outubro, foram de construção e teste, sem nenhum retorno no jogo. Com o sistema, a mediana das voltas limpas ficou 1,4 s mais rápida, com intervalo de 95% de 0,4 a 2,3 s. A taxa de voltas limpas não aumentou de forma confirmada. As sessões com o sistema vieram depois, com mais prática no volante novo. Por isso, a diferença descreve o desempenho durante o uso, e não prova que o sistema causou o ganho. Esta comparação é exploratória. Ela foi definida depois de ver os dados, junto com outras três, e as 16 medidas não tiveram correção para comparações múltiplas.
 
 **A consistência:**
 
-> A consistência foi medida pela taxa de voltas limpas. Uma volta limpa é completa, válida e sem rodada. A taxa ficou entre 50% e 89% nas sessões de outubro e novembro sem o engenheiro. Nas quatro sessões de teste do engenheiro, ela foi de 47%. A diferença não foi confirmada, porque o intervalo de 95% vai de menos 44 a mais 6 pontos. A fração de voltas a até 1,5 s da mediana também não mudou de forma confirmada. As sessões do engenheiro eram testes curtos de uma versão ainda em ajuste. Por isso, o resultado não confirma nem descarta um efeito do engenheiro sobre a consistência.
+> A consistência foi medida pela taxa de voltas limpas. Uma volta limpa é completa, válida e sem rodada. A taxa ficou entre 50% e 89% nas sessões de outubro e novembro sem o engenheiro. Nas quatro sessões de teste do engenheiro, ela foi de 47%. A diferença não foi confirmada, porque o intervalo de 95% vai de menos 44 a mais 6 pontos. A fração de voltas a até 1,5 s da mediana também não mudou de forma confirmada. As sessões do engenheiro eram testes curtos de uma versão ainda em ajuste. Por isso, o resultado não confirma nem descarta um efeito do engenheiro sobre a consistência. A análise da consistência é exploratória. A medida foi escolhida depois de ver os primeiros dados da avaliação, e as 16 comparações não tiveram correção para comparações múltiplas.
 
 > A única diferença confirmada foi a mediana das voltas limpas nas sessões com o rádio. Ela ficou 1,6 s abaixo da mediana das sessões anteriores ao rádio. Sem as voltas de origem anotada, a diferença seria de 2,2 s. Essas sessões vieram depois, com mais prática. A diferença, então, não pode ser atribuída ao rádio.
 
