@@ -214,7 +214,7 @@
 - **O que tem:** uma linha por volta minha, completa ou não, das sessões de 04/10 a 26/11.
   - São 341 voltas: 232 completas, das quais 149 limpas entram na série (`na_serie`).
   - As voltas acumuladas avançam de uma em uma, com um único salto, de 227 para 230. As voltas 228 e 229 são as 2 da sessão "2026-10-21 (sem volta válida)": contam no eixo, mas ficam fora da janela da série.
-  - A primeira versão do JSON (11h55) trazia só as completas. Ela foi refeita às 12h05 com todas as voltas minhas, como pede o item C.1, e nenhum número do modelo mudou.
+  - A primeira versão do JSON (11h55) trazia só as completas. Ela foi refeita às 11h57 com todas as voltas minhas, como pede o item C.1, e nenhum número do modelo mudou.
 - **Campos de cada linha:**
   - a sessão, a data, a gravação, a `sequence` e o início da volta;
   - as voltas acumuladas, o `ln` e os dias;
