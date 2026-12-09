@@ -76,6 +76,10 @@
   - Troque na janela "Engenheiro" do jogo, **antes da volta de saída de B1**, e não mexa mais até o fim de B2.
   - Eu não mudo o arquivo.
 - **Em qualquer caso,** eu leio o arquivo depois da sessão e copio as chaves para este relatório. O registro `.engenheiro.jsonl` mostra se elas mudaram durante B1 ou B2.
+- **A sua decisão (09/12, chat desta sessão, antes de qualquer bloco): "Manter iniciante/inteira".**
+  - Nos blocos B, as chaves ficam como estão no arquivo: ligado, nível iniciante, escopo "inteira", bloco de 8 voltas. Não troque nada na janela "Engenheiro".
+  - Às 15h36 de 09/12, o arquivo continuava assim (gravado em 03/12, às 22h47), sem gravação nova em `data\recordings` e com o `acs.exe` fechado.
+  - **A consequência, registrada antes:** a conta por curva da ABBA deve ficar "sem controle" (ADR 0036, item 3.3.5). O critério do ADR 0035 na retenção também deve ficar "não conclusivo, sem controle" (ADR 0036, item 4). A medida principal da ABBA e a da retenção não mudam.
 
 ### O preset (o mesmo nos quatro blocos e na retenção)
 
