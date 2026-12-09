@@ -13,11 +13,11 @@
   - mais o commit deste relatório, na `develop` (o hash está no chat; ele não entra na `main`).
 - **Tag local:** `archive/main-local-2026-06-20`, em `44f6d9d0`. Não foi enviada.
 - **Arquivos de handoff gerados:** só este relatório.
-- **Commit do relatório:** o pedido dizia "sem commit (a próxima sessão commita)". A mensagem do Eduardo de 09/12, às 10h56, repassada pela sessão de coordenação, pede o commit, e por isso ele foi commitado.
+- **Commit do relatório:** o pedido dizia "sem commit (a próxima sessão commita)". O commit foi pedido pela sessão de coordenação, no texto com que ela repassou as decisões do Eduardo às 10h56, e o CLAUDE.md também pede o commit do relatório. As palavras do Eduardo são só "1b e 2a, pode seguir". O commit do relatório não foi enviado: o pedido aprovou um envio de `develop`, que foi feito antes dele.
 
 ## 1. As decisões do Eduardo (09/12, 10h56)
 
-A Parte A parou às 10h45 em dois bloqueios (seção 3). A resposta do Eduardo, repassada pela sessão de coordenação, foi: "1b e 2a, pode seguir". Logo depois, ele escreveu "pode seguir" no chat desta sessão.
+A Parte A parou às 10h45 em dois bloqueios (seção 3). A resposta do Eduardo, repassada pela sessão de coordenação, foi: "1b e 2a, pode seguir". Às 11h11, ele escreveu "pode seguir" no chat desta sessão.
 
 - **Decisão 1 (b):** os merges foram feitos na própria pasta `-53`, que estava limpa e em `develop` (`3c88f9ff`), sem criar a pasta do 56.
 - **Decisão 2 (a):** o item 6 do contexto estava desatualizado. Os tempos da linha de base 1 podem ir ao GitHub junto com o 55, porque a retenção valia "até a análise da prática", que foi feita em 03/12.
