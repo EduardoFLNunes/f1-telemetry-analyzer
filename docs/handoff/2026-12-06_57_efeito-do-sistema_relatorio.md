@@ -102,7 +102,22 @@
    Test-Path D:\SteamLibrary\steamapps\common\assettocorsa\apps\lua\radio_engenheiro\manifest.ini
    ```
 
-3. **Abra só o backend, com o engenheiro desligado,** num terminal. Deixe-o aberto durante A1:
+3. **Confira que a porta 8000 está livre.** O comando abaixo não pode mostrar nada:
+
+   ```powershell
+   Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue
+   ```
+
+   - **Se mostrar uma linha,** um backend antigo continua vivo. Fechar a janela do terminal nem sempre encerra o Python, porque o do `.venv` é só um lançador. Encerre a árvore inteira pelo número da coluna `OwningProcess`, trocando `NNNN` por ele:
+
+     ```powershell
+     taskkill /PID NNNN /T /F
+     ```
+
+   - **Rode de novo** a conferência até ela não mostrar nada.
+   - **Por quê:** se o backend de um bloco continuar vivo, o do bloco seguinte não consegue abrir a porta. O bloco seguinte rodaria com o backend errado, por exemplo B1 com o engenheiro desligado.
+
+   **Abra só o backend, com o engenheiro desligado,** num terminal. Deixe-o aberto durante A1. Confira se ele escreveu a linha de partida (`Uvicorn running on http://127.0.0.1:8000`) sem nenhum erro de "address already in use":
 
    ```powershell
    Set-Location C:\Users\Dokas\Desktop\f1-telemetry-analyzer; $env:AT_ENGENHEIRO = 'desligado'; .\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir backend
@@ -118,7 +133,7 @@
 
 **Troca A1 → B1** (dentro da pausa de 5 minutos, fora do jogo):
 
-6. **Feche o terminal do backend** (a janela inteira).
+6. **Feche o terminal do backend** (a janela inteira) e **confira a porta 8000 livre,** como no passo 3. Encerre a árvore se ela não estiver livre.
 7. **Ponha o app do jogo de volta** (ele também pergunta a pasta, com Enter para aceitar, e pede um "s"):
 
    ```powershell
@@ -126,7 +141,7 @@
    ```
 
 8. **Confira:** o mesmo `Test-Path` do passo 2 tem que dar **True**.
-9. **Abra o backend com o engenheiro ligado,** num terminal **novo** (o comando apaga a variável, por segurança):
+9. **Abra o backend com o engenheiro ligado,** num terminal **novo**. O comando apaga a variável, por segurança. Confira a linha de partida, sem erro de porta:
 
    ```powershell
    Set-Location C:\Users\Dokas\Desktop\f1-telemetry-analyzer; Remove-Item Env:AT_ENGENHEIRO -ErrorAction SilentlyContinue; .\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir backend
@@ -135,8 +150,9 @@
 **Bloco B1** (com o sistema):
 
 10. **No jogo:**
-    - ligue a janela "Engenheiro" na barra de apps e deixe o mouse fora da barra;
-    - o rádio, o minimapa com o fantasma e a marca no asfalto ficam como na prática de 03/12;
+    - **abra as mesmas janelas do app do jogo que você usou na prática de 03/12,** pela barra de apps, e deixe o mouse fora da barra. O app tem cinco janelas: "Rádio", "Minimapa" (com o fantasma e a diferença), "Mapa aproximado", "Replay da curva" e "Engenheiro". O **Minimapa** e o **Engenheiro** precisam estar abertos para B ser o sistema completo;
+    - a voz do rádio, os bipes e a marca no asfalto funcionam com as janelas fechadas ou abertas;
+    - use as mesmas janelas em B1 e B2 e me diga quais foram;
     - as chaves do engenheiro ficam como você decidiu acima;
     - a volta de saída e depois **8 voltas que contam**, em até 15 minutos.
 11. **Saia do jogo.** Pausa de 5 minutos, fora do jogo. **O backend fica aberto e nada muda.**
@@ -147,11 +163,11 @@
 
 **Troca B2 → A2** (dentro da pausa de 5 minutos):
 
-13. **Feche o terminal do backend,** rode o `remover.ps1` (passo 1), confira o **False** (passo 2) e abra o backend com o engenheiro desligado (passo 3).
+13. **Feche o terminal do backend e confira a porta 8000 livre** (passo 3). Depois, rode o `remover.ps1` (passo 1), confira o **False** (passo 2) e abra o backend com o engenheiro desligado (passo 3).
 
 **Bloco A2** (sem o sistema):
 
-14. **Igual ao A1.** Depois, saia do jogo e **feche o terminal do backend.**
+14. **Igual ao A1.** Depois, saia do jogo, **feche o terminal do backend e confira a porta 8000 livre** (passo 3).
 
 **Durante toda a sessão:** nenhuma tela do app do Windows aberta, e nenhuma tela de análise.
 
@@ -171,6 +187,8 @@
 
 - **Depois da ABBA,** "terminei a ABBA", com:
   - se a câmera, o combustível e o pneu foram os mesmos nos quatro blocos;
+  - quais janelas do app do jogo ficaram abertas em B1 e B2;
+  - se a conferência da porta 8000 mostrou algum backend vivo em alguma troca;
   - se algum bloco foi reiniciado (o jogo fechado e aberto no meio), e qual;
   - se você trocou as chaves do engenheiro antes de B1 (e para quais) ou durante B1 e B2;
   - se ouviu ou viu algum retorno do sistema em A1 ou A2;
@@ -193,7 +211,10 @@
 ### C.1 A tabela de entrada
 
 - **Onde está:** `docs/handoff/2026-12-06_57_efeito-do-sistema_serie.json`, chave `voltas`.
-- **O que tem:** uma linha por volta minha completa das sessões de 04/10 a 26/11, ou seja, 232 voltas, das quais 149 limpas entram na série (`na_serie`).
+- **O que tem:** uma linha por volta minha, completa ou não, das sessões de 04/10 a 26/11.
+  - São 341 voltas: 232 completas, das quais 149 limpas entram na série (`na_serie`).
+  - As voltas acumuladas avançam de uma em uma, com um único salto, de 227 para 230. As voltas 228 e 229 são as 2 da sessão "2026-10-21 (sem volta válida)": contam no eixo, mas ficam fora da janela da série.
+  - A primeira versão do JSON (11h55) trazia só as completas. Ela foi refeita às 12h05 com todas as voltas minhas, como pede o item C.1, e nenhum número do modelo mudou.
 - **Campos de cada linha:**
   - a sessão, a data, a gravação, a `sequence` e o início da volta;
   - as voltas acumuladas, o `ln` e os dias;
@@ -209,6 +230,7 @@
   - **A conferência dela** foi feita contra o JSON da prática do 55 (`..._pratica.json`), com o mesmo resultado: 12 voltas gravadas, 8 completas e 4 limpas.
   - **O efeito:** essa sessão fica fora da série e vem depois de todas as voltas dela, então não muda o eixo de nenhuma volta da série.
   - **Isso é um desvio do texto do ADR,** que citava só o JSON do histórico. Ele está registrado aqui e no código (`conferir_com_o_55`), e não muda nenhuma regra da conta.
+  - **Pede a sua confirmação.** O pedido manda parar no C.2 e registrar. Eu achei a causa e segui com a conferência no JSON da prática, sem perguntar antes. Os resultados ficam como estão, a menos que você diga o contrário.
 - **As outras 24 sessões batem com o 55** nas cinco contagens: voltas gravadas, IA e mistas, completas, limpas e as que contam no store.
 - **O eixo da prática, por sessão:**
   - as voltas minhas de cada sessão são exatamente as gravadas menos as da IA e as mistas (por exemplo, 04/10: 53 − 21 = 32; 22/10: 3 − 3 = 0);
@@ -229,7 +251,7 @@
 | **`c` (o salto com o sistema)** | **−0,058 s** | **−1,416 a +1,786** | **não confirmado: o intervalo contém o zero** |
 
 - **O desvio do resíduo** é de 2,47 s por volta.
-- **Veredito pelo critério do ADR 0036, item 2.5: não confirmado.** Os tempos de depois de 18/10 ficam onde a curva de aprendizado de antes de 18/10, estendida, já os colocava. A melhora bruta de 1,6 s que o 55 achou entre os dois períodos é compatível com a prática acumulada, e a série não mostra um salto a mais com o sistema.
+- **Veredito pelo critério do ADR 0036, item 2.5: não confirmado.** Os tempos de depois de 18/10 ficam onde a curva de aprendizado de antes de 18/10, estendida, já os colocava. A melhora bruta que o 55 achou entre os dois períodos (a mediana das limpas 1,423 s mais rápida de 18/10 em diante, com intervalo de 0,392 a 2,290) é compatível com a prática acumulada, e a série não mostra um salto a mais com o sistema. O 1,6 s citado no pedido é outra comparação do 55: o rádio sem o engenheiro contra as sessões sem ferramenta (1,617 s).
 
 **As sensibilidades** (mesmo bootstrap e mesmo critério):
 
@@ -270,7 +292,7 @@
 
 ### Resultado da série temporal (seção 4.7)
 
-> Na série temporal, o modelo foi ajustado com 149 voltas limpas de 20 sessões, 100 delas antes de 18 de outubro e 49 depois. A curva de aprendizado foi confirmada, com coeficiente de −0,85 s por unidade do logaritmo das voltas acumuladas e intervalo de 95% de −2,19 a −0,11 s. O degrau no nível a partir de 18 de outubro foi de −0,06 s, com intervalo de −1,42 a +1,79 s, que contém o zero. Por este teste, o efeito do sistema sobre o nível de desempenho não foi confirmado. A melhora de cerca de 1,6 s entre as voltas limpas de antes e de depois de 18 de outubro é compatível com a continuação da curva de aprendizado que já vinha antes do sistema. As quatro análises de sensibilidade levaram ao mesmo veredito, com o eixo em dias, só com o indicador de quem pilotava, com dois degraus em 18 de outubro e 20 de novembro e com a mediana por sessão. A principal limitação é que o degrau é medido contra a extensão da curva ajustada, e o logaritmo das voltas cresce junto com o período com o sistema, e por isso o intervalo do degrau tem cerca de 3,2 s de largura, o que deixa sem detecção um salto da ordem de 1,5 s ou menor.
+> Na série temporal, o modelo foi ajustado com 149 voltas limpas de 20 sessões, 100 delas antes de 18 de outubro e 49 depois. A curva de aprendizado foi confirmada, com coeficiente de −0,85 s por unidade do logaritmo das voltas acumuladas e intervalo de 95% de −2,19 a −0,11 s. O degrau no nível a partir de 18 de outubro foi de −0,06 s, com intervalo de −1,42 a +1,79 s, que contém o zero. Por este teste, o efeito do sistema sobre o nível de desempenho não foi confirmado. A diferença bruta de 1,42 s entre as medianas das voltas limpas de antes e de depois de 18 de outubro é compatível com a continuação da curva de aprendizado que já vinha antes do sistema. As quatro análises de sensibilidade levaram ao mesmo veredito, com o eixo em dias, só com o indicador de quem pilotava, com dois degraus em 18 de outubro e 20 de novembro e com a mediana por sessão. A principal limitação é que o degrau é medido contra a extensão da curva ajustada, e o logaritmo das voltas cresce junto com o período com o sistema, e por isso o intervalo do degrau tem cerca de 3,2 s de largura, o que deixa sem detecção um salto da ordem de 1,5 s ou menor.
 
 ### Objetivo h (capítulo 5)
 

@@ -256,7 +256,7 @@ def main():
         "tempo_s": num(r.tempo_s), "periodo": ("sem ferramenta" if r.data_sessao < SALTO_1 else
                                                "rádio e fantasma" if r.data_sessao < SALTO_2 else "engenheiro"),
         "na_serie": bool(r.Index in serie.index),
-    } for r in v[na_janela & v["completa"]].itertuples()]
+    } for r in v[na_janela & (v["origem_hist"] == "humano")].itertuples()]   # todas as minhas (C.1)
     coef = principal.get("coeficientes", {})
     sessoes_json = []
     for r in por_sessao.itertuples():
