@@ -26,6 +26,8 @@ export type EstadoDoApp = {
   motivoCaptura: string | null;
   gravando: boolean;
   sessaoGravando: string | null;
+  /** ADR 0033, decisões de 02/12: o modo de demonstração (a IA do jogo ao volante), pelo `/api/health`. */
+  demonstracao: boolean;
 };
 
 const ABERTURA = typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -51,6 +53,7 @@ export function useEstadoDoApp(): EstadoDoApp {
     motivoCaptura: null,
     gravando: false,
     sessaoGravando: null,
+    demonstracao: false,
   });
   const fase = useRef<FaseBackend>('subindo');
   const tentativas = useRef(0);
@@ -63,12 +66,14 @@ export function useEstadoDoApp(): EstadoDoApp {
       tentativas.current += 1;
       let versao: string | null = null;
       let ok = false;
+      let demonstracao: boolean | null = null;
       try {
         // Enquanto sobe, cada tentativa falha rápido; depois, o backend pode estar
         // ocupado lendo uma gravação grande e merece mais tempo antes de "sem resposta".
         const saude = await api.getHealth(fase.current === 'pronto' ? 8000 : 2500);
         ok = saude?.status === 'ok';
         versao = saude?.version ?? null;
+        demonstracao = ok ? saude?.demonstracao === true : null;
       } catch {
         ok = false;
       }
@@ -78,6 +83,7 @@ export function useEstadoDoApp(): EstadoDoApp {
       fase.current = nova;
       setEstado((e) => ({
         ...e,
+        demonstracao: demonstracao ?? e.demonstracao,
         backend: {
           fase: nova,
           versao: versao ?? e.backend.versao,

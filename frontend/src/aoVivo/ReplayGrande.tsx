@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import type { DadosDoReplay } from './replay';
 import { ReplayDaCurva } from './ReplayDaCurva';
+import { nomeDaCurva } from '../volta/nomesDasCurvas';
 
 /** `vez`: o mesmo pedido de novo lê o replay de novo (a volta pode ter fechado depois do primeiro). */
 export type PedidoDeReplay = { volta: number; curva: string | null; vez?: number };
@@ -51,7 +52,7 @@ export const ReplayGrande: React.FC = () => {
     <div role="dialog" aria-label="Replay da volta" style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(8,9,11,0.82)', padding: 24, overflow: 'auto' }}>
       <div className="painel" style={{ maxWidth: 1400, margin: '0 auto', padding: 16, display: 'flex', flexDirection: 'column', gap: 10, background: '#0e0f12' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <strong>Volta {pedido.volta}{pedido.curva ? ` · ${pedido.curva}` : ''}</strong>
+          <strong>Volta {pedido.volta}{pedido.curva ? ` · ${nomeDaCurva(pedido.curva)}` : ''}</strong>
           {pedido.curva && (
             <button type="button" className="botao botao--pequeno" onClick={() => abrir({ volta: pedido.volta, curva: null })}>
               A volta inteira

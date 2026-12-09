@@ -1,0 +1,26 @@
+{
+ "formato": "nomes_das_curvas/1",
+ "pista": "vhe_interlagos",
+ "adr": "0033, decisoes de 02/12 a tarde, itens 4 e 5",
+ "fonte": "Mercedes-AMG F1, How the Interlagos corners got their names, 03/11/2025 (https://www.mercedesamgf1.com/news/how-the-interlagos-corners-got-their-names); conferida com a lista de trechos do GP de Sao Paulo (https://f1saopaulo.com.br/en/interlagos-en/)",
+ "regra": "a correspondencia pela ordem na volta, pelo sentido medido pela curvatura da geometria oficial, pelo angulo total e pela minima da volta de referencia; sem correspondencia segura, nome null (usa o numero ate a decisao do Eduardo)",
+ "curvas": [
+  {"trecho": "C01", "nome": "S do Senna", "oficial": "1", "sentido": "esquerda", "apiceS": 298, "anguloGraus": -118, "minimaKmh": 107},
+  {"trecho": "C02", "nome": "S do Senna, segunda parte", "oficial": "2", "sentido": "direita", "apiceS": 390, "anguloGraus": 80, "minimaKmh": 108},
+  {"trecho": "C03", "nome": "Curva do Sol", "oficial": "3", "sentido": "esquerda", "apiceS": 490, "anguloGraus": -101, "minimaKmh": 132},
+  {"trecho": "C04", "nome": "Descida do Lago", "oficial": "4", "sentido": "esquerda", "apiceS": 1372, "anguloGraus": -93, "minimaKmh": 133},
+  {"trecho": "C05", "nome": "Descida do Lago, segunda parte", "oficial": "5", "sentido": "esquerda", "apiceS": 1520, "anguloGraus": -57, "minimaKmh": 141},
+  {"trecho": "C06", "nome": "Ferradura", "oficial": "6", "sentido": "direita", "apiceS": 2102, "anguloGraus": 127, "minimaKmh": 175},
+  {"trecho": "C07", "nome": null, "oficial": null, "sentido": "direita", "apiceS": 2282, "anguloGraus": 130, "minimaKmh": 92,
+   "duvida": "a direita logo depois da Ferradura: a Ferradura, segunda parte (7) ou a Laranjinha (8)"},
+  {"trecho": "C08", "nome": "Pinheirinho", "oficial": "9", "sentido": "esquerda", "apiceS": 2394, "anguloGraus": -170, "minimaKmh": 97},
+  {"trecho": "C09", "nome": null, "oficial": null, "sentido": "direita", "apiceS": 2610, "anguloGraus": 25, "minimaKmh": 132,
+   "duvida": "uma dobra de 25 graus a direita entre o Pinheirinho e o Bico de Pato, sem curva oficial"},
+  {"trecho": "C10", "nome": "Bico de Pato", "oficial": "10", "sentido": "direita", "apiceS": 2728, "anguloGraus": 150, "minimaKmh": 83},
+  {"trecho": "C11", "nome": "Mergulho", "oficial": "11", "sentido": "esquerda", "apiceS": 2884, "anguloGraus": -98, "minimaKmh": 104},
+  {"trecho": "C12", "nome": "Junção", "oficial": "12", "sentido": "esquerda", "apiceS": 3222, "anguloGraus": -98, "minimaKmh": 112},
+  {"trecho": "C13", "nome": "Café", "oficial": "13", "sentido": "esquerda", "apiceS": 3356, "anguloGraus": -27, "minimaKmh": 121},
+  {"trecho": "C14", "nome": null, "oficial": null, "sentido": "esquerda", "apiceS": 3640, "anguloGraus": -33, "minimaKmh": 174,
+   "duvida": "a Subida dos Boxes (14) sozinha ou junto com as Arquibancadas (15)"}
+ ]
+}

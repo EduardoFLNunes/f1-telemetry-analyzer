@@ -1,4 +1,4 @@
-# Realidade aumentada: o rádio do engenheiro, os mapas e o replay da curva (pedido 31, ADR 0020; pedidos 35 e 36, ADR 0021)
+# Realidade aumentada: o rádio do engenheiro, os mapas, o replay da curva e o engenheiro que acompanha a volta (pedido 31, ADR 0020; pedidos 35 e 36, ADR 0021; pedido 52, ADR 0033)
 
 O rádio leva o que o coach já decide até o piloto, durante a volta, com o jogo em tela cheia: uma mensagem curta, num cartão dentro do jogo e em voz, no momento em que dá para ouvir. É o jeito de o Modelo 2 chegar ao piloto (ADR 0018). O rádio não decide nada do coach: quais frases saem, o limite de 3 por volta, o foco e o limiar continuam no coach. Desde o pedido 35, ele também analisa as voltas a cada 3 voltas válidas, lendo só o que a volta ao vivo e o store já medem (ADR 0021). O app do jogo ganhou dois mapas com o fantasma da referência: o minimapa, com a pista inteira, e o mapa aproximado, a vista de perto da tela Volta. Desde o pedido 36, todo número falado tem a unidade (seção 2.6), os dois mapas marcam a freada da IA e o engenheiro mostra o que diz: o replay da curva (seção 5.4), no jogo e na tela Ao vivo.
 
@@ -184,6 +184,8 @@ Em Interlagos, isso dá três janelas:
 | 723 a 1.192 m | a reta oposta, depois do S do Senna |
 | 1.637 a 1.818 m | entre a C05 e a C06 |
 | 3.697 a 104 m | a reta dos boxes, que cruza a linha |
+
+**Com o engenheiro ligado (pedido 52),** o feedback não usa mais estas janelas: usa os blocos de voz da seção 9.4.
 
 Uma frase do miolo (C06 a C14) espera a reta dos boxes. A posição do carro é a projeção na geometria oficial que o coach já faz (`LiveDrivingCoach.posicao_oficial`), sem cálculo novo.
 
@@ -492,6 +494,7 @@ O Eduardo roda os scripts; o Claude Code não grava na pasta do jogo (ADR 0020).
 | `GET /api/radio/voltas` | todas as voltas da sessão (pedido 45): o tempo, a diferença para a melhor, o estado com o motivo, a perda por curva e se tem replay |
 | `GET /api/radio/replay-da-volta/{volta}?curva=C01` | o replay de qualquer volta ou curva da sessão, no formato de `/replay/{id}` (pedido 45); sem `curva`, a volta inteira; 404 sem os pontos da volta |
 | `GET /api/radio/melhor` | a melhor volta da sessão, em pontos, para a diferença no minimapa (pedido 45) |
+| `GET /api/radio/engenheiro` | a lista do engenheiro (pedido 52): a frase, o `s_fala`, o ponto da ação, a voz ou só a janela, a conferência, a acurácia e a volta lenta |
 | `POST /api/radio/abrir-no-app` | o pedido do botão da janela do jogo (pedido 45): avisa o app do Windows pelo WebSocket; diz se ele está fechado |
 | `GET /api/store/numeros` | o número do jogo de cada volta do store, para a tela Volta usar o mesmo número do rádio (pedido 45) |
 | `GET /api/live/volta` | a volta em andamento inteira, na grade oficial |
@@ -507,3 +510,133 @@ Como engenheiros e coaches falam com o piloto: curto e direto, na reta, um núme
 - RACER, 18/03/2016: https://racer.com/2016/03/18/f1-radio-coaching-intolerable-whiting/
 - Coach Dave Academy, "How to use Auto Insights (AI coaching) in Delta": https://coachdaveacademy.com/documentation/how-to-use-auto-insights-ai-coaching-in-delta/
 - Trophi.ai, "Mansell": https://www.trophi.ai/sim-racing-features/mansell
+
+## 9. O engenheiro que acompanha a volta (pedido 52, ADR 0033)
+
+O engenheiro diz o que fazer **antes da curva**, por um marco que se vê na pista: a voz diz "Freie 10 metros depois da placa de 100.", e o cartão e a janela escrevem "Curva 1: freie 10 metros depois da placa de 100". O Modelo 1 diz onde e quanto (a volta do modelo, ADR 0032); o rádio do 45 diz por quê; o engenheiro diz o que fazer. Ele fica ligado por padrão; `AT_ENGENHEIRO=desligado` volta ao rádio do pedido 51.
+
+### 9.1 A lista da volta
+
+- **Na linha,** numa volta que conta (completa, com as medidas, sem rodada, sem a IA), os 15 trechos do ADR 0030 são comparados com a referência de cada trecho: a volta do modelo, ou a melhor passagem do piloto (a "Sua melhor volta" e as voltas da sessão) onde ela for mais rápida.
+- **Entra** todo trecho com perda acima do ruído do trecho: o desvio dos tempos daquele trecho nas 7 voltas do bloco 4 do pedido 50 (de 4,4 ms na C13 a 36,2 ms na C11; `data/reference_models/vhe_interlagos.ruido_por_trecho.json`). É o ruído da IA, que é muito constante: na prática, quase todo trecho com perda entra.
+- **A causa** é a do 45 (a parte da perda que mais perdeu): freada cedo ou tarde → "freie"; mínima baixa ou traçado → "vire"; na saída, o acelerador cheio 10 m ou mais depois → "acelere". "Freada leve" e "marcha acima" ficaram para uma versão futura (ADR 0033, contexto, item 4, e a decisão de 16/11, item 6; o backlog). Um trecho sem causa acima do corte fica na lista só com a perda.
+- **"Sem tirar o pé"** (decisão de 16/11, item 3): num trecho com curva em que a referência do trecho não freia nem alivia (o acelerador em 0,90 ou mais do começo ao fim do trecho), a frase de qualquer causa é "sem tirar o pé", sem marco e sem metros, só na janela, até o início da curva, sem a marca no asfalto. É aplicada se o acelerador da volta ficou em 0,90 ou mais no trecho inteiro.
+- **O ponto de freada do engenheiro** (decisão de 16/11, item 4): o freio acima de 0,15, da saída do trecho anterior ao ápice (antes, do ápice anterior). O feedback do rádio continua com a regra do 45.
+- **A dica não aplicada continua na lista** até ser aplicada.
+
+### 9.2 Os marcos
+
+Lidos dos arquivos da pista, só leitura (`python -m core.engenheiro.marcos <pasta da pista>`, na pasta `backend`), para `data/reference_models/vhe_interlagos.marcos.json` (fora do git; o instalador leva pelo filtro `*.marcos.json`): 10 placas de freada (200, 100 e 50 antes da C01 e da C04; 100 e 50 antes da C06 e da C12), 2 placas do DRS, 2 passarelas, o pórtico da largada, 8 postos de bandeira a até 14 m da linha central e 31 zebras.
+
+### 9.3 A frase
+
+O marco de menor custo na janela da ação (para frear, até 150 m antes do ponto ou 60 m depois; para virar e acelerar, 80 m antes ou 40 m depois). O custo é a distância, 1,5 vez quando o marco vem depois; uma placa vale 15 m a menos para frear, e o começo ou o fim de uma zebra, 10 m a menos para virar e acelerar. Os metros vão arredondados a 5 m; abaixo de 5 m, "na placa de 100". Sem marco na janela, a frase fica só na janela do jogo, "no ponto marcado".
+
+### 9.4 A voz e os blocos
+
+- **O aviso** é só a frase, sem "Curva N:" e sem a vinheta (decisão de 16/11, item 2). Sai em `s_fala = s_freada − v × (t_frase + 1,0 s)`, só nos trechos em que a referência freia e cuja frase cabe no bloco de voz antes da freada. Na hora, ele só sai se o tempo até a freada, na velocidade do carro, for pelo menos a fala mais 1,0 s; nunca por cima de outra fala, nunca na volta de saída dos boxes nem com a IA.
+- **Os blocos de voz** (na volta do modelo, da retomada do trecho anterior a 1,0 s antes da primeira ação):
+
+| bloco | de | até | duração |
+|---|---:|---:|---:|
+| reta dos boxes, antes da C01 | 3.618 m | 45 m | 10,9 s |
+| reta oposta, antes da C04 | 554 m | 1.141 m | 9,1 s |
+| antes da C05 | 1.390 m | 1.434 m | 1,1 s |
+| antes da C06 | 1.510 m | 1.838 m | 5,5 s |
+| antes da C11 | 2.750 m | 2.807 m | 1,7 s |
+| antes da C12 | 2.922 m | 3.063 m | 2,5 s |
+| antes da C13 | 3.258 m | 3.293 m | 1,0 s |
+| antes da C14 | 3.306 m | 3.521 m | 4,4 s |
+
+- **Pela voz, só a C01, a C04 e a C06** têm aviso possível: nas outras, a referência não freia, não há bloco antes da freada ou a frase não cabe (a C12: 2,5 s de bloco e 3,6 s de frase).
+- **O feedback** (a frase do coach, o resumo e a análise) sai no começo de um bloco, antes da reserva dos avisos (decisão de 16/11, item 1): espera o bloco em que cabe a variante mais completa com a causa ("freou", "mínima", "passou", "saiu" ou "acelerou"); na prática, a reta dos boxes ou a reta oposta, as **retas longas** (os blocos de 8,8 s ou mais). Se ela não couber nem na primeira reta longa em que o carro entra depois de a mensagem nascer, sai nessa reta a variante mais completa que couber, e a mensagem não espera mais. Uma mensagem sem variante com a causa sai na mais completa que caiba, no primeiro bloco em que caiba. Com o engenheiro, todas as variantes que cabem no limite do tipo são geradas de antemão.
+
+### 9.5 A janela "Engenheiro" e a marca na pista (app do jogo 0.7.0; a 0.8.0 está na seção 9.7)
+
+- **Na volta rápida:** a frase de cada trecho da lista, do `s_fala` até o ponto da ação, com a distância; depois da linha, por 8 s, o sinal da conferência ("C01 aplicada · C04 não") e a acurácia ("2 de 3 avisos aplicados").
+- **Na volta lenta** (5,0 s ou mais atrás da melhor da sessão naquele ponto, ou a volta de saída dos boxes; uma vez lenta, até a linha): a lista inteira, com a perda e a conferência com os valores.
+- **A marca:** com a janela aberta, uma faixa de 1,5 m × 6 m no asfalto, na cor do fantasma, centrada na linha da referência, no ponto da ação de cada trecho da lista (`render.on('main.track.transparent')`, `render.quad` e `physics.raycastTrack` para a altura do asfalto). Sem essa API, a janela mostra a contagem 3-2-1 até o ponto.
+- **A conferência da dica:** freou a até 10 m do ponto dito, a mínima a até 5 km/h da referência ou a retomada a até 10 m do ponto dito. Só é conferida a dica cujo ponto da ação o carro passou depois de ela ser dada (a da C01, dada antes da linha, é conferida na volta seguinte).
+
+### 9.6 O registro
+
+`<pasta de dados>/data/radio/<sessão>.engenheiro.jsonl`: uma linha por aviso (o trecho, a causa, a frase, o `s_fala`, se foi pela voz ou só pela janela e por quê, a folga até a freada), uma por conferência (aplicada ou não, com o valor) e uma por volta que conta (a perda em cada um dos 15 trechos e a lista). É a entrada do protocolo de avaliação e da tela Volta (pedido 53).
+
+### 9.7 Depois do teste de 20/11: a voz que sai a tempo (ADR 0033, emenda de 20/11; app do jogo 0.8.0; a 0.9.0 está na seção 9.8)
+
+O teste no jogo de 20/11 mostrou dois problemas. Só 2 de 14 avisos foram pela voz, e os dois acabaram em cima da frenagem, um deles com 2,06 s de atraso pela fila do cartão. A emenda de 20/11 muda o caminho do aviso:
+- **Quem fala é o app do jogo, pelo `s` do carro.**
+  - O backend planeja as falas da volta e manda a lista com o áudio de cada uma (`GET /api/radio/engenheiro`, campo `falas`, e `GET /api/radio/engenheiro/audio/{chave}`).
+  - O app baixa os áudios antes e toca cada fala no quadro em que o carro passa o `s_fala`.
+  - O cartão que estiver na tela sai, e a fala de feedback em andamento é cortada. O corte vai para o registro (linha `corte`), e o feedback cortado volta numa reta longa seguinte.
+- **Todo aviso pode ir para a voz** (freie, vire, acelere e "sem tirar o pé"), calculado contra a **ação do piloto**, e não contra a da referência.
+  - A ação do piloto vem do **perfil**: a última volta da sessão que conta; antes dela, a "Sua melhor volta"; sem ela, a volta de referência.
+  - Depois de cada volta que conta, o plano é refeito.
+- **A folga mínima é de 3,0 s** antes do mais cedo entre a ação do piloto e o ponto dito. A conta inclui uma latência de 0,1 s, que é uma estimativa e é medida no teste pelo log do app.
+- **A fala acontece num pedaço livre** (acelerador em 0,90 ou mais e sem freio), no mais perto antes da ação em que caiba; senão, no segundo mais perto.
+  - Dois avisos no mesmo pedaço vão juntos, com o número da curva ("Seis: vire na zebra. Sete: freie na zebra."), e cada fala sai o mais tarde possível.
+  - O plano está em `core/engenheiro/plano.py`.
+- **O molde da fala é um parâmetro** (`AT_ENGENHEIRO_MOLDE`):
+  - (a) "Freie 10 metros depois da placa de 100.";
+  - (b) "Freie 10 depois do 100.";
+  - (c) "Freie no 100, mais 10.".
+
+  O Eduardo escolheu o (b) ouvindo os áudios (ADR 0033, a decisão de 20/11 sobre o molde), e ele é o padrão. A janela e o cartão continuam com "Curva N:" no molde (a).
+- **O bipe:** um tom de 2.000 Hz e 0,25 s (`bipe.wav`, gerado por `tools/csp_app/gerar_bipe.py`), tocado pelo app no ponto dito.
+  - O tempo de reação ficou em 0 s: nenhuma fonte confirmou um valor para um sinal sonoro esperado.
+  - "Sem tirar o pé" não tem bipe.
+  - `AT_ENGENHEIRO_BIPE=desligado` desliga o bipe.
+- **A janela** mostra os dois próximos avisos, cada um desde o fim da ação anterior a ele, com o da vez em destaque. **A marca no asfalto** fica no ponto dito.
+- **A reserva do feedback** usa o tempo do perfil até a primeira fala planejada à frente, e não a velocidade do momento.
+
+### 9.8 Depois do teste de 21/11: a curva de foco (ADR 0033, emenda de 21/11; app do jogo 0.9.1)
+
+O teste de 21/11 mostrou que a voz sai a tempo, mas o engenheiro falava de curvas demais, cedo demais, e o bipe marcava coisas diferentes. A emenda de 21/11 troca a entrega:
+- **Uma curva de foco por vez:** a de maior perda acima do ruído, na linha de cada volta que conta. O engenheiro só fala dela.
+  - Ela sai do foco quando a conferência mostra que o piloto aplicou a ficha ou depois de 3 voltas que contam sem aplicar. Aí vem a curva seguinte em perda.
+  - Antes da primeira volta que conta, o foco vem da última sessão na pista (o registro do engenheiro). Sem foco, a janela diz "Esperando uma volta que conte" e o motivo da última volta descartada.
+- **A ficha da curva** (`core/engenheiro/ficha.py`): a curva e o lado, onde frear entre as placas, a técnica, a linha e a velocidade, pela volta de referência.
+  - "Com trail braking" ou "frenagem em linha reta" vêm da melhor passagem do piloto, nunca do pedal da IA; sem ela, a técnica fica de fora.
+  - A marcha fica fora até ser conferida.
+  - A ficha é dita uma vez por volta na reta longa antes da curva (a dos boxes ou a oposta), com prioridade sobre o feedback, e a janela mostra a ficha escrita a volta toda.
+- **O lembrete** ("Um: entre o 100 e o 50.") é dito no pedaço livre logo antes da curva, com a folga de 3,0 s; se não couber, ou se cair no pedaço da ficha, não há lembrete.
+- **A contagem de três bipes:** os dois primeiros iguais (`bipe.wav`, 2.000 Hz) e o último mais agudo (`bipe_agudo.wav`, 3.000 Hz), no ponto de frenagem da referência, a 0,5 s um do outro (o intervalo não foi confirmado por nenhuma fonte). Só nas curvas em que a referência freia. `AT_ENGENHEIRO_BIPE=desligado` desliga.
+- **A marca no asfalto** fica só na curva de foco, no ponto de frenagem.
+- **O alívio só conta com 10 m ou mais** de acelerador abaixo de 0,90 (a queda na troca de marcha não conta), também no "sem tirar o pé".
+- **O registro** ganha as linhas `foco`, `ficha`, `lembrete` e `plano` da ficha, e a `conferencia` só do foco; a linha `aviso` sai.
+- **O app do jogo 0.9.1:** a 0.9.0 não carregou no jogo ("main function has more than 200 local variables"). O Lua aceita no máximo 200 variáveis locais ativas na função principal do arquivo, e o app chegou a 201. As constantes do engenheiro, da lista das voltas e da grade foram para tabelas (186 no ponto mais cheio), e o `tools/csp_app/conferir_lua.py` passou a contar esse limite, pedindo folga até 190.
+
+### 9.9 O engenheiro que ensina (ADR 0033, decisões de 22/11; app do jogo 0.10.0)
+
+- **As medidas de cada curva** (`core/engenheiro/explicacao.py`): a chegada, a frenagem, o ponto de virar, a frenagem reta, o trecho sem pedal, a mínima, o ápice, o acelerador cheio, a saída e a curva seguinte, tiradas da volta de referência. As frases saem delas pelos limites do ADR, então uma volta de referência nova muda as frases sozinha.
+- **Os três níveis:**
+  - **iniciante:** a explicação longa vai para a volta lenta e para os boxes; na volta rápida ficam o lembrete e os bipes;
+  - **amador:** a frase resumida, dita como a ficha, na reta longa;
+  - **pro:** a frase técnica, no mesmo lugar.
+- **A análise depois da curva:** 30 m depois da saída de cada curva do escopo, a passagem da volta em andamento é comparada com a referência, fase por fase, na ordem do tempo que cada fase custou.
+  - No amador e no pro, no máximo duas diferenças vão para a frente da fila do rádio.
+  - No iniciante, a explicação inteira fica para a volta lenta.
+- **O escopo:** uma curva (a de foco), algumas curvas (a lista) ou a volta inteira.
+  - Fora a do foco, cada curva tem o lembrete e a contagem de bipes.
+  - Um lembrete que encostaria em outra fala fica de fora.
+- **As chaves** (ligado, nível, escopo e treino) ficam no pé da janela "Engenheiro" do jogo e no backend (`GET` e `POST /api/radio/engenheiro/config`, guardadas em `data/radio/engenheiro_config.json`).
+- **O treino:** X voltas (5 por padrão) com as análises guardadas. No fim, o relatório vira mensagens do rádio, com a orientação pelo volume da fala:
+  - até 60 s, uma volta lenta;
+  - até 180 s, N voltas lentas;
+  - mais que isso, volta lenta e boxes.
+
+  Nos boxes, com o carro parado, o engenheiro fala sem esperar um bloco de voz.
+
+
+
+### 9.10 Depois do teste de 26/11: a fala logo antes da curva, o retorno e o debriefing (ADR 0033, decisões de 26/11 e adendo de 28/11; app do jogo 0.11.0)
+
+- **A fala de cada curva** fica no trecho que vai da retomada da curva anterior até a ação da curva, o mais tarde possível, 3,0 s antes do ponto. Nunca antes da curva anterior. Uma fala por curva: o texto do nível; se não couber, o lembrete; se nada couber, só os bipes e a janela. O iniciante fica com o lembrete; o texto longo vai para o debriefing. A "reta longa antes" de 21/11 deixa de valer.
+- **O retorno:** 110 m depois da saída de cada curva que recebeu a fala, a passagem é medida contra a instrução principal da ficha ("Quatro: freou 20 metros antes do ponto."). O app do jogo toca o retorno pelo `s`, no trecho da curva seguinte, antes da fala dela, se couber; senão, ele vai para a linha (o da curva de foco) e para o debriefing. Ele não sai da fila sem ser dito.
+- **O pedido de mais voltas** ("Me dê mais três voltas nessa frenagem"): na linha, junto com o retorno, quando a diferença ficou dentro do ruído do trecho, ou quando aplicou numa volta e não na anterior (o foco fica mais 3 voltas).
+- **Os blocos de x voltas** (a chave `treinoVoltas`; 0 = sem blocos) correm sozinhos desde a primeira volta que conta. Na linha que fecha o bloco:
+  - até 60 s de debriefing, "Mantenha o delta nesta volta." (uma volta lenta, com o delta ao vivo contra o alvo de +8,0 s na janela);
+  - mais, "Box, box, venha para os boxes para a análise." (nos boxes, com o carro parado, o debriefing inteiro; a janela oferece o "Abrir no app").
+  - O debriefing tem o retorno das curvas instruídas e todas as curvas com perda acima do ruído no bloco, na ordem do tempo perdido, sem número fixo. A janela e a rota `GET /api/radio/engenheiro` (campo `debriefing`) têm a lista inteira.
+- **Com o engenheiro ligado, a análise das 3 voltas do rádio (pedido 45) sai da fila** (adendo de 28/11). O resumo, a frase do coach e a curva da volta continuam.
+- **A voz** é a chave `voz` da configuração (`daniel`, `azure:<voz>` ou `piper:<modelo>`), para todo o rádio, com cache pelo texto e pela voz e a Daniel de reserva (`core/radio/vozes.py`). O padrão é o Piper `pt_BR-cadu-medium` a 1,0x, a escolha do Eduardo em 28/11. Sem o Piper ou sem o modelo, como no app instalado de hoje, a fala sai na Daniel.

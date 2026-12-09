@@ -23,13 +23,21 @@
    motivo e os pontos na grade (5 linhas em float32, ~43 KB por volta), para o replay de qualquer
    volta e de qualquer curva nos boxes, sem ler a gravacao.
 
+7. **O engenheiro** (pedido 52, ADR 0033; `core.engenheiro`): a lista dos trechos com perda, o aviso pela
+   voz antes da curva (com prioridade sobre o feedback; so a frase, sem a vinheta) e, com ele ligado, o
+   feedback so no comeco dos blocos de voz, antes da reserva dos avisos: espera o bloco em que cabe a
+   variante mais completa com a causa; na primeira reta longa depois de nascer, sai a mais completa que
+   couber (a emenda de 16/11). `AT_ENGENHEIRO=desligado` volta ao radio do pedido 51.
+
 O radio nao decide nada do coach: quais frases saem, o limite de 3 por volta, o foco e
 o limiar continuam no coach. A analise so le o que a volta ao vivo e o store ja medem.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import os
 import threading
 import time
 from collections import deque
@@ -41,6 +49,8 @@ from typing import Any, Callable, Deque, Dict, List, Optional
 import numpy as np
 
 from . import audio as audio_do_radio
+from .. import demonstracao as DEMO
+from . import vozes
 from .analise import (COBERTURA_MINIMA, VOLTAS_POR_ANALISE, Pista, analisar, causa_da_curva, cobertura, curva_da_volta,
                       grade, medidas_da_volta, teve_rodada)
 from .janelas import Janela, carregar_geometria, curvas_da_geometria, dentro, janelas_de_radio, tempo_que_resta
@@ -49,6 +59,7 @@ from .replay import (cobertura_na_curva, dados_da_curva, dados_da_volta, janela_
 from .texto import (
     FALA_MAXIMA_S,
     CurvaDaPista,
+    fala_tem_causa,
     fala_da_curva,
     falas_da_curva,
     frase_da_tendencia,
@@ -63,6 +74,14 @@ logger = logging.getLogger(__name__)
 
 ESPERA_DO_RESUMO_S = 0.6       # as ultimas frases da volta chegam pelo barramento logo depois da linha
 FOLGA_ENTRE_MENSAGENS_S = 0.6
+# Pedido 52: o feedback (a fala que o aviso do engenheiro corta; ADR 0033, emenda de 20/11, item 1)
+FEEDBACK = ("coach", "resumo", "analise", "curva", "engenheiro")
+# ADR 0033, decisoes de 22/11, item 7: o carro parado nos boxes (abaixo disto, o engenheiro fala sem esperar o bloco)
+PARADO_KMH = 5.0
+NAO_REFAZ = ("id", "instancia", "entregueEm", "sCarro", "voltaDoCarro", "velocidadeKmh", "janela", "restaS", "audio",
+             "audioArquivo", "duracaoS", "replay", "sessao", "criadaEm", "_futuro", "_variantes", "_arquivo",
+             "_arquivoPronto", "_falaEscolhida", "_reservaEm", "_comACausa", "_saiuNaRegra", "_esperouOBloco",
+             "_blocoAtual", "_retaLongaDepoisDeNascer", "_replay")
 FOLGA_NA_JANELA_S = 0.3        # a fala termina pelo menos isto antes do fim da janela
 ESPERA_DO_AUDIO_S = 8.0        # sem audio pronto ate aqui, a mensagem sai sem voz (ate 3 falas a gerar)
 GUARDADAS = 200
@@ -90,15 +109,38 @@ class RadioDoEngenheiro:
         volta_atual: Callable[[], Optional[Dict[str, Any]]] = lambda: None,
         melhor_do_store: Callable[[], Optional[float]] = lambda: None,
         volta_parcial: Callable[[], Optional[Dict[str, Any]]] = lambda: None,
+        engenheiro: Optional[bool] = None,
+        raizes: Optional[Callable[[], List[Optional[Path]]]] = None,
+        sua_melhor_volta: Callable[[], Optional[Dict[str, Any]]] = lambda: None,
+        demonstracao: Optional[bool] = None,
+        voltas_da_demonstracao: Optional[Any] = None,
+        capturas: Optional[Any] = None,
     ):
+        # ADR 0033, decisoes de 02/12: o modo de demonstracao. A voz (os modelos do Piper e o cache) continua em
+        # data/radio; os registros e os audios da sessao vao para data/demonstracao/radio, longe do historico.
+        if demonstracao is None:
+            demonstracao = DEMO.ligada()
+        self.demonstracao = bool(demonstracao)
+        self._voltas_da_demonstracao = voltas_da_demonstracao
+        self._capturas = capturas
         self.pasta = Path(pasta_de_dados) / "data" / "radio"
-        self.pasta_audio = self.pasta / "audio"
+        self.pasta_do_registro = DEMO.pasta_do_radio(Path(pasta_de_dados)) if self.demonstracao else self.pasta
+        self.pasta_audio = self.pasta_do_registro / "audio"
         self._repositorio = repositorio
         self._posicao = posicao
         self._ultima_volta = ultima_volta
         self._referencia = referencia
         self._sessao = sessao
+        # ADR 0033, decisoes de 26/11, item 13: a voz da chave `voz` para todo o radio, com a Daniel de reserva
+        self._voz_lida: Optional[tuple] = None
+        if falar is audio_do_radio.falar:
+            falar = self._falar_pela_voz
         self._falar = falar
+        try:
+            import inspect
+            self._falar_aceita_sem_vinheta = "vinheta_antes" in inspect.signature(falar).parameters
+        except (TypeError, ValueError):
+            self._falar_aceita_sem_vinheta = False
         self._relogio = relogio
         self._volta_fechada = volta_fechada
         self._volta_de_referencia = volta_de_referencia
@@ -114,6 +156,7 @@ class RadioDoEngenheiro:
         self._pendentes: Deque[Dict[str, Any]] = deque()
         self._entregues: Deque[Dict[str, Any]] = deque(maxlen=GUARDADAS)
         self._ocupado_ate = 0.0
+        self._ultima_entregue: Optional[Dict[str, Any]] = None   # pedido 52: o feedback que um aviso pode cortar
         self._volta_vista: Optional[float] = None
         self._resumo_desde: Optional[float] = None
         self._resumo: Optional[Dict[str, Any]] = None
@@ -138,6 +181,17 @@ class RadioDoEngenheiro:
         self._s_da_fila: Optional[float] = None
         self.contagem = {"curvaEmMensagemPropria": 0, "curvaSaiuDaFila": 0}
         self.erro_da_voz: Optional[str] = None
+        # Pedido 52 (ADR 0033): o engenheiro, ligado salvo `AT_ENGENHEIRO=desligado`.
+        if engenheiro is None:
+            engenheiro = os.environ.get("AT_ENGENHEIRO", "").strip().lower() not in ("desligado", "0", "nao", "não", "off")
+        self.engenheiro_ligado = bool(engenheiro)
+        self._raizes = raizes or (lambda: [self._repositorio()])
+        self._sua_melhor_volta = sua_melhor_volta
+        self._engenheiro = None
+        self._engenheiro_erro: Optional[str] = None
+        self._audio_do_engenheiro = ThreadPoolExecutor(max_workers=1, thread_name_prefix="radio-engenheiro")
+        self._lenta: Dict[str, Any] = {"volta": None, "lenta": False, "motivo": None}
+        self._ia_no_quadro = False
 
     # ------------------------------------------------------------- pista ---
 
@@ -155,7 +209,85 @@ class RadioDoEngenheiro:
                 logger.warning("Radio sem a geometria oficial: %s", erro)
                 self._curvas, self._comprimento, self._geometria = [], None, None
             self._janelas = janelas_de_radio(self._curvas or [], self._comprimento or 0.0)
+            self._engenheiro = None
+            if self.engenheiro_ligado and self._geometria is not None:
+                try:
+                    from core.engenheiro.servico import Engenheiro
+                    self._engenheiro = Engenheiro(self._geometria.track, self._geometria, self._raizes,
+                                                  self._falar_o_aviso, self._registrar_o_engenheiro,
+                                                  volta_atual=self._volta_atual,
+                                                  config_path=self.pasta / "engenheiro_config.json",
+                                                  relogio=self._relogio, demonstracao=self.demonstracao)
+                    self._engenheiro_erro = self._engenheiro.motivo
+                except Exception as erro:  # sem o engenheiro, o radio continua o do pedido 51
+                    logger.warning("Radio sem o engenheiro: %s", erro)
+                    self._engenheiro, self._engenheiro_erro = None, str(erro)
         return bool(self._curvas and self._comprimento)
+
+    def voz(self) -> str:
+        """A chave `voz` da configuracao do engenheiro (`engenheiro_config.json`), lida de novo quando o arquivo muda."""
+        if self.demonstracao:
+            return vozes.VOZ_PADRAO        # decisoes de 02/12: a voz padrao, sem ler a configuracao
+        caminho = self.pasta / "engenheiro_config.json"
+        try:
+            marca = caminho.stat().st_mtime_ns
+        except OSError:
+            return vozes.VOZ_PADRAO
+        if self._voz_lida is None or self._voz_lida[0] != marca:
+            try:
+                v = json.loads(caminho.read_text(encoding="utf-8")).get("voz")
+            except (OSError, ValueError, AttributeError):
+                v = None
+            self._voz_lida = (marca, v if vozes.valida(v) else vozes.VOZ_PADRAO)
+        return self._voz_lida[1]
+
+    def _velocidade_da_voz(self) -> float:
+        """A velocidade da voz da chave: a taxa dita (`@1.2`), senao 1,4x na Daniel e 1,0x nas outras."""
+        tipo, _, taxa = vozes.separar(self.voz())
+        return float(taxa) if taxa else (audio_do_radio.VELOCIDADE_PADRAO if tipo == "daniel" else 1.0)
+
+    def _falar_pela_voz(self, texto: str, destino: Path, vinheta_antes: bool = True) -> float:
+        return vozes.falar(texto, destino, self.voz(), self.pasta, vinheta_antes=vinheta_antes,
+                           registrar=self._registrar_o_engenheiro)
+
+    def _engenheiro_ligado(self) -> bool:
+        """Adendo de 28/11: o engenheiro ativo e com a chave `ligado`."""
+        eng = self._eng()
+        return eng is not None and bool(eng.config.get("ligado", True))
+
+    def _eng(self):
+        """O engenheiro ativo (com a volta do modelo, os marcos e o ruido), ou None."""
+        e = self._engenheiro
+        return e if e is not None and e.ativo else None
+
+    def _falar_o_aviso(self, fala: str):
+        """Pedido 52: a voz de um aviso, em segundo plano, guardada pelo texto (a mesma frase nao e gerada duas vezes)."""
+        def gerar():
+            nome = hashlib.sha1(fala.encode("utf-8")).hexdigest()[:12]
+            arquivo = self.pasta_audio / f"{self.instancia}_aviso_{nome}.wav"
+            self.pasta_audio.mkdir(parents=True, exist_ok=True)
+            # ADR 0033, emenda de 16/11, item 2: o aviso e so a frase, sem a vinheta
+            if self._falar_aceita_sem_vinheta:
+                return arquivo, float(self._falar(fala, arquivo, vinheta_antes=False))
+            return arquivo, float(self._falar(fala, arquivo))
+        return self._audio_do_engenheiro.submit(gerar)
+
+    def _registrar_o_engenheiro(self, linha: Dict[str, Any]) -> None:
+        """Pedido 52 (ADR 0033, item 10): `<pasta de dados>/data/radio/<sessao>.engenheiro.jsonl`."""
+        sessao = self._sessao() or f"sem-gravacao_{datetime.now():%Y-%m-%d}"
+        try:
+            self.pasta_do_registro.mkdir(parents=True, exist_ok=True)
+            with (self.pasta_do_registro / f"{sessao}.engenheiro.jsonl").open("a", encoding="utf-8") as saida:
+                saida.write(json.dumps({"em": datetime.fromtimestamp(self._relogio()).isoformat(timespec="seconds"),
+                                        "sessao": sessao, **linha}, ensure_ascii=False) + "\n")
+        except OSError as erro:
+            logger.warning("Engenheiro sem registro: %s", erro)
+        if self._capturas is not None:
+            # decisoes de 02/12, item 7: as falas, o retorno, a orientacao e o debriefing (so poe na fila)
+            try:
+                self._capturas.no_registro(linha)
+            except Exception as erro:
+                logger.warning("Demonstracao sem a captura do registro: %s", erro)
 
     def janelas(self) -> List[Janela]:
         with self._lock:
@@ -167,6 +299,17 @@ class RadioDoEngenheiro:
     def _nova(self, mensagem: Dict[str, Any]) -> Dict[str, Any]:
         mensagem = dict(mensagem)
         mensagem["criadaEm"] = self._relogio()
+        # ADR 0033, emenda de 16/11, item 1: o bloco em que a mensagem nasce (a reta longa em que ela nasce nao
+        # conta como "a primeira reta longa depois de nascer")
+        eng = self._eng()
+        if eng is not None:
+            try:
+                pos = self._posicao() or {}
+                bloco = eng.bloco_em(float(pos["s"])) if pos.get("s") is not None else None
+            except Exception:
+                bloco = None
+            mensagem["_blocoAtual"] = id(bloco) if bloco is not None else None
+            mensagem["_retaLongaDepoisDeNascer"] = False
         mensagem["audio"] = None
         mensagem["duracaoS"] = None
         mensagem["_futuro"] = self._audio.submit(self._gerar_audio, mensagem)
@@ -178,11 +321,27 @@ class RadioDoEngenheiro:
         maximo = float(mensagem.get("falaMaxS") or FALA_MAXIMA_S.get(mensagem.get("origem"), 8.0))
         base = self.pasta_audio / f"{self.instancia}_{id(mensagem)}"
         escolhido = None
+        # Pedido 52 (ADR 0033, item 5): com o engenheiro, a fala e escolhida na entrega, pelo tempo que resta
+        # antes da reserva dos avisos: todas as variantes que cabem no limite do tipo sao geradas, da mais
+        # completa a mais curta (a mais completa fica pronta primeiro).
+        todas = self._eng() is not None
+        if todas:
+            mensagem.setdefault("_variantes", [])
         try:
             self.pasta_audio.mkdir(parents=True, exist_ok=True)
             for k, fala in enumerate(falas):
                 arquivo = base.with_name(f"{base.name}_{k}.wav")
                 dur = float(self._falar(fala, arquivo))
+                if todas:
+                    # a ultima fica mesmo acima do limite se nenhuma couber (como sem o engenheiro)
+                    if dur <= maximo or (k == len(falas) - 1 and not mensagem["_variantes"]):
+                        mensagem["_variantes"].append((k, arquivo, dur, fala))
+                    else:
+                        try:
+                            arquivo.unlink()
+                        except OSError:
+                            pass
+                    continue
                 if escolhido is not None:
                     try:
                         escolhido[0].unlink()
@@ -197,6 +356,14 @@ class RadioDoEngenheiro:
             logger.warning("Radio sem voz: %s", erro)
             return None
         self.erro_da_voz = None
+        if todas:
+            if not mensagem.get("_variantes"):
+                return None
+            k, arquivo, dur, fala = mensagem["_variantes"][0]
+            mensagem["_falaEscolhida"] = k
+            mensagem["fala"] = fala
+            mensagem["duracaoS"] = round(dur, 2)
+            return arquivo
         if escolhido is None:
             return None
         arquivo, dur, fala = escolhido
@@ -229,6 +396,9 @@ class RadioDoEngenheiro:
                 self._velocidade_kmh = float(v) if v is not None else self._velocidade_kmh
             except (TypeError, ValueError):
                 pass
+            if "isAIControlled" in frame:
+                # decisoes de 02/12, item 3: na demonstracao, a IA no volante conta como o piloto
+                self._ia_no_quadro = bool(frame.get("isAIControlled")) and not self.demonstracao
         with self._lock:
             volta = self._ultima_volta()
             if volta and volta.get("momento") != self._volta_vista:
@@ -239,6 +409,32 @@ class RadioDoEngenheiro:
                 self._na_linha()
             self._guardar_a_parcial()
             self._tirar_as_curvas_que_passaram()
+            # Pedido 52 (ADR 0033, item 5): o aviso do engenheiro vem antes de tudo e nunca espera o feedback.
+            eng = self._eng()
+            if eng is not None:
+                pos = self._posicao() or {}
+                if pos.get("s") is not None:
+                    self._acompanhar_a_volta_lenta(pos)
+                    self._acompanhar_as_retas_longas(eng, float(pos["s"]))
+                    # ADR 0033, emenda de 20/11, itens 1 e 2: o aviso e tocado pelo app do jogo, pelo mesmo `s`;
+                    # aqui ele corta o feedback em andamento e ocupa o radio pelo tempo da fala.
+                    lenta = bool(self._lenta.get("lenta")) or not bool(pos.get("desdeALinha", True))
+                    for fala in eng.no_quadro(float(pos["s"]), self._velocidade_kmh, bool(pos.get("desdeALinha", True)),
+                                              self._ia_no_quadro, falando=agora < self._ocupado_ate, lenta=lenta):
+                        self._cortar_o_feedback(eng, fala, agora, float(pos["s"]))
+                        from core.engenheiro.plano import LATENCIA_NO_JOGO_S
+                        self._ocupado_ate = max(self._ocupado_ate, agora + LATENCIA_NO_JOGO_S + float(fala["duracaoS"])
+                                                + FOLGA_ENTRE_MENSAGENS_S)
+                    # ADR 0033, decisoes de 22/11 e de 26/11: as mensagens do engenheiro na fila, pela ordem delas
+                    for m in eng.tirar_mensagens():
+                        self._por_na_fila_do_engenheiro(self._nova(m))
+                    if self._capturas is not None:
+                        # decisoes de 02/12, item 7: os bipes e a freada anunciada (so poe o pedido na fila)
+                        try:
+                            self._capturas.no_quadro(float(pos["s"]), self._velocidade_kmh, pos.get("volta"),
+                                                     eng.planos_das_curvas, eng.L)
+                        except Exception as erro:
+                            logger.warning("Demonstracao sem a captura do quadro: %s", erro)
             if not self._pendentes or agora < self._ocupado_ate:
                 return
             proxima = self._pendentes[0]
@@ -249,6 +445,25 @@ class RadioDoEngenheiro:
                 return
             L = float(self._comprimento or pos["comprimento"])
             s = float(pos["s"])
+            if eng is not None and proxima.get("origem") == "engenheiro":
+                # ADR 0033, decisoes de 02/12 a tarde, item 1 (lacuna): a instrucao do engenheiro e dita assim que o
+                # radio esta livre, sem esperar um bloco de voz (a regra dos blocos e do feedback do radio)
+                maximo = float(proxima.get("falaMaxS") or 8.0)
+                variantes = list(proxima.get("_variantes") or [])
+                escolhida = next((x for x in variantes if x[2] <= maximo), variantes[-1] if variantes else None)
+                if escolhida is not None:
+                    k, arquivo, dur, fala = escolhida
+                    proxima.update(_falaEscolhida=k, fala=fala, duracaoS=round(dur, 2), _arquivoPronto=str(arquivo),
+                                   _saiuNaRegra="a instrução do engenheiro, com o rádio livre")
+                self._entregar(self._pendentes.popleft(), agora, pos)
+                return
+            if eng is not None:
+                # Pedido 52: o feedback no comeco de um bloco de voz, na variante mais completa que cabe antes da
+                # reserva dos avisos; se nenhuma couber, espera o bloco seguinte.
+                if not self._escolher_a_variante(proxima, eng, s, L, agora):
+                    return
+                self._entregar(self._pendentes.popleft(), agora, pos)
+                return
             if dentro(self._janelas, s, L) is None:
                 return
             # Pedido 35: so se a fala inteira cabe no que resta da janela, na velocidade do carro.
@@ -257,9 +472,154 @@ class RadioDoEngenheiro:
                 return
             self._entregar(self._pendentes.popleft(), agora, pos)
 
+    def _por_o_resumo_na_fila(self, nova: Dict[str, Any]) -> None:
+        """O resumo na frente da fila (pedido 35), atras das mensagens do engenheiro na ordem 0 e 1 (ADR 0033,
+        decisoes de 02/12 a tarde, item 2)."""
+        i = 0
+        while i < len(self._pendentes) and self._pendentes[i].get("_ordem") is not None                 and int(self._pendentes[i]["_ordem"]) < 2:
+            i += 1
+        self._pendentes.insert(i, nova)
+
+    def _por_na_fila_do_engenheiro(self, nova: Dict[str, Any]) -> None:
+        """A decisao de 26/11: a orientacao do treino (ordem 0) na frente de tudo, os itens do relatorio (1) logo atras,
+        a analise da volta (2) depois do resumo; sem ordem, o fim da fila."""
+        ordem = nova.get("_ordem")
+        if ordem is None:
+            self._pendentes.append(nova)
+            return
+
+        def peso(m: Dict[str, Any]) -> int:
+            if m.get("_ordem") is not None:
+                return int(m["_ordem"])
+            return 2 if m.get("origem") == "resumo" else 99
+
+        i = 0
+        while i < len(self._pendentes) and peso(self._pendentes[i]) <= int(ordem):
+            i += 1
+        self._pendentes.insert(i, nova)
+
+    def _cortar_o_feedback(self, eng, fala: Dict[str, Any], agora: float, s: float) -> None:
+        """ADR 0033, emenda de 20/11, item 1: um feedback em andamento e cortado pelo aviso (o app do jogo para a
+        voz e tira o cartao). O corte vai para o registro do engenheiro; a mensagem volta a fila e so pode sair
+        numa reta longa seguinte, pela decisao 1 de 16/11."""
+        m = self._ultima_entregue
+        if m is None or agora >= self._ocupado_ate or m.get("origem") not in FEEDBACK:
+            return
+        self._ultima_entregue = None
+        eng._registrar({"tipo": "corte", "t": round(agora, 3), "sCarro": round(s, 1),
+                        "cortada": {"id": m.get("id"), "origem": m.get("origem"), "titulo": m.get("titulo"),
+                                    "fala": m.get("fala"), "volta": m.get("volta")},
+                        "restavaS": round(self._ocupado_ate - agora, 2), "pelaFala": fala.get("texto"),
+                        "trechos": fala.get("trechos")})
+        refeita = {k: v for k, v in m.items() if k not in NAO_REFAZ}
+        refeita["fala"] = (refeita.get("falas") or [m.get("fala")])[0]
+        nova = self._nova(refeita)
+        nova["_soNaRetaLonga"] = True
+        nova["_cortadaDe"] = m.get("id")
+        self._pendentes.appendleft(nova)
+
+    def _acompanhar_as_retas_longas(self, eng, s: float) -> None:
+        """ADR 0033, emenda de 16/11, item 1: marca as mensagens na fila que ja viram o carro entrar numa reta
+        longa (a reta dos boxes ou a oposta) depois de nascer."""
+        bloco = eng.bloco_em(s)
+        atual = id(bloco) if bloco is not None else None
+        longa = eng.reta_longa(bloco)
+        for m in self._pendentes:
+            if "_blocoAtual" not in m:
+                continue
+            if m["_blocoAtual"] != atual:
+                m["_blocoAtual"] = atual
+                if longa and not m.get("_retaLongaDepoisDeNascer"):
+                    m["_retaLongaDepoisDeNascer"] = True
+
+    def _escolher_a_variante(self, mensagem: Dict[str, Any], eng, s: float, L: float, agora: float) -> bool:
+        """Pedido 52 (ADR 0033, item 5, com a emenda de 16/11, item 1): com o carro num bloco, a variante alvo
+        (a mais completa com a causa, no limite do tipo) se couber no tempo ate a reserva, na velocidade do
+        carro. Desde a primeira reta longa depois de a mensagem nascer (ou sem variante com a causa), a mais
+        completa que couber. False: espera."""
+        reserva = eng.reserva(s)
+        v = float(self._velocidade_kmh or 0.0) / 3.6
+        if reserva is None or v <= 1.0:
+            return False
+        # o feedback cortado por um aviso so sai numa reta longa seguinte (ADR 0033, emenda de 20/11, item 1)
+        if mensagem.get("_soNaRetaLonga") and not (mensagem.get("_retaLongaDepoisDeNascer") and eng.reta_longa(eng.bloco_em(s))):
+            return False
+        # o tempo ate a reserva pelo perfil da volta, e nao pela velocidade do momento (emenda de 20/11, item 3)
+        disponivel = eng.tempo_entre(s, reserva, self._velocidade_kmh) - FOLGA_NA_JANELA_S
+        variantes = list(mensagem.get("_variantes") or [])
+        maximo = float(mensagem.get("falaMaxS") or FALA_MAXIMA_S.get(mensagem.get("origem"), 8.0))
+        if not variantes:
+            # sem voz (a voz falhou ou demorou): sai so o cartao, como antes
+            futuro = mensagem.get("_futuro")
+            return futuro is None or futuro.done() or agora - mensagem["criadaEm"] >= ESPERA_DO_AUDIO_S
+        futuro = mensagem.get("_futuro")
+        gerando = futuro is not None and not futuro.done()
+        no_limite = [x for x in variantes if x[2] <= maximo]
+        alvo = next((x for x in no_limite if fala_tem_causa(x[3])), None)
+        if alvo is None and gerando and any(fala_tem_causa(f) for f in (mensagem.get("falas") or [])):
+            return False       # a variante com a causa ainda esta sendo gerada
+        if alvo is not None and not mensagem.get("_retaLongaDepoisDeNascer"):
+            candidatas = [alvo]           # espera o bloco em que a variante alvo cabe
+        else:
+            candidatas = no_limite        # a mais completa que couber (a regra do 45)
+        for k, arquivo, dur, fala in candidatas:
+            if dur <= disponivel:
+                mensagem["_falaEscolhida"] = k
+                mensagem["fala"] = fala
+                mensagem["duracaoS"] = round(dur, 2)
+                mensagem["_arquivoPronto"] = str(arquivo)
+                mensagem["_reservaEm"] = round(reserva, 1)
+                mensagem["_comACausa"] = fala_tem_causa(fala)
+                mensagem["_saiuNaRegra"] = ("a variante com a causa" if candidatas is not no_limite else
+                                            "a mais completa que coube, depois da reta longa" if alvo is not None else
+                                            "a mais completa que coube (sem variante com a causa)")
+                return True
+        if gerando:
+            return False       # as variantes mais curtas ainda estao sendo geradas
+        mensagem["_esperouOBloco"] = True
+        return False
+
+    def _acompanhar_a_volta_lenta(self, pos: Dict[str, Any]) -> None:
+        """ADR 0033, item 6: a volta lenta (5,0 s ou mais atras da melhor da sessao naquele ponto, a volta de saida
+        dos boxes); uma vez lenta, a volta fica lenta ate a linha (uma rodada, uma parada)."""
+        volta = pos.get("volta")
+        if volta != self._lenta.get("volta"):
+            self._lenta = {"volta": volta, "lenta": False, "motivo": None, "difMelhorS": None}
+        if not pos.get("desdeALinha", True):
+            self._lenta.update(lenta=True, motivo="volta de saída dos boxes")
+            return
+        melhor = next((v for v in self._voltas_da_sessao if v["volta"] == self._melhor_volta and v["grade"] is not None), None)
+        t = pos.get("tempoDaVolta")
+        if melhor is None or t is None or self._geometria is None:
+            return
+        try:
+            from core.engenheiro.regras import VOLTA_LENTA_S, tempo_em
+            el = np.asarray(melhor["grade"]["elapsed"], dtype=float)
+            dif = float(t) - tempo_em(el, float(melhor["tempoS"]), self._geometria.track, float(pos["s"]))
+        except Exception:
+            return
+        self._lenta["difMelhorS"] = round(dif, 2)
+        if dif >= VOLTA_LENTA_S and not self._lenta["lenta"]:
+            self._lenta.update(lenta=True, motivo=f"{dif:.1f} s atrás da melhor da sessão".replace(".", ","))
+
     def _audio_pronto(self, mensagem: Dict[str, Any], agora: float) -> bool:
         futuro = mensagem.get("_futuro")
+        if mensagem.get("_variantes"):
+            return True        # pedido 52: a variante mais completa ja esta pronta
         return futuro is None or futuro.done() or agora - mensagem["criadaEm"] >= ESPERA_DO_AUDIO_S
+
+    def _guardar_a_volta_da_demonstracao(self, volta: Dict[str, Any]) -> None:
+        """Decisoes de 02/12, item 3: a volta da demonstracao, so na memoria, para a tela Volta (nada vai para o store)."""
+        try:
+            fechada = self._volta_fechada()
+            if not fechada or fechada.get("volta") != volta.get("volta"):
+                return
+            if cobertura(fechada["linhas"]) < COBERTURA_MINIMA:
+                return
+            geometria = getattr(getattr(self._geometria, "track", None), "geometry_id", None)
+            self._voltas_da_demonstracao.guardar(fechada, volta.get("tempoS"), geometria)
+        except Exception as erro:
+            logger.warning("Demonstracao sem a volta para a tela Volta: %s", erro)
 
     def _medidas_da_volta(self, volta: Dict[str, Any]) -> Optional[List[Dict[str, Any]]]:
         """As medidas por curva da volta que acabou de fechar, contra a referencia; None se nao der."""
@@ -314,6 +674,8 @@ class RadioDoEngenheiro:
         self._grade_da_ultima = {"volta": parcial.get("volta"), "grade": g, "tempoS": tempo}
         self._guardar_a_volta({"volta": parcial.get("volta"), "tempoS": tempo}, "incompleta",
                               "fora da análise: não começou na linha (boxes ou carro movido)", medidas)
+        if self._eng() is not None:
+            self._eng().descartar(parcial.get("volta"), "não começou na linha (boxes ou carro movido)")
         self._voltas_da_sessao[-1].update(parcial=True, pontosMedidos=pontos)
 
     def _tirar_as_curvas_que_passaram(self) -> None:
@@ -349,7 +711,7 @@ class RadioDoEngenheiro:
         melhor = self._melhor_s
         if conta and (melhor is None or tempo < melhor):
             try:
-                do_store = self._melhor_do_store()
+                do_store = None if self.demonstracao else self._melhor_do_store()
             except Exception:
                 do_store = None
             if do_store is not None:
@@ -385,7 +747,11 @@ class RadioDoEngenheiro:
         # primeira volta que fechava antes disso saia "sem as medidas" (13/10 e 18/10, a volta 2).
         self._pista()
         self._conferir_a_sessao()
+        if self._voltas_da_demonstracao is not None and not volta.get("teveIA"):
+            self._guardar_a_volta_da_demonstracao(volta)
         if volta.get("teveIA"):
+            if self._eng() is not None:
+                self._eng().na_linha(volta.get("volta"), None, None, conta=False, motivo="a IA pilotou parte da volta")
             self._guardar_a_volta(volta, "ia", "a IA pilotou parte da volta", None)
             self._fora_da_grade(volta, "a IA pilotou parte da volta")
             return
@@ -406,12 +772,16 @@ class RadioDoEngenheiro:
             anterior = round(self._anterior_que_contou - tempo, 3)
         mensagem = mensagem_de_resumo(volta.get("volta"), tempo, ref.get("tempoS"), ref.get("tipo"), pior, melhor,
                                       anterior, rodada=rodada)
+        # ADR 0033, emenda de 21/11, item 5: o motivo da volta que nao conta vai para a janela do engenheiro
+        _, motivo_da_volta = self._estado_da_volta(volta, medidas, rodada)
+        self._engenheiro_na_linha(volta, mensagem, conta, motivo_da_volta.replace("fora da análise: ", ""))
         if pior:
             mensagem["_replay"] = self._replay_da_curva_da_volta(volta, pior, ref.get("tipo"))
             mensagem["_curvaDaVolta"] = pior
         # O resumo vai para a frente da fila: o que ficou da volta anterior espera ele (pedido 35;
-        # sem isto, numa sessao real, o resumo chegava uma volta atrasado).
-        self._pendentes.appendleft(self._nova(mensagem))
+        # sem isto, numa sessao real, o resumo chegava uma volta atrasado). ADR 0033, decisoes de 02/12 a tarde, item 2:
+        # atras das mensagens do engenheiro (a ordem 0 e 1), que vao na frente de tudo.
+        self._por_o_resumo_na_fila(self._nova(mensagem))
         estado, motivo = self._estado_da_volta(volta, medidas, rodada)
         self._guardar_a_volta(volta, estado, motivo, medidas)
         if conta:
@@ -421,6 +791,28 @@ class RadioDoEngenheiro:
         else:
             self._anterior_que_contou = None
         self._analise_da_volta(volta, medidas, ref)
+
+    def _engenheiro_na_linha(self, volta: Dict[str, Any], mensagem: Dict[str, Any], conta: bool,
+                             motivo: Optional[str] = None) -> None:
+        """Pedido 52 (ADR 0033, itens 1, 8 e 9): a conferencia das dicas e a lista nova; a acuracia vai no cartao
+        do resumo e na variante mais completa da fala (o primeiro item a sair no corte)."""
+        eng = self._eng()
+        if eng is None:
+            return
+        guardada = self._grade_da_ultima if (self._grade_da_ultima or {}).get("volta") == volta.get("volta") else None
+        try:
+            conf = eng.na_linha(volta.get("volta"), guardada["grade"] if guardada else None,
+                                guardada["tempoS"] if guardada else None, conta and guardada is not None,
+                                motivo=motivo if not conta else ("sem a grade da volta" if guardada is None else None))
+        except Exception as erro:
+            logger.warning("Engenheiro sem a linha: %s", erro)
+            return
+        if not conf or not conf.get("texto"):
+            return
+        # ADR 0033, adendo de 28/11: o retorno e dito uma vez so, na mensagem do engenheiro (decisoes de 26/11,
+        # item 9); a fala do resumo nao repete a conferencia, e o cartao continua mostrando a acuracia
+        mensagem["texto"] = f"{mensagem.get('texto')} · {conf['texto']}"
+        mensagem["acuracia"] = conf["texto"]
 
     @staticmethod
     def _estado_da_volta(volta: Dict[str, Any], medidas: Optional[List[Dict[str, Any]]], rodada: bool):
@@ -450,10 +842,31 @@ class RadioDoEngenheiro:
         """Outra sessao: a analise e a grade comecam de novo."""
         sessao = self._sessao()
         if sessao != self._sessao_da_analise:
+            if self._eng() is not None:
+                try:
+                    # decisoes de 02/12, item 5: na demonstracao, um piloto novo (sem o store e sem a sessao anterior)
+                    sua_melhor = None if self.demonstracao else self._sua_melhor_volta()
+                    self._eng().nova_sessao(sessao, sua_melhor, self._foco_anterior(sessao))
+                except Exception as erro:
+                    logger.warning("Engenheiro sem a sua melhor volta: %s", erro)
+                    self._eng().nova_sessao(sessao, None, self._foco_anterior(sessao))
             self._sessao_da_analise, self._voltas_validas = sessao, []
             self._grade_voltas, self._grade_fora, self._grade_citadas = [], [], []
             self._voltas_da_sessao = []
             self._melhor_s, self._melhor_volta, self._anterior_que_contou = None, None, None
+
+    def _foco_anterior(self, sessao: Optional[str]) -> Optional[Dict[str, Any]]:
+        """ADR 0033, emenda de 21/11, item 5: o foco da ultima sessao nesta pista que tenha volta que conta (o registro
+        do engenheiro, na pasta do radio)."""
+        eng = self._eng()
+        if eng is None or self.demonstracao:
+            return None
+        try:
+            from core.engenheiro.servico import foco_do_registro
+            return foco_do_registro(self.pasta, sessao, eng.ruido_por_trecho)
+        except Exception as erro:
+            logger.warning("Engenheiro sem o foco da sessao anterior: %s", erro)
+            return None
 
     def _fora_da_grade(self, volta: Dict[str, Any], motivo: str) -> None:
         numero = int(volta["volta"]) if volta.get("volta") is not None else None
@@ -498,6 +911,13 @@ class RadioDoEngenheiro:
                     citadas.append({"volta": tres[i]["volta"], "curva": curva["curva"],
                                     "perdaS": curva["perdaMedianaS"]})
             mensagem["_citadas"] = citadas
+            if self._engenheiro_ligado():
+                # ADR 0033, adendo de 28/11: com o engenheiro ligado, a analise das 3 voltas nao vai para a fila (as
+                # curvas de maior perda ficam com o debriefing); ela continua calculada para a grade e o replay
+                if self._eng() is not None:
+                    self._eng()._registrar({"tipo": "analise das voltas", "fora": "o engenheiro está ligado",
+                                            "curvas": [c.get("curva") for c in resultado.get("curvas") or []]})
+                return
             self._pendentes.append(self._nova(mensagem))
 
     def _tendencia(self) -> Optional[str]:
@@ -570,7 +990,16 @@ class RadioDoEngenheiro:
     def _entregar(self, mensagem: Dict[str, Any], agora: float, pos: Dict[str, Any]) -> Dict[str, Any]:
         futuro = mensagem.pop("_futuro", None)
         arquivo = None
-        if futuro is not None and futuro.done():
+        pronto = mensagem.pop("_arquivoPronto", None)
+        if pronto is not None:
+            arquivo = Path(pronto)
+            for k, outro, _d, _f in mensagem.pop("_variantes", None) or []:
+                if Path(outro) != arquivo:
+                    try:
+                        Path(outro).unlink()
+                    except OSError:
+                        pass
+        elif futuro is not None and futuro.done():
             try:
                 arquivo = futuro.result()
             except Exception:
@@ -607,6 +1036,7 @@ class RadioDoEngenheiro:
             mensagem["audioArquivo"] = str(Path(arquivo).resolve())   # pedido 35: o 2o caminho da voz no jogo
             mensagem["_arquivo"] = str(arquivo)
         self._ocupado_ate = agora + float(mensagem.get("duracaoS") or 3.0) + FOLGA_ENTRE_MENSAGENS_S
+        self._ultima_entregue = mensagem if mensagem.get("origem") in FEEDBACK else None
         self._entregues.append(mensagem)
         self._registrar(mensagem)
         return mensagem
@@ -749,8 +1179,8 @@ class RadioDoEngenheiro:
         sessao = mensagem.get("sessao") or f"sem-gravacao_{datetime.now():%Y-%m-%d}"
         linha = {k: mensagem.get(k) for k in CAMPOS_DO_REGISTRO if k in mensagem}
         try:
-            self.pasta.mkdir(parents=True, exist_ok=True)
-            with (self.pasta / f"{sessao}.jsonl").open("a", encoding="utf-8") as saida:
+            self.pasta_do_registro.mkdir(parents=True, exist_ok=True)
+            with (self.pasta_do_registro / f"{sessao}.jsonl").open("a", encoding="utf-8") as saida:
                 saida.write(json.dumps(linha, ensure_ascii=False) + "\n")
         except OSError as erro:
             logger.warning("Radio sem registro: %s", erro)
@@ -769,7 +1199,8 @@ class RadioDoEngenheiro:
             return {"instancia": self.instancia, "ultimoId": self._proximo_id - 1, "mensagens": novas,
                     "pendentes": len(self._pendentes), "erroDaVoz": self.erro_da_voz,
                     "minimapaVersao": self.versao_do_minimapa(), "melhorVolta": self._melhor_volta,
-                    "voltasDaSessao": len(self._voltas_da_sessao)}
+                    "voltasDaSessao": len(self._voltas_da_sessao),
+                    "engenheiroVersao": self._eng().versao if self._eng() is not None else None}
 
     def versao_do_minimapa(self) -> str:
         """Pedido 35: muda quando a referencia ou a ultima analise mudam (o app do jogo baixa o minimapa de novo).
@@ -808,6 +1239,46 @@ class RadioDoEngenheiro:
             return {"pistaPronta": pista, "janelas": [[round(a, 1), round(b, 1)] for a, b in self._janelas],
                     "comprimento": self._comprimento, "pendentes": len(self._pendentes),
                     "entregues": len(self._entregues), "instancia": self.instancia,
-                    "voz": audio_do_radio.VOZ_PADRAO, "velocidade": audio_do_radio.VELOCIDADE_PADRAO,
-                    "erroDaVoz": self.erro_da_voz, "pastaDoRegistro": str(self.pasta),
-                    "voltasValidasDaSessao": len(self._voltas_validas), "contagem": dict(self.contagem)}
+                    "voz": self.voz(), "velocidade": self._velocidade_da_voz(),
+                    "erroDaVoz": self.erro_da_voz, "pastaDoRegistro": str(self.pasta_do_registro),
+                    "demonstracao": self.demonstracao,
+                    "voltasValidasDaSessao": len(self._voltas_validas), "contagem": dict(self.contagem),
+                    "engenheiro": {"ligado": self.engenheiro_ligado, "ativo": self._eng() is not None,
+                                   "motivo": self._engenheiro_erro,
+                                   "blocos": [[b["inicio"], b["fim"]] for b in (self._eng().blocos if self._eng() else [])
+                                              if b.get("fim") is not None]}}
+
+    def config_do_engenheiro(self) -> Dict[str, Any]:
+        """ADR 0033, decisoes de 22/11, item 6: as chaves do engenheiro (`GET /api/radio/engenheiro/config`)."""
+        with self._lock:
+            self._pista()
+            eng = self._eng()
+        if eng is None:
+            return {"disponivel": False, "motivo": self._engenheiro_erro or "o engenheiro está desligado"}
+        return {"disponivel": True, **eng.config_publica()}
+
+    def mudar_config_do_engenheiro(self, novo: Dict[str, Any]) -> Dict[str, Any]:
+        """`POST /api/radio/engenheiro/config`: muda as chaves (os botoes da janela "Engenheiro" do jogo)."""
+        with self._lock:
+            self._pista()
+            eng = self._eng()
+        if eng is None:
+            return {"disponivel": False, "motivo": self._engenheiro_erro or "o engenheiro está desligado"}
+        return {"disponivel": True, **eng.mudar_config(novo)}
+
+    def arquivo_da_fala_do_engenheiro(self, chave: str) -> Optional[Path]:
+        """Pedido 52 (ADR 0033, emenda de 20/11, item 2): o audio de uma fala planejada, para o app do jogo baixar."""
+        with self._lock:
+            eng = self._eng()
+        return eng.arquivo_da_fala(chave) if eng is not None else None
+
+    def engenheiro(self) -> Dict[str, Any]:
+        """Pedido 52: a lista do engenheiro para a janela do app do jogo (`GET /api/radio/engenheiro`)."""
+        with self._lock:
+            self._pista()
+            eng = self._eng()
+            if eng is None:
+                motivo = ("o engenheiro está desligado (AT_ENGENHEIRO)" if not self.engenheiro_ligado else
+                          self._engenheiro_erro or "sem a geometria oficial")
+                return {"disponivel": False, "motivo": motivo}
+            return eng.estado_publico(dict(self._lenta))

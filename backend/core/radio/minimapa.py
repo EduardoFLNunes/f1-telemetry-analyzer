@@ -40,6 +40,8 @@ from typing import Any, Dict, List, Optional
 
 import numpy as np
 
+from core.engenheiro import nomes as N
+
 PONTOS_DA_BORDA = 300           # so sem o cache: as bordas da geometria oficial
 AREA_MINIMA_M2 = 1000.0         # os lacos menores (ilhas de poucos metros) ficam de fora
 TOLERANCIA_M = 2.0              # meio pixel no minimapa (cerca de 0,25 px por metro)
@@ -91,7 +93,11 @@ def rotulos_das_curvas(track: Any, segmentos: List[Any]) -> List[Dict[str, Any]]
         w = (wl[i] if fora > 0 else wr[i]) + FOLGA_DO_ROTULO_M
         out.append({"curva": codigo, "lado": "esquerda" if fora < 0 else "direita",
                     "x": round(float(x[i] + fora * w * normal[i, 0]), 2),
-                    "z": round(float(z[i] + fora * w * normal[i, 1]), 2)})
+                    "z": round(float(z[i] + fora * w * normal[i, 1]), 2),
+                    # ADR 0033, decisoes de 02/12 a tarde, item 6: o nome (ou o numero), o apice e a direcao de fora,
+                    # para o mapa da pista inteira desenhar o rotulo com a seta
+                    "nome": N.no_mapa(codigo), "apice": [round(float(x[i]), 2), round(float(z[i]), 2)],
+                    "fora": [round(float(fora * normal[i, 0]), 4), round(float(fora * normal[i, 1]), 4)]})
     return out
 
 

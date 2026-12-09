@@ -1,6 +1,6 @@
 -- Rádio do engenheiro (pedido 31, ADR 0020; pedido 35, ADR 0021).
 --
--- Quatro janelas, cada uma ligada e desligada na barra de apps do jogo (manifest.ini):
+-- Cinco janelas, cada uma ligada e desligada na barra de apps do jogo (manifest.ini):
 --
 --   * o rádio (`janela`): a cada 0,3 s, pede ao backend local as mensagens novas
 --     (/api/radio/mensagens) e mostra o cartão por alguns segundos, com a vinheta e a
@@ -18,14 +18,20 @@
 --     cima, com a sua linha e a da referência, os dois carros, as freadas, as mínimas, o
 --     traçado e o tempo perdido. Na reta, junto com a fala; nos boxes, as voltas da sessão
 --     para estudar (pedido 45): a janela abre sozinha, com a lista das voltas, a grade e o botão
---     "Abrir no app", que só faz um pedido ao backend local.
+--     "Abrir no app", que só faz um pedido ao backend local;
+--   * o engenheiro (`engenheiro`, pedido 52, ADR 0033): a ficha da curva de foco no texto do nível escolhido, a
+--     conferência do foco depois da linha, "Esperando uma volta que conte" sem foco e, na volta lenta, a lista
+--     inteira; no pé, as chaves (ligado, nível, escopo e treino; app 0.10.0, decisões de 22/11); com ela aberta,
+--     a marca do ponto de frenagem do foco no asfalto (ou a contagem 3-2-1, se o CSP não tiver a API). A ficha, os
+--     lembretes e as contagens de três bipes tocam pelo `s` do carro, com a janela aberta ou não.
 --
 -- A voz tem três caminhos, um depois do outro (pedido 35, Parte B): a URL do backend;
 -- o arquivo que o backend grava em data/radio/audio/; e o áudio baixado para a
 -- subpasta `voz` da pasta do app, que o próprio app limpa ao abrir. O app começa pelo
 -- caminho que tocou da última vez e escreve uma linha no log do CSP por mensagem.
 --
--- O que não faz: não muda o carro, os controles nem o jogo, e não desenha na pista.
+-- O que não faz: não muda o carro, os controles nem o jogo. Desenha na pista só a marca do engenheiro
+-- (pedido 52; ADR 0021, atualização de 15/11).
 -- Só grava dentro da pasta dele: a subpasta `voz` (ADR 0021, item 6).
 
 local BACKEND = 'http://127.0.0.1:8000'
@@ -94,7 +100,7 @@ local CORES_DO_PEDAL = {
   [1] = rgbm(0.239, 0.863, 0.518, 1),        -- --acelerador (#3ddc84)
   [2] = rgbm(1.0, 0.353, 0.373, 1),          -- --freio (#ff5a5f)
 }
-local TAG = { coach = 'RÁDIO', resumo = 'VOLTA', analise = 'ANÁLISE', teste = 'TESTE', curva = 'CURVA' }
+local TAG = { coach = 'RÁDIO', resumo = 'VOLTA', analise = 'ANÁLISE', teste = 'TESTE', curva = 'CURVA', aviso = 'ENGENHEIRO' }
 
 local function log(texto)
   if ac ~= nil and ac.log ~= nil then
@@ -739,6 +745,66 @@ local function ajustarAEscala(W, H)
   mini.visivel = { x0, y0, x1, y1 }
 end
 
+-- ADR 0033, decisoes de 02/12 a tarde, item 6: o nome de cada curva para fora dela, com uma seta curta ate o apice;
+-- o rotulo e afastado em passos ate nao cobrir a pista (o contorno) nem outro rotulo e caber na janela.
+mini.nomesNaPista = function()
+  local caixas = {}
+  local pontos = {}
+  for _, contorno in ipairs(mini.pista.contornos) do
+    for j = 1, #contorno, 2 do
+      pontos[#pontos + 1] = naTela(contorno[j][1], contorno[j][2])
+    end
+  end
+  local v = mini.visivel
+  for _, c in ipairs(mini.rotulos or {}) do
+    if type(c.apice) == 'table' and type(c.fora) == 'table' and c.nome then
+      local texto = tostring(c.nome)
+      local q = naTela(c.apice[1], c.apice[2])
+      local q2 = naTela(c.apice[1] + c.fora[1] * 20, c.apice[2] + c.fora[2] * 20)
+      local fx, fy = q2.x - q.x, q2.y - q.y
+      local n = math.sqrt(fx * fx + fy * fy)
+      if n < 1e-6 then fx, fy, n = 1, 0, 1 end
+      fx, fy = fx / n, fy / n
+      local okM, tam = pcall(ui.measureDWriteText, texto, 11)
+      local w = (okM and tam and tam.x or #texto * 6) + 4
+      local h = (okM and tam and tam.y or 13) + 2
+      -- para fora primeiro; depois, girando para os dois lados; o primeiro lugar livre fica, senao o de menor custo
+      local melhor, achou = nil, false
+      for _, graus in ipairs({ 0, 25, -25, 50, -50, 75, -75, 105, -105 }) do
+        local a = math.rad(graus)
+        local dx, dy = fx * math.cos(a) - fy * math.sin(a), fx * math.sin(a) + fy * math.cos(a)
+        for passo = 0, 14 do
+          local d = 12 + passo * 6
+          local cx, cy = q.x + dx * d, q.y + dy * d
+          local x0 = dx < -0.3 and cx - w or (dx > 0.3 and cx or cx - w / 2)
+          local y0 = dy < -0.3 and cy - h or (dy > 0.3 and cy or cy - h / 2)
+          local custo = passo * 0.5 + math.abs(graus) / 25
+          local base = custo
+          if x0 < v[1] + 2 or y0 < v[2] + TOPO_DO_MINIMAPA or x0 + w > v[3] - 2 or y0 + h > v[4] - 2 then
+            custo = custo + 1e6
+          end
+          for _, b in ipairs(caixas) do
+            if x0 < b[3] and x0 + w > b[1] and y0 < b[4] and y0 + h > b[2] then custo = custo + 1000 end
+          end
+          for _, p in ipairs(pontos) do
+            if p.x > x0 - 2 and p.x < x0 + w + 2 and p.y > y0 - 2 and p.y < y0 + h + 2 then custo = custo + 20 end
+          end
+          if not melhor or custo < melhor[1] then melhor = { custo, x0, y0, cx, cy, dx, dy } end
+          if custo == base then achou = true break end
+        end
+        if achou then break end
+      end
+      if melhor then
+        local x0, y0, cx, cy, dx, dy = melhor[2], melhor[3], melhor[4], melhor[5], melhor[6], melhor[7]
+        ui.drawLine(vec2(cx - dx * 3, cy - dy * 3), vec2(q.x + dx * 4, q.y + dy * 4), CORES.rotulo, 1.2)
+        ui.drawCircleFilled(vec2(q.x + dx * 4, q.y + dy * 4), 1.8, CORES.rotulo, 8)
+        ui.dwriteDrawText(texto, 11, vec2(x0 + 2, y0 + 1), CORES.rotulo)
+        caixas[#caixas + 1] = { x0, y0, x0 + w, y0 + h }
+      end
+    end
+  end
+end
+
 local function desenharAPista(W, H)
   if mini.canvas then
     pcall(function() mini.canvas:dispose() end)
@@ -773,6 +839,7 @@ local function desenharAPista(W, H)
       local nx = q.x + 9 + 26 > mini.visivel[3] and q.x - 9 - 26 or q.x + 9
       ui.dwriteDrawText(tostring(c.curva), 11, vec2(nx, q.y - 7), CORES.perda)
     end
+    pcall(mini.nomesNaPista)
   end)
   mini.desenhado = tostring(mini.versao) .. '|' .. tostring(mini.origem)
   mini.tamanho = W .. 'x' .. H .. '|' .. table.concat(mini.visivel, ',')
@@ -1178,7 +1245,7 @@ desenharAproximado = function(dt)
   -- asfalto (um pouco além das bordas) com o rótulo. O seu traçado mostra onde você freou: o
   -- vermelho começa ali.
   if ref and type(ref.freadas) == 'table' then
-    local rotuloDaFreada = ref.tipo == 'minha_melhor' and 'freada do seu recorde' or 'freada da referência'
+    local rotuloDaFreada = ref.tipo == 'minha_melhor' and 'frenagem do seu recorde' or 'frenagem da referência'
     for _, f in ipairs(ref.freadas) do
       if f.pontos and f.pontos[1] and f.pontos[2] then
         local ax, ay = tela(f.pontos[1][1], f.pontos[1][2])
@@ -1199,7 +1266,7 @@ desenharAproximado = function(dt)
   for _, c in ipairs(mini.rotulos) do
     local sx, sy = tela(tonumber(c.x) or 0, tonumber(c.z) or 0)
     if sx > 12 and sx < W - 12 and sy > TOPO_DO_MINIMAPA + 8 and sy < H - 8 then
-      rotuloCentrado(tostring(c.curva), 12, sx, sy, CORES.rotulo)
+      rotuloCentrado(tostring(c.nome or c.curva), 12, sx, sy, CORES.rotulo)
     end
   end
 
@@ -1265,9 +1332,12 @@ local REPLAY_MARGEM = 18
 local ALTURA_DO_PEDAL, ALTURA_DA_DIFERENCA, ALTURA_DA_VELOCIDADE = 30, 60, 74
 local REPLAY_MINIMO = 150
 local COLUNA_DOS_NOMES = 34
-local GRADE_VOLTAS = 8                 -- nos boxes, as últimas 8 voltas válidas
-local GRADE_LEITURA_S = 5
-local GRADE_PERDA_FORTE_S = 1.0
+-- (numa tabela, como as do engenheiro: o limite de 200 variáveis locais do Lua; pedido 52, 22/11)
+local GRADEC = {
+  VOLTAS = 8,                  -- nos boxes, as últimas 8 voltas válidas
+  LEITURA_S = 5,
+  PERDA_FORTE_S = 1.0,
+}
 local COR_DO_TRECHO = rgbm(1, 1, 1, 0.16)            -- o trecho da fala nos visuais
 local COR_DO_TRECHO_NA_PISTA = rgbm(1, 1, 1, 0.32)   -- e sobre a pista, mais forte
 
@@ -1802,7 +1872,7 @@ local function desenharADiferenca(c, t, a)
   for i = 1, n do ui.pathLineTo(vec2(emX((i - 1) * passo), emY(dif[i]))) end
   ui.pathStroke(CORES.vermelho, false, 1.5)
   local s = type(c.secoes) == 'table' and c.secoes or {}
-  for _, par in ipairs({ { s.freadaM, 'freada' }, { s.minimaM, 'mínima' }, { s.saidaM, 'saída' } }) do
+  for _, par in ipairs({ { s.freadaM, 'frenagem' }, { s.minimaM, 'mínima' }, { s.saidaM, 'saída' } }) do
     local dm = tonumber(par[1])
     if dm then dm = dm + deslocamento end
     if dm and dm >= 0 and dm <= (totalM or math.huge) then
@@ -1855,7 +1925,7 @@ end
 -- ── a grade da sessão (pedido 43, C.4), nos boxes ───────────────────────
 
 local function lerAGrade(t)
-  if rp.gradeSemRota or t - rp.gradeLidaEm < GRADE_LEITURA_S then return end
+  if rp.gradeSemRota or t - rp.gradeLidaEm < GRADEC.LEITURA_S then return end
   rp.gradeLidaEm = t
   pedirAoBackend(BACKEND .. '/api/radio/grade', function(err, r)
     if err or not r then return end
@@ -1878,7 +1948,7 @@ local function alturaDaGrade()
   local g = rp.grade
   if not g or #g.voltas == 0 then return 0 end
   local fora = type(g.fora) == 'table' and math.min(#g.fora, 2) or 0
-  return 18 + 15 + 15 * math.min(#g.voltas, GRADE_VOLTAS) + 13 * fora + 6
+  return 18 + 15 + 15 * math.min(#g.voltas, GRADEC.VOLTAS) + 13 * fora + 6
 end
 
 local function desenharAGrade(x0, y0, W, H)
@@ -1898,7 +1968,7 @@ local function desenharAGrade(x0, y0, W, H)
   for _, c in ipairs(type(g.citadas) == 'table' and g.citadas or {}) do
     citadas[tostring(c.volta) .. ':' .. tostring(c.curva)] = true
   end
-  local primeira = math.max(1, #g.voltas - GRADE_VOLTAS + 1)
+  local primeira = math.max(1, #g.voltas - GRADEC.VOLTAS + 1)
   for i = primeira, #g.voltas do
     local v = g.voltas[i]
     ui.dwriteDrawText('volta ' .. tostring(v.volta), fonte, vec2(x0 + 4, y + 1), CORES.texto)
@@ -1907,7 +1977,7 @@ local function desenharAGrade(x0, y0, W, H)
       local a = vec2(x0 + 40 + (k - 1) * cw + 1, y)
       local b = vec2(x0 + 40 + k * cw - 1, y + 13)
       if p then
-        local forca = 0.15 + 0.75 * math.min(1, math.abs(p) / GRADE_PERDA_FORTE_S)
+        local forca = 0.15 + 0.75 * math.min(1, math.abs(p) / GRADEC.PERDA_FORTE_S)
         ui.drawRectFilled(a, b, comAlfa(p >= 0 and CORES.perda or CORES.ganho, forca), 2)
         local texto = (p < 0 and '−' or '') .. decimal(math.abs(p), 2) .. ' s'
         ui.dwriteDrawText(texto, fonte, vec2(a.x + 2, y + 1), math.abs(p) > 0.6 and CORES.fundo or CORES.texto)
@@ -1994,14 +2064,16 @@ end
 
 -- ── as voltas da sessão, nos boxes (pedido 45, Parte E) ─────────────────
 
-local LISTA_LINHA = 16
-local LISTA_CABECALHO = 34
-local LISTA_RODAPE = 18
-local LISTA_COLUNAS = 172        -- o número, o tempo e a diferença
+local LISTAC = {                 -- numa tabela: o limite de 200 variáveis locais do Lua (pedido 52, 22/11)
+  LINHA = 16,
+  CABECALHO = 34,
+  RODAPE = 18,
+  COLUNAS = 172,                 -- o número, o tempo e a diferença
+}
 local ESTADOS_DA_VOLTA = { valida = 'válida', invalida = 'inválida', rodada = 'rodada', ia = 'IA', incompleta = 'incompleta' }
 
 local function lerAsVoltas(t)
-  if bx.semRota or t - bx.lidaEm < GRADE_LEITURA_S then return end
+  if bx.semRota or t - bx.lidaEm < GRADEC.LEITURA_S then return end
   bx.lidaEm = t
   pedirAoBackend(BACKEND .. '/api/radio/voltas', function(err, r)
     if err or not r then return end
@@ -2095,30 +2167,30 @@ local function desenharAsVoltas(t, x0, y0, W, H, acesa)
 
   -- O cabeçalho das curvas.
   local nc = #g.curvas
-  local cw = (W - LISTA_COLUNAS - 8) / math.max(nc, 1)
+  local cw = (W - LISTAC.COLUNAS - 8) / math.max(nc, 1)
   local fonte = math.min(10, cw / 3.6)
-  local colunaDasCelulas = x0 + LISTA_COLUNAS
+  local colunaDasCelulas = x0 + LISTAC.COLUNAS
   for k, nome in ipairs(g.curvas) do
     ui.dwriteDrawText(tostring(nome), fonte, vec2(colunaDasCelulas + (k - 1) * cw + 2, y0 + 19), CORES.fraco)
   end
-  local topoDasLinhas, altura = y0 + LISTA_CABECALHO, H - LISTA_CABECALHO - LISTA_RODAPE
-  local conteudo = LISTA_LINHA * #g.voltas
+  local topoDasLinhas, altura = y0 + LISTAC.CABECALHO, H - LISTAC.CABECALHO - LISTAC.RODAPE
+  local conteudo = LISTAC.LINHA * #g.voltas
   local maximo = math.max(0, conteudo - altura)
   if dentro then
     local roda = tonumber(ui.mouseWheel()) or 0
-    if roda ~= 0 then bx.rolagem = bx.rolagem - roda * LISTA_LINHA * 2 end
+    if roda ~= 0 then bx.rolagem = bx.rolagem - roda * LISTAC.LINHA * 2 end
   end
   bx.rolagem = math.max(0, math.min(maximo, bx.rolagem))
   local recorte = ui.pushClipRect ~= nil and ui.popClipRect ~= nil
   if recorte then ui.pushClipRect(vec2(x0, topoDasLinhas), vec2(x0 + W, topoDasLinhas + altura), true) end
   local sobre = nil
   for i, v in ipairs(g.voltas) do
-    local y = topoDasLinhas + (i - 1) * LISTA_LINHA - bx.rolagem
-    if y + LISTA_LINHA >= topoDasLinhas and y <= topoDasLinhas + altura then
-      local naLinha = dentro and mouse.y >= y and mouse.y < y + LISTA_LINHA and mouse.y >= topoDasLinhas and mouse.y < topoDasLinhas + altura
+    local y = topoDasLinhas + (i - 1) * LISTAC.LINHA - bx.rolagem
+    if y + LISTAC.LINHA >= topoDasLinhas and y <= topoDasLinhas + altura then
+      local naLinha = dentro and mouse.y >= y and mouse.y < y + LISTAC.LINHA and mouse.y >= topoDasLinhas and mouse.y < topoDasLinhas + altura
       local selecionada = bx.volta == v.volta
       if selecionada or naLinha then
-        ui.drawRectFilled(vec2(x0, y), vec2(x0 + W, y + LISTA_LINHA), comAlfa(CORES.branco, selecionada and 0.14 or 0.07), 0)
+        ui.drawRectFilled(vec2(x0, y), vec2(x0 + W, y + LISTAC.LINHA), comAlfa(CORES.branco, selecionada and 0.14 or 0.07), 0)
       end
       if naLinha then sobre = v end
       local temReplay = v.temReplay == true
@@ -2141,8 +2213,8 @@ local function desenharAsVoltas(t, x0, y0, W, H, acesa)
         if p then
           temCelulas = true
           local a = vec2(colunaDasCelulas + (k - 1) * cw + 1, y + 1)
-          local b = vec2(colunaDasCelulas + k * cw - 1, y + LISTA_LINHA - 1)
-          local forca = 0.15 + 0.75 * math.min(1, math.abs(p) / GRADE_PERDA_FORTE_S)
+          local b = vec2(colunaDasCelulas + k * cw - 1, y + LISTAC.LINHA - 1)
+          local forca = 0.15 + 0.75 * math.min(1, math.abs(p) / GRADEC.PERDA_FORTE_S)
           ui.drawRectFilled(a, b, comAlfa(p >= 0 and CORES.perda or CORES.ganho, forca), 2)
           ui.dwriteDrawText((p < 0 and '−' or '') .. decimal(math.abs(p), 2), fonte, vec2(a.x + 2, y + 2),
             math.abs(p) > 0.6 and CORES.fundo or CORES.texto)
@@ -2181,7 +2253,7 @@ local function desenharAsVoltas(t, x0, y0, W, H, acesa)
   if recorte then ui.popClipRect() end
   local rodape = sobre and ('volta ' .. tostring(sobre.volta) .. ': ' .. tostring(sobre.motivo))
     or bx.motivo or (bx.carregando and 'lendo o replay...' or 'clique na volta para a volta inteira; numa célula, para a curva')
-  ui.dwriteDrawText(corte(rodape, 110), 10, vec2(x0 + 6, y0 + H - LISTA_RODAPE + 3), CORES.fraco)
+  ui.dwriteDrawText(corte(rodape, 110), 10, vec2(x0 + 6, y0 + H - LISTAC.RODAPE + 3), CORES.fraco)
 end
 
 local desenharOReplay
@@ -2217,7 +2289,7 @@ desenharOReplay = function(dt)
     lerAsVoltas(t)
     if bx.lista and not bx.semRota then
       comAsVoltas = true
-      altVoltas = math.min((y1 - y0) * 0.5, LISTA_CABECALHO + LISTA_RODAPE + LISTA_LINHA * math.max(#bx.lista.voltas, 3))
+      altVoltas = math.min((y1 - y0) * 0.5, LISTAC.CABECALHO + LISTAC.RODAPE + LISTAC.LINHA * math.max(#bx.lista.voltas, 3))
     end
   end
   local curvas, inicio, repetir, disponivel = nil, 0, false, nil
@@ -2301,12 +2373,539 @@ desenharOReplay = function(dt)
   end
 end
 
+-- ── o engenheiro (pedido 52, ADR 0033) ──────────────────────────────────
+--
+-- A quinta janela (ADR 0033, emenda de 21/11): a ficha da curva de foco, escrita, a volta toda, com a distância
+-- até o ponto de frenagem; depois da linha, a conferência do foco; sem foco, "Esperando uma volta que conte" e o
+-- motivo da última volta descartada; na volta lenta, a lista inteira com os valores. O foco, a ficha e as falas
+-- planejadas vêm do backend (`/api/radio/engenheiro`), uma vez por segundo. A posição do carro na volta é a do
+-- minimapa: o ponto da volta de referência mais perto do carro.
+--
+-- A voz (emenda de 20/11, itens 1 e 2): o app baixa antes o áudio da ficha e do lembrete e toca cada um no quadro
+-- em que o carro passa o `sFala`, sem esperar a rede; o cartão que estiver na tela sai e a fala em andamento é
+-- cortada. A contagem de bipes (emenda de 21/11, item 12): três bipes nos `sBipes` do foco, os dois primeiros com
+-- o `bipe.wav` e o último com o `bipe_agudo.wav`, em players próprios.
+--
+-- A marca na pista (emenda de 21/11, item 13): onde o CSP tem `render.on`, `render.quad` e
+-- `physics.raycastTrack`, uma faixa no asfalto, na cor do fantasma, no ponto de frenagem da curva de foco, a
+-- partir de 400 m antes dele até o carro passar. Sem isso, a janela mostra a contagem 3-2-1 até o ponto.
+
+-- As constantes do engenheiro numa tabela só: o Lua aceita no máximo 200 variáveis locais no nível de cima do
+-- arquivo, e o app chegou a 201 na 0.9.0 ("main function has more than 200 local variables"; o CSP não carregou).
+local ENGC = {
+  PERIODO_S = 1,
+  CONFERENCIA_S = 8,          -- depois da linha, o sinal da conferência fica isto na janela
+  ABERTA_S = 2,               -- a janela (ou a marca) desenhada há menos disto
+  MARCA_COMPRIMENTO_M = 1.5,
+  MARCA_LARGURA_M = 6,
+  MARCA_ALTURA_M = 0.04,      -- um pouco acima do asfalto, para não piscar com ele
+  MARCA_ANTES_M = 400,        -- a marca aparece 400 m antes do ponto...
+  MARCA_DEPOIS_M = 5,         -- ...e some 5 m depois dele
+  SALTO_M = 200,              -- o carro andou mais que isto num quadro (boxes, reinício): nada dispara
+  ESPERA_DO_SOM_S = 3,        -- o disparo sem som depois disto vai para o log como falha
+  VOLUME_DO_BIPE = 1.0,
+  ESPERA_PELO_ENDERECO_S = 1.2,  -- 02/12 a tarde: sem a posicao andar nesse tempo, toca o arquivo baixado
+}
+
+local FALTA_NA_MARCA = conferir({
+  { render, 'render', 'on' }, { render, 'render', 'quad' }, { physics, 'physics', 'raycastTrack' },
+})
+local MARCA_3D = MINIMAPA and #FALTA_NA_MARCA == 0
+
+local eng = {
+  dados = nil, pedindo = false, ultimoQuadro = -100, versao = nil,
+  voltaDaConferencia = nil, conferenciaEm = -100, alturas = {}, s = nil, iCarro = nil, avisouFalta = false,
+  sAnterior = nil, audios = {}, baixando = {}, disparo = nil, bipes = {}, avisouBipe = false,
+  aviso = nil, avisoAte = -100,
+  TITULO_DA_FALA = { ficha = 'ficha · ', lembrete = 'lembrete · ', retorno = 'retorno · ' },
+}
+
+-- O áudio de cada fala planejada é baixado antes (ADR 0033, emenda de 20/11, item 2), para a subpasta voz.
+local function baixarAsFalas(d)
+  if not PASTA_DA_VOZ or type(d.falas) ~= 'table' then return end
+  for _, f in ipairs(d.falas) do
+    local chave = tostring(f.chave or '')
+    if chave ~= '' and type(f.audio) == 'string' and not eng.audios[chave] and not eng.baixando[chave] then
+      eng.baixando[chave] = true
+      pedirAoBackend(BACKEND .. f.audio, function(err, r)
+        eng.baixando[chave] = nil
+        if err or not r or r.status ~= 200 or type(r.body) ~= 'string' then return end
+        local arquivo = PASTA_DA_VOZ .. '\\eng_' .. chave .. '.wav'
+        local ok, salvou = pcall(io.save, arquivo, r.body)
+        if ok and salvou then eng.audios[chave] = arquivo end
+      end)
+    end
+  end
+end
+
+-- O foco e as falas planejadas, uma vez por segundo, com a janela aberta ou não (a voz não depende dela).
+local function lerOEngenheiro()
+  if CALADO or eng.pedindo then return end
+  eng.pedindo = true
+  pedirAoBackend(BACKEND .. '/api/radio/engenheiro', function(err, r)
+    eng.pedindo = false
+    if err or not r or r.status ~= 200 then return end
+    local ok, d = pcall(JSON.parse, r.body)
+    if not ok or type(d) ~= 'table' then return end
+    local c = d.ultimaConferencia
+    if type(c) == 'table' and c.volta ~= nil and c.volta ~= eng.voltaDaConferencia then
+      eng.voltaDaConferencia = c.volta
+      eng.conferenciaEm = relogio()
+    end
+    eng.dados = d
+    if d.versao ~= eng.versao then
+      eng.versao = d.versao
+      baixarAsFalas(d)
+    end
+  end)
+end
+
+-- O s do carro na volta: o ponto da volta de referência mais perto (projetado no segmento), com o passo dela.
+local function sDoCarro(carro)
+  local ref = mini.referencia
+  local L = tonumber(mini.comprimento) or 0
+  if not ref or not carro or L <= 0 then return nil end
+  local pontos = ref.pontos
+  local n = #pontos
+  if n < 2 then return nil end
+  local x, z = carro.position.x, carro.position.z
+  local function procurar(de, ate)
+    local melhor, im, um = math.huge, nil, 0
+    for i = de, ate do
+      local p, q = pontos[i], pontos[i + 1]
+      local dx, dz = q[1] - p[1], q[2] - p[2]
+      local l2 = dx * dx + dz * dz
+      local u = 0
+      if l2 > 0 then u = math.max(0, math.min(1, ((x - p[1]) * dx + (z - p[2]) * dz) / l2)) end
+      local ex, ez = p[1] + dx * u - x, p[2] + dz * u - z
+      local d2 = ex * ex + ez * ez
+      if d2 < melhor then melhor, im, um = d2, i, u end
+    end
+    return melhor, im, um
+  end
+  local d2, i, u = math.huge, nil, 0
+  if eng.iCarro then
+    d2, i, u = procurar(math.max(1, eng.iCarro - 8), math.min(n - 1, eng.iCarro + 25))
+  end
+  if d2 > 30 * 30 then d2, i, u = procurar(1, n - 1) end
+  eng.iCarro = i
+  if not i or d2 > LONGE_DA_REFERENCIA_M * LONGE_DA_REFERENCIA_M then return nil end
+  return ((i - 1 + u) * L / n) % L
+end
+
+local function aFrente(de, ate, L)
+  return (ate - de) % L
+end
+
+local function oFoco()
+  local d = eng.dados
+  if d and type(d.foco) == 'table' then return d.foco end
+  return nil
+end
+
+-- A fala nunca espera (ADR 0033, emenda de 20/11, item 1): o cartão que estiver na tela sai, a fala em
+-- andamento é cortada, e a ficha (ou o lembrete) toca do arquivo já baixado (ou, sem ele, pelo endereço).
+local function tocarOAviso(f, s)
+  local t = relogio()
+  if voz.tentativa then voz.tentativa = nil end
+  -- 02/12 a tarde, item 2: a mensagem do radio que estava sendo dita volta para a frente da fila, inteira
+  local cortada = estado.atual
+  if cortada and cortada.origem ~= 'aviso' and t < estado.ateQuando then
+    table.insert(estado.fila, 1, cortada)
+    log('engenheiro: a mensagem ' .. tostring(cortada.id) .. ' foi cortada e voltou para a frente da fila')
+  end
+  pcall(function() if estado.player then estado.player:pause() end end)
+  estado.atual = nil
+  local trechos = type(f.trechos) == 'table' and f.trechos or {}
+  local nomes = {}
+  local tabela = eng.dados and type(eng.dados.nomesDasCurvas) == 'table' and eng.dados.nomesDasCurvas.curvas or {}
+  for i, tr in ipairs(trechos) do
+    nomes[i] = type(tabela[tr]) == 'table' and tabela[tr].escrito or tr
+  end
+  local texto = tostring(f.texto or '')
+  local m = { id = 'eng_' .. tostring(f.chave), origem = 'aviso',
+              titulo = 'Engenheiro · ' .. (eng.TITULO_DA_FALA[f.tipo] or 'ficha · ') .. table.concat(nomes, ' · '),
+              texto = texto, duracaoS = tonumber(f.duracaoS) or 3, recebidaEm = t }
+  estado.atual = m
+  estado.inicio = t
+  estado.ateQuando = t + math.max(CARTAO_MINIMO_S, m.duracaoS + FOLGA_DEPOIS_DA_VOZ_S)
+  -- 02/12 a tarde, item 1: pelo endereco, o caminho das mensagens do radio; o arquivo baixado e a reserva
+  local arquivo = eng.audios[tostring(f.chave)]
+  local url = type(f.audio) == 'string' and (BACKEND .. f.audio) or nil
+  local fonte = url or arquivo
+  local ok, erro = false, 'sem áudio'
+  if fonte then ok, erro = tocarDe(fonte) end
+  eng.disparo = { t = t, s = s, chave = f.chave, trechos = (f.tipo or 'fala') .. ' ' .. table.concat(trechos, ','),
+                  arquivo = arquivo, pelaUrl = fonte == url and url ~= nil }
+  log('engenheiro: ' .. tostring(f.tipo or 'fala') .. ' ' .. table.concat(trechos, ',') .. ' disparada em s=' .. decimal(s, 1)
+    .. (fonte == url and url and ' (pelo endereço)' or ' (arquivo baixado)') .. (ok and '' or (': falhou: ' .. tostring(erro))))
+end
+
+-- Os dois sons da contagem (emenda de 21/11, item 12): `bipe.wav` e `bipe_agudo.wav`, cada um no seu player.
+local function playerDoBipe(arquivo)
+  if eng.bipes[arquivo] or not PASTA then return eng.bipes[arquivo] end
+  local ok, player = pcall(ui.MediaPlayer, nil, { use3D = false, reverbResponse = false })
+  if ok and player then
+    pcall(function()
+      player:setSource(PASTA .. '\\' .. arquivo)
+      player:setVolume(ENGC.VOLUME_DO_BIPE)
+      player:setAutoPlay(false)
+    end)
+    eng.bipes[arquivo] = player
+  end
+  return eng.bipes[arquivo]
+end
+
+local function tocarOBipe(foco, j, n, s)
+  local agudo = j == n
+  local player = playerDoBipe(agudo and 'bipe_agudo.wav' or 'bipe.wav')
+  if not player then
+    if not eng.avisouBipe then log('engenheiro: o bipe não tocou (o CSP não criou o player)') end
+    eng.avisouBipe = true
+    return
+  end
+  pcall(function()
+    player:setCurrentTime(0)
+    player:play()
+  end)
+  log('engenheiro: bipe ' .. j .. ' de ' .. n .. (agudo and ' (agudo)' or '') .. ' ' .. tostring(foco.trecho) .. ' em s='
+    .. decimal(s, 1) .. ' (ponto ' .. tostring(foco.sBipes[j]) .. ')')
+end
+
+-- A cada quadro (ADR 0033, emenda de 20/11, item 2; emenda de 21/11, item 12): o carro passou o `sFala` da ficha
+-- ou do lembrete, ou o ponto de um bipe? Toca na hora, sem esperar a rede.
+local function acompanharOsAvisos()
+  local d = eng.dados
+  if not d or d.disponivel == false then return end
+  local okC, carro = pcall(ac.getCar, 0)
+  if not okC or not carro then return end
+  local L = tonumber(d.comprimentoM) or tonumber(mini.comprimento) or 0
+  local s = sDoCarro(carro)
+  if not s or L <= 0 then eng.sAnterior = nil return end
+  local antes = eng.sAnterior
+  eng.sAnterior = s
+  eng.s = s
+  -- o começo do som do último disparo: a latência real vai para o log
+  local dp = eng.disparo
+  if dp and not dp.tocou then
+    local okT, posicao = pcall(function() return estado.player:currentTime() end)
+    -- 02/12 a tarde, item 1: so vale a posicao que andou depois do disparo (nao a da mensagem anterior)
+    local desde = relogio() - (dp.tReinicio or dp.t)
+    if okT and type(posicao) == 'number' and posicao > 0.05 and posicao < desde + 0.3 then
+      dp.tocou = true
+      log('engenheiro: ' .. dp.trechos .. ' tocou ' .. decimal(relogio() - dp.t, 2) .. ' s depois do disparo'
+        .. (dp.pelaUrl and ' (pelo endereço)' or ' (arquivo baixado)') .. '; s='
+        .. decimal(s, 1) .. ' (disparo em ' .. decimal(dp.s, 1) .. ')')
+    elseif dp.pelaUrl and dp.arquivo and desde > ENGC.ESPERA_PELO_ENDERECO_S then
+      dp.pelaUrl, dp.tReinicio = false, relogio()
+      local okA, erroA = tocarDe(dp.arquivo)
+      log('engenheiro: ' .. dp.trechos .. ' sem som pelo endereço em ' .. decimal(ENGC.ESPERA_PELO_ENDERECO_S, 1)
+        .. ' s; tocando o arquivo baixado' .. (okA and '' or (': falhou: ' .. tostring(erroA))))
+    elseif relogio() - dp.t > ENGC.ESPERA_DO_SOM_S then
+      dp.tocou = true
+      log('engenheiro: ' .. dp.trechos .. ' sem som ' .. ENGC.ESPERA_DO_SOM_S .. ' s depois do disparo')
+    end
+  end
+  if not antes then return end
+  local andou = aFrente(antes, s, L)
+  if andou <= 0 or andou > ENGC.SALTO_M then return end
+  local function passou(alvo)
+    alvo = tonumber(alvo)
+    return alvo ~= nil and aFrente(antes, alvo, L) <= andou
+  end
+  if d.vozLiberada ~= false then
+    for _, f in ipairs(type(d.falas) == 'table' and d.falas or {}) do
+      if passou(f.sFala) then tocarOAviso(f, s) end
+    end
+  end
+  -- a contagem de bipes de cada curva do escopo (decisões de 22/11, item 5); um backend antigo só manda a do foco
+  local foco = oFoco()
+  local contagens = type(d.contagens) == 'table' and d.contagens
+    or ((foco and type(foco.sBipes) == 'table') and { { trecho = foco.trecho, sBipes = foco.sBipes } } or {})
+  if d.bipe ~= false and not d.desligado then
+    for _, c in ipairs(contagens) do
+      if type(c.sBipes) == 'table' then
+        local n = #c.sBipes
+        for j, sb in ipairs(c.sBipes) do
+          if passou(sb) then tocarOBipe(c, j, n, s) end
+        end
+      end
+    end
+  end
+end
+
+local function voltaLenta()
+  local d = eng.dados
+  if d and type(d.lenta) == 'table' and d.lenta.lenta then return true, d.lenta.motivo end
+  if mini.difMelhor and mini.difMelhor >= (tonumber(d and d.voltaLentaS) or 5) then
+    return true, decimal(mini.difMelhor, 1) .. ' s atrás da melhor da sessão'
+  end
+  return false, nil
+end
+
+local function contagem321(foco, s, L, carro)
+  local v = (tonumber(carro.speedKmh) or 0) / 3.6
+  if v < 3 or not tonumber(foco.sFreada) then return nil end
+  local t = aFrente(s, tonumber(foco.sFreada), L) / v
+  if t > 3 then return nil end
+  return tostring(math.max(1, math.ceil(t)))
+end
+
+local desenharOEngenheiro
+
+-- Chamada a cada quadro pela janela do engenheiro (manifest.ini, FUNCTION_MAIN).
+function engenheiro(dt)
+  local tamanho = ui.windowSize()
+  naJanelaInteira(tamanho.x, tamanho.y, desenharOEngenheiro, dt)
+end
+
+-- As chaves do engenheiro (ADR 0033, decisões de 22/11, item 6): botões no pé da janela, que mudam a configuração
+-- no backend (`POST /api/radio/engenheiro/config`). Ficam na tabela `eng` (e não como variáveis locais) por causa do
+-- limite de 200 variáveis locais do Lua na função principal do arquivo.
+eng.botao = function(x, y, texto, aceso)
+  local w = larguraDoRotulo(texto) + 12
+  local m = ui.mouseLocalPos()
+  local em = ui.windowHovered() and m.x >= x and m.x <= x + w and m.y >= y and m.y <= y + 16
+  ui.drawRectFilled(vec2(x, y), vec2(x + w, y + 16), (em or aceso) and CORES.vermelho or CORES.fundoDoMapa, 3)
+  ui.dwriteDrawText(texto, 11, vec2(x + 6, y + 1), CORES.texto)
+  return em and ui.mouseClicked(ui.MouseButton.Left), x + w + 6
+end
+
+eng.mudar = function(corpo)
+  pedirAoBackend(BACKEND .. '/api/radio/engenheiro/config', function(err, r)
+    if err or not r or r.status ~= 200 then
+      log('engenheiro: o backend não aceitou a mudança das chaves')
+      return
+    end
+    log('engenheiro: chaves mudadas: ' .. corpo)
+  end, corpo)
+end
+
+eng.PROXIMO_NIVEL = { iniciante = 'amador', amador = 'pro', pro = 'iniciante' }
+eng.PROXIMO_ESCOPO = { uma = 'algumas', algumas = 'inteira', inteira = 'uma' }
+eng.NOME_DO_ESCOPO = { uma = 'uma curva', algumas = 'algumas curvas', inteira = 'volta inteira' }
+eng.PROXIMO_TREINO = { [0] = 1, [1] = 3, [3] = 5, [5] = 8, [8] = 10, [10] = 0 }
+
+-- Devolve a altura usada pelas chaves no pé da janela.
+eng.desenharAsChaves = function(W, H)
+  local d = eng.dados
+  local c = d and d.config
+  if type(c) ~= 'table' then return 0 end
+  local y = H - 22
+  local x = 20
+  local clicou
+  clicou, x = eng.botao(x, y, c.ligado == false and 'desligado' or 'ligado', c.ligado ~= false)
+  if clicou then eng.mudar('{"ligado":' .. (c.ligado == false and 'true' or 'false') .. '}') end
+  clicou, x = eng.botao(x, y, 'nível: ' .. tostring(c.nivel), false)
+  if clicou then eng.mudar('{"nivel":"' .. (eng.PROXIMO_NIVEL[c.nivel] or 'amador') .. '"}') end
+  clicou, x = eng.botao(x, y, eng.NOME_DO_ESCOPO[c.escopo] or tostring(c.escopo), false)
+  if clicou then eng.mudar('{"escopo":"' .. (eng.PROXIMO_ESCOPO[c.escopo] or 'uma') .. '"}') end
+  local bl = type(c.bloco) == 'table' and c.bloco or {}
+  local x0 = tonumber(c.treinoVoltas) or 0
+  local rotulo = x0 > 0 and ('bloco ' .. tostring(bl.feitas or 0) .. ' de ' .. tostring(x0) .. ' · recomeçar') or 'sem blocos'
+  clicou, x = eng.botao(x, y, rotulo, false)
+  if clicou and x0 > 0 then eng.mudar('{"iniciarTreino":true}') end
+  clicou, x = eng.botao(x, y, '±', false)
+  if clicou then eng.mudar('{"treinoVoltas":' .. tostring(eng.PROXIMO_TREINO[x0] or 3) .. '}') end
+  if c.escopo ~= 'algumas' or type(c.curvasDaPista) ~= 'table' then return 26 end
+  -- "algumas curvas": um botão por curva, aceso nas escolhidas
+  local escolhidas = {}
+  for _, n in ipairs(type(c.curvas) == 'table' and c.curvas or {}) do escolhidas[n] = true end
+  local x2 = 20
+  for _, n in ipairs(c.curvasDaPista) do
+    local cl
+    cl, x2 = eng.botao(x2, H - 42, tostring(n):sub(2, 3), escolhidas[n] == true)
+    if cl then
+      escolhidas[n] = not escolhidas[n]
+      local lista = {}
+      for _, m in ipairs(c.curvasDaPista) do
+        if escolhidas[m] then lista[#lista + 1] = '"' .. m .. '"' end
+      end
+      eng.mudar('{"curvas":[' .. table.concat(lista, ',') .. ']}')
+    end
+  end
+  return 46
+end
+
+-- "Abrir no app" (decisões de 26/11, item 6): a última volta do bloco no app do Windows.
+eng.abrirNoApp = function(volta)
+  eng.aviso, eng.avisoAte = 'pedindo ao app do Windows...', relogio() + 5
+  pedirAoBackend(BACKEND .. '/api/radio/abrir-no-app', function(err, r)
+    eng.avisoAte = relogio() + 8
+    local ok, dados = false, nil
+    if not err and r and r.status == 200 then ok, dados = pcall(JSON.parse, r.body) end
+    eng.aviso = (ok and type(dados) == 'table' and dados.entregue) and 'aberto no app do Windows'
+      or (r and r.status == 200 and 'o app do Windows está fechado' or 'o backend não respondeu ao pedido')
+    log('engenheiro: abrir no app, volta ' .. tostring(volta) .. ': ' .. eng.aviso)
+  end, '{"volta":' .. tostring(volta) .. '}')
+end
+
+-- A orientação, o delta ao vivo contra o alvo (a volta de delta) ou o "Abrir no app" (os boxes) e a lista do
+-- debriefing: o retorno das curvas instruídas e todas as curvas acima do ruído, na ordem do tempo perdido.
+eng.desenharODebriefing = function(db, d, W, fundo)
+  local y = 30
+  ui.dwriteDrawText(tostring(db.orientacao or 'Debriefing'), 16, vec2(20, y), CORES.vermelho)
+  if db.repetida and db.pendente then ui.dwriteDrawText('orientação repetida', 11, vec2(W - 130, 10), CORES.apoio) end
+  y = y + 24
+  if db.tipo == 'box' then
+    local clicou = eng.botao(20, y, 'Abrir no app · volta ' .. tostring(db.volta), false)
+    if clicou and db.volta ~= nil then eng.abrirNoApp(db.volta) end
+    if eng.aviso and relogio() < eng.avisoAte then ui.dwriteDrawText(eng.aviso, 11, vec2(200, y + 2), CORES.apoio) end
+    y = y + 24
+  else
+    local dif = type(d.lenta) == 'table' and tonumber(d.lenta.difMelhorS) or nil
+    local alvo = tonumber(d.alvoDoDeltaS) or 8
+    local noAlvo = dif ~= nil and dif >= (tonumber(d.voltaLentaS) or 5)
+    ui.dwriteDrawText('delta ' .. (dif and ((dif >= 0 and '+' or '−') .. decimal(math.abs(dif), 1) .. ' s') or '—')
+      .. '  ·  alvo +' .. decimal(alvo, 1) .. ' s', 20, vec2(20, y), noAlvo and CORES.ganho or CORES.perda)
+    y = y + 28
+  end
+  local itens = type(db.itens) == 'table' and db.itens or {}
+  local largura = math.max(30, math.floor((W - 40) / 6.6))
+  for k, it in ipairs(itens) do
+    if y > fundo - 16 then
+      ui.dwriteDrawText('+ ' .. tostring(#itens - k + 1) .. ' na lista do app', 11, vec2(20, y), CORES.fraco)
+      break
+    end
+    ui.dwriteDrawText(corte(tostring(it.texto or it.trecho), largura), 13, vec2(20, y),
+      it.tipo == 'retorno' and CORES.apoio or CORES.texto)
+    y = y + 17
+  end
+  if #itens == 0 then ui.dwriteDrawText('nenhuma curva acima do ruído no bloco', 13, vec2(20, y), CORES.fraco) end
+end
+
+desenharOEngenheiro = function(dt)
+  local t = relogio()
+  eng.ultimoQuadro = t
+  local W = ui.windowSize().x
+  local H = ui.windowSize().y
+  ui.drawRectFilled(vec2(0, 0), vec2(W, H), CORES.painel, 10)
+  ui.drawRectFilled(vec2(0, 0), vec2(6, H), CORES.vermelho, 3)
+  ui.dwriteDrawText('ENGENHEIRO', 13, vec2(20, 8), CORES.vermelho)
+  local d = eng.dados
+  if not d then
+    caixa(estado.fora and 'sem backend' or 'lendo o engenheiro', 13, vec2(20, 30), vec2(W - 10, H - 10), CORES.fraco)
+    return
+  end
+  if d.disponivel == false then
+    caixa('Engenheiro: ' .. tostring(d.motivo or 'indisponível'), 13, vec2(20, 30), vec2(W - 10, H - 10), CORES.fraco)
+    return
+  end
+  local pe = eng.desenharAsChaves(W, H)
+  local fundo = H - pe - 4
+  local L = tonumber(d.comprimentoM) or tonumber(mini.comprimento) or 0
+  local okC, carro = pcall(ac.getCar, 0)
+  local s = eng.s
+  if not s and okC and carro then s = sDoCarro(carro) end
+  local lenta, motivo = voltaLenta()
+  local lista = type(d.lista) == 'table' and d.lista or {}
+  local conf = d.ultimaConferencia
+  local foco = oFoco()
+  if d.desligado then
+    caixa('Engenheiro desligado', 18, vec2(20, 30), vec2(W - 10, fundo), CORES.fraco)
+    return
+  end
+  -- Decisões de 26/11, itens 6 e 7: a orientação (a volta de delta ou os boxes) e o debriefing, até ele ser dito;
+  -- na volta lenta e nos boxes, a lista inteira.
+  local db = type(d.debriefing) == 'table' and d.debriefing or nil
+  if db and (db.pendente or lenta or estaNosBoxes()) then
+    eng.desenharODebriefing(db, d, W, fundo)
+    return
+  end
+  -- Depois da linha: a conferência do foco.
+  if not lenta and type(conf) == 'table' and t - eng.conferenciaEm < ENGC.CONFERENCIA_S and conf.texto then
+    local c = type(conf.conferidas) == 'table' and conf.conferidas[1] or {}
+    caixa(tostring(conf.texto), 20, vec2(20, 30), vec2(W - 10, fundo - 20),
+      c.aplicada == true and CORES.ganho or (c.aplicada == false and CORES.perda or CORES.texto))
+    if foco then
+      ui.dwriteDrawText('foco: ' .. tostring(foco.nome or foco.trecho) .. ' · ' .. tostring(foco.voltasEmFoco or 0) .. ' de '
+        .. tostring(foco.voltasSemAplicar or 3) .. ' voltas', 12, vec2(20, fundo - 16), CORES.apoio)
+    end
+    return
+  end
+  if lenta then
+    -- A volta lenta: a lista inteira, com a frase e a perda.
+    ui.dwriteDrawText('volta lenta: ' .. tostring(motivo or ''), 12, vec2(120, 10), CORES.apoio)
+    local y = 30
+    for _, it in ipairs(lista) do
+      if y > fundo - 16 then break end
+      local perda = it.perdaS and ('−' .. decimal(math.abs(tonumber(it.perdaS)), 2) .. ' s') or ''
+      local linha = tostring(it.janela or it.trecho) .. '  ' .. perda
+      ui.dwriteDrawText(corte(linha, 80), 13, vec2(20, y), CORES.texto)
+      y = y + 17
+    end
+    if #lista == 0 then ui.dwriteDrawText('nenhum trecho na lista', 13, vec2(20, y), CORES.fraco) end
+    return
+  end
+  -- Sem foco: a janela nunca fica vazia sem explicação (emenda de 21/11, item 5).
+  if not foco then
+    caixa(tostring(d.esperando or 'Esperando uma volta que conte'), 18, vec2(20, 30), vec2(W - 10, fundo), CORES.apoio)
+    return
+  end
+  -- A ficha da curva de foco, a volta toda, no texto do nível escolhido (decisões de 22/11, item 3).
+  ui.dwriteDrawText('foco: ' .. tostring(foco.nome or foco.trecho) .. ' · ' .. tostring(foco.origem or ''), 12, vec2(120, 10), CORES.apoio)
+  ui.drawRectFilled(vec2(14, 26), vec2(W - 10, fundo - 20), comAlfa(CORES.vermelho, 0.18), 6)
+  caixa(tostring(foco.escritaDoNivel or foco.escrita or foco.trecho), 16, vec2(20, 30), vec2(W - 70, fundo - 24), CORES.texto)
+  if s and L > 0 then
+    local alvo = tonumber(foco.sFreada) or tonumber(foco.sPonto)
+    if alvo then
+      ui.dwriteDrawText('a ' .. decimal(aFrente(s, alvo, L), 0) .. ' m do ponto'
+        .. (d.vozLiberada == false and ' · voz calada nesta volta' or ''), 12, vec2(20, fundo - 16), CORES.apoio)
+    end
+    if not MARCA_3D and okC and carro then
+      local n = contagem321(foco, s, L, carro)
+      if n then ui.dwriteDrawText(n, 44, vec2(W - 60, 30), CORES.vermelho) end
+    end
+  elseif not s then
+    ui.dwriteDrawText('sem a posição do carro (o minimapa ainda não baixou a referência)', 12, vec2(20, fundo - 16), CORES.fraco)
+  end
+end
+
+-- A marca no asfalto, no ponto de frenagem da curva de foco (ADR 0033, emenda de 21/11, item 13).
+local function alturaDoAsfalto(marca, carro)
+  local chave = tostring(marca.x) .. ':' .. tostring(marca.z)
+  local h = eng.alturas[chave]
+  if h then return h end
+  local topo = (carro and carro.position.y or 0) + 30
+  local ok, dist = pcall(physics.raycastTrack, vec3(marca.x, topo, marca.z), vec3(0, -1, 0), 200)
+  if ok and tonumber(dist) and dist >= 0 then
+    h = topo - dist
+    eng.alturas[chave] = h
+    return h
+  end
+  return nil
+end
+
+local function desenharAMarca()
+  -- A marca acompanha a janela do engenheiro: desligada a janela na barra de apps, a marca some.
+  if relogio() - eng.ultimoQuadro > ENGC.ABERTA_S then return end
+  local d = eng.dados
+  local foco = oFoco()
+  if not d or d.disponivel == false or not eng.s or not foco then return end
+  local marca, sp = foco.marca, tonumber(foco.sFreada)
+  if type(marca) ~= 'table' or not marca.x or not marca.z or type(marca.direcao) ~= 'table' or not sp then return end
+  local L = tonumber(d.comprimentoM) or 0
+  local okC, carro = pcall(ac.getCar, 0)
+  if not okC or not carro or L <= 0 then return end
+  if aFrente(eng.s, sp, L) > ENGC.MARCA_ANTES_M and aFrente(sp, eng.s, L) > ENGC.MARCA_DEPOIS_M then return end
+  local y = alturaDoAsfalto(marca, carro)
+  if not y then return end
+  local dx, dz = tonumber(marca.direcao[1]) or 0, tonumber(marca.direcao[2]) or 0
+  local nx, nz = -dz, dx
+  local a, b = ENGC.MARCA_COMPRIMENTO_M / 2, ENGC.MARCA_LARGURA_M / 2
+  local yy = y + ENGC.MARCA_ALTURA_M
+  render.quad(vec3(marca.x - dx * a - nx * b, yy, marca.z - dz * a - nz * b),
+    vec3(marca.x - dx * a + nx * b, yy, marca.z - dz * a + nz * b),
+    vec3(marca.x + dx * a + nx * b, yy, marca.z + dz * a + nz * b),
+    vec3(marca.x + dx * a - nx * b, yy, marca.z + dz * a - nz * b), CORES.fantasma)
+end
+
 -- ── o custo no jogo: o FPS com os mapas ligados e desligados ────────────
 
 local function novaContagem()
   return { soma = 0, n = 0, minimo = math.huge, maximo = 0, parado = 0,
            mini = { ligado = 0, desligado = 0 }, perto = { ligado = 0, desligado = 0 },
-           rep = { ligado = 0, desligado = 0 } }
+           rep = { ligado = 0, desligado = 0 }, eng = { ligado = 0, desligado = 0 } }
 end
 local fps = novaContagem()
 
@@ -2328,7 +2927,8 @@ local function amostrarOFps()
     fps.minimo = math.min(fps.minimo, v)
     fps.maximo = math.max(fps.maximo, v)
     local agora = relogio()
-    for nome, ultimo in pairs({ mini = mini.ultimoQuadro, perto = perto.ultimoQuadro, rep = rp.ultimoQuadro }) do
+    for nome, ultimo in pairs({ mini = mini.ultimoQuadro, perto = perto.ultimoQuadro, rep = rp.ultimoQuadro,
+                                eng = eng.ultimoQuadro }) do
       local c = fps[nome]
       if agora - ultimo < 0.5 then c.ligado = c.ligado + 1 else c.desligado = c.desligado + 1 end
     end
@@ -2337,7 +2937,8 @@ local function amostrarOFps()
     if fps.n > 0 then
       log('fps: média ' .. decimal(fps.soma / fps.n, 1) .. ' (mín ' .. decimal(fps.minimo, 0) .. ', máx '
         .. decimal(fps.maximo, 0) .. ') em ' .. fps.n .. ' s; minimapa ' .. situacao(fps.mini)
-        .. '; mapa aproximado ' .. situacao(fps.perto) .. '; replay ' .. situacao(fps.rep))
+        .. '; mapa aproximado ' .. situacao(fps.perto) .. '; replay ' .. situacao(fps.rep)
+        .. '; engenheiro ' .. situacao(fps.eng) .. (MARCA_3D and ' (com a marca na pista)' or ' (com a contagem)'))
     end
     fps = novaContagem()
   end
@@ -2417,5 +3018,28 @@ else
     setInterval(gravarORastro, RASTRO_PERIODO_S)
     setInterval(amostrarOFps, FPS_AMOSTRA_S)
     setInterval(function() pcall(vigiarOsBoxes) end, 0.5)
+    -- Pedido 52: a lista do engenheiro, a voz dos avisos e o bipe pelo s do carro (a cada quadro) e a marca.
+    setInterval(lerOEngenheiro, ENGC.PERIODO_S)
+    -- 03/12: protegido; o primeiro erro vai para o log (em 02/12, um erro aqui calou as falas e os bipes sem log)
+    setInterval(function()
+      local ok, erro = pcall(acompanharOsAvisos)
+      if not ok and not eng.avisouErro then
+        eng.avisouErro = true
+        log('engenheiro: erro ao acompanhar as falas e os bipes: ' .. tostring(erro))
+      end
+    end, 0)
+    if MARCA_3D then
+      local okR = pcall(render.on, 'main.track.transparent', function()
+        local ok, erro = pcall(desenharAMarca)
+        if not ok and not eng.avisouFalta then
+          log('engenheiro: a marca na pista falhou: ' .. tostring(erro))
+          eng.avisouFalta = true
+        end
+      end)
+      log('engenheiro: ' .. (okR and 'a marca na pista ligada (render.on)' or 'render.on recusou; a janela mostra a contagem'))
+      if not okR then MARCA_3D = false end
+    else
+      log('engenheiro: a API do CSP não tem ' .. table.concat(FALTA_NA_MARCA, ', ') .. '; a janela mostra a contagem 3-2-1')
+    end
   end
 end

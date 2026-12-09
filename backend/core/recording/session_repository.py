@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
 from ..data_quality.lap_validation import validate_lap
+from ..demonstracao import sessao_marcada
 
 
 MAX_EAGER_INDEX_BYTES = 8 * 1024 * 1024
@@ -258,7 +259,8 @@ class SessionRepository:
     def list_sessions(self, limit: int = 30) -> List[Dict[str, Any]]:
         max_items = max(1, min(int(limit), 200))
         directories = sorted(
-            (directory for directory in self.root.iterdir() if directory.is_dir()),
+            # ADR 0033, decisoes de 02/12: a sessao de demonstracao nunca entra na lista
+            (directory for directory in self.root.iterdir() if directory.is_dir() and not sessao_marcada(directory)),
             key=lambda directory: directory.name,
             reverse=True,
         )[:max_items]

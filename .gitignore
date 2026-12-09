@@ -84,6 +84,8 @@ versoes/*
 !versoes/LEIA-ME.md
 docs/estudos/*.mp4
 data/radio/
+# ADR 0033, decisoes de 02/12: o modo de demonstracao (as gravacoes, os registros e as capturas) fica fora do git
+data/demonstracao/
 
 # Pedido 47: as linhas da pista de teste derivam do fast_lane.ai do jogo e nunca vao para o git.
 data/pista_teste/

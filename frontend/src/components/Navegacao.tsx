@@ -59,6 +59,12 @@ export const Navegacao: React.FC<{ tela: Tela; estado: EstadoDoApp }> = ({ tela,
         ))}
       </div>
       <span className="navegacao-estado" role="status">
+        {estado.demonstracao && (
+          // ADR 0033, decisões de 02/12, item 2: visível enquanto a demonstração está ligada
+          <span className="navegacao-demonstracao" title="Modo de demonstração: as voltas da IA do jogo contam como suas só no que você vê; nada entra nos seus dados">
+            demonstração · IA ao volante
+          </span>
+        )}
         <span className={clsx('ponto', estado.backend.fase === 'subindo' && 'pulso')} style={{ width: 8, height: 8, background: backend.cor }} />
         {backend.texto}
       </span>

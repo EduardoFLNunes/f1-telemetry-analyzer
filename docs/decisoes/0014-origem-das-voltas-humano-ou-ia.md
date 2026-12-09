@@ -31,3 +31,9 @@ Até agora, o projeto tratou todas as voltas como do piloto. Isso afeta conclus�
 - A conclusão do ADR 0011 continua de pé, e fica mais forte: voltas sem variação proposital não medem o efeito de uma instrução.
 - Textos já publicados que dizem "você" sobre essas voltas (apresentações, vídeo, documentos) serão corrigidos depois da rotulagem, com os números certos.
 - As voltas da IA podem virar uma vantagem. A IA é um piloto constante dentro do próprio jogo, e isso pesa a favor de usar o Assetto Corsa como simulador (decisão futura).
+
+## Emenda de 02/12 (ADR 0033, o modo de demonstração)
+
+- **Com o modo de demonstração ligado** (`AT_DEMONSTRACAO=1`, só pelo `iniciar_demonstracao.ps1`), as voltas da IA contam como do piloto só para o que o piloto vê: o rádio, o engenheiro, o app do jogo e as telas Ao vivo e Volta.
+- **A origem gravada continua a verdadeira** (`ia`), e a sessão leva a marca `demonstracao`. Ela fica fora do store, dos modelos, do ruído, da Evolução e de qualquer número "do piloto".
+- **A regra acima não muda.**

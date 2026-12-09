@@ -1,0 +1,18 @@
+# Pedido 52, atualizacao de 02/12: as suites
+## backend (pytest, .venv)
+saida 0
+1127 passed, 37 warnings in 792.63s (0:13:12)
+## os testes da demonstracao: backend/tests/test_demonstracao.py (23), dentro da suite
+## front
+tsc ok
+ Test Files  15 passed (15)
+      Tests  180 passed (180)
+## desktop (node --test)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2442.3557

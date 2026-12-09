@@ -227,3 +227,54 @@ export function useSessoesDoRelatorio(): Carga<{ resumo: Resumo; sessoes: Sessao
     return { resumo, sessoes };
   });
 }
+
+/** ADR 0033, decisões de 02/12: a sessão do modo de demonstração (a IA ao volante), só na memória do backend. */
+export const SESSAO_DA_DEMONSTRACAO = 'demonstracao';
+export const PREFIXO_DA_DEMONSTRACAO = 'demonstracao#';
+
+export type Demonstracao = {
+  ligada: boolean;
+  sessao?: string;
+  voltas?: Array<{ volta: string; gravacao: string; tempo_s: number }>;
+};
+
+/** O estado da demonstração, lido a cada 5 s (as voltas dela chegam enquanto a IA dirige). */
+export function useDemonstracao(): Demonstracao | null {
+  const [estado, setEstado] = useState<Demonstracao | null>(null);
+  useEffect(() => {
+    let cancelado = false;
+    let timer: number | undefined;
+    const ler = async () => {
+      try {
+        const d = await api.getDemonstracao();
+        if (!cancelado) setEstado(d && typeof d.ligada === 'boolean' ? d : null);
+      } catch {
+        /* sem resposta: fica o último estado */
+      }
+      if (!cancelado) timer = window.setTimeout(ler, 5000);
+    };
+    ler();
+    return () => {
+      cancelado = true;
+      window.clearTimeout(timer);
+    };
+  }, []);
+  return estado;
+}
+
+/**
+ * A sessão da demonstração como as do relatório, para a tela Volta. As curvas (os trechos da pista) vêm do
+ * relatório; as medianas do piloto ficam de fora, porque a demonstração não se compara com as voltas dele.
+ */
+export function sessaoDaDemonstracao(d: Demonstracao | null, base: Sessao | undefined): Sessao | null {
+  const voltas = d?.ligada ? d.voltas ?? [] : [];
+  if (!voltas.length || !base) return null;
+  const tempos = voltas.map((v) => v.tempo_s).sort((a, b) => a - b);
+  return {
+    sessao: SESSAO_DA_DEMONSTRACAO,
+    gravacoes: [],
+    voltas,
+    curvas: base.curvas.map((c) => ({ ...c, perda_para_ia_s: null, intervalo_90_s: null })),
+    resumo: { voltas: voltas.length, melhor_s: tempos[0], mediana_s: tempos[Math.floor(tempos.length / 2)], volta_da_ia_s: NaN },
+  };
+}

@@ -53,6 +53,8 @@ a volta da IA do jogo nao e mais referencia. "Melhor volta da sessão" virou "Me
 """
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass
 from typing import Any, Dict, Mapping, Optional, Sequence
 
@@ -71,7 +73,7 @@ FALA_MAXIMA_S = {"coach": 7.3, "resumo": 8.0, "analise": 8.8, "teste": 8.8, "cur
 # "Melhor volta, 2,5 segundos atras da referencia" (07/11).
 FALA_ALVO = {"volta_do_modelo": "da referência", "minha_melhor": "do seu recorde"}
 REFERENCIA_COM_ARTIGO = {"volta_do_modelo": "a referência", "minha_melhor": "o seu recorde"}
-TRECHO_FALADO = {"freada": "freada", "minima": "mínima", "saida": "saída"}
+TRECHO_FALADO = {"freada": "frenagem", "minima": "mínima", "saida": "saída"}
 
 
 @dataclass(frozen=True)
@@ -84,6 +86,16 @@ class CurvaDaPista:
     fim_m: float
     trecho_inicio_m: float
     trecho_fim_m: float
+
+
+# Pedido 52 (ADR 0033, emenda de 16/11, item 1): a fala diz uma das causas medidas do 45 (a freada, a minima,
+# o tracado, a saida ou o acelerador), pelas palavras com que `causa_falada`, `causa_principal` e
+# `_diferenca_falada` as abrem.
+CAUSA_NA_FALA = re.compile(r"\b([Ff]reou|[Mm]ínima|[Pp]assou|[Ss]aiu|[Aa]celerou)\b")
+
+
+def fala_tem_causa(fala: Optional[str]) -> bool:
+    return bool(fala and CAUSA_NA_FALA.search(fala))
 
 
 def _numero(valor: Any) -> Optional[float]:
@@ -195,7 +207,7 @@ def causa_falada(causa: Optional[Mapping[str, Any]], alvo: str = "") -> Optional
 
 
 def causa_escrita(causa: Optional[Mapping[str, Any]], alvo: str = "") -> Optional[str]:
-    """A causa no cartao, com o numero completo: "na freada, +0,52 s; freou 15 m antes da IA"."""
+    """A causa no cartao, com o numero completo: "na frenagem, +0,52 s; freou 15 m antes da IA"."""
     if not causa:
         return None
     contra = f" {alvo}" if alvo else ""
@@ -229,7 +241,12 @@ def _clausula_da_minima(tipo: Optional[str], ref_kmh: float, sua_kmh: float) -> 
 
 
 def _nome_falado(codigo: Optional[str]) -> Optional[str]:
-    return f"Curva {int(codigo[1:])}" if codigo and codigo[1:].isdigit() else None
+    """ADR 0033, decisoes de 02/12 a tarde, item 4: o nome oficial da curva (ou "Curva 4", sem nome ou com a numeracao)."""
+    if not (codigo and codigo[1:].isdigit()):
+        return None
+    from core.engenheiro import nomes as N
+
+    return N.escrito(codigo)
 
 
 def causa_principal(ev: Mapping[str, Any], tipo: Optional[str]) -> Optional[Dict[str, Any]]:
@@ -511,7 +528,7 @@ def _diferenca_falada(medida: str, valor: float, extra: Mapping[str, Any], alvo:
 
 def _diferenca_escrita(medida: str, valor: float, extra: Mapping[str, Any]) -> str:
     if medida == "freada":
-        return f"freada {int(round(abs(valor)))} m {'antes' if valor < 0 else 'depois'}"
+        return f"frenagem {int(round(abs(valor)))} m {'antes' if valor < 0 else 'depois'}"
     if medida == "minima":
         return f"mínima {int(round(extra.get('sua', 0)))} contra {int(round(extra.get('ref', 0)))} km/h"
     if medida == "acelerador":

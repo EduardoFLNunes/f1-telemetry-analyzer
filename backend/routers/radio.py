@@ -14,6 +14,8 @@
   `GET /api/radio/replay-da-volta/{volta}?curva=C01` (o replay de qualquer volta ou curva),
   `GET /api/radio/melhor` (a melhor volta, para o minimapa) e `POST /api/radio/abrir-no-app`
   (o app do jogo pede, e o backend avisa o app do Windows pelo WebSocket que ja existe).
+* Pedido 52: `GET /api/radio/engenheiro` (a lista do engenheiro, para a janela "Engenheiro" do app do jogo).
+* Pedido 52 (22/11): `GET` e `POST /api/radio/engenheiro/config` (as chaves do engenheiro: ligado, nivel, escopo e treino).
 * `GET /api/radio/minimapa`: a pista simplificada, a volta de referencia e as curvas da
   ultima analise, para o minimapa do app do jogo (pedido 35, Parte E).
 * `GET /api/live/volta`: a volta em andamento inteira (pedido 31, Parte D).
@@ -111,6 +113,37 @@ async def post_abrir_no_app(corpo: dict = Body(...)):
         return {"entregue": False, "motivo": "o app do Windows está fechado"}
     await manager.broadcast({"type": "abrir_replay", "data": {"volta": int(volta), "curva": corpo.get("curva")}})
     return {"entregue": True, "clientes": clientes}
+
+
+@router.get("/engenheiro")
+async def get_engenheiro():
+    """Pedido 52 (ADR 0033): a lista do engenheiro para a janela do app do jogo (a frase, o s_fala, o ponto da
+    acao, a conferencia, a acuracia e a volta lenta)."""
+    return _json(await asyncio.to_thread(_radio().engenheiro))
+
+
+@router.get("/engenheiro/config")
+async def get_config_do_engenheiro():
+    """ADR 0033, decisoes de 22/11, item 6: as chaves do engenheiro (ligado, nivel, escopo, curvas e treino)."""
+    return _json(await asyncio.to_thread(_radio().config_do_engenheiro))
+
+
+@router.post("/engenheiro/config")
+async def post_config_do_engenheiro(corpo: dict = Body(...)):
+    """Os botoes da janela "Engenheiro" do jogo mudam as chaves; `iniciarTreino` e `pararTreino` comandam o treino."""
+    return _json(await asyncio.to_thread(_radio().mudar_config_do_engenheiro, corpo))
+
+
+@router.get("/engenheiro/audio/{chave}")
+async def get_audio_do_engenheiro(chave: str):
+    """Pedido 52 (ADR 0033, emenda de 20/11, item 2): o audio de uma fala planejada, que o app do jogo baixa antes
+    e toca pelo `s` do carro."""
+    if not chave.isalnum() or len(chave) > 40:
+        raise HTTPException(status_code=400, detail="chave inválida")
+    arquivo = _radio().arquivo_da_fala_do_engenheiro(chave)
+    if arquivo is None or not arquivo.exists():
+        raise HTTPException(status_code=404, detail="fala sem áudio")
+    return FileResponse(str(arquivo), media_type="audio/wav", filename=f"engenheiro_{chave}.wav")
 
 
 @router.post("/teste")

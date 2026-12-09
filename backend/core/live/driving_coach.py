@@ -139,8 +139,16 @@ class LiveDrivingCoach:
         *,
         min_loss_seconds: float = MIN_LOSS_SECONDS,
         min_gap_seconds: float = MIN_SECONDS_BETWEEN_EVENTS,
+        demonstracao: Optional[bool] = None,
     ):
         self.event_bus = event_bus
+        # ADR 0033, decisoes de 02/12: com o modo de demonstracao, a volta da IA conta como do piloto, e o foco sai so
+        # das voltas da sessao (como um piloto novo). Sem o modo, tudo como antes.
+        if demonstracao is None:
+            from core import demonstracao as _demo
+
+            demonstracao = _demo.ligada()
+        self.demonstracao = bool(demonstracao)
         self.model_provider = model_provider
         self.loop_ref_provider = loop_ref_provider
         self.geometry_provider = geometry_provider
@@ -241,7 +249,7 @@ class LiveDrivingCoach:
             self._numero_no_meio = lap_number
         index = min(int(progress * model.microsectors), model.microsectors - 1)
         if not _legacy(model):
-            if ai_controlled(frame) is True:
+            if ai_controlled(frame) is True and not self.demonstracao:
                 self._lap_had_ai = True
             key = (id(model), getattr(model, "reference_kind", None), getattr(model, "reference_lap_id", None))
             if self._focus_key != key:
@@ -396,6 +404,9 @@ class LiveDrivingCoach:
                     by_sector.setdefault(index, []).append(diff)
             medians = {k: statistics.median(v) for k, v in by_sector.items() if len(v) == len(self._session_laps)}
             source = "sessao"
+        elif self.demonstracao:
+            # ADR 0033, decisoes de 02/12, item 5: sem as medianas do piloto no modelo
+            medians, source = {}, "sessao"
         else:
             medians = {
                 t.index: float(t.median_seconds) - float(t.reference_seconds)
