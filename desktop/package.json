@@ -2,7 +2,7 @@
   "name": "automobilista-telemetria-desktop",
   "private": true,
   "productName": "Automobilista Telemetria",
-  "version": "0.1.7-phase-16",
+  "version": "0.9.0-engenheiro",
   "description": "Sistema desktop de telemetria e analise de desempenho para simulacao automobilistica com Assetto Corsa.",
   "author": "Eduardo Francisco",
   "copyright": "Copyright (c) 2026 Eduardo Francisco",
@@ -14,10 +14,14 @@
     "desktop:prod:autostart": "node scripts/start.js --production --autostart",
     "build:frontend": "cd ../frontend && npm.cmd run build",
     "build:backend": "powershell -ExecutionPolicy Bypass -File ../backend/packaging/build_backend.ps1",
-    "desktop:build": "npm run build:frontend && npm run build:backend && npm run pack",
+    "desktop:build": "npm run stamp && npm run build:frontend && npm run build:backend && npm run pack",
     "pack": "electron-builder --dir",
-    "dist:win": "npm run build:frontend && npm run build:backend && npm run dist:win:package",
-    "dist:win:package": "electron-builder --win nsis"
+    "dist:win": "npm run stamp && npm run build:frontend && npm run build:backend && npm run dist:win:package && npm run publicar",
+    "dist:win:package": "electron-builder --win nsis",
+    "publicar": "node scripts/publish-version.js",
+    "versoes": "node scripts/publish-version.js --indice",
+    "stamp": "node scripts/stamp-build-info.js",
+    "test": "node --test"
   },
   "devDependencies": {
     "electron": "^42.3.3",
@@ -34,14 +38,27 @@
     "files": [
       "main.js",
       "preload.js",
+      "version-service.js",
+      "log-rotativo.js",
       "package.json",
+      "build-info.json",
       "assets/**/*",
       "scripts/**/*"
     ],
     "extraResources": [
       {
-        "from": "../backend/dist/automobilista-backend.exe",
-        "to": "backend/automobilista-backend.exe"
+        "from": "../backend/dist/automobilista-backend",
+        "to": "backend/automobilista-backend"
+      },
+      {
+        "from": "../data/reference_models",
+        "to": "data/reference_models",
+        "filter": [
+          "*.optimal.json",
+          "*.volta_do_modelo.json",
+          "*.marcos.json",
+          "*.ruido_por_trecho.json"
+        ]
       },
       {
         "from": "../frontend/dist",

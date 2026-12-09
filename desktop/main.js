@@ -4,6 +4,20 @@ const fs = require('node:fs');
 const http = require('node:http');
 const https = require('node:https');
 const path = require('node:path');
+const { criarLogRotativo } = require('./log-rotativo');
+
+// Pedido 28: a test run of the packaged app keeps everything Electron writes --
+// Chromium profile, logs, the backend's data -- out of the real data folder.
+// It has to happen before anything asks Electron for a path.
+const USER_DATA_OVERRIDE = process.env.AT_DESKTOP_USER_DATA_DIR
+  ? path.resolve(process.env.AT_DESKTOP_USER_DATA_DIR)
+  : null;
+if (USER_DATA_OVERRIDE) {
+  fs.mkdirSync(USER_DATA_OVERRIDE, { recursive: true });
+  app.setPath('userData', USER_DATA_OVERRIDE);
+  app.setPath('sessionData', USER_DATA_OVERRIDE);
+  app.setPath('crashDumps', path.join(USER_DATA_OVERRIDE, 'Crashpad'));
+}
 
 const APP_ROOT = app.isPackaged ? path.dirname(process.execPath) : path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -11,8 +25,11 @@ const REPO_FRONTEND_DIST = path.join(REPO_ROOT, 'frontend', 'dist', 'index.html'
 const DEFAULT_FRONTEND_DEV_URL = 'http://127.0.0.1:5173';
 const DEFAULT_BACKEND_URL = 'http://127.0.0.1:8000';
 const BACKEND_EXE_NAME = process.platform === 'win32' ? 'automobilista-backend.exe' : 'automobilista-backend';
+// PyInstaller --onedir (pedido 28): the executable sits in its own folder, next
+// to `_internal`, instead of unpacking ~0.37 GB into %TEMP% on every start.
+const BACKEND_DIR_NAME = 'automobilista-backend';
 const EXPECTED_BACKEND_SERVICE = 'automobilista-telemetria-backend';
-const EXPECTED_BACKEND_VERSION = 'phase-16-consolidation';
+const EXPECTED_BACKEND_VERSION = 'engenheiro';
 const WINDOW_ICON_NAME = process.platform === 'win32' ? 'icon.ico' : 'icon.png';
 const ASSETTO_PLUGIN_ID = 'ac_opponents_exporter';
 const ASSETTO_PLUGIN_DISPLAY_NAME = 'Opponents Exporter';
@@ -20,8 +37,17 @@ const ASSETTO_PLUGIN_FILE = 'ac_opponents_exporter.py';
 const ASSETTO_CONFIG_FILE = 'assetto-corsa-setup.json';
 const UDP_OPPONENTS_HOST = process.env.AT_UDP_OPPONENTS_HOST || '127.0.0.1';
 const UDP_OPPONENTS_PORT = Number(process.env.AT_UDP_OPPONENTS_PORT || 8765);
-const DESKTOP_BRANCH_NAME = process.env.AT_DESKTOP_BRANCH_NAME || 'Phase 16';
-const DESKTOP_WINDOW_TITLE = `Automobilista Telemetria - ${DESKTOP_BRANCH_NAME}`;
+// Pedido 29: o título da janela é o nome do produto do TCC. O productName do
+// instalador ("Automobilista Telemetria") e a pasta de dados não mudam.
+const PRODUCT_DISPLAY_NAME = 'Sistema de Telemetria e Otimização de Trajetórias';
+const DESKTOP_BRANCH_NAME = process.env.AT_DESKTOP_BRANCH_NAME || '';
+// Pedido 33, Parte C: toda janela aberta para teste ou captura leva "[teste]" no
+// título, para não ser confundida com o app instalado (em 15/10 e 17/10 houve
+// gravação numa janela de teste esquecida aberta). É teste a execução com a
+// pasta de dados isolada (AT_DESKTOP_USER_DATA_DIR) ou com AT_DESKTOP_TESTE=1.
+const DESKTOP_TEST_RUN = Boolean(USER_DATA_OVERRIDE) || process.env.AT_DESKTOP_TESTE === '1';
+const DESKTOP_WINDOW_TITLE = `${DESKTOP_TEST_RUN ? '[teste] ' : ''}${
+  DESKTOP_BRANCH_NAME ? `${PRODUCT_DISPLAY_NAME} - ${DESKTOP_BRANCH_NAME}` : PRODUCT_DISPLAY_NAME}`;
 
 const FRONTEND_URL = process.env.AT_DESKTOP_FRONTEND_URL || DEFAULT_FRONTEND_DEV_URL;
 const BACKEND_URL = stripTrailingSlash(process.env.AT_BACKEND_URL || DEFAULT_BACKEND_URL);
@@ -68,6 +94,7 @@ const desktopRuntimeState = {
   backendResourceRoot: null,
   backendRuntimeRoot: null,
   logsDir: null,
+  coachRepoPath: null,
 };
 
 function resolveBackendResourceRoot() {
@@ -470,7 +497,7 @@ function resolveFrontendIndexPath() {
 }
 
 function packagedResourceBackendPath() {
-  return path.join(resolveBackendResourceRoot(), 'backend', BACKEND_EXE_NAME);
+  return path.join(resolveBackendResourceRoot(), 'backend', BACKEND_DIR_NAME, BACKEND_EXE_NAME);
 }
 
 function samePath(left, right) {
@@ -484,9 +511,9 @@ function packagedBackendCandidates() {
   if (configured) candidates.push(configured);
 
   candidates.push(packagedResourceBackendPath());
-  candidates.push(path.join(__dirname, 'resources', 'backend', BACKEND_EXE_NAME));
-  candidates.push(path.join(REPO_ROOT, 'backend', 'dist', BACKEND_EXE_NAME));
-  candidates.push(path.join(REPO_ROOT, 'dist', BACKEND_EXE_NAME));
+  candidates.push(path.join(__dirname, 'resources', 'backend', BACKEND_DIR_NAME, BACKEND_EXE_NAME));
+  candidates.push(path.join(REPO_ROOT, 'backend', 'dist', BACKEND_DIR_NAME, BACKEND_EXE_NAME));
+  candidates.push(path.join(REPO_ROOT, 'dist', BACKEND_DIR_NAME, BACKEND_EXE_NAME));
   return candidates;
 }
 
@@ -514,6 +541,43 @@ function resolvePythonRunnerLaunch() {
     cwd: REPO_ROOT,
     runnerPath,
     useShell: false,
+  };
+}
+
+function readBuildInfo() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, 'build-info.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The repository the coach reads its model and geometry from (pedido 28).
+ *
+ * `AT_REPO_PATH` first. A source run is its own repository. An installed app
+ * uses the one it was built from, stamped in build-info.json, as long as it is
+ * still there; otherwise none, and the "Coleta de dados" tab asks for it.
+ */
+function resolveCoachRepo() {
+  const configured = resolveMaybeRelativePath(process.env.AT_REPO_PATH);
+  if (configured) return configured;
+  if (!app.isPackaged) return REPO_ROOT;
+  const stamped = readBuildInfo()?.repoPath;
+  if (stamped && safeExists(path.join(stamped, '.git'))) return stamped;
+  return null;
+}
+
+/** Which build is recording, for each session's metadata.json (pedido 28). A source run asks git instead. */
+function appIdentityEnv() {
+  if (!app.isPackaged) return {};
+  const info = readBuildInfo() || {};
+  return {
+    AT_APP_VERSION: info.version || app.getVersion(),
+    AT_APP_COMMIT: info.commit || '',
+    AT_APP_BUILD_DIRTY: info.dirty === null || info.dirty === undefined ? '' : String(info.dirty),
+    AT_APP_BUILT_AT: info.builtAt || '',
+    AT_APP_PACKAGED: 'true',
   };
 }
 
@@ -674,7 +738,10 @@ function startBackendProcess() {
   const logsDir = ensureLogsDir();
   const backendResourceRoot = resolveBackendResourceRoot();
   const backendRuntimeRoot = resolveBackendRuntimeRoot();
-  const backendLog = fs.createWriteStream(path.join(logsDir, 'backend.log'), { flags: 'a' });
+  const coachRepo = resolveCoachRepo();
+  desktopRuntimeState.coachRepoPath = coachRepo;
+  // Pedido 36: o log gira em 20 MB e guarda 5 arquivos (backend.1.log a backend.5.log).
+  const backendLog = criarLogRotativo(path.join(logsDir, 'backend.log'), { avisar: appendDesktopLog });
   backendLog.write(`\n[${new Date().toISOString()}] Starting ${launch.source}: ${launch.command} ${launch.args.join(' ')}\n`);
   backendProcess = spawn(launch.command, launch.args, {
     cwd: launch.cwd || APP_ROOT,
@@ -686,6 +753,8 @@ function startBackendProcess() {
       AT_BACKEND_RESOURCE_ROOT: process.env.AT_BACKEND_RESOURCE_ROOT || backendResourceRoot,
       AT_BACKEND_RUNTIME_ROOT: process.env.AT_BACKEND_RUNTIME_ROOT || backendRuntimeRoot,
       AT_BACKEND_REPO_ROOT: process.env.AT_BACKEND_REPO_ROOT || backendResourceRoot,
+      ...(coachRepo ? { AT_REPO_PATH: coachRepo } : {}),
+      ...appIdentityEnv(),
       PYTHONUNBUFFERED: '1',
     },
   });
@@ -877,6 +946,7 @@ async function desktopRuntimeStatus() {
     backendResourceRoot: desktopRuntimeState.backendResourceRoot || resolveBackendResourceRoot(),
     backendRuntimeRoot: desktopRuntimeState.backendRuntimeRoot || resolveBackendRuntimeRoot(),
     logsDir: desktopRuntimeState.logsDir || resolveLogsDir(),
+    userDataDir: app.getPath('userData'),
     backendOnline: health.ok,
     healthStatusCode: health.statusCode,
     healthOk: health.ok,
@@ -903,7 +973,7 @@ async function createWindow() {
     minWidth: 1024,
     minHeight: 640,
     title: DESKTOP_WINDOW_TITLE,
-    backgroundColor: '#06060d',
+    backgroundColor: '#08090b',
     ...(resolveWindowIconPath() ? { icon: resolveWindowIconPath() } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -941,8 +1011,12 @@ async function createWindow() {
 
 app.whenReady().then(async () => {
   appendDesktopLog('Desktop shell starting.');
-  await prepareBackendRuntime();
+  // Pedido 29: a janela abre logo e o hero da tela Sessões mostra o backend
+  // subindo pelo /api/health (até cerca de 40 s na primeira abertura). Antes, a
+  // janela só abria depois que o backend respondia.
+  const backendReady = prepareBackendRuntime();
   await createWindow();
+  await backendReady;
 
   app.on('activate', async () => {
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -959,9 +1033,124 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 
+// ── versions, and pulling the project forward ───────────────────────────────
+//
+// The repository is the yardstick, so this only does anything on a machine that
+// has one -- which is the machine the project is developed on. Everywhere else
+// it reports the installed versions and says the repository is unavailable,
+// rather than pretending it could update.
+
+const versionService = require('./version-service');
+
+function resolveProjectRepo() {
+  const configured = resolveMaybeRelativePath(process.env.AT_REPO_PATH);
+  if (configured) return configured;
+  // In a dev run REPO_ROOT is the checkout. In a packaged app it is the folder
+  // the executable sits in, which is only a repository if the user installed
+  // into one -- `collect` checks for `.git` and reports honestly either way.
+  return REPO_ROOT;
+}
+
+async function versionStatus(_event, options = {}) {
+  try {
+    return await versionService.collect({
+      appRoot: __dirname,
+      resourceRoot: resolveBackendResourceRoot(),
+      repoPath: resolveProjectRepo(),
+      fallbackVersion: app.getVersion(),
+      fetch: Boolean(options && options.fetch),
+    });
+  } catch (error) {
+    return { error: String(error?.message || error) };
+  }
+}
+
+let updateInProgress = false;
+
+/**
+ * Pull the repository and rebuild what the app runs from.
+ *
+ * Deliberately not silent and not automatic: it reports each step to the
+ * renderer and stops at the first failure. A half-applied update -- code pulled
+ * but backend not rebuilt -- is worse than no update, because the two halves
+ * disagree about what the app is.
+ */
+async function runProjectUpdate(event) {
+  if (updateInProgress) return { ok: false, error: 'Uma atualizacao ja esta em andamento.' };
+  const repoPath = resolveProjectRepo();
+  const state = await versionService.repositoryState(repoPath);
+  if (!state.available) {
+    return { ok: false, error: 'Nenhum repositorio git encontrado nesta maquina.', repo: state };
+  }
+  if (state.dirty) {
+    // Rebasing over uncommitted work is how people lose it.
+    return { ok: false, error: 'A arvore tem mudancas nao commitadas. Commite ou guarde antes de atualizar.' };
+  }
+
+  updateInProgress = true;
+  const steps = [];
+  const report = (step, ok, detail) => {
+    const entry = { step, ok, detail: detail || null, at: new Date().toISOString() };
+    steps.push(entry);
+    try {
+      event?.sender?.send('update:progress', entry);
+    } catch { /* a closed window must not fail the update */ }
+    return entry;
+  };
+
+  try {
+    const pull = await versionService.runGit(['pull', '--ff-only'], repoPath, 120000);
+    report('git pull', pull.ok, pull.ok ? pull.stdout : pull.stderr || pull.error);
+    if (!pull.ok) return { ok: false, steps, error: 'git pull falhou.' };
+
+    const commands = [
+      { step: 'frontend', command: 'npm', args: ['--prefix', 'frontend', 'run', 'build'], cwd: repoPath },
+      {
+        step: 'backend',
+        command: 'powershell',
+        args: ['-ExecutionPolicy', 'Bypass', '-File', path.join(repoPath, 'backend', 'packaging', 'build_backend.ps1')],
+        cwd: repoPath,
+      },
+    ];
+
+    for (const item of commands) {
+      const result = await new Promise((resolve) => {
+        const child = spawn(item.command, item.args, { cwd: item.cwd, shell: true, windowsHide: true });
+        let tail = '';
+        const keep = (chunk) => { tail = (tail + String(chunk)).slice(-4000); };
+        child.stdout?.on('data', keep);
+        child.stderr?.on('data', keep);
+        child.on('error', (error) => resolve({ ok: false, tail: String(error?.message || error) }));
+        child.on('close', (code) => resolve({ ok: code === 0, tail }));
+      });
+      report(item.step, result.ok, result.tail);
+      if (!result.ok) return { ok: false, steps, error: `Build de ${item.step} falhou.` };
+    }
+
+    report('concluido', true, 'Reinicie o aplicativo para rodar a versao nova.');
+    return { ok: true, steps, restartRequired: true };
+  } catch (error) {
+    return { ok: false, steps, error: String(error?.message || error) };
+  } finally {
+    updateInProgress = false;
+  }
+}
+
 ipcMain.handle('backend:health', backendHealth);
 ipcMain.handle('desktop:runtime', desktopRuntimeStatus);
 ipcMain.handle('desktop:open-logs', openLogsDir);
+// Pedido 45 (E.6): o botao "Abrir no app", na janela do jogo. O Windows pode so piscar a barra de tarefas
+// (ele so deixa roubar o foco de quem esta na frente em alguns casos): isso nao e erro.
+ipcMain.handle('janela:trazer-para-a-frente', () => {
+  if (!mainWindow || mainWindow.isDestroyed()) return { ok: false };
+  if (mainWindow.isMinimized()) mainWindow.restore();
+  mainWindow.show();
+  mainWindow.focus();
+  mainWindow.flashFrame(!mainWindow.isFocused());
+  return { ok: true, focada: mainWindow.isFocused() };
+});
+ipcMain.handle('version:status', versionStatus);
+ipcMain.handle('update:run', (event) => runProjectUpdate(event));
 ipcMain.handle('assetto:detect', detectAssettoCorsaInstallPaths);
 ipcMain.handle('assetto:plugin-status', getAssettoPluginStatus);
 ipcMain.handle('assetto:open-folder-picker', openAssettoFolderPicker);

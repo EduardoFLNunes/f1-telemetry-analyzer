@@ -21,14 +21,21 @@ import logging
 import math
 import os
 import re
+import sys
 import time
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from core import demonstracao
+from core import servidor_no_windows
 from core.assisted_analysis import AssistedAnalysisService
 from core.assetto_shared_memory_gate import shared_memory_gate_status
 from core.cache.track_cache import TrackCache
+from core.coleta import origem_app
+from core.coleta.ao_vivo import MonitorAoVivo
+from core.coleta.conferencia import ServicoConferencia
+from core.coleta.configuracao import AppConfig
 from core.data_quality import (
     DataQualityReporter,
     TelemetryReliabilityMonitor,
@@ -79,13 +86,40 @@ RUNTIME_ROOT = Path(
     or RESOURCE_ROOT
 ).resolve()
 REPO_ROOT = RESOURCE_ROOT
+
+# ADR 0033, decisoes de 02/12: o modo de demonstracao, so com AT_DEMONSTRACAO=1 (o iniciar_demonstracao.ps1).
+# A referencia do coach fica presa na volta do modelo so neste processo; nada vai para a configuracao.
+DEMONSTRACAO = demonstracao.ligada()
+# 02/12, 19h39: no Windows, uma conexao que cai no `accept` fechava o socket do servidor (Python 3.9, laco Proactor)
+servidor_no_windows.instalar()
+DEMONSTRACAO_SESSAO = datetime.now().strftime("%Y-%m-%d_%H-%M-%S_demonstracao") if DEMONSTRACAO else None
+if DEMONSTRACAO:
+    os.environ["AT_COACH_REFERENCE"] = demonstracao.REFERENCIA
+
+
+def _default_repository():
+    """The repository the coach reads its model from, unless the app configuration says otherwise.
+
+    Electron passes the one the app was built from (`AT_REPO_PATH`); run from
+    the source tree, it is the tree itself. A packaged backend started by hand
+    has none, and the coach stays silent until one is configured (pedido 28).
+    """
+    configured = os.environ.get("AT_REPO_PATH")
+    if configured:
+        return Path(configured).resolve(), "AT_REPO_PATH"
+    if not getattr(sys, "frozen", False):
+        return BACKEND_DIR.parent, "codigo-fonte"
+    return None, None
+
+
+app_config = AppConfig(RUNTIME_ROOT, *_default_repository(), resource_root=RESOURCE_ROOT)
 REPLAY_TRACK_CACHE_NAME = "telemetry_reconstructed_multilap_v1"
 LIVE_TRACK_CACHE_PREFIX = "assetto_corsa"
 TRACK_CACHE_DIR = RUNTIME_ROOT / "data" / "cache" / "tracks"
 PRIMARY_TELEMETRY_FIXTURE = RESOURCE_ROOT / "data" / "example_telemetry.csv"
 DEBUG_TELEMETRY_FIXTURE = RESOURCE_ROOT / "data" / "example_telemetryOld.csv"
 BACKEND_SERVICE_NAME = "automobilista-telemetria-backend"
-BACKEND_PHASE_VERSION = "phase-16-consolidation"
+BACKEND_PHASE_VERSION = "engenheiro"
 
 runtime_state = RuntimeState()
 telemetry_buffer = TelemetryBuffer(max_size=20000)
@@ -101,6 +135,17 @@ opponents_config = OpponentsRuntimeConfig.from_env()
 opponents_runtime: Optional[OpponentsRuntime] = None
 recording_runtime: Optional[RecordingRuntime] = None
 recent_coaching_events: List[Dict[str, Any]] = []
+# decisoes de 02/12: as voltas da demonstracao (so na memoria, para a tela Volta) e as capturas automaticas
+voltas_da_demonstracao = demonstracao.VoltasDaDemonstracao() if DEMONSTRACAO else None
+capturas_da_demonstracao: Optional[Any] = None
+if DEMONSTRACAO:
+    from core.capturas_da_demonstracao import CapturasDaDemonstracao
+
+    capturas_da_demonstracao = CapturasDaDemonstracao(
+        demonstracao.pasta_das_capturas(RUNTIME_ROOT) / DEMONSTRACAO_SESSAO,
+        registrar=lambda evento, **campos: demonstracao.registrar(RUNTIME_ROOT, evento, sessao=DEMONSTRACAO_SESSAO,
+                                                                   **campos),
+    )
 session_repository = SessionRepository(recording_config_from_env(RUNTIME_ROOT).output_root)
 _validation_sessions_cache: List[Dict[str, Any]] = []
 _validation_sessions_cache_at = 0.0
@@ -109,6 +154,9 @@ _validation_sessions_cache_at = 0.0
 # `Program Files` it is read-only outright -- and the two directories below are
 # the ones this backend writes to at runtime.
 live_driving_coach: Optional[Any] = None
+# Pedido 31: o radio do engenheiro (core/radio), criado com o coach ao vivo.
+radio_do_engenheiro: Optional[Any] = None
+volta_ao_vivo: Optional[Any] = None
 external_reference_repository = ExternalReferenceRepository(
     REPO_ROOT,
     data_dir=RUNTIME_ROOT / "data" / "external_references",
@@ -125,7 +173,152 @@ assisted_analysis_service = AssistedAnalysisService(
     track_cache,
     external_reference_repository=external_reference_repository,
     runtime_root=RUNTIME_ROOT,
+    coach_settings=app_config,
 )
+
+
+def _referencia_do_radio() -> Dict[str, Any]:
+    """A referencia escolhida do coach, com o tempo do store v2 (uma fonte para cada numero)."""
+    model = getattr(live_driving_coach, "_model", None) if live_driving_coach is not None else None
+    if model is None:
+        return {}
+    from core.coleta.estado import tempos_do_store
+
+    lap_id = getattr(model, "reference_lap_id", None)
+    tipo = getattr(model, "reference_kind", None)
+    if tipo == "volta_do_modelo":
+        # ADR 0032: a volta do modelo nao esta no store; o tempo e o do arquivo dela (a grade).
+        modelo = app_config.volta_do_modelo()
+        tempo = modelo.get("tempo_s") if modelo is not None and modelo.get("lap_id") == lap_id else None
+    else:
+        tempo = tempos_do_store(app_config.coach_root()).get(str(lap_id)) if lap_id else None
+    return {"tipo": tipo, "volta": lap_id,
+            "tempoS": tempo if tempo is not None else getattr(model, "reference_lap_seconds", None)}
+
+
+def _volta_de_referencia_do_radio() -> Optional[Dict[str, Any]]:
+    """Pedido 35: a volta de referencia escolhida, na grade do store v2 (a mesma leitura da tela Volta).
+
+    Pedido 51 (ADR 0032): a volta do modelo vem do arquivo dela, no mesmo formato.
+    """
+    ref = _referencia_do_radio()
+    if not ref.get("volta"):
+        return None
+    from routers.leitura import leitor_do_store
+
+    return leitor_do_store.ler_volta(app_config.coach_root(), str(ref["volta"]))
+
+
+def _sua_melhor_volta_do_radio() -> Optional[Dict[str, Any]]:
+    """Pedido 52 (ADR 0033, item 2): a "Sua melhor volta" do modelo do coach, na grade, para a melhor passagem."""
+    model = getattr(live_driving_coach, "_model", None) if live_driving_coach is not None else None
+    lap_id = ((getattr(model, "references", None) or {}).get("minha_melhor") or {}).get("lap_id")
+    if not lap_id:
+        return None
+    from core.radio.analise import grade
+    from routers.leitura import leitor_do_store
+
+    volta = leitor_do_store.ler_volta(app_config.coach_root(), str(lap_id))
+    if not volta or not volta.get("disponivel", True) or volta.get("tempoS") is None:
+        return None
+    return {"grade": grade(volta), "tempoS": float(volta["tempoS"]), "lapId": lap_id}
+
+
+def _melhor_do_store_do_radio() -> Optional[float]:
+    """Pedido 45 (C.1): a melhor volta do carro e da pista em todas as sessoes do store."""
+    from core.coleta.estado import melhor_do_store
+
+    frame_track = getattr(live_driving_coach, "_track", None) if live_driving_coach is not None else None
+    return melhor_do_store(app_config.coach_root(), frame_track, source_manager.current_car_model())
+
+
+def _volta_no_store_do_radio(sessao: Optional[str], tempo_s: Optional[float]) -> Optional[Dict[str, Any]]:
+    """Pedido 45 (E.6): a volta no store, para o caminho ate a tela Volta."""
+    from core.coleta.estado import volta_no_store
+
+    return volta_no_store(app_config.coach_root(), sessao, tempo_s)
+
+
+def _sessao_do_radio() -> Optional[str]:
+    if recording_runtime is None:
+        return None
+    status = recording_runtime.status().to_api()
+    return status.get("sessionId") if status.get("recording") else None
+
+
+def _ligar_o_radio() -> None:
+    """Pedido 31: o radio ouve as frases do coach e os quadros, depois do coach."""
+    global radio_do_engenheiro
+    try:
+        from core.radio.servico import RadioDoEngenheiro
+
+        radio_do_engenheiro = RadioDoEngenheiro(
+            pasta_de_dados=RUNTIME_ROOT,
+            repositorio=app_config.coach_root,
+            posicao=lambda: live_driving_coach.posicao_oficial() if live_driving_coach is not None else None,
+            ultima_volta=lambda: getattr(live_driving_coach, "ultima_volta", None),
+            referencia=_referencia_do_radio,
+            sessao=_sessao_do_radio,
+            # Pedido 35: a volta que acabou de fechar, na grade, e a volta de referencia do store,
+            # para o resumo dizer a curva que mais perdeu e a analise das voltas (ADR 0021).
+            volta_fechada=lambda: volta_ao_vivo.ultima_fechada() if volta_ao_vivo is not None else None,
+            volta_de_referencia=_volta_de_referencia_do_radio,
+            volta_atual=lambda: volta_ao_vivo.estado() if volta_ao_vivo is not None else None,
+            melhor_do_store=_melhor_do_store_do_radio,
+            volta_parcial=lambda: volta_ao_vivo.ultima_parcial() if volta_ao_vivo is not None else None,
+            # Pedido 52 (ADR 0033): os arquivos do engenheiro (a volta do modelo, os marcos e o ruido) no
+            # repositorio, na pasta de dados e na de recursos, e a "Sua melhor volta" para a melhor passagem.
+            raizes=lambda: [app_config.coach_root(), app_config.runtime_root, app_config.resource_root],
+            sua_melhor_volta=_sua_melhor_volta_do_radio,
+            demonstracao=DEMONSTRACAO,
+            voltas_da_demonstracao=voltas_da_demonstracao,
+            capturas=capturas_da_demonstracao,
+        )
+        event_bus.subscribe(PROCESSED_FRAME, radio_do_engenheiro.on_frame)
+        event_bus.subscribe(COACHING_EVENT, radio_do_engenheiro.on_coaching_event)
+        logger.info("Radio do engenheiro ligado")
+    except Exception as error:
+        logger.warning("Radio do engenheiro indisponivel: %s", error)
+    global volta_ao_vivo
+    try:
+        from core.live.volta_ao_vivo import VoltaAoVivo
+
+        def pontos_da_grade():
+            projetor = getattr(live_driving_coach, "_projector", None)
+            return len(projetor.geometry.x) if projetor is not None else None
+
+        volta_ao_vivo = VoltaAoVivo(
+            posicao=lambda: live_driving_coach.posicao_oficial() if live_driving_coach is not None else None,
+            pontos=pontos_da_grade,
+        )
+        event_bus.subscribe(PROCESSED_FRAME, volta_ao_vivo.on_frame)
+    except Exception as error:
+        logger.warning("Radio do engenheiro indisponivel: %s", error)
+
+
+_demonstracao_encerrada = False
+
+
+def encerrar_a_demonstracao(motivo: str) -> None:
+    """Decisoes de 02/12, item 2: a linha `demonstracao` do fim (uma vez so)."""
+    global _demonstracao_encerrada
+    if not DEMONSTRACAO or _demonstracao_encerrada:
+        return
+    _demonstracao_encerrada = True
+    if capturas_da_demonstracao is not None:
+        capturas_da_demonstracao.encerrar(motivo)
+    demonstracao.registrar(RUNTIME_ROOT, "fim", sessao=DEMONSTRACAO_SESSAO, motivo=motivo,
+                           capturas=None if capturas_da_demonstracao is None else capturas_da_demonstracao.estado(),
+                           voltas=len(voltas_da_demonstracao.lista()) if voltas_da_demonstracao is not None else 0)
+
+
+def estado_da_demonstracao() -> Dict[str, Any]:
+    if not DEMONSTRACAO:
+        return {"ligada": False}
+    return {"ligada": True, "rotulo": demonstracao.ROTULO, "sessao": DEMONSTRACAO_SESSAO,
+            "encerrada": _demonstracao_encerrada, "chaves": demonstracao.CHAVES_DO_ENGENHEIRO,
+            "voltas": voltas_da_demonstracao.lista() if voltas_da_demonstracao is not None else [],
+            "capturas": None if capturas_da_demonstracao is None else capturas_da_demonstracao.estado()}
 
 
 async def remember_coaching_event(event: Dict[str, Any]):
@@ -432,6 +625,13 @@ def recording_metadata() -> Dict[str, Any]:
         "trackCache": runtime_state.current_track_name,
         "trackState": runtime_state.track_build_state.value,
         "buildMethod": runtime_state.build_method,
+        # The car, from the static page (ADR 0014): without it a reference lap
+        # cannot be restricted to the same car.
+        "carModel": source_manager.current_car_model(),
+        # Which app recorded it (pedido 28): version and commit.
+        **origem_app.metadata_fields(BACKEND_DIR.parent),
+        # ADR 0033, decisoes de 02/12: a marca da sessao de demonstracao (a origem das voltas continua a verdadeira)
+        **({demonstracao.MARCA: True} if DEMONSTRACAO else {}),
     }
 
 
@@ -461,9 +661,47 @@ def capture_gate_status() -> Dict[str, Any]:
     return {"allowed": True, "reason": None, "activeSource": active_source, "sharedMemoryGate": gate}
 
 
+def _recording_status() -> Dict[str, Any]:
+    return recording_runtime.status().to_api() if recording_runtime else {}
+
+
+# Pedido 28: what is being recorded, item by item, and the check of each lap and
+# session against what the models need.
+coleta_monitor = MonitorAoVivo(gravando=lambda: bool(recording_runtime and recording_runtime.recorder.recording))
+coleta_conferencia = ServicoConferencia(
+    RUNTIME_ROOT,
+    recording_config_from_env(RUNTIME_ROOT).output_root,
+    repositorio=app_config.coach_root,
+    estado_da_gravacao=_recording_status,
+)
+COLETA_TICK_SECONDS = 5.0
+
+
+def reload_coach() -> None:
+    """The configuration changed where the model is read from or which reference it uses."""
+    assisted_analysis_service.reload_coach()
+    if live_driving_coach is not None:
+        live_driving_coach.reset_model()
+
+
+async def _coleta_loop():
+    while True:
+        await asyncio.sleep(COLETA_TICK_SECONDS)
+        try:
+            await asyncio.to_thread(coleta_conferencia.tick)
+        except Exception as error:  # the check must never take the backend down
+            logger.warning("Coleta check tick failed: %s", error)
+
+
 def build_recording_runtime() -> RecordingRuntime:
+    config = recording_config_from_env(RUNTIME_ROOT)
+    if DEMONSTRACAO:
+        # decisoes de 02/12, item 5: a gravacao da demonstracao fica fora de data/recordings
+        import dataclasses
+
+        config = dataclasses.replace(config, output_root=demonstracao.pasta_das_gravacoes(RUNTIME_ROOT))
     return RecordingRuntime(
-        config=recording_config_from_env(RUNTIME_ROOT),
+        config=config,
         track_provider=current_recording_track,
         metadata_provider=recording_metadata,
         capture_gate=capture_gate_status,
@@ -832,6 +1070,10 @@ async def data_quality_payload(force_sessions: bool = False) -> Dict[str, Any]:
 async def lifespan(app: FastAPI):
     global telemetry_runtime, opponents_runtime, recording_runtime
 
+    # Pedido 36: o log de acesso sem as rotas pedidas varias vezes por segundo.
+    from core.registro_de_acesso import silenciar_rotas_frequentes
+
+    silenciar_rotas_frequentes()
     source_manager.select_source()
     prime_active_source()
     initialize_spatial_state()
@@ -844,10 +1086,17 @@ async def lifespan(app: FastAPI):
     try:
         from core.live.driving_coach import LiveDrivingCoach
 
+        # Pedido 31: o quadro ao vivo nao traz o nome da pista; sem ele o coach pedia o
+        # modelo da pista "unknown" e ficava calado. Completa com a pista do jogo, a mesma
+        # que o gravador escreve no metadata.json (`current_recording_track`).
         live_driving_coach = LiveDrivingCoach(
             event_bus,
-            model_provider=lambda track: assisted_analysis_service._reference_model(track),
+            model_provider=lambda track: assisted_analysis_service._reference_model(
+                track or current_recording_track()),
             loop_ref_provider=lambda: asyncio.get_event_loop(),
+            # ADR 0013: the coach projects the car on the official geometry.
+            geometry_provider=lambda track: assisted_analysis_service._official_geometry(
+                track or current_recording_track()),
         )
         event_bus.subscribe(PROCESSED_FRAME, live_driving_coach.on_frame)
         logger.info("Live driving coach subscribed to processed frames")
@@ -855,6 +1104,20 @@ async def lifespan(app: FastAPI):
         logger.warning("Live driving coach unavailable: %s", error)
 
     event_bus.subscribe(COACHING_EVENT, remember_coaching_event)
+    _ligar_o_radio()
+    event_bus.subscribe(PROCESSED_FRAME, coleta_monitor.on_frame)
+    if DEMONSTRACAO:
+        # decisoes de 02/12, item 5: a conferencia da Coleta nao roda na demonstracao
+        coleta_task = None
+        demonstracao.registrar(RUNTIME_ROOT, "inicio", sessao=DEMONSTRACAO_SESSAO, rotulo=demonstracao.ROTULO,
+                               chaves=demonstracao.CHAVES_DO_ENGENHEIRO, molde=demonstracao.MOLDE,
+                               referencia=demonstracao.REFERENCIA,
+                               gravacoes=str(demonstracao.pasta_das_gravacoes(RUNTIME_ROOT)),
+                               capturas=str(capturas_da_demonstracao.pasta))
+        capturas_da_demonstracao.iniciar()
+    else:
+        coleta_task = asyncio.create_task(_coleta_loop())
+        asyncio.get_running_loop().run_in_executor(None, coleta_conferencia.concluir_pendentes)
     telemetry_runtime = build_telemetry_runtime()
     loop = asyncio.get_running_loop()
     telemetry_runtime.start(loop)
@@ -871,8 +1134,21 @@ async def lifespan(app: FastAPI):
     if recording_runtime:
         recording_runtime.stop()
         recording_runtime = None
+    if coleta_task is not None:
+        coleta_task.cancel()
+    encerrar_a_demonstracao("o backend foi encerrado")
+    event_bus.unsubscribe(PROCESSED_FRAME, coleta_monitor.on_frame)
+    try:
+        await asyncio.to_thread(coleta_conferencia.finalizar)
+    except Exception as error:
+        logger.warning("Coleta check could not be finalized: %s", error)
     if live_driving_coach is not None:
         event_bus.unsubscribe(PROCESSED_FRAME, live_driving_coach.on_frame)
+    if volta_ao_vivo is not None:
+        event_bus.unsubscribe(PROCESSED_FRAME, volta_ao_vivo.on_frame)
+    if radio_do_engenheiro is not None:
+        event_bus.unsubscribe(PROCESSED_FRAME, radio_do_engenheiro.on_frame)
+        event_bus.unsubscribe(COACHING_EVENT, radio_do_engenheiro.on_coaching_event)
     event_bus.unsubscribe(COACHING_EVENT, remember_coaching_event)
 
 
@@ -895,12 +1171,16 @@ app.add_middleware(
 # must happen after all the state/helpers/app above are already defined.
 from routers import (  # noqa: E402
     assisted_analysis,
+    coleta,
     debug,
     external_references,
     health,
     legacy,
+    leitura,
     live,
+    radio,
     recording as recording_router,
+    teste,
     track,
     validation,
     websocket,
@@ -915,6 +1195,11 @@ app.include_router(recording_router.router)
 app.include_router(assisted_analysis.router)
 app.include_router(external_references.router)
 app.include_router(debug.router)
+app.include_router(coleta.router)
+app.include_router(leitura.router)
+app.include_router(radio.router)
+app.include_router(radio.router_ao_vivo)
+app.include_router(teste.router)  # pedido 35: so de teste, 404 sem AT_TESTE_REPRODUTOR=1
 app.include_router(legacy.router)
 
 # Re-exported so existing tests that call `backend_main.<name>(...)` directly

@@ -1,0 +1,247 @@
+diff --git a/backend/core/radio/texto.py b/backend/core/radio/texto.py
+index faa0fc75..2b96dc98 100644
+--- a/backend/core/radio/texto.py
++++ b/backend/core/radio/texto.py
+@@ -46,8 +46,9 @@ MICROSSETORES = 60
+ LADO = {"esq": "esquerda", "dir": "direita"}
+ REFERENCIA_LONGA = {"volta_ia": "volta da IA", "minha_melhor": "sua melhor volta"}
+ # Pedido 35: o tempo maximo de cada fala, com a vinheta (o radio fica com a primeira que cabe):
+-# "cerca de" 6, 7 e 8 s, com 10% de folga.
+-FALA_MAXIMA_S = {"coach": 6.6, "resumo": 7.7, "analise": 8.8, "teste": 8.8}
++# "cerca de" 6, 7 e 8 s, com 10% de folga. Pedido 36: a frase do coach sobe para 7,3 s, para a
++# causa com a unidade caber ("Mínima de 64 contra 94 quilômetros por hora." passava de 6,6 s).
++FALA_MAXIMA_S = {"coach": 7.3, "resumo": 7.7, "analise": 8.8, "teste": 8.8}
+ FALA_ALVO = {"volta_ia": "da IA", "minha_melhor": "da sua melhor"}
+ 
+ 
+diff --git a/backend/tests/test_radio.py b/backend/tests/test_radio.py
+index 097047fb..01e6df11 100644
+--- a/backend/tests/test_radio.py
++++ b/backend/tests/test_radio.py
+@@ -53,7 +53,7 @@ def test_frase_de_diferenca_com_virgula_microssetor_a_partir_de_1_e_lado_por_ext
+     assert m["fala"] == "Curva 1, esquerda: 7 décimos atrás da IA. Freia 38 metros antes da IA."
+     assert m["falas"][-3:] == ["Curva 1, esquerda: 7 décimos atrás da IA.", "Curva 1: 7 décimos atrás da IA.",
+                                "Curva 1: 7 décimos atrás."]
+-    assert m["falaMaxS"] == 6.6                     # cerca de 6 s, com 10% de folga
++    assert m["falaMaxS"] == 7.3                     # cerca de 6 s, com folga para a causa (pedido 36)
+     assert m["s"] == pytest.approx(3 * L / 60, abs=0.1)  # o fim do microssetor: ali o coach fecha a medida
+     assert "." not in m["texto"].split(" s ")[0]  # numero com virgula
+ 
+@@ -400,11 +400,11 @@ def test_a_voz_fica_com_a_primeira_fala_que_cabe(tmp_path):
+     radio.on_coaching_event(_evento(indice=2))
+     _esperar_o_audio(radio)
+     m = radio._pendentes[0]
+-    assert 0.12 * len(m["falas"][0]) > 6.6               # a completa, com a causa, passa do limite
++    assert 0.12 * len(m["falas"][0]) > 7.3               # a completa, com a causa, passa do limite
+     # O radio gera da mais completa a mais curta e fica com a primeira que cabe: ainda com a causa.
+-    cabe = next(i for i, f in enumerate(m["falas"]) if 0.12 * len(f) <= 6.6)
++    cabe = next(i for i, f in enumerate(m["falas"]) if 0.12 * len(f) <= 7.3)
+     assert m["fala"] == m["falas"][cabe] and "Freia 38 metros antes" in m["fala"]
+-    assert m["duracaoS"] <= 6.6 and ditas == m["falas"][:cabe + 1]
++    assert m["duracaoS"] <= 7.3 and ditas == m["falas"][:cabe + 1]
+ 
+ 
+ def test_volta_ao_vivo_manda_so_os_pontos_novos_e_guarda_a_volta_fechada():
+diff --git a/desktop/log-rotativo.js b/desktop/log-rotativo.js
+new file mode 100644
+index 00000000..0ad1c125
+--- /dev/null
++++ b/desktop/log-rotativo.js
+@@ -0,0 +1,80 @@
++// O log do backend com tamanho máximo (pedido 36).
++//
++// Antes, o `main.js` acrescentava a saída do backend em `logs/backend.log` para sempre: um
++// erro em laço (04/10/2026) deixou o arquivo com 3,8 GB. Agora, quando o arquivo passaria de
++// `maxBytes`, ele vira `backend.1.log`, o `.1` vira `.2`, e assim até `arquivos`; o mais velho
++// sai. O máximo no disco fica em cerca de (arquivos + 1) × maxBytes.
++//
++// A conferência é feita a cada escrita, e não só no arranque: um erro em laço gira o arquivo
++// na hora, em vez de encher o disco até o próximo arranque.
++const fs = require('node:fs');
++const path = require('node:path');
++const { Writable } = require('node:stream');
++
++const MAX_BYTES_PADRAO = 20 * 1024 * 1024;
++const ARQUIVOS_PADRAO = 5;
++
++function nomeGirado(caminho, n) {
++  const ext = path.extname(caminho);
++  return path.join(path.dirname(caminho), `${path.basename(caminho, ext)}.${n}${ext}`);
++}
++
++// backend.log → backend.1.log, backend.1.log → backend.2.log, ...; o de número `arquivos` sai.
++function girar(caminho, arquivos = ARQUIVOS_PADRAO) {
++  fs.rmSync(nomeGirado(caminho, arquivos), { force: true });
++  for (let n = arquivos - 1; n >= 1; n -= 1) {
++    const de = nomeGirado(caminho, n);
++    if (fs.existsSync(de)) fs.renameSync(de, nomeGirado(caminho, n + 1));
++  }
++  if (fs.existsSync(caminho)) fs.renameSync(caminho, nomeGirado(caminho, 1));
++}
++
++function tamanhoDe(caminho) {
++  try {
++    return fs.statSync(caminho).size;
++  } catch {
++    return 0;
++  }
++}
++
++class LogRotativo extends Writable {
++  constructor(caminho, { maxBytes = MAX_BYTES_PADRAO, arquivos = ARQUIVOS_PADRAO, avisar = () => {} } = {}) {
++    super();
++    this.caminho = caminho;
++    this.maxBytes = maxBytes;
++    this.arquivos = arquivos;
++    this.avisar = avisar;
++    this.tamanho = tamanhoDe(caminho);
++    this.avisou = false;
++    // No arranque, um arquivo que já passou do limite (o de 3,8 GB) gira antes da primeira linha.
++    if (this.tamanho > this.maxBytes) this._girar();
++  }
++
++  _girar() {
++    try {
++      girar(this.caminho, this.arquivos);
++      this.tamanho = 0;
++      this.avisou = false;
++    } catch (erro) {
++      // Um arquivo preso por outro programa não para o backend: o log segue no mesmo arquivo
++      // e tenta girar de novo na próxima escrita (o aviso sai uma vez só).
++      if (!this.avisou) this.avisar(`Não consegui girar ${this.caminho}: ${erro.message}`);
++      this.avisou = true;
++    }
++  }
++
++  _write(pedaco, codificacao, pronto) {
++    const dados = Buffer.isBuffer(pedaco) ? pedaco : Buffer.from(pedaco, codificacao);
++    if (this.tamanho > 0 && this.tamanho + dados.length > this.maxBytes) this._girar();
++    fs.appendFile(this.caminho, dados, (erro) => {
++      if (!erro) this.tamanho += dados.length;
++      pronto(erro);
++    });
++  }
++}
++
++function criarLogRotativo(caminho, opcoes) {
++  return new LogRotativo(caminho, opcoes);
++}
++
++module.exports = { criarLogRotativo, girar, nomeGirado, MAX_BYTES_PADRAO, ARQUIVOS_PADRAO };
+diff --git a/desktop/log-rotativo.test.js b/desktop/log-rotativo.test.js
+new file mode 100644
+index 00000000..8001d0e3
+--- /dev/null
++++ b/desktop/log-rotativo.test.js
+@@ -0,0 +1,67 @@
++// node --test (na pasta desktop): a rotação do log do backend (pedido 36).
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const os = require('node:os');
++const path = require('node:path');
++const test = require('node:test');
++const { criarLogRotativo, nomeGirado } = require('./log-rotativo');
++
++function pastaNova() {
++  return fs.mkdtempSync(path.join(os.tmpdir(), 'log-rotativo-'));
++}
++
++function escrever(log, texto) {
++  return new Promise((ok, falha) => log.write(texto, (erro) => (erro ? falha(erro) : ok())));
++}
++
++test('gira quando o arquivo passaria do limite e guarda só os 5 mais novos', async () => {
++  const pasta = pastaNova();
++  const caminho = path.join(pasta, 'backend.log');
++  const log = criarLogRotativo(caminho, { maxBytes: 100, arquivos: 5 });
++  for (let i = 0; i < 40; i += 1) await escrever(log, `linha ${String(i).padStart(2, '0')} ${'x'.repeat(30)}\n`); // 40 bytes cada
++  const nomes = fs.readdirSync(pasta).sort();
++  assert.deepEqual(nomes, ['backend.1.log', 'backend.2.log', 'backend.3.log', 'backend.4.log', 'backend.5.log', 'backend.log']);
++  for (const nome of nomes) assert.ok(fs.statSync(path.join(pasta, nome)).size <= 100, nome);
++  // Nenhuma linha cortada ao meio, e o mais novo fica no backend.log.
++  const atual = fs.readFileSync(caminho, 'utf8');
++  assert.match(atual, /^(linha \d\d x{30}\n)+$/);
++  assert.match(atual, /linha 39/);
++  assert.match(fs.readFileSync(nomeGirado(caminho, 1), 'utf8'), /^(linha \d\d x{30}\n)+$/);
++  // 6 arquivos de 2 linhas: as 12 mais novas ficam; a 27 e as anteriores saíram.
++  const tudo = nomes.map((n) => fs.readFileSync(path.join(pasta, n), 'utf8')).join('');
++  assert.doesNotMatch(tudo, /linha 27/);
++  assert.match(tudo, /linha 28/);
++});
++
++test('no arranque, um arquivo que já passou do limite gira antes da primeira linha', async () => {
++  const pasta = pastaNova();
++  const caminho = path.join(pasta, 'backend.log');
++  fs.writeFileSync(caminho, 'velho\n'.repeat(50));
++  const log = criarLogRotativo(caminho, { maxBytes: 100 });
++  await escrever(log, 'novo\n');
++  assert.equal(fs.readFileSync(caminho, 'utf8'), 'novo\n');
++  assert.equal(fs.readFileSync(nomeGirado(caminho, 1), 'utf8'), 'velho\n'.repeat(50));
++});
++
++test('abaixo do limite, continua acrescentando no mesmo arquivo', async () => {
++  const pasta = pastaNova();
++  const caminho = path.join(pasta, 'backend.log');
++  fs.writeFileSync(caminho, 'de antes\n');
++  const log = criarLogRotativo(caminho);
++  await escrever(log, 'de agora\n');
++  assert.equal(fs.readFileSync(caminho, 'utf8'), 'de antes\nde agora\n');
++  assert.equal(fs.readdirSync(pasta).length, 1);
++});
++
++test('se não der para girar, avisa e segue escrevendo', async () => {
++  const pasta = pastaNova();
++  const caminho = path.join(pasta, 'backend.log');
++  const avisos = [];
++  const log = criarLogRotativo(caminho, { maxBytes: 10, avisar: (m) => avisos.push(m) });
++  fs.mkdirSync(path.join(nomeGirado(caminho, 5), 'dentro'), { recursive: true }); // uma pasta no lugar do backend.5.log: não sai
++  await escrever(log, '0123456789\n');
++  await escrever(log, 'mais uma\n');
++  await escrever(log, 'e outra\n');
++  assert.equal(fs.readFileSync(caminho, 'utf8'), '0123456789\nmais uma\ne outra\n');
++  assert.equal(avisos.length, 1);
++});
+diff --git a/desktop/main.js b/desktop/main.js
+index c56bcbeb..3432d59d 100644
+--- a/desktop/main.js
++++ b/desktop/main.js
+@@ -4,6 +4,7 @@ const fs = require('node:fs');
+ const http = require('node:http');
+ const https = require('node:https');
+ const path = require('node:path');
++const { criarLogRotativo } = require('./log-rotativo');
+ 
+ // Pedido 28: a test run of the packaged app keeps everything Electron writes --
+ // Chromium profile, logs, the backend's data -- out of the real data folder.
+@@ -739,7 +740,8 @@ function startBackendProcess() {
+   const backendRuntimeRoot = resolveBackendRuntimeRoot();
+   const coachRepo = resolveCoachRepo();
+   desktopRuntimeState.coachRepoPath = coachRepo;
+-  const backendLog = fs.createWriteStream(path.join(logsDir, 'backend.log'), { flags: 'a' });
++  // Pedido 36: o log gira em 20 MB e guarda 5 arquivos (backend.1.log a backend.5.log).
++  const backendLog = criarLogRotativo(path.join(logsDir, 'backend.log'), { avisar: appendDesktopLog });
+   backendLog.write(`\n[${new Date().toISOString()}] Starting ${launch.source}: ${launch.command} ${launch.args.join(' ')}\n`);
+   backendProcess = spawn(launch.command, launch.args, {
+     cwd: launch.cwd || APP_ROOT,
+diff --git a/desktop/package.json b/desktop/package.json
+index 8d028d77..1e78b844 100644
+--- a/desktop/package.json
++++ b/desktop/package.json
+@@ -20,7 +20,8 @@
+     "dist:win:package": "electron-builder --win nsis",
+     "publicar": "node scripts/publish-version.js",
+     "versoes": "node scripts/publish-version.js --indice",
+-    "stamp": "node scripts/stamp-build-info.js"
++    "stamp": "node scripts/stamp-build-info.js",
++    "test": "node --test"
+   },
+   "devDependencies": {
+     "electron": "^42.3.3",
+@@ -38,6 +39,7 @@
+       "main.js",
+       "preload.js",
+       "version-service.js",
++      "log-rotativo.js",
+       "package.json",
+       "build-info.json",
+       "assets/**/*",

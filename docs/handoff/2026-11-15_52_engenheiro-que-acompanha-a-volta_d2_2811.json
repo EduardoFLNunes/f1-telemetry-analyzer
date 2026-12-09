@@ -1,0 +1,215 @@
+{
+ "falas": {
+  "1_C04_iniciante": "Curva quatro, à esquerda. Venha pelo meio da pista. Freie forte quase na placa de 100. Solte o freio e vire uns 15 metros antes do começo da zebra da esquerda. Deixe o carro rolar sem acelerar até uns 135 por hora, perto da borda de dentro. Acelere cedo e use a pista toda na saída, porque a cinco é de pé embaixo.",
+  "2_C04_amador": "Quatro: pelo meio, freie quase no 100, vire 15 antes da zebra, mínima de 135, acelere cedo e abra na saída.",
+  "3_C04_pro": "Quatro: frenagem a 10 do 100, de 270 para 150 em 110 metros. Entrada 15 antes da zebra, 1 segundo de rolagem, mínima 133 a dois metros da borda. Gás cheio 10 metros depois da mínima, saída na borda.",
+  "4_lembrete_C04": "Quatro: entre o 200 e o 100.",
+  "5_retorno_C04": "Quatro: freou 20 metros antes do ponto.",
+  "6_delta": "Mantenha o delta nesta volta.",
+  "7_box": "Box, box, venha para os boxes para a análise."
+ },
+ "azure": {
+  "pedida": false,
+  "variaveis": false
+ },
+ "vozes": {
+  "daniel": {
+   "duracaoS": {
+    "1_C04_iniciante": 21.14,
+    "2_C04_amador": 7.57,
+    "3_C04_pro": 15.44,
+    "4_lembrete_C04": 1.96,
+    "5_retorno_C04": 2.59,
+    "6_delta": 1.8,
+    "7_box": 3.15
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 0.66,
+    "2_C04_amador": 0.62,
+    "3_C04_pro": 0.63,
+    "4_lembrete_C04": 0.53,
+    "5_retorno_C04": 0.51,
+    "6_delta": 0.57,
+    "7_box": 0.55
+   },
+   "erro": null,
+   "totalS": 53.65
+  },
+  "piper:pt_BR-cadu-medium": {
+   "duracaoS": {
+    "1_C04_iniciante": 21.72,
+    "2_C04_amador": 8.48,
+    "3_C04_pro": 16.02,
+    "4_lembrete_C04": 2.36,
+    "5_retorno_C04": 2.74,
+    "6_delta": 1.87,
+    "7_box": 3.16
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 4.11,
+    "2_C04_amador": 0.41,
+    "3_C04_pro": 0.77,
+    "4_lembrete_C04": 0.16,
+    "5_retorno_C04": 0.18,
+    "6_delta": 0.12,
+    "7_box": 0.17
+   },
+   "erro": null,
+   "totalS": 56.35
+  },
+  "piper:pt_BR-cadu-medium@1.2": {
+   "duracaoS": {
+    "1_C04_iniciante": 19.3,
+    "2_C04_amador": 7.5,
+    "3_C04_pro": 14.34,
+    "4_lembrete_C04": 2.13,
+    "5_retorno_C04": 2.58,
+    "6_delta": 1.75,
+    "7_box": 2.86
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 0.94,
+    "2_C04_amador": 0.37,
+    "3_C04_pro": 0.67,
+    "4_lembrete_C04": 0.12,
+    "5_retorno_C04": 0.19,
+    "6_delta": 0.12,
+    "7_box": 0.16
+   },
+   "erro": null,
+   "totalS": 50.46
+  },
+  "piper:pt_BR-edresson-low": {
+   "duracaoS": {
+    "1_C04_iniciante": 26.77,
+    "2_C04_amador": 12.6,
+    "3_C04_pro": 20.75,
+    "4_lembrete_C04": 3.57,
+    "5_retorno_C04": 2.92,
+    "6_delta": 1.98,
+    "7_box": 4.36
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 2.36,
+    "2_C04_amador": 0.44,
+    "3_C04_pro": 0.73,
+    "4_lembrete_C04": 0.14,
+    "5_retorno_C04": 0.12,
+    "6_delta": 0.09,
+    "7_box": 0.17
+   },
+   "erro": null,
+   "totalS": 72.95
+  },
+  "piper:pt_BR-edresson-low@1.2": {
+   "duracaoS": {
+    "1_C04_iniciante": 23.5,
+    "2_C04_amador": 10.89,
+    "3_C04_pro": 18.36,
+    "4_lembrete_C04": 2.47,
+    "5_retorno_C04": 2.64,
+    "6_delta": 1.77,
+    "7_box": 4.1
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 0.8,
+    "2_C04_amador": 0.39,
+    "3_C04_pro": 0.72,
+    "4_lembrete_C04": 0.11,
+    "5_retorno_C04": 0.11,
+    "6_delta": 0.09,
+    "7_box": 0.17
+   },
+   "erro": null,
+   "totalS": 63.73
+  },
+  "piper:pt_BR-faber-medium": {
+   "duracaoS": {
+    "1_C04_iniciante": 19.71,
+    "2_C04_amador": 7.47,
+    "3_C04_pro": 14.62,
+    "4_lembrete_C04": 2.03,
+    "5_retorno_C04": 2.34,
+    "6_delta": 1.62,
+    "7_box": 2.84
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 2.04,
+    "2_C04_amador": 0.36,
+    "3_C04_pro": 0.72,
+    "4_lembrete_C04": 0.12,
+    "5_retorno_C04": 0.16,
+    "6_delta": 0.12,
+    "7_box": 0.19
+   },
+   "erro": null,
+   "totalS": 50.63
+  },
+  "piper:pt_BR-faber-medium@1.2": {
+   "duracaoS": {
+    "1_C04_iniciante": 17.98,
+    "2_C04_amador": 6.71,
+    "3_C04_pro": 13.36,
+    "4_lembrete_C04": 1.83,
+    "5_retorno_C04": 2.1,
+    "6_delta": 1.47,
+    "7_box": 2.59
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 0.85,
+    "2_C04_amador": 0.34,
+    "3_C04_pro": 0.65,
+    "4_lembrete_C04": 0.12,
+    "5_retorno_C04": 0.13,
+    "6_delta": 0.1,
+    "7_box": 0.14
+   },
+   "erro": null,
+   "totalS": 46.04
+  },
+  "piper:pt_BR-jeff-medium": {
+   "duracaoS": {
+    "1_C04_iniciante": 19.75,
+    "2_C04_amador": 9.33,
+    "3_C04_pro": 15.05,
+    "4_lembrete_C04": 2.14,
+    "5_retorno_C04": 2.19,
+    "6_delta": 1.75,
+    "7_box": 2.89
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 2.21,
+    "2_C04_amador": 0.46,
+    "3_C04_pro": 0.78,
+    "4_lembrete_C04": 0.15,
+    "5_retorno_C04": 0.14,
+    "6_delta": 0.12,
+    "7_box": 0.18
+   },
+   "erro": null,
+   "totalS": 53.1
+  },
+  "piper:pt_BR-jeff-medium@1.2": {
+   "duracaoS": {
+    "1_C04_iniciante": 17.69,
+    "2_C04_amador": 8.38,
+    "3_C04_pro": 13.76,
+    "4_lembrete_C04": 1.97,
+    "5_retorno_C04": 2.08,
+    "6_delta": 1.56,
+    "7_box": 2.64
+   },
+   "geracaoS": {
+    "1_C04_iniciante": 0.86,
+    "2_C04_amador": 0.4,
+    "3_C04_pro": 0.65,
+    "4_lembrete_C04": 0.14,
+    "5_retorno_C04": 0.14,
+    "6_delta": 0.11,
+    "7_box": 0.15
+   },
+   "erro": null,
+   "totalS": 48.08
+  }
+ }
+}

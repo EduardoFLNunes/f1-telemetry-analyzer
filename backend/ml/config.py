@@ -24,6 +24,28 @@ def recordings_root() -> Path:
     return repo_root() / "data" / "recordings"
 
 
+def installed_app_recordings_root() -> Optional[Path]:
+    """Onde o app instalado grava: `%APPDATA%/Automobilista Telemetria/data/recordings`.
+
+    As sessoes desta pasta nunca passaram pelo `ml` ate o ADR 0014, e nenhuma
+    delas esta tambem na pasta do repositorio (conferido por id e por hash em
+    2026-10-03).
+    """
+    import os
+
+    appdata = os.environ.get("APPDATA")
+    return Path(appdata) / "Automobilista Telemetria" / "data" / "recordings" if appdata else None
+
+
+RECORDING_FOLDERS = ("repositorio", "app_instalado")
+
+
+def recordings_roots() -> "dict[str, Path]":
+    """As pastas de gravacoes que existem nesta maquina, pelo rotulo de origem."""
+    roots = {"repositorio": recordings_root(), "app_instalado": installed_app_recordings_root()}
+    return {label: path for label, path in roots.items() if path is not None and path.exists()}
+
+
 def track_cache_root() -> Path:
     return repo_root() / "data" / "cache" / "tracks"
 
@@ -40,6 +62,12 @@ INTERLAGOS_GEOMETRY_FILE = "vhe_interlagos_gp_kn5_surface_interval_geometry.json
 
 # Nomes de pista que contam como Interlagos no indice de sessoes.
 INTERLAGOS_TRACK_PREFIXES = ("vhe_interlagos",)
+
+# Pistas de teste: copias de Interlagos com a linha da IA trocada (pedido 47,
+# ADR 0029). Comecam com o prefixo acima, mas as sessoes delas ficam fora do
+# store, do treino, do coach e da evolucao: so o resultado do pedido 47 as le,
+# pedindo explicitamente (`incluir_pistas_de_teste=True`).
+TEST_TRACK_NAMES = ("vhe_interlagos_teste_m1",)
 
 
 # ------------------------------------------------------- grade de distancia ---
@@ -165,10 +193,10 @@ MAX_STOPPED_FRACTION = 0.02
 # Canais sem os quais a volta nao ensina pilotagem. Posicao e velocidade nao
 # bastam: o sistema aprende o que o piloto *faz*, e isso esta nos pedais.
 #
-# A sessao `2026-06-14_12-23-46` gravou 12 voltas limpas -- posicao e velocidade
-# perfeitas, tempo plausivel, cobertura completa -- e nenhum bloco `carPhysics`.
-# Elas passavam por todos os outros gates e nove delas caiam no conjunto de
-# teste, que assim media a rede contra um alvo que nao existia.
+# Este gate ja rejeitou por engano: a sessao `2026-06-14_12-23-46` nao tem bloco
+# `carPhysics`, e o leitor so procurava os pedais la. Eles estavam no topo da
+# amostra, que e o formato das gravacoes de maio e junho
+# (`core.telemetry.channels`). Com o leitor corrigido, 9 voltas dela passam.
 REQUIRED_CHANNELS = ("throttle", "brake", "steering", "lateral_g", "longitudinal_g")
 
 # Fracao das amostras em que o canal precisa existir.

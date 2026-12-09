@@ -34,6 +34,9 @@ declare global {
     automobilistaDesktop?: {
       runtimeStatus?: () => Promise<DesktopRuntimeStatus>;
       backendHealth?: () => Promise<unknown>;
+      versionStatus?: (options?: { fetch?: boolean }) => Promise<any>;
+      runUpdate?: () => Promise<{ ok?: boolean; error?: string; steps?: unknown[]; restartRequired?: boolean }>;
+      onUpdateProgress?: (listener: (entry: any) => void) => () => void;
       openLogsDir?: () => Promise<{ ok?: boolean; path?: string; error?: string | null }>;
       detectAssettoCorsa?: () => Promise<AssettoDetectionResult>;
       getAssettoPluginStatus?: () => Promise<AssettoPluginStatus>;
@@ -459,7 +462,7 @@ export const DesktopRuntimePanel: React.FC<{ active?: boolean }> = ({ active = t
   const coachReady = runtime?.coach?.status === 'READY' || Boolean(runtime?.coach?.online && runtime?.telemetry?.activeTrackReady);
   const trackState = runtime?.backend?.trackState || 'UNKNOWN';
   const backendSource = desktopStatus?.backendSource || (healthOk ? 'already-running' : 'unavailable');
-  const softwareName = desktopStatus?.softwareName || 'Automobilista Telemetria';
+  const softwareName = desktopStatus?.softwareName || 'Sistema de Telemetria e Otimização de Trajetórias';
   const branchName = desktopStatus?.branchName || '--';
   const sharedMemoryGate = runtime?.telemetry?.sharedMemoryGate;
   const gateStatus = sharedMemoryGate?.enabled === false

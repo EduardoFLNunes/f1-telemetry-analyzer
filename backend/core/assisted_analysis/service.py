@@ -20,7 +20,18 @@ from .lap_loader import LapDataLoader
 from .reference_lap_comparator import ReferenceComparator
 from .corner_metrics import CornerMetricsCalculator
 from .models import CornerComparison, CornerMetrics, DrivingError, LapDescriptor
-from .reference_model import DriverReferenceModel, lap_is_usable, microsector_splits, model_path
+from .reference_model import (
+    MODE_REFERENCE_LAP,
+    REFERENCE_MODEL_LAP,
+    REFERENCE_OWN_BEST,
+    DriverReferenceModel,
+    configured_reference_kind,
+    lap_is_usable,
+    microsector_splits,
+    model_path,
+)
+from .official_geometry import find_official_geometry
+from . import volta_do_modelo
 from .optimal_line import attach, find_optimal_line
 from .corner_segmentation import CornerSegmenter
 from .utils import finite_float
@@ -28,6 +39,15 @@ from .vehicle_dynamics_analyzer import VehicleDynamicsAnalyzer
 
 
 ANALYSIS_VERSION = "phase14.post_lap_assisted_analysis.v1"
+
+
+def _use_reference_or_own_best(model: DriverReferenceModel, kind: Optional[str]) -> bool:
+    """ADR 0032, item 4: without the model's lap for this track, the coach uses "Sua melhor volta"."""
+    if model.use_reference(kind):
+        return True
+    if kind == REFERENCE_MODEL_LAP:
+        return model.use_reference(REFERENCE_OWN_BEST)
+    return False
 
 
 class AssistedAnalysisService:
@@ -40,9 +60,15 @@ class AssistedAnalysisService:
         external_reference_repository: Optional[ExternalReferenceRepository] = None,
         runtime_root: Optional[Path] = None,
         recordings_roots: Optional[Sequence[Path]] = None,
+        coach_settings: Optional[Any] = None,
     ):
         self.repo_root = Path(repo_root)
         self.runtime_root = Path(runtime_root) if runtime_root else self.repo_root
+        # Pedido 28: where the coach reads its model and geometry, and which
+        # reference it uses, come from the app configuration
+        # (`core.coleta.configuracao`). Without it, the old behaviour: the model
+        # under the runtime root and `AT_COACH_REFERENCE`.
+        self.coach_settings = coach_settings
         self.telemetry_buffer = telemetry_buffer
         self.runtime_state = runtime_state
         self.track_cache = track_cache
@@ -59,6 +85,7 @@ class AssistedAnalysisService:
             buffer_provider=lambda: self.telemetry_buffer,
             runtime_state_provider=lambda: self.runtime_state,
             recordings_roots=recording_roots,
+            lookup_roots=self._recording_lookup_roots(),
         )
         self.segmenter = CornerSegmenter()
         self.metrics = CornerMetricsCalculator()
@@ -70,6 +97,21 @@ class AssistedAnalysisService:
         self.external_references = external_reference_repository or ExternalReferenceRepository(self.repo_root)
         self.external_mapper = InterlagosReferenceMapper()
         self._memory_cache: Dict[str, Dict[str, Any]] = {}
+
+    def _recording_lookup_roots(self) -> List[Path]:
+        """Where a lap asked for by id may also be: the configured recording folder
+        (`TELEMETRY_RECORDING_DIR`) and the installed app's, the folders the `ml` reads
+        (`ml.config.recordings_roots`). The coach phrases of a lap recorded there used
+        to come back 404 (pedido 30, achado 2)."""
+        from ml import config as ml_config
+
+        from ..recording.recording_runtime import config_from_env
+
+        roots = [config_from_env(self.runtime_root).output_root]
+        installed = ml_config.installed_app_recordings_root()
+        if installed is not None:
+            roots.append(installed)
+        return roots
 
     def list_laps(self) -> Dict[str, Any]:
         laps = [lap.to_api() for lap in self.loader.list_laps(include_buffer=False)]
@@ -294,6 +336,8 @@ class AssistedAnalysisService:
             return {"status": "UNAVAILABLE", "reason": "no_model_for_track"}
 
         splits = microsector_splits(target_df, model.microsectors)
+        if model.mode == MODE_REFERENCE_LAP:
+            return self._reference_lap_context(model, splits)
         losses = model.loss_against_ideal(splits)
         ranked = sorted(
             (
@@ -328,6 +372,48 @@ class AssistedAnalysisService:
             **self._optimal_line_context(model, splits),
         }
 
+    def _reference_lap_context(self, model: DriverReferenceModel, splits) -> Dict[str, Any]:
+        """The lap against the driver's reference lap (ADR 0012).
+
+        A measured difference to one real, complete lap -- no "ideal lap", no
+        "time on the table", and no optimised-line seconds, which come from the
+        simulator (ADR 0004).
+        """
+        if not model.has_reference:
+            return {
+                "status": "UNAVAILABLE",
+                "reason": "reference_lap_missing_refit_model",
+                "mode": model.mode,
+            }
+        losses = model.loss_against_reference(splits)
+        known = [loss for loss in losses if loss is not None]
+        ranked = sorted(
+            (
+                {
+                    "index": index,
+                    "startP": round(index / model.microsectors, 4),
+                    "endP": round((index + 1) / model.microsectors, 4),
+                    "behindReferenceS": round(loss, 3),
+                }
+                for index, loss in enumerate(losses)
+                if loss is not None and loss > 0.0
+            ),
+            key=lambda item: item["behindReferenceS"],
+            reverse=True,
+        )
+        return {
+            "status": "READY",
+            "version": model.version,
+            "mode": model.mode,
+            "lapsInModel": model.lap_count,
+            "builtAt": model.built_at,
+            "referenceLapId": model.reference_lap_id,
+            "referenceLapSeconds": model.reference_lap_seconds,
+            "deltaToReferenceS": round(sum(known), 3) if known else None,
+            "microsectorsCompared": len(known),
+            "worstMicrosectors": ranked[:8],
+        }
+
     def _optimal_line_context(self, model: DriverReferenceModel, splits) -> Dict[str, Any]:
         """What the optimised line says about this lap, if there is one."""
         if not model.optimal_lap_seconds:
@@ -346,6 +432,21 @@ class AssistedAnalysisService:
             }
         }
 
+    def _official_geometry(self, track: Optional[str]):
+        """The official geometry exported by `ml.scripts.export_geometry` (ADR 0013)."""
+        key = (track or "unknown").strip()
+        cached = getattr(self, "_official_geometries", None)
+        if cached is None:
+            cached = {}
+            self._official_geometries = cached
+        if key not in cached:
+            if self.coach_settings is not None:
+                folder = self.coach_settings.coach_root()
+                cached[key] = find_official_geometry([folder], key) if folder is not None else None
+            else:
+                cached[key] = find_official_geometry([self.runtime_root, self.repo_root], key)
+        return cached[key]
+
     def _reference_model(self, track: Optional[str]) -> Optional[DriverReferenceModel]:
         key = (track or "unknown").strip()
         cached = getattr(self, "_reference_models", None)
@@ -353,7 +454,14 @@ class AssistedAnalysisService:
             cached = {}
             self._reference_models = cached
         if key not in cached:
+            if self.coach_settings is not None:
+                cached[key] = self._configured_reference_model(key)
+                return cached[key]
             model = DriverReferenceModel.load(model_path(self.runtime_root, key))
+            # ADR 0016: the reference by configuration (`AT_COACH_REFERENCE`); ADR 0032: the model's lap.
+            if model is not None:
+                volta_do_modelo.anexar(model, volta_do_modelo.encontrar([self.runtime_root, self.repo_root], key))
+                _use_reference_or_own_best(model, configured_reference_kind())
             # The optimised line lives in its own file and is optional. Attaching
             # it here means everything downstream -- the live coach, the debrief,
             # the analysis payload -- sees it without asking for it, and tracks
@@ -361,6 +469,30 @@ class AssistedAnalysisService:
             attach(model, find_optimal_line([self.runtime_root, self.repo_root], key))
             cached[key] = model
         return cached[key]
+
+    def _configured_reference_model(self, key: str) -> Optional[DriverReferenceModel]:
+        """The model from the configured repository, with the configured reference (pedido 28).
+
+        Read only, and never copied: the model changes on every `atualizar_coach`.
+        "Coach off" and "no repository" both mean no model, so the coach is
+        silent exactly as it is when the file is missing.
+        """
+        kind = self.coach_settings.coach_reference()
+        folder = self.coach_settings.coach_root()
+        if kind is None or folder is None:
+            return None
+        model = DriverReferenceModel.load(model_path(folder, key))
+        if model is not None:
+            # ADR 0032: a model written before 0.8.0 gets the model's lap from its file.
+            volta_do_modelo.anexar(model, volta_do_modelo.encontrar([folder, self.runtime_root, self.repo_root], key))
+            _use_reference_or_own_best(model, kind)
+        attach(model, find_optimal_line([folder, self.runtime_root, self.repo_root], key))
+        return model
+
+    def reload_coach(self) -> None:
+        """Forget the loaded model and geometry; the next request reads them again."""
+        self._reference_models = {}
+        self._official_geometries = {}
 
     def _load_reference(
         self,

@@ -1,0 +1,5311 @@
+{
+ "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+ "modo": "com",
+ "quadros": 51927,
+ "t0": 1796241984.306461,
+ "molde": null,
+ "falasPlanejadas": [
+  {
+   "tipo": "lembrete",
+   "chave": "08d3675e992f",
+   "audio": "/api/radio/engenheiro/audio/08d3675e992f",
+   "texto": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 717.0,
+   "duracaoS": 4.14,
+   "duracaoMedida": true,
+   "trechos": [
+    "C04"
+   ],
+   "folgaS": {
+    "C04": 3.0
+   }
+  },
+  {
+   "tipo": "lembrete",
+   "chave": "f69b1828cc31",
+   "audio": "/api/radio/engenheiro/audio/f69b1828cc31",
+   "texto": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3923.1,
+   "duracaoS": 4.0,
+   "duracaoMedida": true,
+   "trechos": [
+    "C01"
+   ],
+   "folgaS": {
+    "C01": 3.0
+   }
+  }
+ ],
+ "configDoEngenheiro": {
+  "ligado": true,
+  "nivel": "amador",
+  "escopo": "inteira",
+  "curvas": [],
+  "treinoVoltas": 5,
+  "voz": "piper:pt_BR-cadu-medium",
+  "nomesDasCurvas": "nomes",
+  "niveis": [
+   "iniciante",
+   "amador",
+   "pro"
+  ],
+  "escopos": [
+   "uma",
+   "algumas",
+   "inteira"
+  ],
+  "curvasDaPista": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14"
+  ],
+  "bloco": {
+   "voltas": 5,
+   "feitas": 3
+  },
+  "treino": {
+   "voltas": 5,
+   "feitas": 3,
+   "desdeAVolta": null
+  }
+ },
+ "debriefing": {
+  "tipo": "box",
+  "orientacao": "Box, box, venha para os boxes para a análise.",
+  "volumeS": 86.4,
+  "volta": 6,
+  "voltasDoBloco": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "pendente": false,
+  "repetida": true,
+  "entregue": false,
+  "abandonado": true,
+  "onde": null,
+  "ditos": null,
+  "itens": [
+   {
+    "tipo": "retorno",
+    "trecho": "C04",
+    "texto": "Descida do Lago: aplicou em 5 de 5 voltas.",
+    "perdaNoBlocoS": null
+   },
+   {
+    "tipo": "retorno",
+    "trecho": "C14",
+    "texto": "Catorze: aplicou em 1 de 1 volta.",
+    "perdaNoBlocoS": null
+   },
+   {
+    "tipo": "retorno",
+    "trecho": "C06",
+    "texto": "Ferradura: aplicou em 1 de 2 voltas.",
+    "perdaNoBlocoS": null
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C06",
+    "texto": "Ferradura: 1,5 segundo no bloco; acelerou 120 metros tarde, freou 10 metros cedo. Na próxima, freie forte logo depois da placa de 50.",
+    "perdaNoBlocoS": 1.549
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C04",
+    "texto": "Descida do Lago: 1,4 segundo no bloco. Na próxima, freie forte entre a placa de 200 e a de 100.",
+    "perdaNoBlocoS": 1.391
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C11",
+    "texto": "Mergulho: 0,9 segundo no bloco; virou 20 metros cedo, mínima 132 contra 140. Na próxima, mantenha o pé embaixo.",
+    "perdaNoBlocoS": 0.89
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C07",
+    "texto": "Sete: 0,7 segundo no bloco; virou 10 metros tarde. Na próxima, freie forte 35 metros antes do começo da zebra à direita.",
+    "perdaNoBlocoS": 0.69
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C09",
+    "texto": "Nove: 0,4 segundo no bloco; saída mais aberta que a referência, virou 35 metros cedo. Na próxima, mantenha o pé embaixo.",
+    "perdaNoBlocoS": 0.432
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C12",
+    "texto": "Junção: 0,4 segundo no bloco; mínima 103 contra 112, não usou a pista toda na saída. Na próxima, freie forte entre a placa de 100 e a de 50.",
+    "perdaNoBlocoS": 0.383
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C08",
+    "texto": "Pinheirinho: 0,2 segundo no bloco; ápice por dentro demais. Na próxima, freie leve no começo da zebra à esquerda.",
+    "perdaNoBlocoS": 0.24
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C13",
+    "texto": "Café: 0,1 segundo no bloco; virou 10 metros tarde, ápice por dentro demais. Na próxima, mantenha o pé embaixo.",
+    "perdaNoBlocoS": 0.092
+   },
+   {
+    "tipo": "curva",
+    "trecho": "C03",
+    "texto": "Curva do Sol: 0,1 segundo no bloco; acelerou 15 metros tarde. Na próxima, tire o pé do acelerador antes da entrada.",
+    "perdaNoBlocoS": 0.07
+   }
+  ]
+ },
+ "planosDasCurvas": {
+  "C01": {
+   "sAcaoPiloto": 126.0,
+   "ponto": 122.0,
+   "sIniDoTrecho": 3632.1,
+   "sBipes": [
+    43.9,
+    83.4,
+    122.0
+   ],
+   "fala": "lembrete",
+   "sFreada": 122.0,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva",
+   "sFala": 3923.1,
+   "duracaoS": 4.0,
+   "texto": "S do Senna: freie forte entre a placa de 100 e a de 50."
+  },
+  "C02": {
+   "sAcaoPiloto": 360.0,
+   "ponto": 360.0,
+   "sIniDoTrecho": 334.0,
+   "sBipes": [
+    331.2,
+    348.1,
+    366.0
+   ],
+   "fala": "só bipes",
+   "sFreada": 366.0,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C03": {
+   "sAcaoPiloto": 434.0,
+   "ponto": 434.0,
+   "sIniDoTrecho": 422.0,
+   "sBipes": [],
+   "fala": "só bipes",
+   "sFreada": null,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C04": {
+   "sAcaoPiloto": 1212.0,
+   "ponto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1142.1,
+    1179.1,
+    1216.0
+   ],
+   "fala": "lembrete",
+   "sFreada": 1216.0,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva",
+   "sFala": 717.0,
+   "duracaoS": 4.14,
+   "texto": "Descida do Lago: freie forte entre a placa de 200 e a de 100."
+  },
+  "C05": {
+   "sAcaoPiloto": 1480.0,
+   "ponto": 1480.0,
+   "sIniDoTrecho": 1380.0,
+   "sBipes": [],
+   "fala": "só bipes",
+   "sFreada": null,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C06": {
+   "sAcaoPiloto": 1898.0,
+   "ponto": 1898.0,
+   "sIniDoTrecho": 1510.0,
+   "sBipes": [
+    1838.0,
+    1871.2,
+    1904.0
+   ],
+   "fala": "só bipes",
+   "sFreada": 1904.0,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C07": {
+   "sAcaoPiloto": 2198.0,
+   "ponto": 2194.0,
+   "sIniDoTrecho": 2108.0,
+   "sBipes": [
+    2145.7,
+    2169.4,
+    2194.0
+   ],
+   "fala": "só bipes",
+   "sFreada": 2194.0,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C08": {
+   "sAcaoPiloto": 2360.0,
+   "ponto": 2356.0,
+   "sIniDoTrecho": 2334.0,
+   "sBipes": [
+    2324.7,
+    2339.6,
+    2356.0
+   ],
+   "fala": "só bipes",
+   "sFreada": 2356.0,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C09": {
+   "sAcaoPiloto": 2566.0,
+   "ponto": 2566.0,
+   "sIniDoTrecho": 2478.0,
+   "sBipes": [],
+   "fala": "só bipes",
+   "sFreada": null,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C10": {
+   "sAcaoPiloto": 2622.0,
+   "ponto": 2622.0,
+   "sIniDoTrecho": 2622.0,
+   "sBipes": [
+    2573.4,
+    2597.6,
+    2622.0
+   ],
+   "fala": "só bipes",
+   "sFreada": 2622.0,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C11": {
+   "sAcaoPiloto": 2850.1,
+   "ponto": 2850.1,
+   "sIniDoTrecho": 2746.1,
+   "sBipes": [],
+   "fala": "só bipes",
+   "sFreada": null,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C12": {
+   "sAcaoPiloto": 3128.1,
+   "ponto": 3124.1,
+   "sIniDoTrecho": 2926.1,
+   "sBipes": [
+    3063.7,
+    3094.4,
+    3124.1
+   ],
+   "fala": "só bipes",
+   "sFreada": 3124.1,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C13": {
+   "sAcaoPiloto": 3334.1,
+   "ponto": 3334.1,
+   "sIniDoTrecho": 3250.1,
+   "sBipes": [],
+   "fala": "só bipes",
+   "sFreada": null,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  },
+  "C14": {
+   "sAcaoPiloto": 3578.1,
+   "ponto": 3578.1,
+   "sIniDoTrecho": 3310.1,
+   "sBipes": [],
+   "fala": "só bipes",
+   "sFreada": null,
+   "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+  }
+ },
+ "referencia": {
+  "tipo": "volta_do_modelo",
+  "volta": "2026-11-15_02-47-12_vhe_interlagos_teste_m1#0008",
+  "tempoS": 84.551581
+ },
+ "suaMelhor": "2026-10-24_13-43-32_vhe_interlagos#0003",
+ "melhorDoStoreAntes": 86.56766752684575,
+ "pendentesNoFim": 6,
+ "contagem": {
+  "curvaEmMensagemPropria": 11,
+  "curvaSaiuDaFila": 10
+ },
+ "engenheiro": {
+  "disponivel": true,
+  "motivo": null,
+  "versao": 40,
+  "comprimentoM": 4334.079567901616,
+  "foco": {
+   "trecho": "C04",
+   "curva": 4,
+   "lado": "esquerda",
+   "tipo": "frenagem",
+   "tecnica": "com trail braking",
+   "tecnicaDe": "sua melhor passagem",
+   "sFreada": 1216.0,
+   "sPonto": 1216.0,
+   "sEntrada": 1312.0,
+   "escrita": "Descida do Lago, à esquerda; freie forte entre a placa de 200 e a de 100, com trail braking; reduza para a terceira; contorne controlando o freio e o acelerador; mínima de 135 km/h.",
+   "escritaDoNivel": "Descida do Lago: pelo meio, freie forte quase na placa de 100, reduza para a terceira, contorne controlando o freio e o acelerador e acelere no ápice.",
+   "fala": "Descida do Lago, à esquerda. Freie forte entre a placa de 200 e a de 100, com trail braking. Reduza para a terceira. Contorne controlando o freio e o acelerador. Mínima de 135.",
+   "lembrete": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "marca": {
+    "x": 157.53,
+    "z": -122.86,
+    "direcao": [
+     0.2696,
+     -0.963
+    ]
+   },
+   "sBipes": [
+    1142.1,
+    1179.1,
+    1216.0
+   ],
+   "sAcaoPiloto": 1212.0,
+   "origem": "volta 10 da sessão",
+   "motivoDoFoco": "a maior perda acima do ruído (0,25 s)",
+   "voltasEmFoco": 0,
+   "desdeAVolta": 10.0,
+   "falaDaCurva": "lembrete",
+   "nome": "Descida do Lago",
+   "motivoDaFala": "o texto do nível: não cabe no trecho antes da curva",
+   "voltasSemAplicar": 3
+  },
+  "esperando": null,
+  "ultimaDescartada": null,
+  "desligado": false,
+  "config": {
+   "ligado": true,
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": [],
+   "treinoVoltas": 5,
+   "voz": "piper:pt_BR-cadu-medium",
+   "nomesDasCurvas": "nomes",
+   "niveis": [
+    "iniciante",
+    "amador",
+    "pro"
+   ],
+   "escopos": [
+    "uma",
+    "algumas",
+    "inteira"
+   ],
+   "curvasDaPista": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14"
+   ],
+   "bloco": {
+    "voltas": 5,
+    "feitas": 3
+   },
+   "treino": {
+    "voltas": 5,
+    "feitas": 3,
+    "desdeAVolta": null
+   }
+  },
+  "contagens": [
+   {
+    "trecho": "C01",
+    "sBipes": [
+     43.9,
+     83.4,
+     122.0
+    ]
+   },
+   {
+    "trecho": "C02",
+    "sBipes": [
+     331.2,
+     348.1,
+     366.0
+    ]
+   },
+   {
+    "trecho": "C04",
+    "sBipes": [
+     1142.1,
+     1179.1,
+     1216.0
+    ]
+   },
+   {
+    "trecho": "C06",
+    "sBipes": [
+     1838.0,
+     1871.2,
+     1904.0
+    ]
+   },
+   {
+    "trecho": "C07",
+    "sBipes": [
+     2145.7,
+     2169.4,
+     2194.0
+    ]
+   },
+   {
+    "trecho": "C08",
+    "sBipes": [
+     2324.7,
+     2339.6,
+     2356.0
+    ]
+   },
+   {
+    "trecho": "C10",
+    "sBipes": [
+     2573.4,
+     2597.6,
+     2622.0
+    ]
+   },
+   {
+    "trecho": "C12",
+    "sBipes": [
+     3063.7,
+     3094.4,
+     3124.1
+    ]
+   }
+  ],
+  "lembretes": [
+   {
+    "trecho": "C01",
+    "sFala": 3923.1,
+    "texto": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+    "motivo": null
+   },
+   {
+    "trecho": "C04",
+    "sFala": 717.0,
+    "texto": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+    "motivo": null
+   }
+  ],
+  "debriefing": {
+   "tipo": "box",
+   "orientacao": "Box, box, venha para os boxes para a análise.",
+   "volumeS": 86.4,
+   "volta": 6,
+   "voltasDoBloco": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "pendente": false,
+   "repetida": true,
+   "entregue": false,
+   "abandonado": true,
+   "onde": null,
+   "ditos": null,
+   "itens": [
+    {
+     "tipo": "retorno",
+     "trecho": "C04",
+     "texto": "Descida do Lago: aplicou em 5 de 5 voltas.",
+     "perdaNoBlocoS": null
+    },
+    {
+     "tipo": "retorno",
+     "trecho": "C14",
+     "texto": "Catorze: aplicou em 1 de 1 volta.",
+     "perdaNoBlocoS": null
+    },
+    {
+     "tipo": "retorno",
+     "trecho": "C06",
+     "texto": "Ferradura: aplicou em 1 de 2 voltas.",
+     "perdaNoBlocoS": null
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C06",
+     "texto": "Ferradura: 1,5 segundo no bloco; acelerou 120 metros tarde, freou 10 metros cedo. Na próxima, freie forte logo depois da placa de 50.",
+     "perdaNoBlocoS": 1.549
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C04",
+     "texto": "Descida do Lago: 1,4 segundo no bloco. Na próxima, freie forte entre a placa de 200 e a de 100.",
+     "perdaNoBlocoS": 1.391
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C11",
+     "texto": "Mergulho: 0,9 segundo no bloco; virou 20 metros cedo, mínima 132 contra 140. Na próxima, mantenha o pé embaixo.",
+     "perdaNoBlocoS": 0.89
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C07",
+     "texto": "Sete: 0,7 segundo no bloco; virou 10 metros tarde. Na próxima, freie forte 35 metros antes do começo da zebra à direita.",
+     "perdaNoBlocoS": 0.69
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C09",
+     "texto": "Nove: 0,4 segundo no bloco; saída mais aberta que a referência, virou 35 metros cedo. Na próxima, mantenha o pé embaixo.",
+     "perdaNoBlocoS": 0.432
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C12",
+     "texto": "Junção: 0,4 segundo no bloco; mínima 103 contra 112, não usou a pista toda na saída. Na próxima, freie forte entre a placa de 100 e a de 50.",
+     "perdaNoBlocoS": 0.383
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C08",
+     "texto": "Pinheirinho: 0,2 segundo no bloco; ápice por dentro demais. Na próxima, freie leve no começo da zebra à esquerda.",
+     "perdaNoBlocoS": 0.24
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C13",
+     "texto": "Café: 0,1 segundo no bloco; virou 10 metros tarde, ápice por dentro demais. Na próxima, mantenha o pé embaixo.",
+     "perdaNoBlocoS": 0.092
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C03",
+     "texto": "Curva do Sol: 0,1 segundo no bloco; acelerou 15 metros tarde. Na próxima, tire o pé do acelerador antes da entrada.",
+     "perdaNoBlocoS": 0.07
+    }
+   ]
+  },
+  "alvoDoDeltaS": 8.0,
+  "planosDasCurvas": {
+   "C01": {
+    "fala": "lembrete",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva",
+    "sFala": 3923.1
+   },
+   "C02": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C03": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C04": {
+    "fala": "lembrete",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva",
+    "sFala": 717.0
+   },
+   "C05": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C06": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C07": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C08": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C09": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C10": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C11": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C12": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C13": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   },
+   "C14": {
+    "fala": "só bipes",
+    "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva",
+    "sFala": null
+   }
+  },
+  "lista": [
+   {
+    "trecho": "C02",
+    "curva": 2,
+    "causa": null,
+    "acao": null,
+    "frase": null,
+    "sDito": null,
+    "sAcao": null,
+    "perdaS": 0.057,
+    "referencia": "melhor_passagem",
+    "janela": "C02: perdeu 0,06 s, sem causa medida"
+   },
+   {
+    "trecho": "C04",
+    "curva": 4,
+    "causa": null,
+    "acao": null,
+    "frase": null,
+    "sDito": null,
+    "sAcao": null,
+    "perdaS": 0.252,
+    "referencia": "volta_do_modelo",
+    "janela": "C04: perdeu 0,25 s, sem causa medida"
+   },
+   {
+    "trecho": "C06",
+    "curva": 6,
+    "causa": "mínima baixa",
+    "acao": "vire",
+    "frase": "vire no começo da zebra à direita",
+    "sDito": 1941.0,
+    "sAcao": 1938.0,
+    "perdaS": 0.301,
+    "referencia": "volta_do_modelo",
+    "janela": "Curva 6: vire no começo da zebra à direita"
+   },
+   {
+    "trecho": "C07",
+    "curva": 7,
+    "causa": null,
+    "acao": null,
+    "frase": null,
+    "sDito": null,
+    "sAcao": null,
+    "perdaS": 0.128,
+    "referencia": "volta_do_modelo",
+    "janela": "C07: perdeu 0,13 s, sem causa medida"
+   },
+   {
+    "trecho": "C09",
+    "curva": 9,
+    "causa": null,
+    "acao": null,
+    "frase": null,
+    "sDito": null,
+    "sAcao": null,
+    "perdaS": 0.066,
+    "referencia": "volta_do_modelo",
+    "janela": "C09: perdeu 0,07 s, sem causa medida"
+   },
+   {
+    "trecho": "C11",
+    "curva": 11,
+    "causa": null,
+    "acao": null,
+    "frase": null,
+    "sDito": null,
+    "sAcao": null,
+    "perdaS": 0.173,
+    "referencia": "volta_do_modelo",
+    "janela": "C11: perdeu 0,17 s, sem causa medida"
+   },
+   {
+    "trecho": "C12",
+    "curva": 12,
+    "causa": null,
+    "acao": null,
+    "frase": null,
+    "sDito": null,
+    "sAcao": null,
+    "perdaS": 0.083,
+    "referencia": "volta_do_modelo",
+    "janela": "C12: perdeu 0,08 s, sem causa medida"
+   },
+   {
+    "trecho": "C14",
+    "curva": 14,
+    "causa": null,
+    "acao": null,
+    "frase": null,
+    "sDito": null,
+    "sAcao": null,
+    "perdaS": 0.027,
+    "referencia": "melhor_passagem",
+    "janela": "C14: perdeu 0,03 s, sem causa medida"
+   }
+  ],
+  "falas": [
+   {
+    "tipo": "lembrete",
+    "chave": "08d3675e992f",
+    "sFala": 717.0,
+    "texto": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+    "duracaoS": 4.14,
+    "audio": "/api/radio/engenheiro/audio/08d3675e992f",
+    "trechos": [
+     "C04"
+    ],
+    "folgaS": {
+     "C04": 3.0
+    }
+   },
+   {
+    "tipo": "lembrete",
+    "chave": "f69b1828cc31",
+    "sFala": 3923.1,
+    "texto": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+    "duracaoS": 4.0,
+    "audio": "/api/radio/engenheiro/audio/f69b1828cc31",
+    "trechos": [
+     "C01"
+    ],
+    "folgaS": {
+     "C01": 3.0
+    }
+   }
+  ],
+  "vozLiberada": true,
+  "molde": "b",
+  "bipe": true,
+  "intervaloDaContagemS": 0.5,
+  "latenciaNoJogoS": 0.1,
+  "folgaMinimaS": 3.0,
+  "perfil": "volta 10 da sessão",
+  "ultimaConferencia": {
+   "volta": 10.0,
+   "conferidas": [
+    {
+     "trecho": "C06",
+     "acao": "freie",
+     "aplicada": true,
+     "valor": 1898.0,
+     "difM": -6.0,
+     "texto": "Ferradura: freou no ponto",
+     "pedidoDeMaisVoltas": null
+    }
+   ],
+   "aplicadas": 1,
+   "medidas": 1,
+   "texto": "Ferradura: freou no ponto"
+  },
+  "lenta": null,
+  "blocos": [
+   [
+    3618.066422858341,
+    44.8
+   ],
+   [
+    554.0101708854397,
+    1141.0
+   ],
+   [
+    1390.025519008594,
+    1433.5
+   ],
+   [
+    1510.0277220884727,
+    1838.4
+   ],
+   [
+    2488.0456771894837,
+    2522.4
+   ],
+   [
+    2750.050487247219,
+    2807.2
+   ],
+   [
+    2922.0536449950446,
+    3063.4
+   ],
+   [
+    3258.059813618705,
+    3292.5
+   ],
+   [
+    3306.0606948506565,
+    3520.7
+   ]
+  ],
+  "voltaLentaS": 5.0,
+  "contagem": {
+   "fichas": 0,
+   "lembretes": 19,
+   "falasCaladas": 0,
+   "retornos": 9
+  },
+  "nomesDasCurvas": {
+   "modo": "nomes",
+   "arquivo": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\pistas\\vhe_interlagos\\nomes_das_curvas.json",
+   "curvas": {
+    "C01": {
+     "escrito": "S do Senna",
+     "falado": "S do Senna",
+     "mapa": "S do Senna"
+    },
+    "C02": {
+     "escrito": "S do Senna, segunda parte",
+     "falado": "S do Senna, segunda parte",
+     "mapa": "S do Senna, segunda parte"
+    },
+    "C03": {
+     "escrito": "Curva do Sol",
+     "falado": "Curva do Sol",
+     "mapa": "Curva do Sol"
+    },
+    "C04": {
+     "escrito": "Descida do Lago",
+     "falado": "Descida do Lago",
+     "mapa": "Descida do Lago"
+    },
+    "C05": {
+     "escrito": "Descida do Lago, segunda parte",
+     "falado": "Descida do Lago, segunda parte",
+     "mapa": "Descida do Lago, segunda parte"
+    },
+    "C06": {
+     "escrito": "Ferradura",
+     "falado": "Ferradura",
+     "mapa": "Ferradura"
+    },
+    "C07": {
+     "escrito": "Curva 7",
+     "falado": "Sete",
+     "mapa": "7"
+    },
+    "C08": {
+     "escrito": "Pinheirinho",
+     "falado": "Pinheirinho",
+     "mapa": "Pinheirinho"
+    },
+    "C09": {
+     "escrito": "Curva 9",
+     "falado": "Nove",
+     "mapa": "9"
+    },
+    "C10": {
+     "escrito": "Bico de Pato",
+     "falado": "Bico de Pato",
+     "mapa": "Bico de Pato"
+    },
+    "C11": {
+     "escrito": "Mergulho",
+     "falado": "Mergulho",
+     "mapa": "Mergulho"
+    },
+    "C12": {
+     "escrito": "Junção",
+     "falado": "Junção",
+     "mapa": "Junção"
+    },
+    "C13": {
+     "escrito": "Café",
+     "falado": "Café",
+     "mapa": "Café"
+    },
+    "C14": {
+     "escrito": "Curva 14",
+     "falado": "Catorze",
+     "mapa": "14"
+    }
+   }
+  }
+ },
+ "blocos": [
+  {
+   "trecho": "C01",
+   "antes": "C01",
+   "depoisDe": "C14",
+   "inicio": 3618.066422858341,
+   "acao": 122.00223979787661,
+   "fim": 44.8,
+   "duracaoS": 10.88,
+   "motivo": null,
+   "comprimentoM": 760.8
+  },
+  {
+   "trecho": "C02",
+   "antes": "C02",
+   "depoisDe": "C01",
+   "inicio": null,
+   "acao": 358.0065725216379,
+   "fim": null,
+   "duracaoS": null,
+   "motivo": "sem retomada no trecho anterior"
+  },
+  {
+   "trecho": "C03",
+   "antes": "C03",
+   "depoisDe": "C02",
+   "inicio": 410.00752718958535,
+   "acao": 434.00796780556107,
+   "fim": null,
+   "duracaoS": -0.33,
+   "motivo": "a primeira ação vem menos de 1,0 s depois da retomada"
+  },
+  {
+   "trecho": "C04",
+   "antes": "C04",
+   "depoisDe": "C03",
+   "inicio": 554.0101708854397,
+   "acao": 1216.02232454277,
+   "fim": 1141.0,
+   "duracaoS": 9.09,
+   "motivo": null,
+   "comprimentoM": 587.0
+  },
+  {
+   "trecho": "C05",
+   "antes": "C05",
+   "depoisDe": "C04",
+   "inicio": 1390.025519008594,
+   "acao": 1480.0271713185032,
+   "fim": 1433.5,
+   "duracaoS": 1.08,
+   "motivo": null,
+   "comprimentoM": 43.5
+  },
+  {
+   "trecho": "C06",
+   "antes": "C06",
+   "depoisDe": "C05",
+   "inicio": 1510.0277220884727,
+   "acao": 1904.0349555340742,
+   "fim": 1838.4,
+   "duracaoS": 5.48,
+   "motivo": null,
+   "comprimentoM": 328.4
+  },
+  {
+   "trecho": "C07",
+   "antes": "C07",
+   "depoisDe": "C06",
+   "inicio": null,
+   "acao": 2194.040279643781,
+   "fim": null,
+   "duracaoS": null,
+   "motivo": "sem retomada no trecho anterior"
+  },
+  {
+   "trecho": "C08",
+   "antes": "C08",
+   "depoisDe": "C07",
+   "inicio": 2332.0428131856415,
+   "acao": 2350.0431436476233,
+   "fim": null,
+   "duracaoS": -0.42,
+   "motivo": "a primeira ação vem menos de 1,0 s depois da retomada"
+  },
+  {
+   "trecho": "C09",
+   "antes": "C09",
+   "depoisDe": "C08",
+   "inicio": 2488.0456771894837,
+   "acao": 2566.0471091914046,
+   "fim": 2522.4,
+   "duracaoS": 0.91,
+   "motivo": null,
+   "comprimentoM": 34.3
+  },
+  {
+   "trecho": "C10",
+   "antes": "C10",
+   "depoisDe": "C09",
+   "inicio": null,
+   "acao": 2622.048137295348,
+   "fim": null,
+   "duracaoS": null,
+   "motivo": "sem retomada no trecho anterior"
+  },
+  {
+   "trecho": "C11",
+   "antes": "C11",
+   "depoisDe": "C10",
+   "inicio": 2750.050487247219,
+   "acao": 2850.0523231471175,
+   "fim": 2807.2,
+   "duracaoS": 1.71,
+   "motivo": null,
+   "comprimentoM": 57.2
+  },
+  {
+   "trecho": "C12",
+   "antes": "C12",
+   "depoisDe": "C11",
+   "inicio": 2922.0536449950446,
+   "acao": 3124.0573535128406,
+   "fim": 3063.4,
+   "duracaoS": 2.49,
+   "motivo": null,
+   "comprimentoM": 141.4
+  },
+  {
+   "trecho": "C13",
+   "antes": "C13",
+   "depoisDe": "C12",
+   "inicio": 3258.059813618705,
+   "acao": 3334.061208902628,
+   "fim": 3292.5,
+   "duracaoS": 0.97,
+   "motivo": null,
+   "comprimentoM": 34.4
+  },
+  {
+   "trecho": "C14",
+   "antes": "C14",
+   "depoisDe": "C13",
+   "inicio": 3306.0606948506565,
+   "acao": 3578.0656884983814,
+   "fim": 3520.7,
+   "duracaoS": 4.35,
+   "motivo": null,
+   "comprimentoM": 214.6
+  }
+ ],
+ "mensagens": [
+  {
+   "id": 1,
+   "origem": "resumo",
+   "voltaDoCarro": 3,
+   "sCarro": 554.2,
+   "velocidadeKmh": 182.0,
+   "titulo": "Volta 2: 1:25,363",
+   "texto": "+0,811 s para a referência (1:24,552)",
+   "detalhe": "mais perdeu na C06, direita: +0,38 s; na mínima, +0,34 s; mínima 19 km/h abaixo da referência",
+   "fala": "Melhor da sessão.",
+   "duracaoS": 1.64,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.377,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.337,
+     "medida": "minima",
+     "valor": -19.2
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.811,
+   "volta": 2,
+   "tempoS": 85.363,
+   "curva": "C06",
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:03:26"
+  },
+  {
+   "id": 2,
+   "origem": "resumo",
+   "voltaDoCarro": 4,
+   "sCarro": 1511.0,
+   "velocidadeKmh": 184.6,
+   "titulo": "Volta 3: 1:25,435",
+   "texto": "+0,073 s para a melhor da sessão (1:25,363) · +0,884 s para a referência (1:24,552)",
+   "detalhe": "mais perdeu na C06, direita: +0,35 s; na mínima, +0,31 s; mínima 19 km/h abaixo da referência",
+   "fala": "1 décimo atrás da melhor da sessão. Ferradura: 4 décimos.",
+   "duracaoS": 5.11,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.35,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.313,
+     "medida": "minima",
+     "valor": -19.4
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.884,
+   "volta": 3,
+   "tempoS": 85.435,
+   "curva": "C06",
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:05:08"
+  },
+  {
+   "id": 3,
+   "origem": "resumo",
+   "voltaDoCarro": 4,
+   "sCarro": 3618.4,
+   "velocidadeKmh": 213.2,
+   "titulo": "Volta 3: 1:25,435",
+   "texto": "+0,073 s para a melhor da sessão (1:25,363) · +0,884 s para a referência (1:24,552)",
+   "detalhe": "mais perdeu na C06, direita: +0,35 s; na mínima, +0,31 s; mínima 19 km/h abaixo da referência",
+   "fala": "1 décimo atrás da melhor da sessão.",
+   "duracaoS": 2.6,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.35,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.313,
+     "medida": "minima",
+     "valor": -19.4
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.884,
+   "volta": 3,
+   "tempoS": 85.435,
+   "curva": "C06",
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:05:55"
+  },
+  {
+   "id": 4,
+   "origem": "engenheiro",
+   "voltaDoCarro": 5,
+   "sCarro": 49.1,
+   "velocidadeKmh": 277.0,
+   "titulo": "Engenheiro · foco · Ferradura",
+   "texto": "Foco agora na Ferradura: freie forte logo depois da placa de 50.",
+   "detalhe": null,
+   "fala": "Foco agora na Ferradura: freie forte logo depois da placa de 50.",
+   "duracaoS": 4.49,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": null,
+   "volta": null,
+   "tempoS": null,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.7,
+   "janela": [
+    3697.0,
+    104.0
+   ],
+   "entregueEm": "1969-12-31T21:06:06"
+  },
+  {
+   "id": 5,
+   "origem": "resumo",
+   "voltaDoCarro": 5,
+   "sCarro": 554.1,
+   "velocidadeKmh": 182.3,
+   "titulo": "Volta 4: 1:25,344",
+   "texto": "melhor da sessão, −0,019 s · +0,792 s para a referência (1:24,552)",
+   "detalhe": "mais perdeu na C06, direita: +0,39 s; na mínima, +0,32 s; mínima 19 km/h abaixo da referência",
+   "fala": "Melhor da sessão.",
+   "duracaoS": 1.64,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.389,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.322,
+     "medida": "minima",
+     "valor": -18.8
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.792,
+   "volta": 4,
+   "tempoS": 85.344,
+   "curva": "C06",
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:06:17"
+  },
+  {
+   "id": 6,
+   "origem": "curva",
+   "voltaDoCarro": 5,
+   "sCarro": 1510.1,
+   "velocidadeKmh": 183.7,
+   "titulo": "C06, direita",
+   "texto": "+0,35 s na volta 3",
+   "detalhe": "na mínima, +0,31 s; mínima 19 km/h abaixo da referência",
+   "fala": "Ferradura: 4 décimos, mínima 19 quilômetros por hora abaixo.",
+   "duracaoS": 4.9,
+   "falaMaxS": 7.3,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.35,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.313,
+     "medida": "minima",
+     "valor": -19.4
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.35,
+   "volta": 3,
+   "tempoS": null,
+   "curva": "C06",
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:06:34"
+  },
+  {
+   "id": 7,
+   "origem": "engenheiro",
+   "voltaDoCarro": 6,
+   "sCarro": 49.7,
+   "velocidadeKmh": 277.6,
+   "titulo": "Engenheiro · retorno · Ferradura",
+   "texto": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "detalhe": null,
+   "fala": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "duracaoS": 7.14,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": null,
+   "volta": null,
+   "tempoS": null,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.7,
+   "janela": [
+    3697.0,
+    104.0
+   ],
+   "entregueEm": "1969-12-31T21:07:31"
+  },
+  {
+   "id": 8,
+   "origem": "resumo",
+   "voltaDoCarro": 6,
+   "sCarro": 1510.7,
+   "velocidadeKmh": 184.6,
+   "titulo": "Volta 5: 1:25,364",
+   "texto": "+0,021 s para a melhor da sessão (1:25,344) · +0,813 s para a referência (1:24,552) · Ferradura: freou 12 m antes do ponto",
+   "detalhe": "mais perdeu na C06, direita: +0,34 s; na mínima, +0,30 s; mínima 19 km/h abaixo da referência",
+   "fala": "menos de 1 décimo atrás da melhor da sessão.",
+   "duracaoS": 3.02,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.341,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.301,
+     "medida": "minima",
+     "valor": -19.1
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.813,
+   "volta": 5,
+   "tempoS": 85.364,
+   "curva": "C06",
+   "acuracia": "Ferradura: freou 12 m antes do ponto",
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:07:59"
+  },
+  {
+   "id": 9,
+   "origem": "resumo",
+   "voltaDoCarro": 6,
+   "sCarro": 3619.9,
+   "velocidadeKmh": 213.5,
+   "titulo": "Volta 5: 1:25,364",
+   "texto": "+0,021 s para a melhor da sessão (1:25,344) · +0,813 s para a referência (1:24,552) · Ferradura: freou 12 m antes do ponto",
+   "detalhe": "mais perdeu na C06, direita: +0,34 s; na mínima, +0,30 s; mínima 19 km/h abaixo da referência",
+   "fala": "menos de 1 décimo atrás da melhor da sessão.",
+   "duracaoS": 3.02,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.341,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.301,
+     "medida": "minima",
+     "valor": -19.1
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.813,
+   "volta": 5,
+   "tempoS": 85.364,
+   "curva": "C06",
+   "acuracia": "Ferradura: freou 12 m antes do ponto",
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:08:46"
+  },
+  {
+   "id": 10,
+   "origem": "engenheiro",
+   "voltaDoCarro": 7,
+   "sCarro": 47.8,
+   "velocidadeKmh": 277.2,
+   "titulo": "Engenheiro · orientação",
+   "texto": "Box, box, venha para os boxes para a análise.",
+   "detalhe": null,
+   "fala": "Box, box, venha para os boxes para a análise.",
+   "duracaoS": 3.42,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": null,
+   "volta": null,
+   "tempoS": null,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.7,
+   "janela": [
+    3697.0,
+    104.0
+   ],
+   "entregueEm": "1969-12-31T21:08:57"
+  },
+  {
+   "id": 11,
+   "origem": "engenheiro",
+   "voltaDoCarro": 7,
+   "sCarro": 273.4,
+   "velocidadeKmh": 114.9,
+   "titulo": "Engenheiro · retorno · Ferradura",
+   "texto": "Ferradura: freou no ponto. Mantenha: freie forte logo depois da placa de 50. Me dê mais três voltas nessa frenagem.",
+   "detalhe": null,
+   "fala": "Ferradura: freou no ponto. Mantenha: freie forte logo depois da placa de 50. Me dê mais três voltas nessa frenagem.",
+   "duracaoS": 8.83,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": null,
+   "volta": null,
+   "tempoS": null,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:09:01"
+  },
+  {
+   "id": 12,
+   "origem": "resumo",
+   "voltaDoCarro": 7,
+   "sCarro": 1510.5,
+   "velocidadeKmh": 90.5,
+   "titulo": "Volta 6: 1:25,338",
+   "texto": "melhor da sessão, −0,005 s · +0,787 s para a referência (1:24,552) · Ferradura: freou no ponto",
+   "detalhe": "mais perdeu na C06, direita: +0,36 s; na mínima, +0,29 s; mínima 19 km/h abaixo da referência",
+   "fala": "Melhor da sessão. Ferradura: 4 décimos.",
+   "duracaoS": 4.17,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.363,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.286,
+     "medida": "minima",
+     "valor": -19.3
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.787,
+   "volta": 6,
+   "tempoS": 85.338,
+   "curva": "C06",
+   "acuracia": "Ferradura: freou no ponto",
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:09:30"
+  },
+  {
+   "id": 13,
+   "origem": "coach",
+   "voltaDoCarro": 7,
+   "sCarro": 3618.5,
+   "velocidadeKmh": 213.4,
+   "titulo": "C06, direita",
+   "texto": "+1,75 s para a volta de referência no microssetor 29",
+   "detalhe": "3,15 s contra 1,41 s · mínima na referência 177 km/h, a sua 79 km/h",
+   "fala": "Ferradura: 1,7 segundo atrás da referência.",
+   "duracaoS": 3.8,
+   "falaMaxS": 7.3,
+   "causa": {
+    "medida": "minima",
+    "valor": -97.5,
+    "fala": "Mínima 98 quilômetros por hora abaixo da referência.",
+    "falaCurta": "Mínima 98 quilômetros por hora abaixo."
+   },
+   "piorCurva": null,
+   "perdaS": 1.747,
+   "volta": 7,
+   "tempoS": null,
+   "curva": "C06",
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:10:34"
+  },
+  {
+   "id": 14,
+   "origem": "resumo",
+   "voltaDoCarro": 8,
+   "sCarro": 1510.3,
+   "velocidadeKmh": 184.6,
+   "titulo": "Volta 7: 1:48,307",
+   "texto": "+22,968 s para a melhor da sessão (1:25,338) · +23,755 s para a referência (1:24,552)",
+   "detalhe": "volta com rodada: fora da análise",
+   "fala": "Volta com rodada: 23,0 segundos atrás da melhor da sessão.",
+   "duracaoS": 4.73,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": 23.755,
+   "volta": 7,
+   "tempoS": 108.307,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:11:13"
+  },
+  {
+   "id": 15,
+   "origem": "engenheiro",
+   "voltaDoCarro": 9,
+   "sCarro": 48.4,
+   "velocidadeKmh": 277.3,
+   "titulo": "Engenheiro · orientação",
+   "texto": "Box, box, venha para os boxes para a análise.",
+   "detalhe": null,
+   "fala": "Box, box, venha para os boxes para a análise.",
+   "duracaoS": 3.42,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": null,
+   "volta": null,
+   "tempoS": null,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.7,
+   "janela": [
+    3697.0,
+    104.0
+   ],
+   "entregueEm": "1969-12-31T21:12:10"
+  },
+  {
+   "id": 16,
+   "origem": "engenheiro",
+   "voltaDoCarro": 9,
+   "sCarro": 275.0,
+   "velocidadeKmh": 114.8,
+   "titulo": "Engenheiro · retorno · Ferradura",
+   "texto": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "detalhe": null,
+   "fala": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "duracaoS": 7.14,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": null,
+   "volta": null,
+   "tempoS": null,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:12:14"
+  },
+  {
+   "id": 17,
+   "origem": "resumo",
+   "voltaDoCarro": 9,
+   "sCarro": 601.3,
+   "velocidadeKmh": 193.0,
+   "titulo": "Volta 8: 1:25,329",
+   "texto": "melhor da sessão, −0,009 s · +0,778 s para a referência (1:24,552) · Ferradura: freou 12 m antes do ponto",
+   "detalhe": "mais perdeu na C06, direita: +0,37 s; na mínima, +0,32 s; mínima 19 km/h abaixo da referência",
+   "fala": "Melhor da sessão.",
+   "duracaoS": 1.64,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.368,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.319,
+     "medida": "minima",
+     "valor": -18.8
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.778,
+   "volta": 8,
+   "tempoS": 85.329,
+   "curva": "C06",
+   "acuracia": "Ferradura: freou 12 m antes do ponto",
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:12:22"
+  },
+  {
+   "id": 18,
+   "origem": "resumo",
+   "voltaDoCarro": 9,
+   "sCarro": 3618.6,
+   "velocidadeKmh": 213.7,
+   "titulo": "Volta 8: 1:25,329",
+   "texto": "melhor da sessão, −0,009 s · +0,778 s para a referência (1:24,552) · Ferradura: freou 12 m antes do ponto",
+   "detalhe": "mais perdeu na C06, direita: +0,37 s; na mínima, +0,32 s; mínima 19 km/h abaixo da referência",
+   "fala": "Melhor da sessão. Ferradura: 4 décimos.",
+   "duracaoS": 4.17,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.368,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.319,
+     "medida": "minima",
+     "valor": -18.8
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.778,
+   "volta": 8,
+   "tempoS": 85.329,
+   "curva": "C06",
+   "acuracia": "Ferradura: freou 12 m antes do ponto",
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:13:25"
+  },
+  {
+   "id": 19,
+   "origem": "engenheiro",
+   "voltaDoCarro": 10,
+   "sCarro": 49.2,
+   "velocidadeKmh": 277.7,
+   "titulo": "Engenheiro · retorno · Ferradura",
+   "texto": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "detalhe": null,
+   "fala": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "duracaoS": 7.14,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": null,
+   "volta": null,
+   "tempoS": null,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.7,
+   "janela": [
+    3697.0,
+    104.0
+   ],
+   "entregueEm": "1969-12-31T21:13:36"
+  },
+  {
+   "id": 20,
+   "origem": "resumo",
+   "voltaDoCarro": 10,
+   "sCarro": 1510.8,
+   "velocidadeKmh": 185.0,
+   "titulo": "Volta 9: 1:25,216",
+   "texto": "melhor da sessão, −0,114 s · +0,664 s para a referência (1:24,552) · Ferradura: freou 12 m antes do ponto",
+   "detalhe": "mais perdeu na C06, direita: +0,34 s; na mínima, +0,31 s; mínima 18 km/h abaixo da referência",
+   "fala": "Melhor da sessão, 1 décimo mais rápida.",
+   "duracaoS": 3.03,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.345,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.313,
+     "medida": "minima",
+     "valor": -18.0
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.664,
+   "volta": 9,
+   "tempoS": 85.216,
+   "curva": "C06",
+   "acuracia": "Ferradura: freou 12 m antes do ponto",
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:14:03"
+  },
+  {
+   "id": 21,
+   "origem": "resumo",
+   "voltaDoCarro": 10,
+   "sCarro": 3618.2,
+   "velocidadeKmh": 213.7,
+   "titulo": "Volta 9: 1:25,216",
+   "texto": "melhor da sessão, −0,114 s · +0,664 s para a referência (1:24,552) · Ferradura: freou 12 m antes do ponto",
+   "detalhe": "mais perdeu na C06, direita: +0,34 s; na mínima, +0,31 s; mínima 18 km/h abaixo da referência",
+   "fala": "Melhor da sessão, 1 décimo mais rápida.",
+   "duracaoS": 3.03,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": {
+    "curva": "C06",
+    "lado": "direita",
+    "perdaS": 0.345,
+    "causa": {
+     "trecho": "minima",
+     "perdaTrechoS": 0.313,
+     "medida": "minima",
+     "valor": -18.0
+    },
+    "sDaCurva": 2102.0
+   },
+   "perdaS": 0.664,
+   "volta": 9,
+   "tempoS": 85.216,
+   "curva": "C06",
+   "acuracia": "Ferradura: freou 12 m antes do ponto",
+   "restaS": 0.0,
+   "janela": null,
+   "entregueEm": "1969-12-31T21:14:50"
+  },
+  {
+   "id": 22,
+   "origem": "engenheiro",
+   "voltaDoCarro": 11,
+   "sCarro": 47.5,
+   "velocidadeKmh": 275.8,
+   "titulo": "Engenheiro · foco · Descida do Lago",
+   "texto": "Foco agora na Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "detalhe": null,
+   "fala": "Foco agora na Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "duracaoS": 4.81,
+   "falaMaxS": 8.0,
+   "causa": null,
+   "piorCurva": null,
+   "perdaS": null,
+   "volta": null,
+   "tempoS": null,
+   "curva": null,
+   "acuracia": null,
+   "restaS": 0.7,
+   "janela": [
+    3697.0,
+    104.0
+   ],
+   "entregueEm": "1969-12-31T21:15:26"
+  }
+ ],
+ "registroDoEngenheiro": [
+  {
+   "em": "1969-12-31T21:01:49",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": null,
+   "perfil": "volta de referência",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3618.1,
+     "sBipes": [
+      44.8,
+      83.3,
+      122.0
+     ],
+     "fala": "ficha",
+     "motivo": null,
+     "sFala": 3667.0,
+     "duracaoS": 8.0
+    },
+    "C02": {
+     "ponto": 366.0,
+     "sIniDoTrecho": 334.0,
+     "sBipes": [
+      333.1,
+      348.6,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 410.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1216.0,
+     "sIniDoTrecho": 554.0,
+     "sBipes": [
+      1141.0,
+      1178.3,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 755.3,
+     "duracaoS": 3.5
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1390.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1904.0,
+     "sIniDoTrecho": 1510.0,
+     "sBipes": [
+      1838.4,
+      1871.0,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2140.0,
+     "sBipes": [
+      2142.7,
+      2167.8,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2332.0,
+     "sBipes": [
+      2325.2,
+      2339.5,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2488.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2572.3,
+      2596.6,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2750.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2922.1,
+     "sBipes": [
+      3063.5,
+      3093.5,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3258.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3306.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": null
+  },
+  {
+   "em": "1969-12-31T21:01:49",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": null,
+   "perfil": "volta de referência",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3618.1,
+     "sBipes": [
+      44.8,
+      83.3,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3964.6,
+     "duracaoS": 3.5
+    },
+    "C02": {
+     "ponto": 366.0,
+     "sIniDoTrecho": 334.0,
+     "sBipes": [
+      333.1,
+      348.6,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 410.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1216.0,
+     "sIniDoTrecho": 554.0,
+     "sBipes": [
+      1141.0,
+      1178.3,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 716.2,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1390.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1904.0,
+     "sIniDoTrecho": 1510.0,
+     "sBipes": [
+      1838.4,
+      1871.0,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2140.0,
+     "sBipes": [
+      2142.7,
+      2167.8,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2332.0,
+     "sBipes": [
+      2325.2,
+      2339.5,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2488.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2572.3,
+      2596.6,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2750.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2922.1,
+     "sBipes": [
+      3063.5,
+      3093.5,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3258.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3306.1,
+     "sBipes": [],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3306.7,
+     "duracaoS": 2.23
+    }
+   },
+   "tecnica": null
+  },
+  {
+   "em": "1969-12-31T21:01:49",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": null,
+   "perfil": "volta de referência",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3618.1,
+     "sBipes": [
+      44.8,
+      83.3,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3929.8,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 366.0,
+     "sIniDoTrecho": 334.0,
+     "sBipes": [
+      333.1,
+      348.6,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 410.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1216.0,
+     "sIniDoTrecho": 554.0,
+     "sBipes": [
+      1141.0,
+      1178.3,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 716.2,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1390.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1904.0,
+     "sIniDoTrecho": 1510.0,
+     "sBipes": [
+      1838.4,
+      1871.0,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2140.0,
+     "sBipes": [
+      2142.7,
+      2167.8,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2332.0,
+     "sBipes": [
+      2325.2,
+      2339.5,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2488.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2572.3,
+      2596.6,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2750.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2922.1,
+     "sBipes": [
+      3063.5,
+      3093.5,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3258.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3306.1,
+     "sBipes": [],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3306.7,
+     "duracaoS": 2.23
+    }
+   },
+   "tecnica": null
+  },
+  {
+   "em": "1969-12-31T21:02:04",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 716.2,
+   "sCarro": 716.5,
+   "t": 124.286,
+   "velocidadeKmh": 212.9,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1216.0,
+   "sPonto": 1216.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.0,
+    1178.3,
+    1216.0
+   ],
+   "perfil": "volta de referência"
+  },
+  {
+   "em": "1969-12-31T21:02:17",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 2.0,
+   "aplicada": true,
+   "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1685.0,
+   "motivo": null,
+   "t": 137.93
+  },
+  {
+   "em": "1969-12-31T21:02:20",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1685.0,
+   "sCarro": 1685.1,
+   "t": 140.936,
+   "velocidadeKmh": 216.1,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 8.64,
+   "folgaPlanejadaS": 69.27,
+   "sAcaoPiloto": 1216.0,
+   "sPonto": 1216.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.0,
+    1178.3,
+    1216.0
+   ],
+   "perfil": "volta de referência"
+  },
+  {
+   "em": "1969-12-31T21:02:58",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C14",
+   "fala": "Catorze: mantenha o pé embaixo.",
+   "sFala": 3306.7,
+   "sCarro": 3307.4,
+   "t": 178.915,
+   "velocidadeKmh": 146.0,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 2.23,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 3578.1,
+   "sPonto": 3578.1,
+   "sIniDoTrecho": 3306.1,
+   "sBipes": [],
+   "perfil": "volta de referência"
+  },
+  {
+   "em": "1969-12-31T21:03:07",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C14",
+   "volta": 2.0,
+   "aplicada": true,
+   "texto": "Catorze: sem tirar o pé. Mantenha: mantenha o pé embaixo.",
+   "agendado": false,
+   "sFala": null,
+   "motivo": "não cabe antes da fala da curva seguinte",
+   "t": 187.42
+  },
+  {
+   "em": "1969-12-31T21:03:09",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3929.8,
+   "sCarro": 3931.5,
+   "t": 189.722,
+   "velocidadeKmh": 248.3,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 122.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3618.1,
+   "sBipes": [
+    44.8,
+    83.3,
+    122.0
+   ],
+   "perfil": "volta de referência"
+  },
+  {
+   "em": "1969-12-31T21:03:15",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "volta",
+   "volta": 2.0,
+   "tempoS": 85.363,
+   "perdas": {
+    "C01": -0.0524,
+    "C02": -0.0729,
+    "C03": 0.02,
+    "C04": 0.2789,
+    "C05": -0.016,
+    "C06": 0.3195,
+    "C07": 0.1338,
+    "C08": 0.0409,
+    "C09": 0.0694,
+    "C10": -0.1318,
+    "C11": 0.1906,
+    "C12": 0.0922,
+    "C13": -0.0342,
+    "C14": 0.0375,
+    "C14->linha": -0.0645
+   },
+   "lista": [],
+   "foco": null
+  },
+  {
+   "em": "1969-12-31T21:03:15",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "foco",
+   "volta": 2.0,
+   "trecho": null,
+   "motivo": "nenhuma curva acima do ruído nesta volta"
+  },
+  {
+   "em": "1969-12-31T21:03:15",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": null,
+   "perfil": "volta 2 da sessão",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3660.1,
+     "sBipes": [
+      46.7,
+      85.4,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3926.4,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 358.0,
+     "sIniDoTrecho": 330.0,
+     "sBipes": [
+      330.9,
+      347.7,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 422.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1212.0,
+     "sIniDoTrecho": 556.0,
+     "sBipes": [
+      1140.2,
+      1177.3,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 717.6,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1380.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1892.0,
+     "sIniDoTrecho": 1512.0,
+     "sBipes": [
+      1838.3,
+      1870.4,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2108.0,
+     "sBipes": [
+      2145.0,
+      2168.4,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2328.0,
+     "sBipes": [
+      2324.5,
+      2339.7,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2476.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2574.1,
+      2598.6,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2748.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2934.1,
+     "sBipes": [
+      3064.0,
+      3093.2,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3250.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3310.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": null
+  },
+  {
+   "em": "1969-12-31T21:03:29",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 717.6,
+   "sCarro": 718.0,
+   "t": 209.681,
+   "velocidadeKmh": 213.2,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 556.0,
+   "sBipes": [
+    1140.2,
+    1177.3,
+    1216.0
+   ],
+   "perfil": "volta 2 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:03:43",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 3.0,
+   "aplicada": true,
+   "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1683.6,
+   "motivo": null,
+   "t": 223.341
+  },
+  {
+   "em": "1969-12-31T21:03:46",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1683.6,
+   "sCarro": 1683.7,
+   "t": 226.348,
+   "velocidadeKmh": 215.3,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 8.64,
+   "folgaPlanejadaS": 70.09,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 556.0,
+   "sBipes": [
+    1140.2,
+    1177.3,
+    1216.0
+   ],
+   "perfil": "volta 2 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:04:35",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3926.4,
+   "sCarro": 3926.8,
+   "t": 275.102,
+   "velocidadeKmh": 248.0,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 206.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3660.1,
+   "sBipes": [
+    46.7,
+    85.4,
+    122.0
+   ],
+   "perfil": "volta 2 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:04:41",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "volta",
+   "volta": 3.0,
+   "tempoS": 85.435,
+   "perdas": {
+    "C01": -0.0094,
+    "C02": 0.03,
+    "C03": 0.014,
+    "C04": 0.2789,
+    "C05": 0.045,
+    "C06": 0.3165,
+    "C07": 0.1428,
+    "C08": 0.0589,
+    "C09": 0.0799,
+    "C10": 0.0045,
+    "C11": 0.1786,
+    "C12": 0.0772,
+    "C13": 0.021,
+    "C14": 0.0165,
+    "C14->linha": 0.0009
+   },
+   "lista": [],
+   "foco": null
+  },
+  {
+   "em": "1969-12-31T21:04:41",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "foco",
+   "volta": 3.0,
+   "trecho": null,
+   "motivo": "nenhuma curva acima do ruído nesta volta"
+  },
+  {
+   "em": "1969-12-31T21:04:41",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": null,
+   "perfil": "volta 3 da sessão",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3660.1,
+     "sBipes": [
+      43.5,
+      81.3,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3923.4,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 358.0,
+     "sIniDoTrecho": 328.0,
+     "sBipes": [
+      330.8,
+      347.8,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 422.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1212.0,
+     "sIniDoTrecho": 426.0,
+     "sBipes": [
+      1141.2,
+      1178.1,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 717.4,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1384.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1892.0,
+     "sIniDoTrecho": 1516.0,
+     "sBipes": [
+      1837.9,
+      1869.7,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2104.0,
+     "sBipes": [
+      2145.1,
+      2169.1,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2328.0,
+     "sBipes": [
+      2324.6,
+      2339.3,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2480.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2574.9,
+      2597.8,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2746.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2928.1,
+     "sBipes": [
+      3063.8,
+      3092.4,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3250.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3310.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": null
+  },
+  {
+   "em": "1969-12-31T21:04:55",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 717.4,
+   "sCarro": 717.4,
+   "t": 295.066,
+   "velocidadeKmh": 213.3,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 426.0,
+   "sBipes": [
+    1141.2,
+    1178.1,
+    1216.0
+   ],
+   "perfil": "volta 3 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:05:08",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 4.0,
+   "aplicada": true,
+   "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1683.6,
+   "motivo": null,
+   "t": 308.692
+  },
+  {
+   "em": "1969-12-31T21:05:11",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1683.6,
+   "sCarro": 1684.7,
+   "t": 311.697,
+   "velocidadeKmh": 216.1,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 8.64,
+   "folgaPlanejadaS": 70.15,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 426.0,
+   "sBipes": [
+    1141.2,
+    1178.1,
+    1216.0
+   ],
+   "perfil": "volta 3 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:05:11",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "corte",
+   "t": 311.697,
+   "sCarro": 1684.7,
+   "cortada": {
+    "id": 2,
+    "origem": "resumo",
+    "titulo": "Volta 3: 1:25,435",
+    "fala": "1 décimo atrás da melhor da sessão. Ferradura: 4 décimos.",
+    "volta": 3
+   },
+   "restavaS": 2.67,
+   "pelaFala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "trechos": [
+    "C04"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:06:00",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3923.4,
+   "sCarro": 3925.0,
+   "t": 360.408,
+   "velocidadeKmh": 247.6,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 126.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3660.1,
+   "sBipes": [
+    43.5,
+    81.3,
+    122.0
+   ],
+   "perfil": "volta 3 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:06:06",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "volta",
+   "volta": 4.0,
+   "tempoS": 85.344,
+   "perdas": {
+    "C01": -0.022,
+    "C02": 0.012,
+    "C03": 0.002,
+    "C04": 0.2789,
+    "C05": -0.009,
+    "C06": 0.3285,
+    "C07": 0.1248,
+    "C08": 0.0529,
+    "C09": 0.0814,
+    "C10": 0.024,
+    "C11": 0.1726,
+    "C12": 0.0892,
+    "C13": 0.024,
+    "C14": 0.0135,
+    "C14->linha": 0.0004
+   },
+   "lista": [
+    {
+     "trecho": "C04",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C06",
+     "causa": "mínima baixa",
+     "frase": "vire no começo da zebra à direita"
+    },
+    {
+     "trecho": "C07",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C08",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C09",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C10",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C11",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C12",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C13",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C14",
+     "causa": "traçado por dentro",
+     "frase": "sem tirar o pé"
+    }
+   ],
+   "foco": null
+  },
+  {
+   "em": "1969-12-31T21:06:06",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "foco",
+   "volta": 4.0,
+   "trecho": "C06",
+   "origem": "volta 4 da sessão",
+   "motivo": "a maior perda acima do ruído (0,33 s)"
+  },
+  {
+   "em": "1969-12-31T21:06:06",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": "C06",
+   "perfil": "volta 4 da sessão",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3658.1,
+     "sBipes": [
+      43.8,
+      82.8,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3924.3,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 358.0,
+     "sIniDoTrecho": 326.0,
+     "sBipes": [
+      330.6,
+      347.7,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 422.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1214.0,
+     "sIniDoTrecho": 554.0,
+     "sBipes": [
+      1142.1,
+      1178.4,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 718.5,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1382.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1902.0,
+     "sIniDoTrecho": 1514.0,
+     "sBipes": [
+      1838.5,
+      1870.7,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2108.0,
+     "sBipes": [
+      2145.8,
+      2169.8,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2328.0,
+     "sBipes": [
+      2324.9,
+      2339.5,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2476.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2573.5,
+      2597.1,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2748.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3122.1,
+     "sIniDoTrecho": 2928.1,
+     "sBipes": [
+      3063.6,
+      3093.3,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3250.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3310.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": "com trail braking"
+  },
+  {
+   "em": "1969-12-31T21:06:06",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "analise das voltas",
+   "fora": "o engenheiro está ligado",
+   "curvas": [
+    "C06",
+    "C04"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:06:20",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 718.5,
+   "sCarro": 719.2,
+   "t": 380.457,
+   "velocidadeKmh": 213.7,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1214.0,
+   "sPonto": 1214.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1142.1,
+    1178.4,
+    1216.0
+   ],
+   "perfil": "volta 4 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:06:34",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 5.0,
+   "aplicada": true,
+   "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1684.1,
+   "motivo": null,
+   "t": 394.092
+  },
+  {
+   "em": "1969-12-31T21:06:37",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1684.1,
+   "sCarro": 1685.5,
+   "t": 397.125,
+   "velocidadeKmh": 215.6,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 8.64,
+   "folgaPlanejadaS": 70.09,
+   "sAcaoPiloto": 1214.0,
+   "sPonto": 1214.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1142.1,
+    1178.4,
+    1216.0
+   ],
+   "perfil": "volta 4 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:06:37",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "corte",
+   "t": 397.125,
+   "sCarro": 1685.5,
+   "cortada": {
+    "id": 6,
+    "origem": "curva",
+    "titulo": "C06, direita",
+    "fala": "Ferradura: 4 décimos, mínima 19 quilômetros por hora abaixo.",
+    "volta": 3
+   },
+   "restavaS": 2.42,
+   "pelaFala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "trechos": [
+    "C04"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:07:25",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3924.3,
+   "sCarro": 3924.4,
+   "t": 445.781,
+   "velocidadeKmh": 247.9,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 128.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3658.1,
+   "sBipes": [
+    43.8,
+    82.8,
+    122.0
+   ],
+   "perfil": "volta 4 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:07:31",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "conferencia",
+   "volta": 5.0,
+   "trecho": "C06",
+   "acao": "freie",
+   "aplicada": false,
+   "valor": 1892.0,
+   "difM": -12.0,
+   "difKmh": null,
+   "sPonto": 1904.0,
+   "texto": "Ferradura: freou 12 m antes do ponto",
+   "voltasEmFoco": 1
+  },
+  {
+   "em": "1969-12-31T21:07:31",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "volta",
+   "volta": 5.0,
+   "tempoS": 85.364,
+   "perdas": {
+    "C01": 0.0245,
+    "C02": 0.0,
+    "C03": 0.017,
+    "C04": 0.2909,
+    "C05": 0.039,
+    "C06": 0.3105,
+    "C07": 0.1338,
+    "C08": 0.0469,
+    "C09": 0.1114,
+    "C10": -0.006,
+    "C11": 0.1816,
+    "C12": 0.0592,
+    "C13": 0.045,
+    "C14": -0.0225,
+    "C14->linha": -0.0063
+   },
+   "lista": [
+    {
+     "trecho": "C01",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C03",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C04",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C05",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C06",
+     "causa": "mínima baixa",
+     "frase": "vire no começo da zebra à direita"
+    },
+    {
+     "trecho": "C07",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C08",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C09",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C11",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C12",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C13",
+     "causa": null,
+     "frase": null
+    }
+   ],
+   "foco": "C06"
+  },
+  {
+   "em": "1969-12-31T21:07:31",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno na linha",
+   "volta": 5.0,
+   "trecho": "C06",
+   "texto": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "ditoDepoisDaCurva": false
+  },
+  {
+   "em": "1969-12-31T21:07:31",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": "C06",
+   "perfil": "volta 5 da sessão",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3658.1,
+     "sBipes": [
+      45.1,
+      83.7,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3924.0,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 358.0,
+     "sIniDoTrecho": 326.0,
+     "sBipes": [
+      330.0,
+      347.2,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 422.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1212.0,
+     "sIniDoTrecho": 554.0,
+     "sBipes": [
+      1141.9,
+      1178.5,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 717.9,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1386.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1892.0,
+     "sIniDoTrecho": 1516.0,
+     "sBipes": [
+      1839.0,
+      1871.7,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2106.0,
+     "sBipes": [
+      2145.1,
+      2168.8,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2328.0,
+     "sBipes": [
+      2324.7,
+      2339.2,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2480.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2536.0,
+     "sBipes": [
+      2573.4,
+      2596.8,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2746.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2928.1,
+     "sBipes": [
+      3063.2,
+      3093.8,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3250.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3310.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": "com trail braking"
+  },
+  {
+   "em": "1969-12-31T21:07:45",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 717.9,
+   "sCarro": 718.6,
+   "t": 465.873,
+   "velocidadeKmh": 213.7,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.9,
+    1178.5,
+    1216.0
+   ],
+   "perfil": "volta 5 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:07:59",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 6.0,
+   "aplicada": true,
+   "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1683.3,
+   "motivo": null,
+   "t": 479.486
+  },
+  {
+   "em": "1969-12-31T21:08:02",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1683.3,
+   "sCarro": 1683.6,
+   "t": 482.457,
+   "velocidadeKmh": 216.1,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 8.64,
+   "folgaPlanejadaS": 70.09,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.9,
+    1178.5,
+    1216.0
+   ],
+   "perfil": "volta 5 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:08:02",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "corte",
+   "t": 482.457,
+   "sCarro": 1683.6,
+   "cortada": {
+    "id": 8,
+    "origem": "resumo",
+    "titulo": "Volta 5: 1:25,364",
+    "fala": "menos de 1 décimo atrás da melhor da sessão.",
+    "volta": 5
+   },
+   "restavaS": 0.6,
+   "pelaFala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "trechos": [
+    "C04"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:08:51",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3924.0,
+   "sCarro": 3924.4,
+   "t": 531.115,
+   "velocidadeKmh": 247.8,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 126.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3658.1,
+   "sBipes": [
+    45.1,
+    83.7,
+    122.0
+   ],
+   "perfil": "volta 5 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:08:57",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "conferencia",
+   "volta": 6.0,
+   "trecho": "C06",
+   "acao": "freie",
+   "aplicada": true,
+   "valor": 1898.0,
+   "difM": -6.0,
+   "difKmh": null,
+   "sPonto": 1904.0,
+   "texto": "Ferradura: freou no ponto",
+   "voltasEmFoco": 2
+  },
+  {
+   "em": "1969-12-31T21:08:57",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "pedido de mais voltas",
+   "volta": 6.0,
+   "trecho": "C06",
+   "motivo": "aplicou numa volta e não na outra",
+   "voltas": 3
+  },
+  {
+   "em": "1969-12-31T21:08:57",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "volta",
+   "volta": 6.0,
+   "tempoS": 85.338,
+   "perdas": {
+    "C01": 0.0492,
+    "C02": 0.042,
+    "C03": 0.017,
+    "C04": 0.2639,
+    "C05": 0.015,
+    "C06": 0.2745,
+    "C07": 0.1548,
+    "C08": 0.0409,
+    "C09": 0.0904,
+    "C10": 0.003,
+    "C11": 0.1666,
+    "C12": 0.0652,
+    "C13": 0.036,
+    "C14": 0.015,
+    "C14->linha": 0.0
+   },
+   "lista": [
+    {
+     "trecho": "C01",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C02",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C03",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C04",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C06",
+     "causa": "mínima baixa",
+     "frase": "vire no começo da zebra à direita"
+    },
+    {
+     "trecho": "C07",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C08",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C09",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C11",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C12",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C13",
+     "causa": null,
+     "frase": null
+    }
+   ],
+   "foco": "C06"
+  },
+  {
+   "em": "1969-12-31T21:08:57",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno na linha",
+   "volta": 6.0,
+   "trecho": "C06",
+   "texto": "Ferradura: freou no ponto. Mantenha: freie forte logo depois da placa de 50. Me dê mais três voltas nessa frenagem.",
+   "ditoDepoisDaCurva": false
+  },
+  {
+   "em": "1969-12-31T21:08:57",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "bloco",
+   "evento": "fim",
+   "volta": 6.0,
+   "voltas": [
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0
+   ],
+   "orientacao": "box",
+   "volumeS": 86.4,
+   "itens": [
+    {
+     "tipo": "retorno",
+     "trecho": "C04",
+     "texto": "Descida do Lago: aplicou em 5 de 5 voltas.",
+     "perdaNoBlocoS": null
+    },
+    {
+     "tipo": "retorno",
+     "trecho": "C14",
+     "texto": "Catorze: aplicou em 1 de 1 volta.",
+     "perdaNoBlocoS": null
+    },
+    {
+     "tipo": "retorno",
+     "trecho": "C06",
+     "texto": "Ferradura: aplicou em 1 de 2 voltas.",
+     "perdaNoBlocoS": null
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C06",
+     "texto": "Ferradura: 1,5 segundo no bloco; acelerou 120 metros tarde, freou 10 metros cedo. Na próxima, freie forte logo depois da placa de 50.",
+     "perdaNoBlocoS": 1.549
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C04",
+     "texto": "Descida do Lago: 1,4 segundo no bloco. Na próxima, freie forte entre a placa de 200 e a de 100.",
+     "perdaNoBlocoS": 1.391
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C11",
+     "texto": "Mergulho: 0,9 segundo no bloco; virou 20 metros cedo, mínima 132 contra 140. Na próxima, mantenha o pé embaixo.",
+     "perdaNoBlocoS": 0.89
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C07",
+     "texto": "Sete: 0,7 segundo no bloco; virou 10 metros tarde. Na próxima, freie forte 35 metros antes do começo da zebra à direita.",
+     "perdaNoBlocoS": 0.69
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C09",
+     "texto": "Nove: 0,4 segundo no bloco; saída mais aberta que a referência, virou 35 metros cedo. Na próxima, mantenha o pé embaixo.",
+     "perdaNoBlocoS": 0.432
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C12",
+     "texto": "Junção: 0,4 segundo no bloco; mínima 103 contra 112, não usou a pista toda na saída. Na próxima, freie forte entre a placa de 100 e a de 50.",
+     "perdaNoBlocoS": 0.383
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C08",
+     "texto": "Pinheirinho: 0,2 segundo no bloco; ápice por dentro demais. Na próxima, freie leve no começo da zebra à esquerda.",
+     "perdaNoBlocoS": 0.24
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C13",
+     "texto": "Café: 0,1 segundo no bloco; virou 10 metros tarde, ápice por dentro demais. Na próxima, mantenha o pé embaixo.",
+     "perdaNoBlocoS": 0.092
+    },
+    {
+     "tipo": "curva",
+     "trecho": "C03",
+     "texto": "Curva do Sol: 0,1 segundo no bloco; acelerou 15 metros tarde. Na próxima, tire o pé do acelerador antes da entrada.",
+     "perdaNoBlocoS": 0.07
+    }
+   ]
+  },
+  {
+   "em": "1969-12-31T21:08:57",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": "C06",
+   "perfil": "volta 6 da sessão",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3654.1,
+     "sBipes": [
+      45.1,
+      82.8,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3924.1,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 362.0,
+     "sIniDoTrecho": 332.0,
+     "sBipes": [
+      331.9,
+      348.2,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 422.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1212.0,
+     "sIniDoTrecho": 554.0,
+     "sBipes": [
+      1141.8,
+      1177.5,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 716.8,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1382.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1898.0,
+     "sIniDoTrecho": 1512.0,
+     "sBipes": [
+      1837.5,
+      1871.3,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2108.0,
+     "sBipes": [
+      2145.8,
+      2169.6,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2328.0,
+     "sBipes": [
+      2324.6,
+      2339.0,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2480.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2573.0,
+      2596.9,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2748.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2928.1,
+     "sBipes": [
+      3063.0,
+      3092.7,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3250.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3310.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": "com trail braking"
+  },
+  {
+   "em": "1969-12-31T21:09:11",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 716.8,
+   "sCarro": 717.8,
+   "t": 551.114,
+   "velocidadeKmh": 213.6,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.8,
+    1177.5,
+    1216.0
+   ],
+   "perfil": "volta 6 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:09:30",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 7.0,
+   "aplicada": false,
+   "texto": "Descida do Lago: freou 248 metros antes do ponto. Na próxima, freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1685.5,
+   "motivo": null,
+   "t": 570.926
+  },
+  {
+   "em": "1969-12-31T21:09:38",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou 248 metros antes do ponto. Na próxima, freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1685.5,
+   "sCarro": 1685.8,
+   "t": 578.513,
+   "velocidadeKmh": 78.2,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 10.56,
+   "folgaPlanejadaS": 68.12,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.8,
+    1177.5,
+    1216.0
+   ],
+   "perfil": "volta 6 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:10:39",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3924.1,
+   "sCarro": 3924.3,
+   "t": 639.428,
+   "velocidadeKmh": 248.0,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 126.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3654.1,
+   "sBipes": [
+    45.1,
+    82.8,
+    122.0
+   ],
+   "perfil": "volta 6 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:10:59",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 716.8,
+   "sCarro": 718.0,
+   "t": 659.458,
+   "velocidadeKmh": 213.7,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.8,
+    1177.5,
+    1216.0
+   ],
+   "perfil": "volta 6 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:11:13",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 8.0,
+   "aplicada": true,
+   "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1684.7,
+   "motivo": null,
+   "t": 673.098
+  },
+  {
+   "em": "1969-12-31T21:11:16",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1684.7,
+   "sCarro": 1685.6,
+   "t": 676.098,
+   "velocidadeKmh": 216.3,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 8.64,
+   "folgaPlanejadaS": 70.05,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.8,
+    1177.5,
+    1216.0
+   ],
+   "perfil": "volta 6 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:11:16",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "corte",
+   "t": 676.098,
+   "sCarro": 1685.6,
+   "cortada": {
+    "id": 14,
+    "origem": "resumo",
+    "titulo": "Volta 7: 1:48,307",
+    "fala": "Volta com rodada: 23,0 segundos atrás da melhor da sessão.",
+    "volta": 7
+   },
+   "restavaS": 2.27,
+   "pelaFala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "trechos": [
+    "C04"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:12:04",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3924.1,
+   "sCarro": 3924.9,
+   "t": 724.752,
+   "velocidadeKmh": 247.9,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 126.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3654.1,
+   "sBipes": [
+    45.1,
+    82.8,
+    122.0
+   ],
+   "perfil": "volta 6 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:12:10",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "conferencia",
+   "volta": 8.0,
+   "trecho": "C06",
+   "acao": "freie",
+   "aplicada": false,
+   "valor": 1892.0,
+   "difM": -12.0,
+   "difKmh": null,
+   "sPonto": 1904.0,
+   "texto": "Ferradura: freou 12 m antes do ponto",
+   "voltasEmFoco": 3
+  },
+  {
+   "em": "1969-12-31T21:12:10",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "volta",
+   "volta": 8.0,
+   "tempoS": 85.329,
+   "perdas": {
+    "C01": 0.0308,
+    "C02": 0.009,
+    "C03": 0.026,
+    "C04": 0.2579,
+    "C05": 0.021,
+    "C06": 0.3075,
+    "C07": 0.1158,
+    "C08": 0.0859,
+    "C09": 0.0574,
+    "C10": 0.033,
+    "C11": 0.1636,
+    "C12": 0.0652,
+    "C13": 0.036,
+    "C14": 0.012,
+    "C14->linha": 0.0037
+   },
+   "lista": [
+    {
+     "trecho": "C01",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C03",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C04",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C05",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C06",
+     "causa": "mínima baixa",
+     "frase": "vire no começo da zebra à direita"
+    },
+    {
+     "trecho": "C07",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C08",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C09",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C10",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C11",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C12",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C13",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C14->linha",
+     "causa": null,
+     "frase": null
+    }
+   ],
+   "foco": "C06"
+  },
+  {
+   "em": "1969-12-31T21:12:10",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno na linha",
+   "volta": 8.0,
+   "trecho": "C06",
+   "texto": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "ditoDepoisDaCurva": false
+  },
+  {
+   "em": "1969-12-31T21:12:10",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "orientacao",
+   "volta": 8.0,
+   "evento": "repetida",
+   "texto": "Box, box, venha para os boxes para a análise."
+  },
+  {
+   "em": "1969-12-31T21:12:10",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": "C06",
+   "perfil": "volta 8 da sessão",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3648.1,
+     "sBipes": [
+      43.4,
+      82.6,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3923.0,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 358.0,
+     "sIniDoTrecho": 328.0,
+     "sBipes": [
+      330.7,
+      347.4,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 422.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1212.0,
+     "sIniDoTrecho": 452.0,
+     "sBipes": [
+      1141.4,
+      1178.5,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 717.0,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1384.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1892.0,
+     "sIniDoTrecho": 1512.0,
+     "sBipes": [
+      1839.2,
+      1871.3,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2110.0,
+     "sBipes": [
+      2146.3,
+      2169.9,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2328.0,
+     "sBipes": [
+      2324.1,
+      2339.5,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2476.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2573.3,
+      2598.0,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2746.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2926.1,
+     "sBipes": [
+      3063.7,
+      3093.6,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3250.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3310.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": "com trail braking"
+  },
+  {
+   "em": "1969-12-31T21:12:10",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "analise das voltas",
+   "fora": "o engenheiro está ligado",
+   "curvas": [
+    "C06",
+    "C04"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:12:24",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 717.0,
+   "sCarro": 717.9,
+   "t": 744.74,
+   "velocidadeKmh": 213.8,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 452.0,
+   "sBipes": [
+    1141.4,
+    1178.5,
+    1216.0
+   ],
+   "perfil": "volta 8 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:12:24",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "corte",
+   "t": 744.74,
+   "sCarro": 717.9,
+   "cortada": {
+    "id": 17,
+    "origem": "resumo",
+    "titulo": "Volta 8: 1:25,329",
+    "fala": "Melhor da sessão.",
+    "volta": 8
+   },
+   "restavaS": 0.23,
+   "pelaFala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "trechos": [
+    "C04"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:12:38",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 9.0,
+   "aplicada": true,
+   "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1684.5,
+   "motivo": null,
+   "t": 758.35
+  },
+  {
+   "em": "1969-12-31T21:12:41",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1684.5,
+   "sCarro": 1684.8,
+   "t": 761.355,
+   "velocidadeKmh": 216.6,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 8.64,
+   "folgaPlanejadaS": 70.06,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 452.0,
+   "sBipes": [
+    1141.4,
+    1178.5,
+    1216.0
+   ],
+   "perfil": "volta 8 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:13:29",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3923.0,
+   "sCarro": 3923.8,
+   "t": 809.961,
+   "velocidadeKmh": 248.0,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 126.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3648.1,
+   "sBipes": [
+    43.4,
+    82.6,
+    122.0
+   ],
+   "perfil": "volta 8 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:13:29",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "corte",
+   "t": 809.961,
+   "sCarro": 3923.8,
+   "cortada": {
+    "id": 18,
+    "origem": "resumo",
+    "titulo": "Volta 8: 1:25,329",
+    "fala": "Melhor da sessão. Ferradura: 4 décimos.",
+    "volta": 8
+   },
+   "restavaS": 0.07,
+   "pelaFala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "trechos": [
+    "C01"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:13:36",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "conferencia",
+   "volta": 9.0,
+   "trecho": "C06",
+   "acao": "freie",
+   "aplicada": false,
+   "valor": 1892.0,
+   "difM": -12.0,
+   "difKmh": null,
+   "sPonto": 1904.0,
+   "texto": "Ferradura: freou 12 m antes do ponto",
+   "voltasEmFoco": 4
+  },
+  {
+   "em": "1969-12-31T21:13:36",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "volta",
+   "volta": 9.0,
+   "tempoS": 85.216,
+   "perdas": {
+    "C01": 0.0095,
+    "C02": -0.039,
+    "C03": 0.041,
+    "C04": 0.2609,
+    "C05": 0.012,
+    "C06": 0.2895,
+    "C07": 0.1248,
+    "C08": 0.0769,
+    "C09": 0.0784,
+    "C10": 0.015,
+    "C11": 0.1456,
+    "C12": 0.0712,
+    "C13": 0.0225,
+    "C14": 0.0165,
+    "C14->linha": -0.0136
+   },
+   "lista": [
+    {
+     "trecho": "C03",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C04",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C06",
+     "causa": "mínima baixa",
+     "frase": "vire no começo da zebra à direita"
+    },
+    {
+     "trecho": "C07",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C08",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C09",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C10",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C11",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C12",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C13",
+     "causa": null,
+     "frase": null
+    }
+   ],
+   "foco": "C06"
+  },
+  {
+   "em": "1969-12-31T21:13:36",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno na linha",
+   "volta": 9.0,
+   "trecho": "C06",
+   "texto": "Ferradura: freou 12 metros antes do ponto. Na próxima, freie forte logo depois da placa de 50.",
+   "ditoDepoisDaCurva": false
+  },
+  {
+   "em": "1969-12-31T21:13:36",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "orientacao",
+   "volta": 9.0,
+   "evento": "não obedecida de novo: fica na janela"
+  },
+  {
+   "em": "1969-12-31T21:13:36",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": "C06",
+   "perfil": "volta 9 da sessão",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3648.1,
+     "sBipes": [
+      44.5,
+      83.0,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3922.7,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 358.0,
+     "sIniDoTrecho": 328.0,
+     "sBipes": [
+      330.1,
+      347.3,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 422.0,
+     "sIniDoTrecho": 422.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1212.0,
+     "sIniDoTrecho": 554.0,
+     "sBipes": [
+      1141.7,
+      1179.0,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 716.1,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1382.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1892.0,
+     "sIniDoTrecho": 1510.0,
+     "sBipes": [
+      1838.6,
+      1870.6,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2106.0,
+     "sBipes": [
+      2145.6,
+      2169.2,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2330.0,
+     "sBipes": [
+      2323.9,
+      2338.8,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2476.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2574.7,
+      2598.4,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2746.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2826.1,
+     "sBipes": [
+      3065.0,
+      3093.6,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3250.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3310.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": "com trail braking"
+  },
+  {
+   "em": "1969-12-31T21:13:49",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 716.1,
+   "sCarro": 716.7,
+   "t": 829.96,
+   "velocidadeKmh": 213.7,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.14,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.7,
+    1179.0,
+    1216.0
+   ],
+   "perfil": "volta 9 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:14:03",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "volta": 10.0,
+   "aplicada": true,
+   "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "agendado": true,
+   "sFala": 1684.5,
+   "motivo": null,
+   "t": 843.578
+  },
+  {
+   "em": "1969-12-31T21:14:06",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno",
+   "trecho": "C04",
+   "fala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "sFala": 1684.5,
+   "sCarro": 1685.2,
+   "t": 846.581,
+   "velocidadeKmh": 216.8,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 8.64,
+   "folgaPlanejadaS": 69.94,
+   "sAcaoPiloto": 1212.0,
+   "sPonto": 1212.0,
+   "sIniDoTrecho": 554.0,
+   "sBipes": [
+    1141.7,
+    1179.0,
+    1216.0
+   ],
+   "perfil": "volta 9 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:14:06",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "corte",
+   "t": 846.581,
+   "sCarro": 1685.2,
+   "cortada": {
+    "id": 20,
+    "origem": "resumo",
+    "titulo": "Volta 9: 1:25,216",
+    "fala": "Melhor da sessão, 1 décimo mais rápida.",
+    "volta": 9
+   },
+   "restavaS": 0.6,
+   "pelaFala": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+   "trechos": [
+    "C04"
+   ]
+  },
+  {
+   "em": "1969-12-31T21:14:55",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "lembrete",
+   "trecho": "C01",
+   "fala": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "sFala": 3922.7,
+   "sCarro": 3923.3,
+   "t": 895.092,
+   "velocidadeKmh": 248.1,
+   "voz": true,
+   "porqueCalada": null,
+   "duracaoS": 4.0,
+   "folgaPlanejadaS": 3.0,
+   "sAcaoPiloto": 126.0,
+   "sPonto": 122.0,
+   "sIniDoTrecho": 3648.1,
+   "sBipes": [
+    44.5,
+    83.0,
+    122.0
+   ],
+   "perfil": "volta 9 da sessão"
+  },
+  {
+   "em": "1969-12-31T21:15:26",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "conferencia",
+   "volta": 10.0,
+   "trecho": "C06",
+   "acao": "freie",
+   "aplicada": true,
+   "valor": 1898.0,
+   "difM": -6.0,
+   "difKmh": null,
+   "sPonto": 1904.0,
+   "texto": "Ferradura: freou no ponto",
+   "voltasEmFoco": 5
+  },
+  {
+   "em": "1969-12-31T21:15:26",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "volta",
+   "volta": 10.0,
+   "tempoS": 85.129,
+   "perdas": {
+    "C01": 0.0088,
+    "C02": 0.057,
+    "C03": 0.005,
+    "C04": 0.2519,
+    "C05": 0.003,
+    "C06": 0.3015,
+    "C07": 0.1278,
+    "C08": -0.0131,
+    "C09": 0.0664,
+    "C10": -0.015,
+    "C11": 0.1726,
+    "C12": 0.0832,
+    "C13": 0.012,
+    "C14": 0.027,
+    "C14->linha": -0.0111
+   },
+   "lista": [
+    {
+     "trecho": "C02",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C04",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C06",
+     "causa": "mínima baixa",
+     "frase": "vire no começo da zebra à direita"
+    },
+    {
+     "trecho": "C07",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C09",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C11",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C12",
+     "causa": null,
+     "frase": null
+    },
+    {
+     "trecho": "C14",
+     "causa": null,
+     "frase": null
+    }
+   ],
+   "foco": "C06"
+  },
+  {
+   "em": "1969-12-31T21:15:26",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "foco",
+   "volta": 10.0,
+   "trecho": null,
+   "saiu": "C06",
+   "motivo": "aplicada na volta 10",
+   "voltasEmFoco": 5
+  },
+  {
+   "em": "1969-12-31T21:15:26",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "foco",
+   "volta": 10.0,
+   "trecho": "C04",
+   "origem": "volta 10 da sessão",
+   "motivo": "a maior perda acima do ruído (0,25 s)"
+  },
+  {
+   "em": "1969-12-31T21:15:26",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "retorno na linha",
+   "volta": 10.0,
+   "trecho": "C06",
+   "texto": "Ferradura: freou no ponto. Mantenha: freie forte logo depois da placa de 50.",
+   "ditoDepoisDaCurva": false
+  },
+  {
+   "em": "1969-12-31T21:15:26",
+   "sessao": "2026-12-02_14-06-24_vhe_interlagos",
+   "tipo": "plano",
+   "trecho": "C04",
+   "perfil": "volta 10 da sessão",
+   "nivel": "amador",
+   "escopo": "inteira",
+   "curvas": {
+    "C01": {
+     "ponto": 122.0,
+     "sIniDoTrecho": 3632.1,
+     "sBipes": [
+      43.9,
+      83.4,
+      122.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 3923.1,
+     "duracaoS": 4.0
+    },
+    "C02": {
+     "ponto": 360.0,
+     "sIniDoTrecho": 334.0,
+     "sBipes": [
+      331.2,
+      348.1,
+      366.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C03": {
+     "ponto": 434.0,
+     "sIniDoTrecho": 422.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C04": {
+     "ponto": 1212.0,
+     "sIniDoTrecho": 554.0,
+     "sBipes": [
+      1142.1,
+      1179.1,
+      1216.0
+     ],
+     "fala": "lembrete",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva",
+     "sFala": 717.0,
+     "duracaoS": 4.14
+    },
+    "C05": {
+     "ponto": 1480.0,
+     "sIniDoTrecho": 1380.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C06": {
+     "ponto": 1898.0,
+     "sIniDoTrecho": 1510.0,
+     "sBipes": [
+      1838.0,
+      1871.2,
+      1904.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C07": {
+     "ponto": 2194.0,
+     "sIniDoTrecho": 2108.0,
+     "sBipes": [
+      2145.7,
+      2169.4,
+      2194.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C08": {
+     "ponto": 2356.0,
+     "sIniDoTrecho": 2334.0,
+     "sBipes": [
+      2324.7,
+      2339.6,
+      2356.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C09": {
+     "ponto": 2566.0,
+     "sIniDoTrecho": 2478.0,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C10": {
+     "ponto": 2622.0,
+     "sIniDoTrecho": 2622.0,
+     "sBipes": [
+      2573.4,
+      2597.6,
+      2622.0
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C11": {
+     "ponto": 2850.1,
+     "sIniDoTrecho": 2746.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C12": {
+     "ponto": 3124.1,
+     "sIniDoTrecho": 2926.1,
+     "sBipes": [
+      3063.7,
+      3094.4,
+      3124.1
+     ],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C13": {
+     "ponto": 3334.1,
+     "sIniDoTrecho": 3250.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    },
+    "C14": {
+     "ponto": 3578.1,
+     "sIniDoTrecho": 3310.1,
+     "sBipes": [],
+     "fala": "só bipes",
+     "motivo": "o texto do nível: não cabe no trecho antes da curva; o lembrete: não cabe no trecho antes da curva"
+    }
+   },
+   "tecnica": "com trail braking"
+  }
+ ],
+ "pendentesNoFimDetalhe": [
+  {
+   "titulo": "Engenheiro · retorno · Ferradura",
+   "origem": "engenheiro",
+   "ordem": 1,
+   "criadaEm": 926.7868149280548,
+   "curvaS": null,
+   "duracaoS": 5.93,
+   "texto": "Ferradura: freou no ponto. Mantenha: freie forte logo depois da placa de 50."
+  },
+  {
+   "titulo": "Volta 10: 1:25,129",
+   "origem": "resumo",
+   "ordem": null,
+   "criadaEm": 926.7868149280548,
+   "curvaS": null,
+   "duracaoS": 7.97,
+   "texto": "melhor da sessão, −0,087 s · +0,577 s para a referência (1:24,552) · Ferradura: freou no ponto"
+  },
+  {
+   "titulo": "Volta 8: 1:25,329",
+   "origem": "resumo",
+   "ordem": null,
+   "criadaEm": 809.9611749649048,
+   "curvaS": null,
+   "duracaoS": 7.25,
+   "texto": "melhor da sessão, −0,009 s · +0,778 s para a referência (1:24,552) · Ferradura: freou 12 m antes do ponto"
+  },
+  {
+   "titulo": "Volta 7: 1:48,307",
+   "origem": "resumo",
+   "ordem": null,
+   "criadaEm": 676.0981378555298,
+   "curvaS": null,
+   "duracaoS": 7.32,
+   "texto": "+22,968 s para a melhor da sessão (1:25,338) · +23,755 s para a referência (1:24,552)"
+  },
+  {
+   "titulo": "C06, direita",
+   "origem": "coach",
+   "ordem": null,
+   "criadaEm": 597.781867980957,
+   "curvaS": null,
+   "duracaoS": 7.3,
+   "texto": "+2,15 s para a volta de referência no microssetor 30"
+  },
+  {
+   "titulo": "C06, direita",
+   "origem": "curva",
+   "ordem": null,
+   "criadaEm": 890.3885288238525,
+   "curvaS": 1938.03557974004,
+   "duracaoS": 5.76,
+   "texto": "+0,34 s na volta 9"
+  }
+ ],
+ "ocupadoAte": 932.2129308319091,
+ "fimDoRelogio": 926.8338298797607,
+ "som": {
+  "voz": "piper:pt_BR-cadu-medium",
+  "demonstracao": true,
+  "planejadas": 6,
+  "geradas": 6,
+  "duracaoBate": 6,
+  "tocadas": 5,
+  "disparosComVoz": 28,
+  "disparosSemArquivo": 0,
+  "mensagensDoEngenheiroPelaFila": 8,
+  "mensagensDoEngenheiroComAudio": 8,
+  "trocaDeVoz": [],
+  "falas": [
+   {
+    "tipo": "lembrete",
+    "texto": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+    "duracaoS": 3.5,
+    "trechos": [
+     "C04"
+    ],
+    "arquivo": "C:\\Users\\Dokas\\AppData\\Local\\Temp\\radio_52_som_lcl2n6bx\\data\\demonstracao\\radio\\audio\\20261202192208_aviso_a5352717f318.wav",
+    "existe": true,
+    "duracaoDoPlanoS": 4.1434013605442175,
+    "duracaoDoArquivoS": 4.143,
+    "duracaoBate": true,
+    "disparos": 9,
+    "disparosComVoz": 9
+   },
+   {
+    "tipo": "ficha",
+    "texto": "S do Senna: pela direita, freie forte entre a placa de 100 e a de 50, reduza para a segunda, contorne controlando o freio e o acelerador e acelere no ápice.",
+    "duracaoS": 8.0,
+    "trechos": [
+     "C01"
+    ],
+    "arquivo": "C:\\Users\\Dokas\\AppData\\Local\\Temp\\radio_52_som_lcl2n6bx\\data\\demonstracao\\radio\\audio\\20261202192208_aviso_60f02d189fd1.wav",
+    "existe": true,
+    "duracaoDoPlanoS": 10.702267573696146,
+    "duracaoDoArquivoS": 10.702,
+    "duracaoBate": true,
+    "disparos": 0,
+    "disparosComVoz": 0
+   },
+   {
+    "tipo": "lembrete",
+    "texto": "Catorze: mantenha o pé embaixo.",
+    "duracaoS": 2.23,
+    "trechos": [
+     "C14"
+    ],
+    "arquivo": "C:\\Users\\Dokas\\AppData\\Local\\Temp\\radio_52_som_lcl2n6bx\\data\\demonstracao\\radio\\audio\\20261202192208_aviso_dbc9d3c30725.wav",
+    "existe": true,
+    "duracaoDoPlanoS": 2.2327437641723358,
+    "duracaoDoArquivoS": 2.233,
+    "duracaoBate": true,
+    "disparos": 1,
+    "disparosComVoz": 1
+   },
+   {
+    "tipo": "lembrete",
+    "texto": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+    "duracaoS": 3.5,
+    "trechos": [
+     "C01"
+    ],
+    "arquivo": "C:\\Users\\Dokas\\AppData\\Local\\Temp\\radio_52_som_lcl2n6bx\\data\\demonstracao\\radio\\audio\\20261202192208_aviso_c25238df1aad.wav",
+    "existe": true,
+    "duracaoDoPlanoS": 3.997777777777778,
+    "duracaoDoArquivoS": 3.998,
+    "duracaoBate": true,
+    "disparos": 9,
+    "disparosComVoz": 9
+   },
+   {
+    "tipo": "retorno",
+    "texto": "Descida do Lago: freou no ponto. Mantenha: freie forte entre a placa de 200 e a de 100.",
+    "duracaoS": 8.64,
+    "trechos": [
+     "C04"
+    ],
+    "arquivo": "C:\\Users\\Dokas\\AppData\\Local\\Temp\\radio_52_som_lcl2n6bx\\data\\demonstracao\\radio\\audio\\20261202192208_aviso_1213beaa4102.wav",
+    "existe": true,
+    "duracaoDoPlanoS": 6.164807256235828,
+    "duracaoDoArquivoS": 6.165,
+    "duracaoBate": true,
+    "disparos": 8,
+    "disparosComVoz": 8
+   },
+   {
+    "tipo": "retorno",
+    "texto": "Descida do Lago: freou 248 metros antes do ponto. Na próxima, freie forte entre a placa de 200 e a de 100.",
+    "duracaoS": 10.56,
+    "trechos": [
+     "C04"
+    ],
+    "arquivo": "C:\\Users\\Dokas\\AppData\\Local\\Temp\\radio_52_som_lcl2n6bx\\data\\demonstracao\\radio\\audio\\20261202192208_aviso_f1443065120e.wav",
+    "existe": true,
+    "duracaoDoPlanoS": 7.906213151927438,
+    "duracaoDoArquivoS": 7.906,
+    "duracaoBate": true,
+    "disparos": 1,
+    "disparosComVoz": 1
+   }
+  ]
+ }
+}

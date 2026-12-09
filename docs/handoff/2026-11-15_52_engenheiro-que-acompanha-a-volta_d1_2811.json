@@ -1,0 +1,2452 @@
+{
+ "regras": "Pedido 52, D.1 das decisoes de 26/11 (item 14.5): junta as rodadas do radio fora do tempo real das 7 sessoes (o\nengenheiro ligado, amador, volta inteira, blocos de 1 e de 5 voltas; a voz de verdade, a Daniel) e mede, contra a\ngravacao, o que o piloto fez de fato. So leitura das gravacoes.\n\nPor sessao e por bloco:\n* **a fala antes da acao:** cada fala de curva (o texto do nivel ou o lembrete) comeca no `sFala` mais a latencia de\n  0,1 s e acaba depois da duracao; os segundos e os metros dali ate a acao do piloto naquela passagem (a regra da\n  E.3, pelo tipo da ficha). \"Antes da curva anterior\": o carro, no comeco da fala, antes do comeco do trecho da curva\n  anterior (contado dali ate o ponto da curva; a regra do item 1); \"dentro da curva anterior\": depois do comeco do\n  trecho dela, mas antes do apice (a curva anterior de pe embaixo no perfil: a retomada e o comeco do trecho);\n* **o plano:** em cada plano refeito, quantas curvas do escopo receberam o texto do nivel, o lembrete ou so os bipes\n  (a media dos planos e o ultimo);\n* **as orientacoes e o debriefing:** os blocos fechados, a orientacao (delta ou box), as repetidas e as que ficaram\n  so na janela, onde o debriefing foi dito, os itens ditos e a duracao medida das mensagens do debriefing; quantas\n  curvas cada debriefing citou;\n* **o retorno:** os medidos depois da curva, os ditos depois da curva (tocados pelo `s`), os que nao couberam (com o\n  motivo) e os da linha;\n* **os pedidos de mais voltas;**\n* **os segundos de fala por volta, antes e depois:** as falas do engenheiro tocadas pelo `s` mais as mensagens\n  entregues pela fila do radio, divididas pelas voltas da gravacao. \"Antes\" e a rodada mais recente da mesma sessao\n  com o codigo anterior a 26/11, dita na saida: 13/10 e 21/10, a conferencia de 26/11 depois da decisao (A) (o\n  codigo do app 0.10.0; 13/10 com as mesmas chaves, amador, volta inteira, treino de 5; 21/10 com pro, 3 curvas,\n  treino de 3); 18/10, 12/11, 20/11 e 21/11, a D.1 de 21/11 (uma curva, molde b); 26/11, a sessao real (o app\n  0.10.0 no jogo, amador, uma curva).\n\nUso (na pasta backend): python <este arquivo> <pasta d1h> <pasta d1e> <pasta d1g> <saida.json>\n",
+ "sessoes": {
+  "2026-10-13": {
+   "bloco1": {
+    "voltasDaGravacao": 15,
+    "voltasQueContam": [
+     2.0,
+     6.0,
+     7.0,
+     8.0,
+     9.0,
+     10.0,
+     13.0,
+     14.0
+    ],
+    "falas": {
+     "ficha": 25,
+     "lembrete": 33,
+     "ateASuaAcaoS": {
+      "n": 58,
+      "min": 1.85,
+      "mediana": 3.14,
+      "max": 28.98
+     },
+     "ateASuaAcaoM": {
+      "n": 58,
+      "min": 126.1,
+      "mediana": 210.25,
+      "max": 645.9
+     },
+     "abaixoDe3S": 19,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 29,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 13,
+      "C05->C06": 10,
+      "C11->C12": 6
+     },
+     "porCurva": {
+      "C04": 14,
+      "C06": 12,
+      "C14": 13,
+      "C01": 13,
+      "C12": 6
+     }
+    },
+    "plano": {
+     "planos": 12,
+     "mediaPorPlano": {
+      "ficha": 1.7,
+      "lembrete": 2.2,
+      "só bipes": 10.2
+     },
+     "ultimo": {
+      "ficha": 2,
+      "só bipes": 10,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 148,
+      "o lembrete: não cabe no trecho antes da curva": 122
+     }
+    },
+    "blocos": {
+     "fechados": 8,
+     "orientacoes": {
+      "box": 8
+     },
+     "volumeEstimadoS": {
+      "n": 8,
+      "min": 86.8,
+      "mediana": 91.4,
+      "max": 92.8
+     },
+     "curvasCitadas": {
+      "n": 8,
+      "min": 13,
+      "mediana": 14.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 8,
+      "min": 3,
+      "mediana": 4.0,
+      "max": 5
+     },
+     "repetidas": 5,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 3
+     },
+     "itensDitos": {
+      "n": 3,
+      "min": 17,
+      "mediana": 18.0,
+      "max": 18
+     },
+     "mensagensDoDebriefing": 3,
+     "duracaoMedidaDoDebriefingS": 10.8,
+     "orientacoesDitas": 9
+    },
+    "retorno": {
+     "medidos": 44,
+     "agendados": 32,
+     "ditosDepoisDaCurva": 32,
+     "naoCouberam": {
+      "sem a medida": 12
+     },
+     "naLinha": 4,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 2,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 85,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a conferência de 26/11 depois da decisão (A), 2026-10-13_amador_inteira_treino5",
+      "voltasDaGravacao": 15,
+      "falasPeloSS": 169.3,
+      "filaDoEngenheiroS": 31.0,
+      "restoDoRadioS": 56.5,
+      "porVolta": {
+       "engenheiro": 13.4,
+       "restoDoRadio": 3.8,
+       "total": 17.1
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 15,
+      "falasPeloSS": 333.5,
+      "filaDoEngenheiroS": 42.2,
+      "restoDoRadioS": 6.9,
+      "porVolta": {
+       "engenheiro": 25.1,
+       "restoDoRadio": 0.5,
+       "total": 25.5
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C08",
+       "texto": "Oito: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 1 volta; na última, freou 38 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C07",
+       "texto": "Sete: 1,8 segundo no bloco; mínima 79 contra 92, virou 40 metros cedo.",
+       "perdaNoBlocoS": 1.83
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C04",
+       "texto": "Quatro: 1,1 segundo no bloco; freou 40 metros cedo, saída mais aberta que a referência.",
+       "perdaNoBlocoS": 1.107
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 20 metros antes do ponto.",
+      "Seis: sem frenagem na volta.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou no ponto."
+     ]
+    }
+   },
+   "bloco5": {
+    "voltasDaGravacao": 15,
+    "voltasQueContam": [
+     2.0,
+     6.0,
+     7.0,
+     8.0,
+     9.0,
+     10.0,
+     13.0,
+     14.0
+    ],
+    "falas": {
+     "ficha": 25,
+     "lembrete": 33,
+     "ateASuaAcaoS": {
+      "n": 58,
+      "min": 1.85,
+      "mediana": 3.14,
+      "max": 28.98
+     },
+     "ateASuaAcaoM": {
+      "n": 58,
+      "min": 126.1,
+      "mediana": 210.25,
+      "max": 645.9
+     },
+     "abaixoDe3S": 19,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 29,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 13,
+      "C05->C06": 10,
+      "C11->C12": 6
+     },
+     "porCurva": {
+      "C04": 14,
+      "C06": 12,
+      "C14": 13,
+      "C01": 13,
+      "C12": 6
+     }
+    },
+    "plano": {
+     "planos": 12,
+     "mediaPorPlano": {
+      "ficha": 1.7,
+      "lembrete": 2.2,
+      "só bipes": 10.2
+     },
+     "ultimo": {
+      "ficha": 2,
+      "só bipes": 10,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 148,
+      "o lembrete: não cabe no trecho antes da curva": 122
+     }
+    },
+    "blocos": {
+     "fechados": 1,
+     "orientacoes": {
+      "box": 1
+     },
+     "volumeEstimadoS": {
+      "n": 1,
+      "min": 103.2,
+      "mediana": 103.2,
+      "max": 103.2
+     },
+     "curvasCitadas": {
+      "n": 1,
+      "min": 14,
+      "mediana": 14.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 1,
+      "min": 5,
+      "mediana": 5.0,
+      "max": 5
+     },
+     "repetidas": 1,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 1
+     },
+     "itensDitos": {
+      "n": 1,
+      "min": 19,
+      "mediana": 19.0,
+      "max": 19
+     },
+     "mensagensDoDebriefing": 0,
+     "duracaoMedidaDoDebriefingS": 0,
+     "orientacoesDitas": 2
+    },
+    "retorno": {
+     "medidos": 44,
+     "agendados": 32,
+     "ditosDepoisDaCurva": 32,
+     "naoCouberam": {
+      "sem a medida": 12
+     },
+     "naLinha": 4,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 2,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 46,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a conferência de 26/11 depois da decisão (A), 2026-10-13_amador_inteira_treino5",
+      "voltasDaGravacao": 15,
+      "falasPeloSS": 169.3,
+      "filaDoEngenheiroS": 31.0,
+      "restoDoRadioS": 56.5,
+      "porVolta": {
+       "engenheiro": 13.4,
+       "restoDoRadio": 3.8,
+       "total": 17.1
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 15,
+      "falasPeloSS": 333.5,
+      "filaDoEngenheiroS": 7.0,
+      "restoDoRadioS": 23.6,
+      "porVolta": {
+       "engenheiro": 22.7,
+       "restoDoRadio": 1.6,
+       "total": 24.3
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 1 de 5 voltas; na última, freou 22 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 5 voltas; na última, freou 156 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 5 de 5 voltas.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C01",
+       "texto": "Um: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C12",
+       "texto": "Doze: aplicou em 0 de 2 voltas; na última, freou 30 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C01",
+       "texto": "Um: 4,7 segundos no bloco; mínima 100 contra 107, freou 40 metros cedo.",
+       "perdaNoBlocoS": 4.684
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 20 metros antes do ponto.",
+      "Seis: sem frenagem na volta.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou no ponto."
+     ]
+    }
+   }
+  },
+  "2026-10-18": {
+   "bloco1": {
+    "voltasDaGravacao": 16,
+    "voltasQueContam": [
+     2.0,
+     3.0,
+     7.0,
+     8.0,
+     9.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0
+    ],
+    "falas": {
+     "ficha": 35,
+     "lembrete": 27,
+     "ateASuaAcaoS": {
+      "n": 60,
+      "min": 1.35,
+      "mediana": 3.15,
+      "max": 37.17
+     },
+     "ateASuaAcaoM": {
+      "n": 60,
+      "min": 74.8,
+      "mediana": 203.85,
+      "max": 381.4
+     },
+     "abaixoDe3S": 22,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 21,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 14,
+      "C11->C12": 5,
+      "C05->C06": 2
+     },
+     "porCurva": {
+      "C04": 15,
+      "C06": 15,
+      "C14": 14,
+      "C01": 13,
+      "C12": 5
+     }
+    },
+    "plano": {
+     "planos": 13,
+     "mediaPorPlano": {
+      "ficha": 2.2,
+      "lembrete": 1.8,
+      "só bipes": 9.9
+     },
+     "ultimo": {
+      "ficha": 3,
+      "só bipes": 9,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 153,
+      "o lembrete: não cabe no trecho antes da curva": 129
+     }
+    },
+    "blocos": {
+     "fechados": 9,
+     "orientacoes": {
+      "box": 9
+     },
+     "volumeEstimadoS": {
+      "n": 9,
+      "min": 76.8,
+      "mediana": 91.2,
+      "max": 100.4
+     },
+     "curvasCitadas": {
+      "n": 9,
+      "min": 12,
+      "mediana": 14.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 9,
+      "min": 3,
+      "mediana": 4.0,
+      "max": 5
+     },
+     "repetidas": 6,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 3
+     },
+     "itensDitos": {
+      "n": 3,
+      "min": 16,
+      "mediana": 16.0,
+      "max": 19
+     },
+     "mensagensDoDebriefing": 19,
+     "duracaoMedidaDoDebriefingS": 113.0,
+     "orientacoesDitas": 5
+    },
+    "retorno": {
+     "medidos": 47,
+     "agendados": 34,
+     "ditosDepoisDaCurva": 34,
+     "naoCouberam": {
+      "sem a medida": 13
+     },
+     "naLinha": 5,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 3,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 68,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a D.1 de 21/11 (uma curva, molde b)",
+      "voltasDaGravacao": 16,
+      "falasPeloSS": 72.5,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 128.4,
+      "porVolta": {
+       "engenheiro": 4.5,
+       "restoDoRadio": 8.0,
+       "total": 12.6
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 16,
+      "falasPeloSS": 390.4,
+      "filaDoEngenheiroS": 130.4,
+      "restoDoRadioS": 17.4,
+      "porVolta": {
+       "engenheiro": 32.6,
+       "restoDoRadio": 1.1,
+       "total": 33.6
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C09",
+       "texto": "Nove: aplicou em 0 de 1 volta; na última, tirou o pé.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 1 volta; na última, freou 34 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C12",
+       "texto": "Doze: aplicou em 0 de 1 volta; na última, freou 46 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C07",
+       "texto": "Sete: 0,8 segundo no bloco; virou 25 metros cedo, não usou a pista toda na saída.",
+       "perdaNoBlocoS": 0.761
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 30 metros antes do ponto.",
+      "Seis: freou 64 metros antes do ponto.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 16 metros antes do ponto."
+     ]
+    }
+   },
+   "bloco5": {
+    "voltasDaGravacao": 16,
+    "voltasQueContam": [
+     2.0,
+     3.0,
+     7.0,
+     8.0,
+     9.0,
+     12.0,
+     13.0,
+     14.0,
+     15.0
+    ],
+    "falas": {
+     "ficha": 35,
+     "lembrete": 27,
+     "ateASuaAcaoS": {
+      "n": 60,
+      "min": 1.35,
+      "mediana": 3.15,
+      "max": 37.17
+     },
+     "ateASuaAcaoM": {
+      "n": 60,
+      "min": 74.8,
+      "mediana": 203.85,
+      "max": 381.4
+     },
+     "abaixoDe3S": 22,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 21,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 14,
+      "C11->C12": 5,
+      "C05->C06": 2
+     },
+     "porCurva": {
+      "C04": 15,
+      "C06": 15,
+      "C14": 14,
+      "C01": 13,
+      "C12": 5
+     }
+    },
+    "plano": {
+     "planos": 13,
+     "mediaPorPlano": {
+      "ficha": 2.2,
+      "lembrete": 1.8,
+      "só bipes": 9.9
+     },
+     "ultimo": {
+      "ficha": 3,
+      "só bipes": 9,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 153,
+      "o lembrete: não cabe no trecho antes da curva": 129
+     }
+    },
+    "blocos": {
+     "fechados": 1,
+     "orientacoes": {
+      "box": 1
+     },
+     "volumeEstimadoS": {
+      "n": 1,
+      "min": 95.6,
+      "mediana": 95.6,
+      "max": 95.6
+     },
+     "curvasCitadas": {
+      "n": 1,
+      "min": 14,
+      "mediana": 14.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 1,
+      "min": 5,
+      "mediana": 5.0,
+      "max": 5
+     },
+     "repetidas": 0,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 1
+     },
+     "itensDitos": {
+      "n": 1,
+      "min": 19,
+      "mediana": 19.0,
+      "max": 19
+     },
+     "mensagensDoDebriefing": 0,
+     "duracaoMedidaDoDebriefingS": 0,
+     "orientacoesDitas": 1
+    },
+    "retorno": {
+     "medidos": 47,
+     "agendados": 34,
+     "ditosDepoisDaCurva": 34,
+     "naoCouberam": {
+      "sem a medida": 13
+     },
+     "naLinha": 5,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 3,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 42,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a D.1 de 21/11 (uma curva, molde b)",
+      "voltasDaGravacao": 16,
+      "falasPeloSS": 72.5,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 128.4,
+      "porVolta": {
+       "engenheiro": 4.5,
+       "restoDoRadio": 8.0,
+       "total": 12.6
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 16,
+      "falasPeloSS": 390.4,
+      "filaDoEngenheiroS": 3.5,
+      "restoDoRadioS": 32.0,
+      "porVolta": {
+       "engenheiro": 24.6,
+       "restoDoRadio": 2.0,
+       "total": 26.6
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 5 voltas; na última, freou 38 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 5 voltas.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 5 de 5 voltas.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C12",
+       "texto": "Doze: aplicou em 0 de 1 volta; na última, freou 48 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C07",
+       "texto": "Sete: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C04",
+       "texto": "Quatro: 4,4 segundos no bloco; freou 40 metros cedo, mínima 102 contra 133.",
+       "perdaNoBlocoS": 4.373
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 30 metros antes do ponto.",
+      "Seis: freou 64 metros antes do ponto.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 16 metros antes do ponto."
+     ]
+    }
+   }
+  },
+  "2026-10-21": {
+   "bloco1": {
+    "voltasDaGravacao": 21,
+    "voltasQueContam": [
+     9.0,
+     10.0,
+     11.0,
+     13.0,
+     16.0,
+     17.0,
+     18.0
+    ],
+    "falas": {
+     "ficha": 38,
+     "lembrete": 44,
+     "ateASuaAcaoS": {
+      "n": 80,
+      "min": 2.28,
+      "mediana": 3.06,
+      "max": 28.56
+     },
+     "ateASuaAcaoM": {
+      "n": 80,
+      "min": 153.7,
+      "mediana": 204.1,
+      "max": 567.3
+     },
+     "abaixoDe3S": 32,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 27,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 20,
+      "C11->C12": 5,
+      "C03->C04": 1,
+      "C05->C06": 1
+     },
+     "porCurva": {
+      "C04": 20,
+      "C06": 19,
+      "C14": 20,
+      "C01": 18,
+      "C12": 5
+     }
+    },
+    "plano": {
+     "planos": 11,
+     "mediaPorPlano": {
+      "ficha": 1.7,
+      "lembrete": 2.2,
+      "só bipes": 10.1
+     },
+     "ultimo": {
+      "ficha": 2,
+      "só bipes": 10,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 135,
+      "o lembrete: não cabe no trecho antes da curva": 111
+     }
+    },
+    "blocos": {
+     "fechados": 7,
+     "orientacoes": {
+      "box": 7
+     },
+     "volumeEstimadoS": {
+      "n": 7,
+      "min": 71.6,
+      "mediana": 85.6,
+      "max": 96.4
+     },
+     "curvasCitadas": {
+      "n": 7,
+      "min": 10,
+      "mediana": 12.0,
+      "max": 13
+     },
+     "retornosNoDebriefing": {
+      "n": 7,
+      "min": 3,
+      "mediana": 4.0,
+      "max": 5
+     },
+     "repetidas": 4,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 3
+     },
+     "itensDitos": {
+      "n": 3,
+      "min": 14,
+      "mediana": 15.0,
+      "max": 16
+     },
+     "mensagensDoDebriefing": 16,
+     "duracaoMedidaDoDebriefingS": 101.1,
+     "orientacoesDitas": 4
+    },
+    "retorno": {
+     "medidos": 61,
+     "agendados": 44,
+     "ditosDepoisDaCurva": 44,
+     "naoCouberam": {
+      "sem a medida": 17
+     },
+     "naLinha": 6,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 2,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 74,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a conferência de 26/11 depois da decisão (A), 2026-10-21_pro_algumas_treino3",
+      "voltasDaGravacao": 21,
+      "falasPeloSS": 126.2,
+      "filaDoEngenheiroS": 20.7,
+      "restoDoRadioS": 195.3,
+      "porVolta": {
+       "engenheiro": 7.0,
+       "restoDoRadio": 9.3,
+       "total": 16.3
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 21,
+      "falasPeloSS": 496.2,
+      "filaDoEngenheiroS": 115.1,
+      "restoDoRadioS": 48.6,
+      "porVolta": {
+       "engenheiro": 29.1,
+       "restoDoRadio": 2.3,
+       "total": 31.4
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C07",
+       "texto": "Sete: aplicou em 0 de 1 volta; na última, freou 16 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C12",
+       "texto": "Doze: aplicou em 0 de 1 volta; na última, freou 44 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C01",
+       "texto": "Um: 0,5 segundo no bloco; mínima 102 contra 107, freou 40 metros cedo.",
+       "perdaNoBlocoS": 0.51
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 34 metros depois do ponto.",
+      "Seis: freou 82 metros antes do ponto.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 42 metros antes do ponto."
+     ]
+    }
+   },
+   "bloco5": {
+    "voltasDaGravacao": 21,
+    "voltasQueContam": [
+     9.0,
+     10.0,
+     11.0,
+     13.0,
+     16.0,
+     17.0,
+     18.0
+    ],
+    "falas": {
+     "ficha": 38,
+     "lembrete": 44,
+     "ateASuaAcaoS": {
+      "n": 80,
+      "min": 2.28,
+      "mediana": 3.06,
+      "max": 28.56
+     },
+     "ateASuaAcaoM": {
+      "n": 80,
+      "min": 153.7,
+      "mediana": 204.1,
+      "max": 567.3
+     },
+     "abaixoDe3S": 32,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 27,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 20,
+      "C11->C12": 5,
+      "C03->C04": 1,
+      "C05->C06": 1
+     },
+     "porCurva": {
+      "C04": 20,
+      "C06": 19,
+      "C14": 20,
+      "C01": 18,
+      "C12": 5
+     }
+    },
+    "plano": {
+     "planos": 11,
+     "mediaPorPlano": {
+      "ficha": 1.7,
+      "lembrete": 2.2,
+      "só bipes": 10.1
+     },
+     "ultimo": {
+      "ficha": 2,
+      "só bipes": 10,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 135,
+      "o lembrete: não cabe no trecho antes da curva": 111
+     }
+    },
+    "blocos": {
+     "fechados": 1,
+     "orientacoes": {
+      "box": 1
+     },
+     "volumeEstimadoS": {
+      "n": 1,
+      "min": 103.2,
+      "mediana": 103.2,
+      "max": 103.2
+     },
+     "curvasCitadas": {
+      "n": 1,
+      "min": 14,
+      "mediana": 14.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 1,
+      "min": 5,
+      "mediana": 5.0,
+      "max": 5
+     },
+     "repetidas": 1,
+     "soNaJanela": 1,
+     "entregues": {},
+     "itensDitos": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "mensagensDoDebriefing": 0,
+     "duracaoMedidaDoDebriefingS": 0,
+     "orientacoesDitas": 0
+    },
+    "retorno": {
+     "medidos": 61,
+     "agendados": 44,
+     "ditosDepoisDaCurva": 44,
+     "naoCouberam": {
+      "sem a medida": 17
+     },
+     "naLinha": 6,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 2,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 37,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a conferência de 26/11 depois da decisão (A), 2026-10-21_pro_algumas_treino3",
+      "voltasDaGravacao": 21,
+      "falasPeloSS": 126.2,
+      "filaDoEngenheiroS": 20.7,
+      "restoDoRadioS": 195.3,
+      "porVolta": {
+       "engenheiro": 7.0,
+       "restoDoRadio": 9.3,
+       "total": 16.3
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 21,
+      "falasPeloSS": 496.2,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 58.0,
+      "porVolta": {
+       "engenheiro": 23.6,
+       "restoDoRadio": 2.8,
+       "total": 26.4
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 5 voltas; na última, freou 76 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 5 voltas.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 5 de 5 voltas.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C12",
+       "texto": "Doze: aplicou em 0 de 4 voltas; na última, freou 62 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C07",
+       "texto": "Sete: aplicou em 0 de 1 volta; na última, freou 22 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C01",
+       "texto": "Um: 3,7 segundos no bloco; passou longe da borda de dentro, mínima 91 contra 107.",
+       "perdaNoBlocoS": 3.692
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 34 metros depois do ponto.",
+      "Seis: freou 82 metros antes do ponto.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 42 metros antes do ponto."
+     ]
+    }
+   }
+  },
+  "2026-11-12": {
+   "bloco1": {
+    "voltasDaGravacao": 10,
+    "voltasQueContam": [
+     2.0,
+     3.0,
+     5.0,
+     7.0,
+     8.0
+    ],
+    "falas": {
+     "ficha": 18,
+     "lembrete": 16,
+     "ateASuaAcaoS": {
+      "n": 33,
+      "min": 2.23,
+      "mediana": 3.1,
+      "max": 5.76
+     },
+     "ateASuaAcaoM": {
+      "n": 33,
+      "min": 151.4,
+      "mediana": 208.2,
+      "max": 309.6
+     },
+     "abaixoDe3S": 10,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 10,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 8,
+      "C11->C12": 2
+     },
+     "porCurva": {
+      "C04": 8,
+      "C06": 8,
+      "C14": 8,
+      "C01": 8,
+      "C12": 2
+     }
+    },
+    "plano": {
+     "planos": 9,
+     "mediaPorPlano": {
+      "ficha": 1.8,
+      "lembrete": 2.0,
+      "só bipes": 10.2
+     },
+     "ultimo": {
+      "ficha": 2,
+      "só bipes": 9,
+      "lembrete": 3
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 110,
+      "o lembrete: não cabe no trecho antes da curva": 92
+     }
+    },
+    "blocos": {
+     "fechados": 5,
+     "orientacoes": {
+      "box": 5
+     },
+     "volumeEstimadoS": {
+      "n": 5,
+      "min": 78.4,
+      "mediana": 85.2,
+      "max": 89.6
+     },
+     "curvasCitadas": {
+      "n": 5,
+      "min": 12,
+      "mediana": 13.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 5,
+      "min": 3,
+      "mediana": 3.0,
+      "max": 4
+     },
+     "repetidas": 2,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 3
+     },
+     "itensDitos": {
+      "n": 3,
+      "min": 16,
+      "mediana": 16.0,
+      "max": 18
+     },
+     "mensagensDoDebriefing": 20,
+     "duracaoMedidaDoDebriefingS": 111.7,
+     "orientacoesDitas": 3
+    },
+    "retorno": {
+     "medidos": 26,
+     "agendados": 19,
+     "ditosDepoisDaCurva": 19,
+     "naoCouberam": {
+      "sem a medida": 7
+     },
+     "naLinha": 1,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 1,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 49,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a D.1 de 21/11 (uma curva, molde b)",
+      "voltasDaGravacao": 10,
+      "falasPeloSS": 67.7,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 70.1,
+      "porVolta": {
+       "engenheiro": 6.8,
+       "restoDoRadio": 7.0,
+       "total": 13.8
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 10,
+      "falasPeloSS": 214.0,
+      "filaDoEngenheiroS": 122.2,
+      "restoDoRadioS": 0,
+      "porVolta": {
+       "engenheiro": 33.6,
+       "restoDoRadio": 0.0,
+       "total": 33.6
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C08",
+       "texto": "Oito: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 1 volta; na última, freou 48 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C04",
+       "texto": "Quatro: 1,0 segundo no bloco; freou 50 metros cedo, virou 20 metros tarde.",
+       "perdaNoBlocoS": 0.961
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C01",
+       "texto": "Um: 0,5 segundo no bloco; freou 30 metros cedo, acelerou 75 metros tarde.",
+       "perdaNoBlocoS": 0.532
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 34 metros antes do ponto.",
+      "Seis: freou 38 metros antes do ponto.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 68 metros antes do ponto."
+     ]
+    }
+   },
+   "bloco5": {
+    "voltasDaGravacao": 10,
+    "voltasQueContam": [
+     2.0,
+     3.0,
+     5.0,
+     7.0,
+     8.0
+    ],
+    "falas": {
+     "ficha": 18,
+     "lembrete": 16,
+     "ateASuaAcaoS": {
+      "n": 33,
+      "min": 2.23,
+      "mediana": 3.1,
+      "max": 5.76
+     },
+     "ateASuaAcaoM": {
+      "n": 33,
+      "min": 151.4,
+      "mediana": 208.2,
+      "max": 309.6
+     },
+     "abaixoDe3S": 10,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 10,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 8,
+      "C11->C12": 2
+     },
+     "porCurva": {
+      "C04": 8,
+      "C06": 8,
+      "C14": 8,
+      "C01": 8,
+      "C12": 2
+     }
+    },
+    "plano": {
+     "planos": 9,
+     "mediaPorPlano": {
+      "ficha": 1.8,
+      "lembrete": 2.0,
+      "só bipes": 10.2
+     },
+     "ultimo": {
+      "ficha": 2,
+      "só bipes": 9,
+      "lembrete": 3
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 110,
+      "o lembrete: não cabe no trecho antes da curva": 92
+     }
+    },
+    "blocos": {
+     "fechados": 1,
+     "orientacoes": {
+      "box": 1
+     },
+     "volumeEstimadoS": {
+      "n": 1,
+      "min": 97.2,
+      "mediana": 97.2,
+      "max": 97.2
+     },
+     "curvasCitadas": {
+      "n": 1,
+      "min": 14,
+      "mediana": 14.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 1,
+      "min": 5,
+      "mediana": 5.0,
+      "max": 5
+     },
+     "repetidas": 0,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 1
+     },
+     "itensDitos": {
+      "n": 1,
+      "min": 19,
+      "mediana": 19.0,
+      "max": 19
+     },
+     "mensagensDoDebriefing": 19,
+     "duracaoMedidaDoDebriefingS": 118.6,
+     "orientacoesDitas": 0
+    },
+    "retorno": {
+     "medidos": 26,
+     "agendados": 19,
+     "ditosDepoisDaCurva": 19,
+     "naoCouberam": {
+      "sem a medida": 7
+     },
+     "naLinha": 1,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 1,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 14,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a D.1 de 21/11 (uma curva, molde b)",
+      "voltasDaGravacao": 10,
+      "falasPeloSS": 67.7,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 70.1,
+      "porVolta": {
+       "engenheiro": 6.8,
+       "restoDoRadio": 7.0,
+       "total": 13.8
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 10,
+      "falasPeloSS": 214.0,
+      "filaDoEngenheiroS": 118.6,
+      "restoDoRadioS": 1.4,
+      "porVolta": {
+       "engenheiro": 33.3,
+       "restoDoRadio": 0.1,
+       "total": 33.4
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 5 voltas; na última, freou 48 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 5 voltas.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 5 de 5 voltas.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C12",
+       "texto": "Doze: aplicou em 0 de 1 volta; na última, freou 14 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C08",
+       "texto": "Oito: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C08",
+       "texto": "Oito: 5,0 segundos no bloco; acelerou 150 metros tarde, saída mais aberta que a referência.",
+       "perdaNoBlocoS": 4.966
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 34 metros antes do ponto.",
+      "Seis: freou 38 metros antes do ponto.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 68 metros antes do ponto."
+     ]
+    }
+   }
+  },
+  "2026-11-20": {
+   "bloco1": {
+    "voltasDaGravacao": 5,
+    "voltasQueContam": [
+     3.0
+    ],
+    "falas": {
+     "ficha": 8,
+     "lembrete": 7,
+     "ateASuaAcaoS": {
+      "n": 15,
+      "min": 2.38,
+      "mediana": 3.24,
+      "max": 7.49
+     },
+     "ateASuaAcaoM": {
+      "n": 15,
+      "min": 160.2,
+      "mediana": 221.1,
+      "max": 297.6
+     },
+     "abaixoDe3S": 3,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 4,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 3,
+      "C11->C12": 1
+     },
+     "porCurva": {
+      "C04": 4,
+      "C06": 4,
+      "C14": 3,
+      "C01": 3,
+      "C12": 1
+     }
+    },
+    "plano": {
+     "planos": 5,
+     "mediaPorPlano": {
+      "ficha": 1.6,
+      "lembrete": 1.8,
+      "só bipes": 10.6
+     },
+     "ultimo": {
+      "ficha": 3,
+      "só bipes": 9,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 62,
+      "o lembrete: não cabe no trecho antes da curva": 53
+     }
+    },
+    "blocos": {
+     "fechados": 1,
+     "orientacoes": {
+      "box": 1
+     },
+     "volumeEstimadoS": {
+      "n": 1,
+      "min": 81.6,
+      "mediana": 81.6,
+      "max": 81.6
+     },
+     "curvasCitadas": {
+      "n": 1,
+      "min": 13,
+      "mediana": 13.0,
+      "max": 13
+     },
+     "retornosNoDebriefing": {
+      "n": 1,
+      "min": 3,
+      "mediana": 3.0,
+      "max": 3
+     },
+     "repetidas": 0,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 1
+     },
+     "itensDitos": {
+      "n": 1,
+      "min": 16,
+      "mediana": 16.0,
+      "max": 16
+     },
+     "mensagensDoDebriefing": 1,
+     "duracaoMedidaDoDebriefingS": 5.6,
+     "orientacoesDitas": 1
+    },
+    "retorno": {
+     "medidos": 11,
+     "agendados": 8,
+     "ditosDepoisDaCurva": 8,
+     "naoCouberam": {
+      "sem a medida": 3
+     },
+     "naLinha": 0,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 0,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 20,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a D.1 de 21/11 (uma curva, molde b)",
+      "voltasDaGravacao": 5,
+      "falasPeloSS": 28.7,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 22.8,
+      "porVolta": {
+       "engenheiro": 5.7,
+       "restoDoRadio": 4.6,
+       "total": 10.3
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 5,
+      "falasPeloSS": 94.1,
+      "filaDoEngenheiroS": 9.1,
+      "restoDoRadioS": 0,
+      "porVolta": {
+       "engenheiro": 20.6,
+       "restoDoRadio": 0.0,
+       "total": 20.6
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 1 volta; na última, freou 28 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C01",
+       "texto": "Um: 1,9 segundo no bloco; mínima 69 contra 107, freou 30 metros cedo.",
+       "perdaNoBlocoS": 1.878
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C04",
+       "texto": "Quatro: 1,8 segundo no bloco; mínima 94 contra 133, passou longe da borda de dentro.",
+       "perdaNoBlocoS": 1.761
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C07",
+       "texto": "Sete: 1,0 segundo no bloco; mínima 84 contra 92, passou longe da borda de dentro.",
+       "perdaNoBlocoS": 0.953
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 58 metros antes do ponto.",
+      "Seis: sem frenagem na volta.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 28 metros antes do ponto."
+     ]
+    }
+   },
+   "bloco5": {
+    "voltasDaGravacao": 5,
+    "voltasQueContam": [
+     3.0
+    ],
+    "falas": {
+     "ficha": 8,
+     "lembrete": 7,
+     "ateASuaAcaoS": {
+      "n": 15,
+      "min": 2.38,
+      "mediana": 3.24,
+      "max": 7.49
+     },
+     "ateASuaAcaoM": {
+      "n": 15,
+      "min": 160.2,
+      "mediana": 221.1,
+      "max": 297.6
+     },
+     "abaixoDe3S": 3,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 4,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 3,
+      "C11->C12": 1
+     },
+     "porCurva": {
+      "C04": 4,
+      "C06": 4,
+      "C14": 3,
+      "C01": 3,
+      "C12": 1
+     }
+    },
+    "plano": {
+     "planos": 5,
+     "mediaPorPlano": {
+      "ficha": 1.6,
+      "lembrete": 1.8,
+      "só bipes": 10.6
+     },
+     "ultimo": {
+      "ficha": 3,
+      "só bipes": 9,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 62,
+      "o lembrete: não cabe no trecho antes da curva": 53
+     }
+    },
+    "blocos": {
+     "fechados": 0,
+     "orientacoes": {},
+     "volumeEstimadoS": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "curvasCitadas": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "retornosNoDebriefing": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "repetidas": 0,
+     "soNaJanela": 0,
+     "entregues": {},
+     "itensDitos": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "mensagensDoDebriefing": 0,
+     "duracaoMedidaDoDebriefingS": 0,
+     "orientacoesDitas": 0
+    },
+    "retorno": {
+     "medidos": 11,
+     "agendados": 8,
+     "ditosDepoisDaCurva": 8,
+     "naoCouberam": {
+      "sem a medida": 3
+     },
+     "naLinha": 0,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 0,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 3,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a D.1 de 21/11 (uma curva, molde b)",
+      "voltasDaGravacao": 5,
+      "falasPeloSS": 28.7,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 22.8,
+      "porVolta": {
+       "engenheiro": 5.7,
+       "restoDoRadio": 4.6,
+       "total": 10.3
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 5,
+      "falasPeloSS": 94.1,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 2.8,
+      "porVolta": {
+       "engenheiro": 18.8,
+       "restoDoRadio": 0.6,
+       "total": 19.4
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [],
+     "retornos": [
+      "Quatro: freou 58 metros antes do ponto.",
+      "Seis: sem frenagem na volta.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 28 metros antes do ponto."
+     ]
+    }
+   }
+  },
+  "2026-11-21": {
+   "bloco1": {
+    "voltasDaGravacao": 12,
+    "voltasQueContam": [
+     5.0,
+     6.0,
+     9.0
+    ],
+    "falas": {
+     "ficha": 16,
+     "lembrete": 11,
+     "ateASuaAcaoS": {
+      "n": 26,
+      "min": 2.36,
+      "mediana": 3.67,
+      "max": 23.24
+     },
+     "ateASuaAcaoM": {
+      "n": 26,
+      "min": 156.6,
+      "mediana": 230.85,
+      "max": 417.4
+     },
+     "abaixoDe3S": 8,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 3,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 3
+     },
+     "porCurva": {
+      "C04": 9,
+      "C06": 8,
+      "C14": 3,
+      "C01": 7
+     }
+    },
+    "plano": {
+     "planos": 6,
+     "mediaPorPlano": {
+      "ficha": 1.8,
+      "lembrete": 1.7,
+      "só bipes": 10.5
+     },
+     "ultimo": {
+      "ficha": 3,
+      "só bipes": 9,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 73,
+      "o lembrete: não cabe no trecho antes da curva": 63
+     }
+    },
+    "blocos": {
+     "fechados": 3,
+     "orientacoes": {
+      "box": 3
+     },
+     "volumeEstimadoS": {
+      "n": 3,
+      "min": 85.6,
+      "mediana": 86.8,
+      "max": 93.6
+     },
+     "curvasCitadas": {
+      "n": 3,
+      "min": 13,
+      "mediana": 13.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 3,
+      "min": 3,
+      "mediana": 3.0,
+      "max": 3
+     },
+     "repetidas": 1,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 2
+     },
+     "itensDitos": {
+      "n": 2,
+      "min": 16,
+      "mediana": 16.5,
+      "max": 17
+     },
+     "mensagensDoDebriefing": 27,
+     "duracaoMedidaDoDebriefingS": 167.7,
+     "orientacoesDitas": 2
+    },
+    "retorno": {
+     "medidos": 18,
+     "agendados": 12,
+     "ditosDepoisDaCurva": 12,
+     "naoCouberam": {
+      "sem a medida": 6
+     },
+     "naLinha": 2,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {
+     "aplicou numa volta e não na outra": 1
+    },
+    "analisesDasVoltasForaDaFila": 1,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 18,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a D.1 de 21/11 (uma curva, molde b)",
+      "voltasDaGravacao": 12,
+      "falasPeloSS": 68.8,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 45.9,
+      "porVolta": {
+       "engenheiro": 5.7,
+       "restoDoRadio": 3.8,
+       "total": 9.6
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 12,
+      "falasPeloSS": 177.4,
+      "filaDoEngenheiroS": 174.7,
+      "restoDoRadioS": 29.7,
+      "porVolta": {
+       "engenheiro": 29.3,
+       "restoDoRadio": 2.5,
+       "total": 31.8
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C11",
+       "texto": "Onze: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 1 volta; na última, freou 38 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C04",
+       "texto": "Quatro: 1,1 segundo no bloco; freou 40 metros cedo, virou 10 metros cedo.",
+       "perdaNoBlocoS": 1.089
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C07",
+       "texto": "Sete: 0,9 segundo no bloco; freou 15 metros cedo, virou 20 metros tarde.",
+       "perdaNoBlocoS": 0.92
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C10",
+       "texto": "Dez: 0,7 segundo no bloco; virou 10 metros tarde, mínima 67 contra 83.",
+       "perdaNoBlocoS": 0.681
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 30 metros antes do ponto.",
+      "Seis: freou 90 metros antes do ponto.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 34 metros antes do ponto."
+     ]
+    }
+   },
+   "bloco5": {
+    "voltasDaGravacao": 12,
+    "voltasQueContam": [
+     5.0,
+     6.0,
+     9.0
+    ],
+    "falas": {
+     "ficha": 16,
+     "lembrete": 11,
+     "ateASuaAcaoS": {
+      "n": 26,
+      "min": 2.36,
+      "mediana": 3.67,
+      "max": 23.24
+     },
+     "ateASuaAcaoM": {
+      "n": 26,
+      "min": 156.6,
+      "mediana": 230.85,
+      "max": 417.4
+     },
+     "abaixoDe3S": 8,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 3,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 3
+     },
+     "porCurva": {
+      "C04": 9,
+      "C06": 8,
+      "C14": 3,
+      "C01": 7
+     }
+    },
+    "plano": {
+     "planos": 6,
+     "mediaPorPlano": {
+      "ficha": 1.8,
+      "lembrete": 1.7,
+      "só bipes": 10.5
+     },
+     "ultimo": {
+      "ficha": 3,
+      "só bipes": 9,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 73,
+      "o lembrete: não cabe no trecho antes da curva": 63
+     }
+    },
+    "blocos": {
+     "fechados": 0,
+     "orientacoes": {},
+     "volumeEstimadoS": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "curvasCitadas": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "retornosNoDebriefing": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "repetidas": 0,
+     "soNaJanela": 0,
+     "entregues": {},
+     "itensDitos": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "mensagensDoDebriefing": 0,
+     "duracaoMedidaDoDebriefingS": 0,
+     "orientacoesDitas": 0
+    },
+    "retorno": {
+     "medidos": 18,
+     "agendados": 12,
+     "ditosDepoisDaCurva": 12,
+     "naoCouberam": {
+      "sem a medida": 6
+     },
+     "naLinha": 2,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {
+     "aplicou numa volta e não na outra": 1
+    },
+    "analisesDasVoltasForaDaFila": 1,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 8,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a D.1 de 21/11 (uma curva, molde b)",
+      "voltasDaGravacao": 12,
+      "falasPeloSS": 68.8,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 45.9,
+      "porVolta": {
+       "engenheiro": 5.7,
+       "restoDoRadio": 3.8,
+       "total": 9.6
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 12,
+      "falasPeloSS": 177.4,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 41.2,
+      "porVolta": {
+       "engenheiro": 14.8,
+       "restoDoRadio": 3.4,
+       "total": 18.2
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [],
+     "retornos": [
+      "Quatro: freou 30 metros antes do ponto.",
+      "Seis: freou 90 metros antes do ponto.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou 34 metros antes do ponto."
+     ]
+    }
+   }
+  },
+  "2026-11-26": {
+   "bloco1": {
+    "voltasDaGravacao": 7,
+    "voltasQueContam": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "falas": {
+     "ficha": 13,
+     "lembrete": 12,
+     "ateASuaAcaoS": {
+      "n": 24,
+      "min": 2.23,
+      "mediana": 3.34,
+      "max": 93.66
+     },
+     "ateASuaAcaoM": {
+      "n": 24,
+      "min": 139.2,
+      "mediana": 227.3,
+      "max": 4331.3
+     },
+     "abaixoDe3S": 6,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 8,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 5,
+      "C11->C12": 3
+     },
+     "porCurva": {
+      "C04": 6,
+      "C06": 6,
+      "C14": 5,
+      "C01": 5,
+      "C12": 3
+     }
+    },
+    "plano": {
+     "planos": 7,
+     "mediaPorPlano": {
+      "ficha": 1.9,
+      "lembrete": 2.0,
+      "só bipes": 10.1
+     },
+     "ultimo": {
+      "ficha": 3,
+      "só bipes": 9,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 85,
+      "o lembrete: não cabe no trecho antes da curva": 71
+     }
+    },
+    "blocos": {
+     "fechados": 3,
+     "orientacoes": {
+      "box": 3
+     },
+     "volumeEstimadoS": {
+      "n": 3,
+      "min": 87.6,
+      "mediana": 91.6,
+      "max": 94.4
+     },
+     "curvasCitadas": {
+      "n": 3,
+      "min": 12,
+      "mediana": 14.0,
+      "max": 14
+     },
+     "retornosNoDebriefing": {
+      "n": 3,
+      "min": 3,
+      "mediana": 4.0,
+      "max": 5
+     },
+     "repetidas": 2,
+     "soNaJanela": 0,
+     "entregues": {
+      "boxes": 1
+     },
+     "itensDitos": {
+      "n": 1,
+      "min": 17,
+      "mediana": 17.0,
+      "max": 17
+     },
+     "mensagensDoDebriefing": 18,
+     "duracaoMedidaDoDebriefingS": 110.9,
+     "orientacoesDitas": 0
+    },
+    "retorno": {
+     "medidos": 20,
+     "agendados": 14,
+     "ditosDepoisDaCurva": 13,
+     "naoCouberam": {
+      "sem a medida": 6
+     },
+     "naLinha": 1,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 1,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 11,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a sessão real (o app 0.10.0 no jogo, amador, uma curva)",
+      "voltasDaGravacao": 7,
+      "falasPeloSS": 49.1,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 48.1,
+      "porVolta": {
+       "engenheiro": 7.0,
+       "restoDoRadio": 6.9,
+       "total": 13.9
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 7,
+      "falasPeloSS": 149.1,
+      "filaDoEngenheiroS": 110.9,
+      "restoDoRadioS": 13.9,
+      "porVolta": {
+       "engenheiro": 37.1,
+       "restoDoRadio": 2.0,
+       "total": 39.1
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [
+      {
+       "tipo": "retorno",
+       "trecho": "C07",
+       "texto": "Sete: aplicou em 0 de 1 volta; na última, freou 24 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C04",
+       "texto": "Quatro: aplicou em 0 de 1 volta; na última, freou 60 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C06",
+       "texto": "Seis: aplicou em 0 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C12",
+       "texto": "Doze: aplicou em 0 de 1 volta; na última, freou 38 metros antes do ponto.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "retorno",
+       "trecho": "C14",
+       "texto": "Catorze: aplicou em 1 de 1 volta.",
+       "perdaNoBlocoS": null
+      },
+      {
+       "tipo": "curva",
+       "trecho": "C04",
+       "texto": "Quatro: 0,9 segundo no bloco; freou 60 metros cedo, subiu na zebra de dentro.",
+       "perdaNoBlocoS": 0.867
+      }
+     ],
+     "retornos": [
+      "Quatro: freou 60 metros antes do ponto.",
+      "Seis: sem frenagem na volta.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou no ponto."
+     ]
+    }
+   },
+   "bloco5": {
+    "voltasDaGravacao": 7,
+    "voltasQueContam": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "falas": {
+     "ficha": 13,
+     "lembrete": 12,
+     "ateASuaAcaoS": {
+      "n": 24,
+      "min": 2.23,
+      "mediana": 3.34,
+      "max": 93.66
+     },
+     "ateASuaAcaoM": {
+      "n": 24,
+      "min": 139.2,
+      "mediana": 227.3,
+      "max": 4331.3
+     },
+     "abaixoDe3S": 6,
+     "depoisDaAcao": 0,
+     "antesDaCurvaAnterior": [],
+     "dentroDaCurvaAnteriorAntesDoApice": 8,
+     "dentroDaCurvaAnteriorPorCurva": {
+      "C13->C14": 5,
+      "C11->C12": 3
+     },
+     "porCurva": {
+      "C04": 6,
+      "C06": 6,
+      "C14": 5,
+      "C01": 5,
+      "C12": 3
+     }
+    },
+    "plano": {
+     "planos": 7,
+     "mediaPorPlano": {
+      "ficha": 1.9,
+      "lembrete": 2.0,
+      "só bipes": 10.1
+     },
+     "ultimo": {
+      "ficha": 3,
+      "só bipes": 9,
+      "lembrete": 2
+     },
+     "motivos": {
+      "o texto do nível: não cabe no trecho antes da curva": 85,
+      "o lembrete: não cabe no trecho antes da curva": 71
+     }
+    },
+    "blocos": {
+     "fechados": 0,
+     "orientacoes": {},
+     "volumeEstimadoS": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "curvasCitadas": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "retornosNoDebriefing": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "repetidas": 0,
+     "soNaJanela": 0,
+     "entregues": {},
+     "itensDitos": {
+      "n": 0,
+      "min": null,
+      "mediana": null,
+      "max": null
+     },
+     "mensagensDoDebriefing": 0,
+     "duracaoMedidaDoDebriefingS": 0,
+     "orientacoesDitas": 0
+    },
+    "retorno": {
+     "medidos": 20,
+     "agendados": 14,
+     "ditosDepoisDaCurva": 13,
+     "naoCouberam": {
+      "sem a medida": 6
+     },
+     "naLinha": 1,
+     "mensagensDaLinhaDitas": 0
+    },
+    "pedidosDeMaisVoltas": {},
+    "analisesDasVoltasForaDaFila": 1,
+    "trocasDeVoz": [],
+    "pendentesNoFim": 6,
+    "segundosDeFala": {
+     "antes": {
+      "origem": "a sessão real (o app 0.10.0 no jogo, amador, uma curva)",
+      "voltasDaGravacao": 7,
+      "falasPeloSS": 49.1,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 48.1,
+      "porVolta": {
+       "engenheiro": 7.0,
+       "restoDoRadio": 6.9,
+       "total": 13.9
+      }
+     },
+     "depois": {
+      "origem": "esta rodada",
+      "voltasDaGravacao": 7,
+      "falasPeloSS": 149.1,
+      "filaDoEngenheiroS": 0,
+      "restoDoRadioS": 17.7,
+      "porVolta": {
+       "engenheiro": 21.3,
+       "restoDoRadio": 2.5,
+       "total": 23.8
+      }
+     }
+    },
+    "exemplos": {
+     "debriefing": [],
+     "retornos": [
+      "Quatro: freou 60 metros antes do ponto.",
+      "Seis: sem frenagem na volta.",
+      "Catorze: sem tirar o pé.",
+      "Quatro: freou no ponto."
+     ]
+    }
+   }
+  }
+ }
+}

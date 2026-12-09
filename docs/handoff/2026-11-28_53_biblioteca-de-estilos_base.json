@@ -1,0 +1,3573 @@
+{
+ "pedido": 53,
+ "parte": "B",
+ "fonte": {
+  "repo": "huggingface.co/datasets/dasgringuen/assettoCorsaGym",
+  "revisao": "ad1df12c49cce10f159ba31967744750bb9edd8b",
+  "licenca": "CC BY 4.0 (cartao do conjunto e README)",
+  "artigo": "Remonda et al., A Simulation Benchmark for Autonomous Racing with Large-Scale Human Data, NeurIPS 2024 (arXiv 2407.16680)",
+  "baixado_em": [
+   "2026-11-28T22:10:02",
+   "2026-11-28T22:11:58"
+  ],
+  "tamanho_total_repo_bytes": 146957323796
+ },
+ "baixado": {
+  "arquivos": 656,
+  "bytes": 8585821462,
+  "pkl_csv_bytes": 6461446311,
+  "ld_ldx_bytes": 2124369859,
+  "conferido_tamanho_igual_ao_hf": true
+ },
+ "formato": {
+  "pkl": "pickle do Python (protocolo 4): dict com states (lista de dicts, um por amostra, 183 chaves) e static_info; lido so com as classes do numpy (ml.modelo2.base_externa.ler_pkl)",
+  "pkl_sem_pedais": "os .pkl nao tem acelerador nem freio (so brakeStatus 0/1); os pedais estao so nos .ld",
+  "ld": "MoTeC i2 (.ld + .ldx), gravado pelo ACTI; todos os canais a 100 Hz no arquivo; lido por ml.modelo2.base_externa.canais_ld",
+  "canais_ld_usados": "todos presentes em todas as pastas com .ld",
+  "unidades": {
+   "Throttle Pos": "%",
+   "Brake Pos": "%",
+   "Steering Angle": "deg",
+   "Ground Speed": "km/h",
+   "CG Accel Lateral": "G",
+   "CG Accel Longitudinal": "G",
+   "Car Pos Norm": "0..1",
+   "Car Coord X/Y": "m"
+  },
+  "taxa_original_hz_por_pasta": [
+   47.62,
+   83.33,
+   111.11,
+   166.66,
+   166.67,
+   333.34
+  ]
+ },
+ "contagem": {
+  "voltas_completas_ld": 761,
+  "voltas_artigo": 927,
+  "codigos_de_piloto": [
+   "AB",
+   "AR",
+   "A_12_123",
+   "A_12_312",
+   "A_21_231",
+   "HC",
+   "IN",
+   "KW",
+   "M",
+   "NH",
+   "NiM",
+   "OP",
+   "RRK",
+   "ST",
+   "WL",
+   "XX"
+  ],
+  "n_codigos": 16,
+  "pilotos_artigo": 15,
+  "por_carro_e_pista": [
+   {
+    "carro": "bmw_z4_gt3",
+    "pista": "ks_barcelona-layout_gp",
+    "voltas_completas_ld": 140,
+    "voltas_tabela1_artigo": 181,
+    "pilotos": 16,
+    "melhor_tempo_jogo_s": 108.375,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "bmw_z4_gt3",
+    "pista": "ks_red_bull_ring-layout_gp",
+    "voltas_completas_ld": 99,
+    "voltas_tabela1_artigo": 102,
+    "pilotos": 12,
+    "melhor_tempo_jogo_s": 91.16,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "bmw_z4_gt3",
+    "pista": "monza",
+    "voltas_completas_ld": 82,
+    "voltas_tabela1_artigo": 85,
+    "pilotos": 11,
+    "melhor_tempo_jogo_s": 110.872,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "dallara_f317",
+    "pista": "indianapolis_sp",
+    "voltas_completas_ld": 3,
+    "voltas_tabela1_artigo": 4,
+    "pilotos": 1,
+    "melhor_tempo_jogo_s": 59.669,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "dallara_f317",
+    "pista": "ks_barcelona-layout_gp",
+    "voltas_completas_ld": 168,
+    "voltas_tabela1_artigo": 247,
+    "pilotos": 14,
+    "melhor_tempo_jogo_s": 97.517,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "dallara_f317",
+    "pista": "ks_red_bull_ring-layout_gp",
+    "voltas_completas_ld": 132,
+    "voltas_tabela1_artigo": 142,
+    "pilotos": 15,
+    "melhor_tempo_jogo_s": 83.528,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "dallara_f317",
+    "pista": "monza",
+    "voltas_completas_ld": 98,
+    "voltas_tabela1_artigo": 117,
+    "pilotos": 12,
+    "melhor_tempo_jogo_s": 104.312,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "ks_mazda_miata",
+    "pista": "ks_barcelona-layout_gp",
+    "voltas_completas_ld": 22,
+    "voltas_tabela1_artigo": 27,
+    "pilotos": 4,
+    "melhor_tempo_jogo_s": 158.277,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "ks_mazda_miata",
+    "pista": "ks_red_bull_ring-layout_gp",
+    "voltas_completas_ld": 9,
+    "voltas_tabela1_artigo": 12,
+    "pilotos": 3,
+    "melhor_tempo_jogo_s": 137.31,
+    "invalidadas": 0,
+    "no_box": 0
+   },
+   {
+    "carro": "ks_mazda_miata",
+    "pista": "monza",
+    "voltas_completas_ld": 8,
+    "voltas_tabela1_artigo": 10,
+    "pilotos": 2,
+    "melhor_tempo_jogo_s": 170.227,
+    "invalidadas": 0,
+    "no_box": 0
+   }
+  ],
+  "por_codigo": [
+   {
+    "codigo": "AB",
+    "voltas": 53,
+    "carros": 3,
+    "pistas": 3
+   },
+   {
+    "codigo": "AR",
+    "voltas": 7,
+    "carros": 1,
+    "pistas": 1
+   },
+   {
+    "codigo": "A_12_123",
+    "voltas": 74,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "A_12_312",
+    "voltas": 91,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "A_21_231",
+    "voltas": 102,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "HC",
+    "voltas": 85,
+    "carros": 3,
+    "pistas": 4
+   },
+   {
+    "codigo": "IN",
+    "voltas": 41,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "KW",
+    "voltas": 27,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "M",
+    "voltas": 7,
+    "carros": 2,
+    "pistas": 2
+   },
+   {
+    "codigo": "NH",
+    "voltas": 19,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "NiM",
+    "voltas": 52,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "OP",
+    "voltas": 58,
+    "carros": 3,
+    "pistas": 3
+   },
+   {
+    "codigo": "RRK",
+    "voltas": 24,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "ST",
+    "voltas": 23,
+    "carros": 3,
+    "pistas": 3
+   },
+   {
+    "codigo": "WL",
+    "voltas": 31,
+    "carros": 2,
+    "pistas": 3
+   },
+   {
+    "codigo": "XX",
+    "voltas": 67,
+    "carros": 2,
+    "pistas": 2
+   }
+  ],
+  "pastas_sem_ld": [
+   {
+    "pista": "ks_barcelona-layout_gp",
+    "carro": "ks_mazda_miata",
+    "pasta": "20240215_154341_HC",
+    "pkl": 1,
+    "csv_brutos": 0
+   },
+   {
+    "pista": "ks_barcelona-layout_gp",
+    "carro": "ks_mazda_miata",
+    "pasta": "20240218_000000_AR",
+    "pkl": 4,
+    "csv_brutos": 4
+   }
+  ]
+ },
+ "identificador_e_nivel": {
+  "identificador": "so o codigo no nome da pasta (data_codigo); nenhum campo de piloto dentro dos arquivos; os nomes nos arquivos sao da conta que gravou (5 nomes para 16 codigos)",
+  "nivel": "nao existe por piloto: nem a base, nem paths.yml, nem o artigo (inclusive o apendice) ligam um codigo a um nivel; o artigo da so as contagens 1/4/5/5",
+  "codigos_contra_pilotos": "16 codigos contra 15 pilotos; A_12_123, A_12_312 e A_21_231 podem ser um piloto so (o que daria 14) ou tres"
+ },
+ "arquivos": [
+  {
+   "arquivo": "README.md",
+   "bytes": 5292,
+   "sha256": "1742fdb40e9424edde373682633d1c051b5d3dea8566622cff7729550aa9a585"
+  },
+  {
+   "arquivo": "data_sets/indianapolis_sp/dallara_f317/20240329_HC/laps/indianapolis_sp_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 13055841,
+   "sha256": "25b0335e10f954166f82679b844404db035b9d566098be1ce44270c6f186283a"
+  },
+  {
+   "arquivo": "data_sets/indianapolis_sp/dallara_f317/20240329_HC/laps/laps_info.csv",
+   "bytes": 235,
+   "sha256": "597ed6c3af72d5dce3795bc82d46af95c704728f017c8c829730135ca29be862"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 12219750,
+   "sha256": "e155b34aea6ea5fe735bb4fd89a33b9935fea0819ea8b2f9cef55de587742045"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 13442181,
+   "sha256": "896291c73109a9e03919faa191858c6d87a62213661d2fd7b96f2ffea0265470"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_4.pkl",
+   "bytes": 8909072,
+   "sha256": "0eb5fddd0e6f4c2f47ef59315ebcbd59755e3c7f402c6a97508d00925b19a109"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_5.pkl",
+   "bytes": 6434491,
+   "sha256": "30a734afb9b87928a3633cb0892f30d2b6853f63541ef65991d3a71a4ba95a71"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_6.pkl",
+   "bytes": 6261685,
+   "sha256": "e7006ecd2516523bf25c0b89904e99f52580e8b81f4c2486c63ae3e0153b3d7c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/laps_info.csv",
+   "bytes": 101,
+   "sha256": "b16e0f405b32405d6c3891f8294ba3b7e9504a733371f24859d6ac5107f07ef1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240229_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_7.pkl",
+   "bytes": 43870819,
+   "sha256": "745339a63827fe79230d4a4b939f3d8e6d3292c159dc7867c1ed7866f5fd6ac1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240229_HC/laps/laps_info.csv",
+   "bytes": 325,
+   "sha256": "21eaf87ec3f45720262fb34aa53782f47ad1df75fdfe525f0d2a51b7305edab0"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240304_AB/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 38339460,
+   "sha256": "5ef2b9d6aa3b828f07854e77c70d6cf6d377439bac0976bbb0df439ea94230be"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240304_AB/laps/laps_info.csv",
+   "bytes": 278,
+   "sha256": "8c740db134299920f174e2f3231bcc64305d3b53f1bb295504e43de9a20f9da7"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240313_OP/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 43663176,
+   "sha256": "0f89c3f0a4224f20e68be6304e40decc2694fe6f01687f9724707726f6dc20ea"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240313_OP/laps/laps_info.csv",
+   "bytes": 322,
+   "sha256": "6aafba479c68f80bc22cf72660bdcd31e4fed11591fbe9e430f000a9c3ccf55a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_barcelona_&_bmw_z4_gt3_&_WL_&_stint_1.pkl",
+   "bytes": 17632013,
+   "sha256": "bdf528e3c15149394fd9ed4143ca18bed8503201efdc7dbd1e0af5aa5c13f5f9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_barcelona_&_bmw_z4_gt3_&_WL_&_stint_2.pkl",
+   "bytes": 30094238,
+   "sha256": "f419bb2ff2ff2d2fd869684fe95abfa8410be8537e4f9fbee885ab8cc7f23605"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240329_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 40758332,
+   "sha256": "075ccba0257f56ddb65ec99676175678fb52f1fd2821596c60260930a803517a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240329_HC/laps/laps_info.csv",
+   "bytes": 325,
+   "sha256": "dc6d67cf5b1292ff93d5e1db69566b9c85e532210355b4b7de0d5b3db30a93b1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240329_ST/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 19970061,
+   "sha256": "41c33bdf0689fd88e9fe340b6f43179efe2e353460ca613c5a2781f78b761b89"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240329_ST/laps/laps_info.csv",
+   "bytes": 146,
+   "sha256": "68067671629f77df903020cf7724b6fa295bbf26dbd39819c8321742fcaa810c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240405_NH/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 56557290,
+   "sha256": "0a469ce0710a74f5d0c5deb32468dc02df9e9c7d59f94eb48faa0480c1cb287f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240405_NH/laps/laps_info.csv",
+   "bytes": 370,
+   "sha256": "5cae9b8417dd5d3091409e672c1b38aae3888b96173cb9a407e0993a963404dd"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_2.pkl",
+   "bytes": 43947299,
+   "sha256": "0c3d0a33fd3f249426fcc1923177c000e70b8110aea72a7bc9487deb7fcafc4b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/laps_info.csv",
+   "bytes": 368,
+   "sha256": "7db68078d05968eb94f9d643cd8f507f3e76f1d8441df74cb83ec04ece798974"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.pkl",
+   "bytes": 43499338,
+   "sha256": "6e52d9fc8691ea13aa2e870cbf8c3909b26390adc3211daf9f139c0fc755ee8d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.pkl",
+   "bytes": 72227625,
+   "sha256": "5084350f20d1f1ed09402ffb900928cdc25d057643adc2178762cefe21993aef"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/laps_info.csv",
+   "bytes": 600,
+   "sha256": "f28184c2da8ed3011ef692dade1e76fce59ea069452a6e91797e9afaf7862b13"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.pkl",
+   "bytes": 43179245,
+   "sha256": "889c7b187bf5a35b965e47a71b7f36bd01ba1a747d26b85acc3f16986dfcb0c8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_6.pkl",
+   "bytes": 71229245,
+   "sha256": "f9504503df45967de0e73c0158ecc712f43245376119baf85a3ea8dd30935d12"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/laps_info.csv",
+   "bytes": 599,
+   "sha256": "3315f5de3c657b1943a125f4d8bcf007cc93d4aad73086829fcd24691ef4085b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240417_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 44724126,
+   "sha256": "4a4d03137d69dadb2537e68490e58dc8fa2dd857bb676ba84ef0a1897d429014"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 65196927,
+   "sha256": "d3dfd5be0ea3d1460a93a35a1d79dcd450e8024c8d67f52f2c0f92e869682110"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 42661533,
+   "sha256": "05ca4d0d118867c240942708cb45ef938764a61a3267d24664bb3a366266c207"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240424_KW/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 36295693,
+   "sha256": "27f97478b70029d1904266922bac110d18a58b0cb28b00097685ee8ac42548d6"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240425_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 54972349,
+   "sha256": "67abbec63a3f01f901a6af53700e379e11b06cc9f5325c072d0972d36545f251"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240425_RRK/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 36370351,
+   "sha256": "07e8cafa981b274ea6f243be68dcfbb852d29da7dd2545f81ce1fce6b0d48e48"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_AB/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 48493660,
+   "sha256": "3cf0c21fa8a8ffaf33478059c930b4b22f67f2e48f78b9f405abf9b1882957f6"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_M/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 54972349,
+   "sha256": "67abbec63a3f01f901a6af53700e379e11b06cc9f5325c072d0972d36545f251"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 33115705,
+   "sha256": "716b96d8ba8f90bf6190c9de34a91d24608a328218bb49728119bfe68ee11927"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_10.pkl",
+   "bytes": 35188547,
+   "sha256": "493a52518fbf4b6a22494bec2854820fae5e0eb2989381517ea80f44b475147c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_11.pkl",
+   "bytes": 894502,
+   "sha256": "211c929562d50c24b92707746b4af7effd7891fe4f05d4e5f6c8aa7e1519906c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 27589511,
+   "sha256": "de0db61cea2564ffc41b941a7337db08019ac9202ab3fdec2ff4876721b217b8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_4.pkl",
+   "bytes": 21719539,
+   "sha256": "6f3c0ef274455463762579e7bbbf2f2622957a93d45cc51938b8ebb95d5ea2a4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_5.pkl",
+   "bytes": 13854078,
+   "sha256": "8683fe1a10d856ec98ce595b24349dd910ddb27cb6555a56051b41896a7fc84f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_6.pkl",
+   "bytes": 41161756,
+   "sha256": "4419436ab389bba26e89d99729d7c50105eef420a48b8df70402f7c0b4bafb93"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_7.pkl",
+   "bytes": 51819295,
+   "sha256": "5803aa7b83242411bd3155988a5152746cfa3887ef52eadcf721eb950c3edc3d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_8.pkl",
+   "bytes": 23682037,
+   "sha256": "7e8c0f61531902dcc8531cc55d1492b13b6e8c720fa1021c6caaeaf32c594338"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_9.pkl",
+   "bytes": 9766632,
+   "sha256": "14e18f4409613f9de6f5bec75367c29dc9a28dc1ccce0f95b1af575313ba2601"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240515_NiM/laps/ks_barcelona_&_bmw_z4_gt3_&_NiM_&_stint_9.pkl",
+   "bytes": 58054718,
+   "sha256": "1244ef0e1d9a7ad4a9c1d78e8a5d80749a19864dcff7c23962635c386ad4d030"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240229_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 33904223,
+   "sha256": "06d3a1f34ea827fc63b51f4f570e0c0730efc4f1873466bb650b2578c284ddbb"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240229_HC/laps/laps_info.csv",
+   "bytes": 278,
+   "sha256": "d6c9b5f5a934bca1b2044b799b21ddee7ed4977602fa3f3acb67cb6b8121f749"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240304_AB/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 47124097,
+   "sha256": "49bae1a25a1a4486c91829b8a8cef296d0f00cfb9997b7e729722e206ed81b88"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240304_AB/laps/laps_info.csv",
+   "bytes": 323,
+   "sha256": "b7cd537216c38aba0c6001e45afc3e13853e487a78bfdc03a15ad0c2c4396d94"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240313_OP/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 57984067,
+   "sha256": "be014f0b9f9391ffb2b14fe85abad22b5213b529a359925415d5e0569af915e0"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240313_OP/laps/laps_info.csv",
+   "bytes": 505,
+   "sha256": "1a80e7301b70c46c167bb18058d8b7e40da523f4d3aa01cd41bd98f1a5996be8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240325_WL/laps/ks_barcelona_&_dallara_f317_&_WL_&_stint_2.pkl",
+   "bytes": 48239316,
+   "sha256": "fa65cde3c42d947c4346615f5d94f0c6ce9930b5bcd1667f8a4a6524dbe39b14"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240325_WL/laps/laps_info.csv",
+   "bytes": 508,
+   "sha256": "b67242c918d4856699d4c7fee01480322fcfae3133f163924a8422f724df1e71"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240329_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_7.pkl",
+   "bytes": 37374995,
+   "sha256": "8213ec0c49416ffcbac8c3d54ca241cae1fa64961de571efa7b45c7961888647"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240329_HC/laps/laps_info.csv",
+   "bytes": 326,
+   "sha256": "3db9fe2fdd701d2488f5392b75c360dd8069237e00bb4a8899d2dd530cef31d5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240329_ST/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.pkl",
+   "bytes": 46021143,
+   "sha256": "d54c8f7ea79e906121edd48e5cc6abbb3df03073e8d7b3384b4ba43f6117db36"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240329_ST/laps/laps_info.csv",
+   "bytes": 324,
+   "sha256": "934576cb5e91ab881f03e5ef5d52700a1e2236157842daeaa32bc62691482814"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240405_NH/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 42915260,
+   "sha256": "93580939f9169bc443fa16902f541d7580bbc873f377638a4d75a8fc1c2de149"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240405_NH/laps/laps_info.csv",
+   "bytes": 278,
+   "sha256": "c21c4da6ad34a3933a52d49d23807f00f1b6a0975b6f4ff44af516f0505c22a3"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_2.pkl",
+   "bytes": 39027943,
+   "sha256": "7b59ac4e387854d328e4bd443f658e3d7d07fa2b811ec2795768374448f372ad"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_3.pkl",
+   "bytes": 65317857,
+   "sha256": "985acf5e0c7fe191ec2abe6da08ec012ed934824ec64c88d0d39709c5821f544"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_12_123/laps/laps_info.csv",
+   "bytes": 596,
+   "sha256": "b84b8b1d59d93f1a040001c18e7793038425d97bad6a71fcfe2355cae47d7cf1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_4.pkl",
+   "bytes": 38799688,
+   "sha256": "ca2ca7e6b5a11398b8eb6a80afc88d5f9215438d1b1db1d07ac4815d3c5298fc"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_5.pkl",
+   "bytes": 64648055,
+   "sha256": "1babca560e5f36d520608706966e7e7fa3dc5a4a8cc366622eecbf7e2ae00867"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_21_231/laps/laps_info.csv",
+   "bytes": 590,
+   "sha256": "04e8cc869444128c91087287763bb67d6fea2eaf84c851154cbfcf5d7de4d123"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_6.pkl",
+   "bytes": 38170371,
+   "sha256": "ffeb8c83ba62d4afc7a104d4a540ca1018964695903df8ec6e80838919d25e8a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240411_A_12_312/laps/laps_info.csv",
+   "bytes": 322,
+   "sha256": "3dbdb398966989232381ea8d6b90a03d4852b7c6b4f62f7ebf333a3e4b51798e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240417_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 53398572,
+   "sha256": "d2654521582ca94475acbfdea25d385bc9696e8f17641eeb82ebec6325580e6a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240417_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 36856272,
+   "sha256": "c7ef55cc73ae550f9c2203b2ac6d9ea58eb0dba848f0f45e0401d4f27324a73b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 17785578,
+   "sha256": "51ce6d6f71a5d69e225f575fb14530aa2aa9eb81340691f33046f9fe7942a82f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 12840510,
+   "sha256": "868e53f0be147353d93dfca4ff40b1c07181f3d033245f5e5f336eef73ab65ae"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 13211897,
+   "sha256": "7f220f690cef02f8ec43b4f4689b31807fd304910866ef25d6244489247f047b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.pkl",
+   "bytes": 11103911,
+   "sha256": "13aaac73850d05053fd7365a56b45e75b4aae1973940b9bfbc85e6748718ef6e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.pkl",
+   "bytes": 73030292,
+   "sha256": "1a8da36b6bb097ed591de1ff699e444db05a50c580a19441f86e0582fba3f6e7"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.pkl",
+   "bytes": 23317041,
+   "sha256": "e361641cd49dcb1c2326bee53703ec5bec673c3cba9cc407159bd11ae691816d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 21121794,
+   "sha256": "3f6685cd310933d8bb1838e612c52881754d198e34d1159269f60a2c0345e3cd"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 44545109,
+   "sha256": "a5864c2aefd1818b6fdb19d006e0b95b4c8ce0f24e845cbfeda505da65e72b54"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 40368090,
+   "sha256": "fea4944078e5589bdeef998d2c19c7b6584bbee5071428de8cc49d91067f340e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.pkl",
+   "bytes": 9261086,
+   "sha256": "71441cac8c5beba7113a146ec5f9fafeb37f73ffa4d890e5f08e2c0599bdc0f8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240425_RRK/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.pkl",
+   "bytes": 32946442,
+   "sha256": "822cbad23826867d296f3ba8271f594023fab28ed0e424b1bce95ce202c71de2"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_AB/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 43625502,
+   "sha256": "90c9c2367aa9353add312a581b6f7b2f9d91534d51e71a12a6ca782a3dbd2120"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_NiM/laps/ks_barcelona_&_dallara_f317_&_NiM_&_stint_8.pkl",
+   "bytes": 35135009,
+   "sha256": "0c9b6b20bcb89538b5ca98590cee78e595c612a5139ec57e89296a57c538c792"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 21156010,
+   "sha256": "7b8bcb91d9e4e27d9de0cade53a7c54e6614221ac56ab1ced632960cde8fa32d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_10.pkl",
+   "bytes": 6460034,
+   "sha256": "52cf921773cde2b6446981d5a8505227c45e9d8013337f7b85a60c4ad7ffa1ea"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_11.pkl",
+   "bytes": 11827438,
+   "sha256": "297effcadc04a57b72856709c99a2e4cf366ca8bd4e02be87832e3ea4c3724f9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_12.pkl",
+   "bytes": 9813607,
+   "sha256": "e33a90f37153f9878ddf4450db3effbc3bf853c23747242e4db3bbb686319e5c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_13.pkl",
+   "bytes": 14700828,
+   "sha256": "5b7f6f4579b9d66dbec7be6450457dfba600b1a1bdfd3ef5584f0b3e83dbe643"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_14.pkl",
+   "bytes": 10381067,
+   "sha256": "c279ce05db7385c3675c1ebdbe7d0e812f907e1f850865663ef53db1c3e2b1cd"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_15.pkl",
+   "bytes": 10393867,
+   "sha256": "5923800ada879471b63aa3a41628c538de199a8fdde841901a00db5bea53c3b5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_16.pkl",
+   "bytes": 10376803,
+   "sha256": "7c9ff81f65c89b21be4e34478e6226ee8984ea801273e8c727c7e4101fc518a1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_17.pkl",
+   "bytes": 8670161,
+   "sha256": "4a3bd3cbe03936b67f2906ae831e07e1aa9fbc3b8beb11cf9b6a847c220c1d53"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_18.pkl",
+   "bytes": 8390707,
+   "sha256": "ebd56a0ecd51d507603203cf1f34424535e5c187dd6839f9ce1c33bbbe122b71"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_19.pkl",
+   "bytes": 40564483,
+   "sha256": "fa68f3d236a037860cecfaad04a2bf4f315c121999ceda7c6531af91cc5f08f5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 8956015,
+   "sha256": "ad935e68c64af0ecf6ed185222f8edfdc40d4532c1e0fd9e51797180d5250d02"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_20.pkl",
+   "bytes": 28756782,
+   "sha256": "73e8e4eab92fe3f6f58961c000e775e6a57b3a0420d82ebf6acdd8c551eeda15"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_21.pkl",
+   "bytes": 33708101,
+   "sha256": "bb3381e5b63986028916d9a3bb27e9cb71c58acd2bf8083960ae5c60bb1ad21f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_22.pkl",
+   "bytes": 32989111,
+   "sha256": "ed2d6f5c6450d7493b8773fcc7c16a0ff51f22704f57d479af70454320d838cd"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_23.pkl",
+   "bytes": 6588203,
+   "sha256": "b5b0aa984f55395f25051ef32c0cf395f36cb6d724f379f89a982214d35a4257"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_24.pkl",
+   "bytes": 37490439,
+   "sha256": "5f18732c9cc71200befd2f6fbfa331e340d2bf5d2f4b051224e23892e7a52dec"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_25.pkl",
+   "bytes": 6246835,
+   "sha256": "b9a1adf96ba5fff21d4b6ebcb9e16b0e0a46ad4406f223f5df115899d1c418d1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_26.pkl",
+   "bytes": 10966577,
+   "sha256": "6d931d10a37a4a827bdc78b0586f5443d2b0a5f0a11889cc2af6a0e2b1a713d1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_27.pkl",
+   "bytes": 13169150,
+   "sha256": "b86fb80fa3ad6f260fbac4e379c9039174588e688daf7ed57120445c6fcc713a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_28.pkl",
+   "bytes": 53126648,
+   "sha256": "fe5e0cbc464bb93a393a22819d71cfe3cde63b37ade1c304afe2e138934612c5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_29.pkl",
+   "bytes": 10877934,
+   "sha256": "a8a336cca57a49fe9ee7f799fd3dbb870cd524835baa03b8fc78a9b15094518d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 17471964,
+   "sha256": "c302b9f499a23f323b7ade2eb21cad3599888fe1ffc07d6acb5c6c5fd3c22884"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_30.pkl",
+   "bytes": 19594586,
+   "sha256": "cf6d3fe10d6b854dfcdd3f6e301ad0ea98a8328b6cb991bdb0375729993d118f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_31.pkl",
+   "bytes": 15982798,
+   "sha256": "cdde7b2a8f83dd3703d9a236782a719c79d4bbd56d0844558409e62c0ad081c9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_32.pkl",
+   "bytes": 9613084,
+   "sha256": "ad491ffa5ac15fa842da92507838042deb551385e98b2ef18fc1b1a2dbeb75c7"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_33.pkl",
+   "bytes": 12923946,
+   "sha256": "08997413e33e64432a1bc19895fe5ca50a79b936601acfbd5ecb57915d4c0e30"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_34.pkl",
+   "bytes": 45752396,
+   "sha256": "ba33392523ea5356b7e568c977a821edc4661ea745b319f023e5a5ad444e7747"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_36.pkl",
+   "bytes": 25556890,
+   "sha256": "015b303c878996e3d2f4903d17ab9878640a2909c921657d1eeb31ac60f578e3"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_37.pkl",
+   "bytes": 8796034,
+   "sha256": "07a3d6f008e784905f4272bbf7e21bb4d294a0306782d4bcbb73867b27f8b774"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_38.pkl",
+   "bytes": 27596198,
+   "sha256": "4d0dc3a3437fc6ac0fe371a35d47c697e238ea40b24778d05568b122ac7a5a42"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_39.pkl",
+   "bytes": 11780500,
+   "sha256": "7f3793cce18632880a4aee57a95276280d2b8839cee342899cdf9316e1743273"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.pkl",
+   "bytes": 6541141,
+   "sha256": "0f7d047d886309400799a0f01f8fcd8c20681b9914c0c7e0221987437be6f86e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_40.pkl",
+   "bytes": 17890132,
+   "sha256": "9952219254bd799ea1f57a7f76a118cddb337c0802ee4d206c8debe1aa8423eb"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_41.pkl",
+   "bytes": 22617360,
+   "sha256": "4b77dee7b76309da4270d16a60743faeb789f22699e5574b4719f3add705e790"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_42.pkl",
+   "bytes": 16078903,
+   "sha256": "003c6fe34d318a3d3ce37d8f62e14687274fd373d770e2857141500801176a67"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_43.pkl",
+   "bytes": 10598704,
+   "sha256": "25c0e2c19ef64a7be6e30c9e822a4f446b0cceeb69e9f75d26bd32bf06860d95"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_44.pkl",
+   "bytes": 11622539,
+   "sha256": "3aad9aa8ce37e596ecc233a065643f9a7458c56c1ca1aa8b8c3d8d3fe32f6d3f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.pkl",
+   "bytes": 12574075,
+   "sha256": "8bff38aa015805a95f103cc8a14cc0c9aee8f9779b0df9eb54a219ccc7cb85dd"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.pkl",
+   "bytes": 6251069,
+   "sha256": "cc2dcca26cfbe75ae5a2e2098ab5754118788492664be7470083b299d163728d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_7.pkl",
+   "bytes": 7417923,
+   "sha256": "95fcf2c9f7e4894290d322158904b6971248529247df0efd8f3da2e73244744b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_8.pkl",
+   "bytes": 9973608,
+   "sha256": "7b443dbd123a209259449ddd975875ba3cc2f529f4c25230a9dcab8b5b90f237"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_9.pkl",
+   "bytes": 7375259,
+   "sha256": "5f546c271cc9e149e88ff349965207211c9a71303a188b72ea9ef7058242ac40"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240215_154341_HC/laps/20240215_155334.843_raw_data.pkl",
+   "bytes": 21782696,
+   "sha256": "352395d1304e2bcbf962107771c757ec9a1c3b63c39a612727e3f9efb9f40b8e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/20240218_195141.701/episodes_stats.csv",
+   "bytes": 306,
+   "sha256": "93f2c7e74cb5b3a3e2f573b86a6a0e1067f4c0462cc0d1ed215344c8a3132222"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/20240218_195828.775/episodes_stats.csv",
+   "bytes": 344,
+   "sha256": "f833cc35c8b48a6ea43abfa2306b5b6a8e1cae182f5935ade5e665a873fa0002"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/20240218_200912.575/episodes_stats.csv",
+   "bytes": 296,
+   "sha256": "71a5a98a5acd4ddf909a5c2568bc55dc0e7bace99d4ba6ecbd7db89a550c169e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/20240218_201106.226/episodes_stats.csv",
+   "bytes": 362,
+   "sha256": "5811fc0009d64130434d7fd6832365e00fbd36bc8b620409bd8211bd888bf4ca"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/laps/20240218_195637.468_raw_data.csv",
+   "bytes": 2848657,
+   "sha256": "358fde4b97212b254032b35aeada46f17ad5d21fcb2b28547b5e29ad1e88aede"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/laps/20240218_195637.468_raw_data.pkl",
+   "bytes": 11063516,
+   "sha256": "799328d0600922c76450e29b1f5e692ef572b5a96326c31cf65c788e1093981d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/laps/20240218_200858.364_raw_data.csv",
+   "bytes": 6071372,
+   "sha256": "1af140223bd21d43d83353c0e9b932515ea67571275a910d56c30561b3a11318"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/laps/20240218_200858.364_raw_data.pkl",
+   "bytes": 23665044,
+   "sha256": "189874243a640a82328403d743e0657c721896774e83220a6b45d728ff02c523"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/laps/20240218_201031.483_raw_data.csv",
+   "bytes": 756631,
+   "sha256": "b9f018bf02d1db0f24e2e526b30fe8f6210d3ac75752d020325d358fefebb747"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/laps/20240218_201031.483_raw_data.pkl",
+   "bytes": 2947423,
+   "sha256": "4dee897355c3870c7bbd68742ca953504d24f2ebdb189f7f639918b6f93767f0"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/laps/20240218_202325.807_raw_data.csv",
+   "bytes": 7146047,
+   "sha256": "8be3080331abcf9345ab87b3e20926229fdb8c0fab4a1aa2b3ef7bc7810e5e67"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240218_000000_AR/laps/20240218_202325.807_raw_data.pkl",
+   "bytes": 27814078,
+   "sha256": "48b8a5731e03b11840591268cd7d5a15a45c040d0a8160bacecbd5bff6c526b8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240229_HC/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 44327103,
+   "sha256": "c36f9721bd42e5c785893aeff956d64d374b4d2d5a885b2a5d6c1195b8ba242b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240229_HC/laps/laps_info.csv",
+   "bytes": 279,
+   "sha256": "c76bfd03597316e38852f7cf5f9f741e668d6acd775dcc764d2a977e9fc45a20"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240304_AB/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_4.pkl",
+   "bytes": 66450920,
+   "sha256": "228de961efc17ce813deeff6c1217a6ad41886a0cb6ec82d7fb760e674a85631"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240304_AB/laps/laps_info.csv",
+   "bytes": 317,
+   "sha256": "25eb3e18bedd3e4050c7d989d6de5fab7e5900b8531d2fbd078be9e30dcbde45"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240313_OP/laps/ks_barcelona_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 55304139,
+   "sha256": "3c1af5c62fa903911c0c741ec41455272b7ac1b8bd924f765a9d2f1f79e77cca"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240313_OP/laps/laps_info.csv",
+   "bytes": 325,
+   "sha256": "2f2c264aab32ea71e328c4a0277ca02a8be0db73f66d0dcb6d7c6e745e4ad088"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240329_HC/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 44173504,
+   "sha256": "caa6e51c2638245a22c3086bca25e760c418f6a3b3dfa2aa1647c62c93a1adb8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240329_HC/laps/laps_info.csv",
+   "bytes": 281,
+   "sha256": "b314fdfbd561da576cfe084f3ee83c414db88733e473e971608505fd63aeb7bf"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240329_ST/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 48636357,
+   "sha256": "485d7f5623e9e9337698c6617ad75ee3e9ca726855271bde43261c8ab910aedc"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240329_ST/laps/laps_info.csv",
+   "bytes": 278,
+   "sha256": "cff5dd658c3eac01be4d7cdfd855fa922f88ad3cf9f679dcea77e2eb3c858d5f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240313_OP/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 34429945,
+   "sha256": "de6b60e5d8c7cb30aaa09486a22a84114c3dd3fb064ba979d54ab0f70e479ce8"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240313_OP/laps/laps_info.csv",
+   "bytes": 325,
+   "sha256": "255670520761a26eab9ba677f0de552d5143493efe620344e081227d0234c658"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_WL_&_stint_1.pkl",
+   "bytes": 25569056,
+   "sha256": "47bec288ae461397de0015ed2f4c2296f5199716f1086ee9c91477a4a9780f82"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240329_HC/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 27265159,
+   "sha256": "54f9b8bf651d61f32f871426799e04d6ac3189a1bc9a0fc834cc96b73e6cf8eb"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240329_HC/laps/laps_info.csv",
+   "bytes": 280,
+   "sha256": "b5d9b2fddb11bc9fac9935612b429a06998123f94355e9591ca1dbb2d745df2f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240329_ST/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 19387120,
+   "sha256": "34547c888b9ceac9b8069e862dc736e306ba1d5beff7d7493ae8c3b84a9de756"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240329_ST/laps/laps_info.csv",
+   "bytes": 190,
+   "sha256": "3155cfab17cd92a4f6eb80771f07e1ac9d656e221003a1e5daa02709a3bfbdec"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.pkl",
+   "bytes": 36653329,
+   "sha256": "1c52e43ee6a29a7dde9e2a8d49621a0b70449954902d6183c6cc838f23a73d57"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.pkl",
+   "bytes": 60871557,
+   "sha256": "b36766e292f4581e50248a20b18c1c827c8eb16c0d297ef6c0b247a5e53daae0"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/laps_info.csv",
+   "bytes": 597,
+   "sha256": "cc7ee7f81afffc205da7ffc5acd731f859f4720490803734fa5ccdc8d897efec"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.pkl",
+   "bytes": 35806408,
+   "sha256": "7659f6dc6cc3694a366fd01e7d21b335d2882050e811e9d21d9da932f23d21ca"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_6.pkl",
+   "bytes": 60060966,
+   "sha256": "e807ec6501947494ad55c4daf6b5650a80e7adc47ac1a439cdc9f534ed93c96a"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/laps_info.csv",
+   "bytes": 591,
+   "sha256": "f3e98feb620f62d66ba06e230770fc26898c0d699664a57789255ef4951d507d"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_7.pkl",
+   "bytes": 36085898,
+   "sha256": "2ce5cf9374c68066f873b83bc9a1c241efd4c85728eabfc2c6529f98af304a33"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_8.pkl",
+   "bytes": 60389515,
+   "sha256": "5c3d9c2a51f9cb9b98eec68b728843f96d1e5aad6cfc054457cdf88cd6690b55"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/laps_info.csv",
+   "bytes": 592,
+   "sha256": "3b97590c411536346210ea0624ec976be5f61ea1691c4ab4bd74de05b9aefaa2"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240417_HC/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 27559556,
+   "sha256": "6d4bd3cef784a7a191d10bcc66b2bb73792832da0d7cd2cb7a4e3006d972a85d"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 33304562,
+   "sha256": "771d71101c7b1cc601f0b99fdf37239fb09ad18239bb175c3a7e5e87a088430f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240424_KW/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 29585974,
+   "sha256": "9b989cdfe1d2c3e474e0ef87c174f997dd8a98aa5036304ba402594dd2c067d3"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240425_RRK/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 29078454,
+   "sha256": "28ae0d4b112fe54b7eaf613b760a2559a215e8828d185f8f46130382ea9ad178"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240426_AB/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 38430243,
+   "sha256": "fc2cd406fb9dbf00971bbc7735518a4b84141a2512cb85beb9a1bd98e1101172"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240426_NiM/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_NiM_&_stint_1.pkl",
+   "bytes": 65135809,
+   "sha256": "aa1ebd28089ea5d24084e2f852db50a744b9c028a2d13d6f91b9a85b32f0e904"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240229_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 17996328,
+   "sha256": "cd2818d33c2e74a644410018b27cd903e6eb50d187022fc461236fcbb1488c63"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240229_HC/laps/laps_info.csv",
+   "bytes": 190,
+   "sha256": "7b0951bba2ff1939ac4de0af36e4de1e7ccb7ed6129e5b252c41bd3740f720b7"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240304_AB/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 41851933,
+   "sha256": "f7912527bca10cbc606957e1513254ac93d94155e77f9dad7dd8713e5500050e"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240304_AB/laps/laps_info.csv",
+   "bytes": 369,
+   "sha256": "018df5756ba6d9f885cbd6e71783dcd7c54bd5388fa0e283d6e930a28278bb54"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240313_OP/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 30784307,
+   "sha256": "375096013441791625641c3c92f8fff4aa6711d7bde74b5d4e0776f594841e9e"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240313_OP/laps/laps_info.csv",
+   "bytes": 320,
+   "sha256": "45a5142abdbdb9ff555f31db595a2918acc469e68e8a1470c0097c4d4b076287"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240329_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 43394433,
+   "sha256": "ae96e8fefb0a9610fb9f2e6a081c2f2af2203997bea54fedc86998b5b7bbbf50"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240329_HC/laps/laps_info.csv",
+   "bytes": 411,
+   "sha256": "1bbb8953ab6b58a70bb836bc2dd1d0ae5d7345b9f523aea43c115f18dd1bb2dc"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240329_ST/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 29460202,
+   "sha256": "69800400e80578f747099cd15d2e700acc0ebd850c36f7bab10c74df9e09a5f1"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240329_ST/laps/laps_info.csv",
+   "bytes": 275,
+   "sha256": "8653f6eaa3671534a08b80b599be80fdbedbf5684b24c67ff6c1c598c6b54804"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240405_NH/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 12562948,
+   "sha256": "7925722e9083d0bdf6d038e178f192304517b0968e3c31b0edbab7b104777a7d"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240405_NH/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 31081397,
+   "sha256": "7a8544aeb8aa11f0e14d9ab5ec58002e1047d6e969bcf2524db1fef510b7ca64"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240405_NH/laps/laps_info.csv",
+   "bytes": 279,
+   "sha256": "7691bedb3fd5c3090475c5ec73a0ecde504a8ae1c2f295708d6860dd3ab9f4c3"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_1.pkl",
+   "bytes": 5691788,
+   "sha256": "a567c541d15719365d38bdb23e19bd98e4817cc966d50a8e105bbc2ab102b6ce"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_2.pkl",
+   "bytes": 10156624,
+   "sha256": "677ea1d5114893cc44b0a9ebf7b764d9f008651d9bffa0cad11dda337be85370"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_3.pkl",
+   "bytes": 32873151,
+   "sha256": "122dc5485cf18d21fcca1c969ab432c97faa35d657f164a10bc160f1bc44ce45"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/laps_info.csv",
+   "bytes": 408,
+   "sha256": "3ae67a4868e2f81a9d0d33891b3672b196780e2e547d0b29840afc7e7399a5ae"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_2.pkl",
+   "bytes": 33327605,
+   "sha256": "6a49c9d9d134add8f6790ab1b282ebaf069ae8267796fcfa6b20214adb35936a"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_3.pkl",
+   "bytes": 55636686,
+   "sha256": "89533c4c84ed5165fbbf9f8a83dd23dccb3ed409afca903239da53762b1cecbb"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_12_123/laps/laps_info.csv",
+   "bytes": 588,
+   "sha256": "76f85dd239d2d2cff94192eb1c4f75ccffb66860f709d8ee069a46a51f7960db"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_4.pkl",
+   "bytes": 33099392,
+   "sha256": "fae67a414a1320c80c3fe3ff410decbec9954ca4a9b828acf36646c0741d6bc5"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_5.pkl",
+   "bytes": 55299650,
+   "sha256": "15f589966568d25225ce7da1a5ab136f748be7cbd44ffbecf3b25177eb5b1d1f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_21_231/laps/laps_info.csv",
+   "bytes": 592,
+   "sha256": "10e12a1a35fd978f00fe502e8fd68bf75dbf97f3437f5cb85d1167b92cff21d2"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_6.pkl",
+   "bytes": 33050283,
+   "sha256": "7dac5c0e02f760fe0cc937b20e6794a2b14cfa299fee0ea013f3e8915669f2fe"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_7.pkl",
+   "bytes": 55308152,
+   "sha256": "8be88df506dd4f89aacae0bf41484d94bc3b9479ce8f10a713e7ef2200390450"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240411_A_12_312/laps/laps_info.csv",
+   "bytes": 591,
+   "sha256": "f14fedcef431fcd4f046d09727eab025e914d8a0be74c98eb4b9016ef0a125bb"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240417_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 30445448,
+   "sha256": "61e0d940e71e1a0aebaa4bdf4d0317621ebe367e42901b4a0fe35ef5b031163f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240423_IN/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 43172034,
+   "sha256": "b180834247f66fbe455d18516fa12255c670418d857b875f91e59f29f7fff56e"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240424_KW/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 43347501,
+   "sha256": "cd123e6bb8801015cfcd394f778b4a767f97afee456354b381b640c5c9cbfa94"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240425_RRK/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 28884242,
+   "sha256": "140bbb7ff2cd937f35425649064642ab2c9338d202d2263c47241fd30d016423"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_AB/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 32408396,
+   "sha256": "f1a0ac659deadf54e9abe0b38b751d5ddea5fc2af4f577b390e13388a5f82e54"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_M/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 13909396,
+   "sha256": "f678697dba9c299df7d4887f7c22413041c7b5cf1ac823aa87179c2ae3631564"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_M/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 13674429,
+   "sha256": "4b8caf328f8b7feab338480b6eece6967cc462d1e238e80b0d3257b74c35ed5f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_NiM/laps/ks_red_bull_ring_&_dallara_f317_&_NiM_&_stint_3.pkl",
+   "bytes": 80691237,
+   "sha256": "2207a7a9ceb002fbf29630d98761cfa4cd33683bd4082023746c9a22c330c7cb"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_XX/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 33129043,
+   "sha256": "a325520bf535af19b58a3f5ccaa584864cca6ef110a43498df68249cb296b856"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240229_HC/laps/ks_red_bull_ring_&_ks_mazda_miata_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 15464228,
+   "sha256": "61a8ca251782cab2b612174f1b82696719fd2723a90f72d00360aa376530f6a8"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240229_HC/laps/laps_info.csv",
+   "bytes": 146,
+   "sha256": "347a6fc6e0084cda618e181a23f4c3db41d7ab5899fda87061cd4fcd24fde466"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240304_AB/laps/ks_red_bull_ring_&_ks_mazda_miata_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 13860088,
+   "sha256": "10b959375a3aeb0a3f0a313797933b51e0f154bbff356bd5fe3b79e5b69cdce0"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240304_AB/laps/laps_info.csv",
+   "bytes": 146,
+   "sha256": "ad48510c8cd7ab7a65f28486d2fea8f2ac3f265514be6a04fb43d6cee8a547d7"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240313_OP/laps/ks_red_bull_ring_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 62489840,
+   "sha256": "11ded74f4103d3c57f3fe3b8e0466feb2315aa517c21c7de77ac53eeb045063a"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240313_OP/laps/laps_info.csv",
+   "bytes": 412,
+   "sha256": "cc0b600fb0890a7adeaf54b52851af728740a8ff92550c3f82d223842bc11bd5"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240229_HC/laps/laps_info.csv",
+   "bytes": 189,
+   "sha256": "9e19f4de8e9232c9989e94c541ba3e501fbf74d35ad2a686c5aa89c9ee1bec0b"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240229_HC/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 21902720,
+   "sha256": "fe72ef16ac8159a47b82524068f691175086e75e1dbc506b205ef1fca3f09730"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240313_OP/laps/laps_info.csv",
+   "bytes": 501,
+   "sha256": "deef3305349e93d5d8596b477fe21aa839317858f16ba9526c25e129e22be631"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240313_OP/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 69638305,
+   "sha256": "803e75032182633843fcff2f17a787f6c389d8a040d95615c700110c0c3fb7b4"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240325_WL/laps/monza_&_bmw_z4_gt3_&_WL_&_stint_1.pkl",
+   "bytes": 31418986,
+   "sha256": "659637efba30c5d0f94e8291e6371a82a16d45919e525c33e9cc2d31f6d75942"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240329_ST/laps/laps_info.csv",
+   "bytes": 235,
+   "sha256": "fa9a830f2f2accc170bbce722da18e21f944568a056995179ededc009c8b5cef"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240329_ST/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 28989353,
+   "sha256": "bf11034138903c360703fb50cc8529945c5353e605a81c98f24ba47856d8a048"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240410_A_21_231/laps/laps_info.csv",
+   "bytes": 599,
+   "sha256": "b1b5f3b01d037c8827f7f0ed368686a7c38a20b3fd22d5f8197df2217cc7148d"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240410_A_21_231/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_2.pkl",
+   "bytes": 43448180,
+   "sha256": "da3d0b06b5ec39700c3538fe2968d484d6a56218b672c7211c17e2ac0635157b"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240410_A_21_231/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.pkl",
+   "bytes": 73558943,
+   "sha256": "3c566ecc45dd02b5cdcdcf6c26581a22cebac4392ad9d0e1c61d344ec8f26af6"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240411_A_12_312/laps/laps_info.csv",
+   "bytes": 599,
+   "sha256": "8c21aba64d52cafb2b7ba3445adb3b85c0934dc7dae04f192c59d1b4a0e23b8b"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240411_A_12_312/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.pkl",
+   "bytes": 43650868,
+   "sha256": "d0e682aaf745923a084147bd6dbd118ad638e6175a36945978c9e3c73ad5ff44"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240411_A_12_312/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.pkl",
+   "bytes": 73413861,
+   "sha256": "cdcdf82d85ed3905ba549fa74a6a7fbc3ccb94a456602bd7b2695be29ea8b706"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240417_HC/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 32617950,
+   "sha256": "012e7aca3bd79d2ae5d4cb575175c91f31ef748838d457d8169bf68ca32eb5c6"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240423_IN/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 37560801,
+   "sha256": "5abe7ec31fd6864c757e3087ca652191d027bc33ffe6309bc060a71eb72d90f3"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240424_KW/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 28639517,
+   "sha256": "0e67b288e1ec39a0f7133e06060f27b47a0d4b5e3673d70175fe201207955ade"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240425_RRK/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 35903226,
+   "sha256": "b63ded445a74357d8e58f6417491fb7d70b75003739bfd6ff4763169cf206b16"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240426_AB/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 40361720,
+   "sha256": "970b56ce4ece450135ac045c8c4e13d3775d1a76462f921014b7e85beffaed6c"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240426_NiM/laps/monza_&_bmw_z4_gt3_&_NiM_&_stint_2.pkl",
+   "bytes": 67931570,
+   "sha256": "0ab3d2d3450f4db2af0d5f96e566f65f38b1941be06e6bdc2cb8f7f8d4125108"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240229_HC/laps/laps_info.csv",
+   "bytes": 191,
+   "sha256": "379cbdcad05e92065b9db36060ceb7a6bcec513e2dde8b758756422596f8d63c"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240229_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 19233970,
+   "sha256": "98980790ae00819074926689574c3927f3a7b87ffca36aa1f1d4e4833ff4c3b9"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240304_AB/laps/laps_info.csv",
+   "bytes": 236,
+   "sha256": "d6bbe9224e3464ba3d8f2d0c042dc55977fc529e72ab3c90dcf025b2004494e9"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240304_AB/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 27837388,
+   "sha256": "8ea9e28c50d8ef7f90d7e39f31db466365029af7645b4f33c8d897038327c353"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240313_OP/laps/laps_info.csv",
+   "bytes": 370,
+   "sha256": "34e5737a3bc74a56d3dd87c77c2b2b8e702dfe878edc01b1e179190c9310466d"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240313_OP/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 44540022,
+   "sha256": "4c6ce54b017cbe42dd478cf135841c4206ba71200e4311d95f624948209cba7a"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240329_HC/laps/laps_info.csv",
+   "bytes": 328,
+   "sha256": "4d703c33c928c07738f7d5372d44f2e0dc10773ccc3c4858d1a45f4fe5657432"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240329_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_3.pkl",
+   "bytes": 38608064,
+   "sha256": "dbab5e8c05fff0b58dbe78dc7941bd50afef1c175b9e555ab7aa0105dcf39445"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240329_ST/laps/laps_info.csv",
+   "bytes": 281,
+   "sha256": "cfc916c76bf93c206371d0716042b6b6fe485473f48ca9ed4640330f5f15e302"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240329_ST/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 35322967,
+   "sha256": "ce359a984824f1556587797923f03020db4ab75b8a1dd369b49d3b7fa510cb9b"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240405_NH/laps/laps_info.csv",
+   "bytes": 280,
+   "sha256": "4a73303c2fe2a798c849f7803a7d8b6403c44aae62ef335347c7770ef4745dd8"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240405_NH/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 35657852,
+   "sha256": "00d7efc90acdc1fdce18f43d18680c44e725b0adaec04dbe92593914f0e97068"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240408_WL/laps/laps_info.csv",
+   "bytes": 237,
+   "sha256": "f327f4d734a13518089edcbd585a3f97a8a2c07c88218db4c8e0abe4f07e3c43"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240408_WL/laps/monza_&_dallara_f317_&_WL_&_stint_1.pkl",
+   "bytes": 24424027,
+   "sha256": "fd42c5496518f9c896e31eea247f02cc6c0c7a52c182bc298d2228640964f3f0"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_12_123/laps/laps_info.csv",
+   "bytes": 598,
+   "sha256": "c88c6613dafe77b4efaa30da6b0123e0d47cae9958ab129778de6a78b3cd1734"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_12_123/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_2.pkl",
+   "bytes": 40979925,
+   "sha256": "4414b850a08773023b04244cdeda482ab20f7961bb01cc48e2a3ba05921bc50d"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_12_123/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_3.pkl",
+   "bytes": 68876249,
+   "sha256": "29fd82fc248b2862bedbafcf2a8b5e5d8d0ea8bcf49db2feccfa9bf2fcc1f613"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_21_231/laps/laps_info.csv",
+   "bytes": 606,
+   "sha256": "8518cc9d9f4307c89c63636075081dc99d6623e4a15e42ee142e025cf01b5740"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_21_231/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_4.pkl",
+   "bytes": 40662112,
+   "sha256": "6f30c212162ebc06eea59c18d0365e4d562cb6356056b92bc77acebb07ed1dc2"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_21_231/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_5.pkl",
+   "bytes": 68669230,
+   "sha256": "805e5c66f9b66963191ed69435170d95e6bb0687a1a287494a43bf87d2166a99"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240411_A_12_312/laps/laps_info.csv",
+   "bytes": 595,
+   "sha256": "125f900a9ad5370465341a1cba4bfcc3569e2b9d682686197666657218067090"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240411_A_12_312/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_6.pkl",
+   "bytes": 42102059,
+   "sha256": "23894f68bad26e6412d998cb1db2ed245f4c512038b677fc9f05311b2c225ac8"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240411_A_12_312/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_7.pkl",
+   "bytes": 69305061,
+   "sha256": "391fce729ed24b83e37864fd92e338b3aa34352bad1a62eea56df98121159072"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240417_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 30279734,
+   "sha256": "b7342dc88d3bdf925f1ca3c271313281f057091f726166537a98025194096bcb"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240423_IN/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 23999715,
+   "sha256": "f8fa08ad2c0d706174374aba7911465df4f098292658d1d278a3bb320384a079"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240423_IN/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_2.pkl",
+   "bytes": 25687149,
+   "sha256": "416d67f668924f9fbf3d12b1e62b41ef67fa7312b5baab4d6ff6710160d25964"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240424_KW/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 34038737,
+   "sha256": "aa8bce02ccdf7bdc61b226fe7906191492b6862e26d036b4696b369a6540cbf6"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240425_RRK/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 32167797,
+   "sha256": "fdb771917c362f1cf478ac8eb0eacac829fbcc8c8f92139188e9f7c7b053c027"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240426_AB/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 37626884,
+   "sha256": "de6440f63e6b90540de5192714601e2adbeb6b51e0ec87065d822b7b2154c876"
+  },
+  {
+   "arquivo": "data_sets/monza/ks_mazda_miata/20240229_HC/laps/laps_info.csv",
+   "bytes": 146,
+   "sha256": "6a96a2f00b46b2bdd07e7d19e441640950141d0297077a31c52a63178ef542d8"
+  },
+  {
+   "arquivo": "data_sets/monza/ks_mazda_miata/20240229_HC/laps/monza_&_ks_mazda_miata_&_adrianremonda_&_stint_1.pkl",
+   "bytes": 20462646,
+   "sha256": "54b2a086ad96049a7ff38092365a6e31a7e106124c0c0b740939c8ac45df7e67"
+  },
+  {
+   "arquivo": "data_sets/monza/ks_mazda_miata/20240313_OP/laps/laps_info.csv",
+   "bytes": 414,
+   "sha256": "edfd1c384a6faddde940ebfc186099d32ae9544d7bf15cdb9727b224c3bc4e02"
+  },
+  {
+   "arquivo": "data_sets/monza/ks_mazda_miata/20240313_OP/laps/monza_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.pkl",
+   "bytes": 82734212,
+   "sha256": "80a689f5d67dd8735bf4013da4b6bcefeddf7b562f999b8ade35ad44d4c465cb"
+  },
+  {
+   "arquivo": "data_sets/indianapolis_sp/20240619_AyR/laps/indi_&_dallara_f317_&_AyR_&_stint_2.ld",
+   "bytes": 6226362,
+   "sha256": "b650468480722724f65d620d030f6b308813529c633f73d4bc8ffe136552bb3c"
+  },
+  {
+   "arquivo": "data_sets/indianapolis_sp/20240619_AyR/laps/indi_&_dallara_f317_&_AyR_&_stint_2.ldx",
+   "bytes": 1053,
+   "sha256": "e30b23311e6f675135207ed16bf6786b4b4ef982f7428b32334e56166bd72d61"
+  },
+  {
+   "arquivo": "data_sets/indianapolis_sp/dallara_f317/20240329_HC/laps/indianapolis_sp_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 4169294,
+   "sha256": "f73888bb8529e6eb6cd0dfbb2c5c53041b09027ba65ff2a60d21f430c4f9e723"
+  },
+  {
+   "arquivo": "data_sets/indianapolis_sp/dallara_f317/20240329_HC/laps/indianapolis_sp_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 859,
+   "sha256": "1cd8566b0b0baf10720b9468a970dc5c504fffa55b149188e47a7621d299529d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ld",
+   "bytes": 7777106,
+   "sha256": "184b947366633808749b530934eb037003d7101e8a4f4dddd5c33c20ceec2714"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 442,
+   "sha256": "a9a9fc052e1b76504fb73bb37ec53718d6dc2713c5c2dbf6e4ea4ba4342784fe"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.ld",
+   "bytes": 8550450,
+   "sha256": "b3ca6594eec58daa0774ec1d45e11cd418fd50d67a0a82f7eab5fc1bbbdc3726"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 637,
+   "sha256": "3cd75a07c20ccff44902cd9ce8523c8fd6beb44034839bda7b26c29f6af08d6a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_4.ld",
+   "bytes": 5677450,
+   "sha256": "b71224709bc5ba755b7e06a4500a7328ce7db5f3ab1808e47b908d034cf86f0a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_4.ldx",
+   "bytes": 629,
+   "sha256": "9262d80e1b56a1cece544be6da958677b29cb78c34325e40fac37d3db080fc20"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_5.ld",
+   "bytes": 4112172,
+   "sha256": "61ac7454346684d2bce94548ffa5527c03a7b9ea491acb74554fa71450377634"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_5.ldx",
+   "bytes": 629,
+   "sha256": "cd5b351ecd29dbceb3de7748c3b045bd9b2fbe33233d829f52cc1fe264d5124b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_6.ld",
+   "bytes": 3999618,
+   "sha256": "12582f95ca179c61519996da8e6fa4925d7be0691a4b5c02f46cb911b4952b71"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240221_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_6.ldx",
+   "bytes": 629,
+   "sha256": "634b8ef9bb99e9c091a27e84fe035dda1f629b98f2ac35e538e60ce90eabf7e2"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240229_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_7.ld",
+   "bytes": 27835716,
+   "sha256": "0b81477d75b5dc9b15bc1b3f431e554403ebc232b02d879b63c5809320d5b2c1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240229_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_7.ldx",
+   "bytes": 1054,
+   "sha256": "9df1469ed067bba5b7e453f852b633b383b0f549a393d85b7efdf94604d1286b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240304_AB/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.ld",
+   "bytes": 13076946,
+   "sha256": "77cab33d3ed6cfd6ecabf07d902f5ee661b4f89d68d8baa260deed09ff569992"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240304_AB/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 957,
+   "sha256": "3e35bf924706433c54c9b82250b4270a93abfb6aa1b7b46fa2a20c3a7af5ed50"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240313_OP/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 13868542,
+   "sha256": "21546af2e8070038893530ceb213c6d01a95fcde543bd6fb21dfe2a967ec1575"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240313_OP/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 1041,
+   "sha256": "93c03becc1948debf0b4fcfd68822c4c540a119c38b85ae8f7f9f97dca398807"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_barcelona_&_bmw_z4_gt3_&_WL_&_stint_1.ld",
+   "bytes": 5619314,
+   "sha256": "74425258f7dd0fe0ada38fee7a26b0400745b45f711cc3cf067d39745e435096"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_barcelona_&_bmw_z4_gt3_&_WL_&_stint_1.ldx",
+   "bytes": 1419,
+   "sha256": "4efd53e8b8d1b8a4e9f4c7edb8e254a0380a0c89e9e0032c9c75a1bf4c405191"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_barcelona_&_bmw_z4_gt3_&_WL_&_stint_2.ld",
+   "bytes": 9568506,
+   "sha256": "9287befafb0cebf0789ac2b493bd0e8277f6db6ab46ce73b0d12f58893593d97"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_barcelona_&_bmw_z4_gt3_&_WL_&_stint_2.ldx",
+   "bytes": 1722,
+   "sha256": "1779ac921c68c689eba06c7c2bb5159154576aa78d829c8d25c1a954ee9bc44b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240329_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ld",
+   "bytes": 12947830,
+   "sha256": "2cfbd9aa7ec0e748cfcfedaafe3eddfac8f7e8ed954367b1cf1bf2218d74efb5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240329_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 1054,
+   "sha256": "0d1ccfb216aec442d66bcecb62cbe1b169cf41d10994fb4aafe5728aa377ef84"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240329_ST/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 6360210,
+   "sha256": "c27f08ab1b974e3daf19799f4e2700958ef097998979a49abf2c17e947053f15"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240329_ST/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 665,
+   "sha256": "59977fdb209083ccbf04e60db5aa907f7d0bfaa6dcbfc027c1a6b5fd8dea2bb9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240405_NH/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 17954286,
+   "sha256": "32f3f6b75ec4d646423a42d27bdbb90eabe6e3511958519e1805d342ab4aba31"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240405_NH/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1151,
+   "sha256": "065a4a622cff82dc96241591521e5d1b3105a5c5f11e03cd16e6493bf2cb0a89"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_2.ld",
+   "bytes": 13958788,
+   "sha256": "1bc8825f550a6b50bd382d90ed0c2666534717c5aed28bad139215604b268a31"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_2.ldx",
+   "bytes": 1142,
+   "sha256": "c727af7025f6cad59b4e84acb817ccb94a68500010fe0c7a2e0f309bc5f72816"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.ld",
+   "bytes": 13816828,
+   "sha256": "4d4ad3785b6872baaacb90e10198c2e0de65888c00cbef50f8c255606a8034fd"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.ldx",
+   "bytes": 1062,
+   "sha256": "861bb12ddf1640e781d5c91f7183aabc369b35284909860debd4cf60eebe556e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.ld",
+   "bytes": 22920182,
+   "sha256": "d85b39e698019b65d57f3164aa3c218eb8bd5cf3fb4212b1ab24d826a8fd6268"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.ldx",
+   "bytes": 1555,
+   "sha256": "40083f8e67cf3fdbba8d0f8f2b35a27f4e0999800326bb68d3d5854457721fd6"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.ld",
+   "bytes": 13715428,
+   "sha256": "51bd4271f307d335ab0c5eb0362c479755f7480b2f8e36d0d8b2b348b88c3c1f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.ldx",
+   "bytes": 1142,
+   "sha256": "05d08ea54210410504460949b3d670d772fc3530e2eb2f2a8fa33db0fae37acc"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_6.ld",
+   "bytes": 22603814,
+   "sha256": "87a0d7a590c46422893f821dce6d62e17096dd1b1b0d04acaa490cfec4cd0ae4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_barcelona_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_6.ldx",
+   "bytes": 1655,
+   "sha256": "999ee87473936df3d3efad35509776e345dad68fa7f54c125a754d16bf57431e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240417_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 14205528,
+   "sha256": "76d9061f1660337fb7ca384413d53a3b0010e8345b42c8aef82325d264b3dd18"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240417_HC/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1054,
+   "sha256": "aa579ba7a5b037e75f0ad056747e96df15fbff249f6a0fe44ba3f5013031c398"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 20692086,
+   "sha256": "79ce9641994ee6262247a63729300c1272450894d1bc3742f78b4509ac500b92"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1251,
+   "sha256": "d7b586c2282500b1ff7170b75b7065f2daf27acae6da10e66a6389737b6784cf"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ld",
+   "bytes": 13550822,
+   "sha256": "2a0bdc61ab07d4fd938389d605628919779d88927076741ca46a25bb2b24f59b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 957,
+   "sha256": "352daacb115e5e16cd802cec1468758044b6e8a2fe319e966ca2da17588fc733"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240424_KW/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 11533638,
+   "sha256": "aff85e2f40e114653cce0ef5ea21db2b33ac344d72c096daac346f132b5fceaf"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240424_KW/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 956,
+   "sha256": "53888430287c47891e6fd3d58d0ba46f293a6b29b33066fa802b6b5c78b40e1f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240425_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 17452018,
+   "sha256": "82ca010f435962cab156e6d420bf2cc413a83ad222cdb187ca44c140ce9ae1f9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240425_AR/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1150,
+   "sha256": "44843d87aaffd1bd7084c6273e690fedcea71544d4e9ebdbe757f2c5ae90d210"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240425_RRK/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 11557636,
+   "sha256": "a576edd8275c87f65a0349d312589d49b095bcc37707b9a5e1ba43d5c1ebb3a3"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240425_RRK/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 956,
+   "sha256": "cb905a69b1e43ceb16de03b28087a930a46d3e4d407ce633bce92792e541c988"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_AB/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ld",
+   "bytes": 15399006,
+   "sha256": "b8e810c2bb8c8d7fc2de02796f2f9da83166c2660f194f6885a0f5283d6b44ab"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_AB/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 1053,
+   "sha256": "53e4fa9ade060d51644d6271bcbf97c596d7fb29065c60738991abd90babc7ab"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_M/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 17452018,
+   "sha256": "82ca010f435962cab156e6d420bf2cc413a83ad222cdb187ca44c140ce9ae1f9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_M/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1150,
+   "sha256": "44843d87aaffd1bd7084c6273e690fedcea71544d4e9ebdbe757f2c5ae90d210"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 10527750,
+   "sha256": "78ced9754c2931800e08649ee45cd51cadb26fdbf0c4106a77bcd2b5894c1dc8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 771,
+   "sha256": "b1118a9fe6a92155391270fc11c6e87bb181a39cfd6c78c7b3c741f77416f549"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_10.ld",
+   "bytes": 11183132,
+   "sha256": "5ebf6394df1383461062ff5468192af70e574da15f374182907270da382a6c99"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_10.ldx",
+   "bytes": 868,
+   "sha256": "1465e4a1bbbf6f43cae1e5792be9fa8d78e6ce568eeaf94ef4fb95c612af1380"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_11.ld",
+   "bytes": 3010968,
+   "sha256": "421148e58b925845fb35862054a893905b49a8508ff3fae5bbefe9205192861c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_11.ldx",
+   "bytes": 480,
+   "sha256": "6fe27ba57ed3a956b0fe813e27705e28330e8d5b444216453027963b6f821aae"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 576,
+   "sha256": "acad9702b2d2f955368fac7b9b7a6dc1b21d0402a4b5aff775e13b6958e31a29"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.ld",
+   "bytes": 8789754,
+   "sha256": "5eb6340708cd4ccd68da8b4fb958a537fcf90a6042193065fceb3bf81ff8295e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 577,
+   "sha256": "d8734097acb4a0448ae03074d195616243be85d8b317cdb5f543536e07ba7b1e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_4.ld",
+   "bytes": 6916896,
+   "sha256": "58ab33d97f00eb550c293df12523117bf5338812c4a7c1906d8a92c900d63065"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_4.ldx",
+   "bytes": 480,
+   "sha256": "f8211a5fe93f212884d1332c6e2a51ecae1a5f650c1624c3e331b7f9dd6e442e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_5.ld",
+   "bytes": 4422456,
+   "sha256": "8f7d6cbb2dbe921ef7239dbc392a49f716b6265d321b586ae1f26a7c8f38fd40"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_5.ldx",
+   "bytes": 480,
+   "sha256": "3595457c3676510f482fc8fbc28f40dc531416d7493b0714517fd2e388f34521"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_6.ld",
+   "bytes": 13075594,
+   "sha256": "2ef6adbc038456bcb4d3b5913591b3e2d196e91d3c58ea21be774cc3ca4ff240"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_6.ldx",
+   "bytes": 868,
+   "sha256": "ad08ea493c9e7c6c6707b3458902d3595be26c85a60cdfd0f2d74f89fa929103"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_7.ld",
+   "bytes": 16453904,
+   "sha256": "a0544776613d3fd746347a4819f4b96205955705b5e923745a7dcc3827bc9c9c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_7.ldx",
+   "bytes": 1062,
+   "sha256": "7463132817855e32bdce993082b61809069ba33b1ceeda421cb54a9e26704942"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_8.ld",
+   "bytes": 7536788,
+   "sha256": "4a0a9e89b195cbc79edab484c7f3e3f976c4e334d1ad1de6af0a75e76b92e9ca"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_8.ldx",
+   "bytes": 577,
+   "sha256": "06784a69ef8378b81ca963b6e967dc81a609079f41723945b48b1688aba6247b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_9.ld",
+   "bytes": 3127916,
+   "sha256": "daca22cb71e949e01a706a9ad2ed5ca1b399ed8cafc14e3a4bf86fa580885db6"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240426_XX/laps/ks_barcelona_&_bmw_z4_gt3_&_adrianremonda_&_stint_9.ldx",
+   "bytes": 479,
+   "sha256": "f5fd372196d0ee0da5490f361cf84256858f94b665193e29b4dc5753b93868a9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240515_NiM/laps/ks_barcelona_&_bmw_z4_gt3_&_NiM_&_stint_9.ld",
+   "bytes": 18429176,
+   "sha256": "950ca02d3aba815fdc7ebd4122ce1afe1ae6dea482a0ad957dd9449a7130e5de"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/bmw_z4_gt3/20240515_NiM/laps/ks_barcelona_&_bmw_z4_gt3_&_NiM_&_stint_9.ldx",
+   "bytes": 968,
+   "sha256": "78213cb3363991757de77bf16b55836229487fdfab414ecadfc0cb7e2cabb4a4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240229_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 21518496,
+   "sha256": "6dfb4bd32b17c058ef873d398b9f36e9a7e208311c0a78dfa948f3f87eb63806"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240229_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1033,
+   "sha256": "ce32156eb2617add3adcbcc31a9136961ad87031fdc2a4779452755080012755"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240304_AB/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 15375684,
+   "sha256": "9b7988af921d7c9419faf64b8187e18fcbaf412335c231dd2808909cb6e827b3"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240304_AB/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1134,
+   "sha256": "c8cd9eddf4a1a9cca9a3d5dd7e11c5db67b34160ace2a52e470d0a7a0410ec24"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240313_OP/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 18406868,
+   "sha256": "81731ffd749544c7306c15e5bb044de21723d291427fb6912066649c8454752d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240313_OP/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 1448,
+   "sha256": "27d543876e3f005941dacaa91796d0346d351182291eb495d73c3babff02d556"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240325_WL/laps/ks_barcelona_&_dallara_f317_&_WL_&_stint_2.ld",
+   "bytes": 15318562,
+   "sha256": "3aeab6272c572efefb4054684fdab1eb93084f10413fd59e0e72a334ed3115de"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240325_WL/laps/ks_barcelona_&_dallara_f317_&_WL_&_stint_2.ldx",
+   "bytes": 2124,
+   "sha256": "ffe997773c531cf69b18bb376e9d64bccdb32f5a51c52171621a5c0c0a759ca4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240329_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_7.ld",
+   "bytes": 11875694,
+   "sha256": "b572da04c70fac3ad5fb58a611b9232a6f9292df55e5f2612f1405fa250e1cf6"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240329_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_7.ldx",
+   "bytes": 1134,
+   "sha256": "a1583dc70999cef31d15b7f11a7ea631b00019766dbf442480fb17ccfb48b2f9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240329_ST/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.ld",
+   "bytes": 14615522,
+   "sha256": "ea170510e6c925e75b89ffddb3c7491599e5cafafbb0a2a7b679c7739e9b52b6"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240329_ST/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.ldx",
+   "bytes": 1053,
+   "sha256": "a077ac902ef4743425d5b836b319d70b3472410f98df7edccc1cb2d6f435094c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240405_NH/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 13631604,
+   "sha256": "d83f92f19b4298764b2f3b88b01ae3b106c0c03e895cc5eda2059288264f0762"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240405_NH/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1033,
+   "sha256": "51ac4b4b1cde1fb424f0dbda0d21c3c5232470b071bd165795bcce6af3a55626"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_2.ld",
+   "bytes": 12399932,
+   "sha256": "fe62f3640d5c4a72d6311aaf8cdfd7e6cd41953aa8d8fb6b5001402cafb5851c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_2.ldx",
+   "bytes": 1062,
+   "sha256": "e173e83a176b901ca1cf7b4d3370a1d7c077770ca549d80d3895897498d3604b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_3.ld",
+   "bytes": 20730618,
+   "sha256": "77e5c9d396a98ade8cd42a539f2d92f469594138678371ed0167e953d9892892"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_3.ldx",
+   "bytes": 1554,
+   "sha256": "4448818e53017fec82cff6d4a3ffe3931b181f1ce7d1d1292e83722fe2260fba"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_4.ld",
+   "bytes": 12327262,
+   "sha256": "729528096423013061a20f06fb88b8573329ea8d4f5efc09505c891a7b72d681"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_4.ldx",
+   "bytes": 1062,
+   "sha256": "cc01d17c60da82202fa2f022759eddc61ce87ca0ea2e0c725d6ee25b9b704c34"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_5.ld",
+   "bytes": 20518354,
+   "sha256": "792e053e0707fe10940611d37623344542511cc9566b174f509e6370e9430e32"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_5.ldx",
+   "bytes": 1653,
+   "sha256": "991379f418645a85ef392e12087863fce330271c548088e7753a400f7a44789e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_6.ld",
+   "bytes": 12127842,
+   "sha256": "56bcf3169fbfcba6b1ed825cbe290d8421b8949a4d8b401799701ec152698f03"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_barcelona_&_dallara_f317_&_KC Sim Racer_&_stint_6.ldx",
+   "bytes": 1142,
+   "sha256": "b2aaa488227d8681d0e4c82416182d152a6229e6a6b620e933aed520875f89ca"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240417_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.ld",
+   "bytes": 16954144,
+   "sha256": "3b99b03080cee271b81153fdb9e54dec6b201fcf31ea20b3942a58f5db23e5d1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240417_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 1033,
+   "sha256": "f2c5f1c4dc4a4812bdd96cc3585f944d36732942786e5295474f050a43dbc534"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240417_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.ld",
+   "bytes": 11711764,
+   "sha256": "49f4149c6c3343a312597b73ecd9e212f5fff5f3c8bda3129e3b4317df8fc998"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240417_HC/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 1054,
+   "sha256": "7954a4dc4a920daceceae5c30f06f15b5224f153558853586d32dca7011053ee"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 5669676,
+   "sha256": "8e68ccb32c40ca90dbab0ed14b0148a03123d585230bc72c7bea4f035a4a9ee4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 666,
+   "sha256": "95a14d95af7d3e577ff654b3de51c191a5c2ae870689bf6012ad23b5ca0a5bb0"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.ld",
+   "bytes": 10201918,
+   "sha256": "2ea50a9e6a6f1f0f3b8b3deb451dcab22877c83484ec3d6fad93ee3cef92321b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 577,
+   "sha256": "355bf084e0d371a7de5f754c4af5a7c3c9f49434e0c460eb16a630055ea13253"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.ld",
+   "bytes": 4218980,
+   "sha256": "8595a191c9de6ccd42fabcc4618e3c25c8da8060e0bac1dbe9c617d1f6e950b5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 569,
+   "sha256": "f3b55a6ef556084a26cc028f404afc992cd0ed36278b5480e00519b6cbe1cf52"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.ld",
+   "bytes": 3554810,
+   "sha256": "841106b7dec95becb9bdfd5409545a6572a4fa7333ba160bcc64a0c81ff327fd"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.ldx",
+   "bytes": 569,
+   "sha256": "182cc055d291620335039ff4bcf4e17bd43a0bdb65efdcb0969c53042036c4c5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.ld",
+   "bytes": 23174696,
+   "sha256": "f7e8e4948012700680059b6762f815c7b0814d2126a8fda423f0fedb07c62294"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.ldx",
+   "bytes": 1350,
+   "sha256": "0934ff8965020130943584bf843f2d3c97a421c7f03feacfa0e3adfebec997f0"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.ld",
+   "bytes": 7421192,
+   "sha256": "1c484d28f9e2662ac7ef48683ec7c0f5899d69b162e55fc0dbfe52bf308f0d0a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240423_IN/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.ldx",
+   "bytes": 763,
+   "sha256": "8326dadca542b06856b55d4ca3672bcb5b2f82af6d424c345cce5192935eff31"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 6725588,
+   "sha256": "51579e1d093ad66ac923020361b016c90750bb6798a3e4f79c7fa3cf01032e34"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 666,
+   "sha256": "af42518d9262402c63092c2a83f36bdafec0dd86a33b92eb0d5e83addac63ae8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.ld",
+   "bytes": 14147730,
+   "sha256": "52704d43eb272bd6a44444802ab25b91578fa0d604426dff58a4383dc649b93c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 859,
+   "sha256": "6764550074139847bb397a8e10ad39ed09ac7800a224034b64300c9dd01c060c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.ld",
+   "bytes": 12824122,
+   "sha256": "582702f6427b0f59fea47f402e8610522a20e9229b9e7888f6af246cdb0611b8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 956,
+   "sha256": "bfbb648159d4a65794739df47b39521e69ece11e4c93bca162b88242a465da15"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.ld",
+   "bytes": 2966690,
+   "sha256": "b557e5df815bc555dbf13489a6de607a2f3226f0fe75e25b986b58618f709330"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240424_KW/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.ldx",
+   "bytes": 569,
+   "sha256": "b785e382bbebcb5343b3ad68c9317a4de7ce669b55d355eeedb4a3ee86e14685"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240425_RRK/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.ld",
+   "bytes": 10472656,
+   "sha256": "192434f6b02d163e183dac49006f8c7f38bd960a462935e72d142a5e02bfd19f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240425_RRK/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.ldx",
+   "bytes": 1033,
+   "sha256": "e28b959257ecb307c68dcb91b30f034547a2f27554faf74a276e3d79abae5e2a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_AB/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 13856712,
+   "sha256": "f44dc8829eec90878a074fac5e51e63f5022094af7347c4343bdef05b561352b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_AB/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1134,
+   "sha256": "b3b963a346f03ac64ee37d9a9e0d640c0decfed6a11fcf6f848c4c2c6ee7603d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_NiM/laps/ks_barcelona_&_dallara_f317_&_NiM_&_stint_8.ld",
+   "bytes": 12356330,
+   "sha256": "465abc248f53768f267dc641b7a0401fcfb7280a1c4812528ab1a26b96e4ec8f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_NiM/laps/ks_barcelona_&_dallara_f317_&_NiM_&_stint_8.ldx",
+   "bytes": 965,
+   "sha256": "f288cda97acb84630b692e367ffbc88c611ee6a2bd9e205d9dd61d35d2ff62ed"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 6736066,
+   "sha256": "95846e1f72b0093cdba5401b28e19469097a25acaf3726ff27bc6ca30de44bfc"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 763,
+   "sha256": "2f930908904957a8809b364d2fc649c52715554bbd4d6c017bf5dc761fa5c030"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_10.ld",
+   "bytes": 2103100,
+   "sha256": "29c8ba189a04e00414a061f583ce8f6a092e280a7c32d9e34f978c397f6d4207"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_10.ldx",
+   "bytes": 569,
+   "sha256": "007c37f3245a59fa8d757b2336e516f34b0d1d63173ae35d9a37c28b6fc27766"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_11.ld",
+   "bytes": 3780256,
+   "sha256": "75bf949e4390bca61115cc94dd4e0a6596954314e1613f106539b1db3a6f1db5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_11.ldx",
+   "bytes": 569,
+   "sha256": "149d65a6b4d0d28d1a216afdbd9e3f29e3a1e3b959d7f5dd5ce301231b6d1dc7"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_12.ld",
+   "bytes": 3141774,
+   "sha256": "bae1fea36d24c562d35c78e4ba1201fea158760e06a3f1d1ab6f607f09d51bb5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_12.ldx",
+   "bytes": 569,
+   "sha256": "80510f8c9f907ce4b319cecde2e7ddce49b4cbc64d18d0fd549f2b30edeeeff4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_13.ld",
+   "bytes": 4690828,
+   "sha256": "1f8559a757df455ab1a8ec090984155e0834473c119466ded936a09146a62857"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_13.ldx",
+   "bytes": 666,
+   "sha256": "730f268bb01e9e350eb8f15cbe9b2fcc492aeb678a17a677148ded073a188d05"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_14.ld",
+   "bytes": 3321928,
+   "sha256": "3a1ff8d800242d653c9cc025c9000a3002ea61a419cf95bbd2d2be6ce9486427"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_14.ldx",
+   "bytes": 569,
+   "sha256": "c02b3dce2c305caa8cfd0647fd0c4a5114bf0151d53aa004a1d2ab324f94fead"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_15.ld",
+   "bytes": 3325984,
+   "sha256": "a9c183c2bb67527f32e5be2629558b1bf2809cd6bf003efbb2124c4bf28f00fe"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_15.ldx",
+   "bytes": 569,
+   "sha256": "7f1f1d495ac86460cbca80e52426af752046a6a6085cfd49e19fc7dafac2e16a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_16.ld",
+   "bytes": 3320576,
+   "sha256": "cd24e61377cb802206327ee082223efdf01c7f2f2c16b4ce9f212437e3fe7f7c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_16.ldx",
+   "bytes": 569,
+   "sha256": "01c9705efdbbd8bcfa2b106d80d9250d2b953941ea5efcb89feabc3ae0a687ab"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_17.ld",
+   "bytes": 2779776,
+   "sha256": "fd311eab7a361f939c2c19276812e4e9a0fe79882bdc1a7f4dc6c5fe719fc2c0"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_17.ldx",
+   "bytes": 568,
+   "sha256": "b9078ca53b12568d93e88ae35dcd45262dd423af9c84b7ee0f7211fd18776c79"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_18.ld",
+   "bytes": 2691220,
+   "sha256": "586659d4863f8beaafb5652fa6398abcf7abad8a8e08eab002ad3b5bd8e9180b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_18.ldx",
+   "bytes": 568,
+   "sha256": "65ad941143a4fc6fd9d1c1a71196bf41fa475f459ef2942882bc755f576de5d7"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_19.ld",
+   "bytes": 12886652,
+   "sha256": "c05c8a0aeccb97e397241006174c8193b5c60b1c603b43d95130b4dda78758b8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_19.ldx",
+   "bytes": 956,
+   "sha256": "127f6bd66fad08dac1ea0d69eae7cd9f8e3d0e5b83f9c15e420b8dfd21a3a49c"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.ld",
+   "bytes": 2870022,
+   "sha256": "ea92d544525480da2e2dedac55b8d2144b846025a67199267501f04bc38c495e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 569,
+   "sha256": "460e8e6ede33193ec0e1da65c0fedc32ed18a32bad60ac7285ba4d49923de58a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_20.ld",
+   "bytes": 9144654,
+   "sha256": "600431641db39524722812bf00d6bf4bc69cc5ca8df9cf7ce2acf3295a75d271"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_20.ldx",
+   "bytes": 860,
+   "sha256": "e1240e0a2c96822f996e4169bb75281cd864ffe27cb7d46dec2590ad35aef262"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_21.ld",
+   "bytes": 10713650,
+   "sha256": "d8331cac56272b25bbfcb515c3e5cf99700c4a4303535e18c6d3c268a678cc8f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_21.ldx",
+   "bytes": 957,
+   "sha256": "9ff238442ef7cbe938f994c8c303ac390233723bad8cf8070dac71ca0eb4b074"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_22.ld",
+   "bytes": 10486176,
+   "sha256": "4f3786cecd192de3407616093a3403839773d54b562e835d783c5676808341f0"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_22.ldx",
+   "bytes": 957,
+   "sha256": "225bf18f01d5d1372435e7e248929facd3ca287e5d90de473a01a58544d81108"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_23.ld",
+   "bytes": 2119662,
+   "sha256": "c9d05537d3f57299bb8f16959306fa30f40507181c35b3deda0ffe8c6ef0a8c5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_23.ldx",
+   "bytes": 568,
+   "sha256": "bc7bfe14e433a563c3f43d1319bfd3a880779fc8598bc3e9640e2381b481b240"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_24.ld",
+   "bytes": 11912198,
+   "sha256": "08a14062ec28313d6488bb7040c927f4c0af0f69c5ca80bbef7dfae9cd4f14bf"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_24.ldx",
+   "bytes": 956,
+   "sha256": "96a8c2f10e14e487e7b297344de05f6079870e67becf0409361ec4fc145b075b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_25.ld",
+   "bytes": 2011502,
+   "sha256": "122a997694cab7cf7b815781ac122c55eae0000d3ea55189bae8c7b16ebd9a64"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_25.ldx",
+   "bytes": 569,
+   "sha256": "a0d69562d9b19693dd53bd500baa63323897f734548f77b0798cce4b0ae4f395"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_26.ld",
+   "bytes": 3507490,
+   "sha256": "c6d49fead4890baee2da4bef53c906f221425f26dbe45be0d36b2c8d8b2676e8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_26.ldx",
+   "bytes": 480,
+   "sha256": "ea7d0a8ba7f19663b6a5101536ad4b201088aa1df7ef9b034b1ca7168e9db878"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_27.ld",
+   "bytes": 4205460,
+   "sha256": "b7842234178ea1eb47bab4179b8c4106e8860b14f1d2302ab48830532f1cb65f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_27.ldx",
+   "bytes": 577,
+   "sha256": "9e5c56f729413006dd67d0e775e26c6b3abbe3a2fcf12a0d1760abeaee043aa2"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_28.ld",
+   "bytes": 16867278,
+   "sha256": "6d86526773942b44636628abcbf69f4dbfbbb76c8ecb8ebb588619b05f7c9708"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_28.ldx",
+   "bytes": 965,
+   "sha256": "a13d206639ab5360a734a0a8352d168f72c98a6f4f5fa121d5fc26e9075ebf7a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_29.ld",
+   "bytes": 3479436,
+   "sha256": "c34e14b583eabdf875286135be0c8b848052d43042dcaeede1be6371ca65f681"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_29.ldx",
+   "bytes": 480,
+   "sha256": "257717caf4923f16d0c313f67b9358c744097e3eeafee050fca72f42601509a9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.ld",
+   "bytes": 5568614,
+   "sha256": "f747f3bbe982a6c93a8ded2d69f7ba838e00de39949f04f4172fc33106a9a3c8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 665,
+   "sha256": "455366db3ab61428f34e5d9461b18b920f58e873b92d38d5ebc6a2491be93a27"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_30.ld",
+   "bytes": 6241572,
+   "sha256": "deb667fe01f37acaac0475a34f69c2187182b26ac8deceadfc68716f040570b4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_30.ldx",
+   "bytes": 576,
+   "sha256": "bb41f39acc972e19dd7e50ff8e404eacb31aaebb1be9feca1349456a3f7186d2"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_31.ld",
+   "bytes": 5096766,
+   "sha256": "cfe24c708ed3311993fbbc33e1bd6866784f36204a680c8c7b191069d8a4a5c2"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_31.ldx",
+   "bytes": 576,
+   "sha256": "592c71dc03562d9651bd2c3322b05c8c45d323ce5f8df7f18b3479c38864b1e8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_32.ld",
+   "bytes": 3078230,
+   "sha256": "8448da4b4823f52577a32a216d8d241b541e28c800696f07a9e891ae0def8f08"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_32.ldx",
+   "bytes": 479,
+   "sha256": "cf20565aa91729faebbf9ddaf2e5412025e1e7e5fa0e2be8437839f2ec129860"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_33.ld",
+   "bytes": 4127720,
+   "sha256": "a9acd6041d5460cf47ca65681c7f0d81c068fd0e8bbad1ddac2f42c1f01df31f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_33.ldx",
+   "bytes": 480,
+   "sha256": "0d9424f0235c6fb3118c8e4b72c8fe4cd3d010ba8c4d4f88efcc46c13cb6a36e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_34.ld",
+   "bytes": 14530684,
+   "sha256": "1d25088b5f4f24ab4c0c3a817901aba0b8ea36451481aabba35778a5391fa8e9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_34.ldx",
+   "bytes": 867,
+   "sha256": "411fd79023b7b95ebd918ceefcc015524929cc9c706bc64a584d27afdf41a771"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_35.ldx",
+   "bytes": 479,
+   "sha256": "104a45799b1bd7d70fad5842c806dc0ec72c03709cafde5d8250705e12ecca52"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_36.ld",
+   "bytes": 8131668,
+   "sha256": "5f28073f86461b89aa15d5b44c5396643fe0642fc53f7932fdb32a01f2b77885"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_36.ldx",
+   "bytes": 674,
+   "sha256": "165d9e26e72f107edefc378dc55e8d2c4da898d93d9ad549e15b3c1875416e84"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_37.ld",
+   "bytes": 2819660,
+   "sha256": "04b072fe0622503b317538fd1bfdaa545ddac3ad1fd6422e4896f865c6e17dc1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_37.ldx",
+   "bytes": 480,
+   "sha256": "dd2fbedf8d84102b989c6be040c3b0ddaf49757fc29bc578107b57617f3375b7"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_38.ld",
+   "bytes": 8777248,
+   "sha256": "e76cd39e48bb6a2a72d8800d8015ff145b2e6d0ebffa4fad4b190390d95b6637"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_38.ldx",
+   "bytes": 674,
+   "sha256": "084a194de07de48b8d39a2aaeff4476bb47f8b687a9889f8ec3fcccf02d04e89"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_39.ld",
+   "bytes": 3765384,
+   "sha256": "05e036fa2d864fc29a80f4c4054386719a31314216d9fa97a7a6f746ef617df7"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_39.ldx",
+   "bytes": 479,
+   "sha256": "a2a18803a7c219690d7b73dd8c64d9c5c95e211e43c3359801f025e1c8b7033a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.ld",
+   "bytes": 2105128,
+   "sha256": "0e46cec131dfe5dea9d419b6f7b84d6b4dcd887fe074826007b84a1179ec22db"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_4.ldx",
+   "bytes": 569,
+   "sha256": "faf38164bcdacad96064a4d5920f6830e6ed56ec207ce1deeb041f3360d498a4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_40.ld",
+   "bytes": 5701448,
+   "sha256": "a260489708456e93325632bcc41d6a13962e1bb3fccd9e56cfc685f2dc051b0d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_40.ldx",
+   "bytes": 577,
+   "sha256": "b967abfb0a93bb3b4e2e10d0f591ce6dd8aecdf101fbbd6970d43a68e6d94812"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_41.ld",
+   "bytes": 7200478,
+   "sha256": "633751aa750608ae3bac4cfd51dadc31dcd52ae0c3bc0840f8f3a96acc6280c8"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_41.ldx",
+   "bytes": 674,
+   "sha256": "04eb6dbee2ffef18be0b6c482ceab3e23db5b51b59cf68276afa6686e60a39f4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_42.ld",
+   "bytes": 5128538,
+   "sha256": "bf905613b18ace0ea4839f163d54012f57cd68f0162b2501aa45f867ca4eda1b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_42.ldx",
+   "bytes": 577,
+   "sha256": "063aa2cf5d9f1059ed54dc72c14d04cae3c6c1c021e132822baf334cc0915888"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_43.ld",
+   "bytes": 3390542,
+   "sha256": "ca8715c77486468340cf0bcc4da2c5ce06992094e548f6ea6eac6701ffd2567d"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_43.ldx",
+   "bytes": 480,
+   "sha256": "ddacceab1fd82fce1eb0188ef1de5dccb386581ae19581ee758da2e01d4e2de9"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_44.ld",
+   "bytes": 3715022,
+   "sha256": "64567efa89545e2b70be93647ea7a6883b4ed15fa580bce6633c25069797397b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_44.ldx",
+   "bytes": 577,
+   "sha256": "c4426df561c71ea3df8b7096a237b4c1fa2a3dd05869a98af8fd7af5bbf2d16a"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.ld",
+   "bytes": 4016856,
+   "sha256": "e331f649a81fc294875d80fea1f1e5e05283e6e050d0118bd815d1c174377760"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_5.ldx",
+   "bytes": 569,
+   "sha256": "a6f940bd60a6ca39a5bbb627bccdf02c95311f26899a5a2c574fa6dcd1cab47b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.ld",
+   "bytes": 2013192,
+   "sha256": "1ef3529bd9d3e4424ce8c5669d152acf8a9d5c2d45555db7315011eb712266a4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_6.ldx",
+   "bytes": 569,
+   "sha256": "6aee947bd861c234e2b996ae3705eeaaec9737a566044bb5e0f46c7fb9bd17e1"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_7.ld",
+   "bytes": 2382964,
+   "sha256": "a25ecb836421f8ce442c89dea8366dccebac6487bb00cd52e6787841137b3de2"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_7.ldx",
+   "bytes": 569,
+   "sha256": "0e3b5c00f2850450604fe357964acaf92aa771f4381437f5d60cdf518ccd8eac"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_8.ld",
+   "bytes": 3192474,
+   "sha256": "0c639a080420cf48a5829701c9e9c14ee3bf5a4f701940e42eed0903c0fd08e5"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_8.ldx",
+   "bytes": 569,
+   "sha256": "b53cef847614554cffa060e2be699b8a4cc356a5da7e104f7f893bcb5f66303f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_9.ld",
+   "bytes": 2369106,
+   "sha256": "08319ecb3ef7754327c72cede0e3512c620dbfc6dc5a086def17158984b2520b"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/dallara_f317/20240426_XX/laps/ks_barcelona_&_dallara_f317_&_adrianremonda_&_stint_9.ldx",
+   "bytes": 569,
+   "sha256": "b7ea65c18ae6b97a82abb3eec962d07f47cd97a3a88ef310d5b49a8620e1756e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240229_HC/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_1.ld",
+   "bytes": 28124706,
+   "sha256": "1882a019a456b4e20f5b6ca4d05384765294d9507b99fa375be486e6c8d9f2d4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240229_HC/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "7576707efb94f83d58d47c6a063e27119751f4daa1d6d279bb0b5248e07b82db"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240304_AB/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_4.ld",
+   "bytes": 21518834,
+   "sha256": "5d24f466cde86a4451fe4ed685fcbf3a14b22c9c0e82d12efd7a6026c9e0b611"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240304_AB/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_4.ldx",
+   "bytes": 1043,
+   "sha256": "304df90bcc2d49b8c33341da49ebb38eda135058167cfa90681bb0bbf94fb096"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240313_OP/laps/ks_barcelona_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 17557474,
+   "sha256": "25615863c3836dc49ca528b5128dd66f94a70f34a1f4be0fe6cce0ba8c90135f"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240313_OP/laps/ks_barcelona_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 966,
+   "sha256": "d7cad8617d2e56978209dbe78b787cff1540b87b2f1f54f5e09d02ece75453dc"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240329_HC/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_3.ld",
+   "bytes": 14030444,
+   "sha256": "ad56b2e5fe110084478d8f07646441510c43a40b5dca5673bee766096ca8323e"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240329_HC/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 957,
+   "sha256": "6f14c5692a8536aa22ec7ebbb549b7e0f627fe9cf20f42263f2b6d3dcc07fbd4"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240329_ST/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_2.ld",
+   "bytes": 15444636,
+   "sha256": "cfd0ba6c3afbf8bbf4ab3ef402149e63cecfdfa24bebc14168f4fac33666cf70"
+  },
+  {
+   "arquivo": "data_sets/ks_barcelona-layout_gp/ks_mazda_miata/20240329_ST/laps/ks_barcelona_&_ks_mazda_miata_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 957,
+   "sha256": "3938dd9f9e532052e203bc2b4a10702c4b81f4c2c52a43916281598bfa5ed238"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240313_OP/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 10943152,
+   "sha256": "859208845bb206beff5dfb7411adaaa6df282445464532c236c8ce22eed4942c"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240313_OP/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 965,
+   "sha256": "126bd198fa1e4566e4f27197969a320e6caf543f39a2e3b1b19b471eb1a37700"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_WL_&_stint_1.ld",
+   "bytes": 8135048,
+   "sha256": "1a82dd5dcc37778342cf301a00c865302b712ded765dacf817c775cc674cfa8d"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240325_WL/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_WL_&_stint_1.ldx",
+   "bytes": 1725,
+   "sha256": "88b45009300c4395042bae19acc7b7bbc58acdfece72966b69bde4a90d75c0d9"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240329_HC/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ld",
+   "bytes": 8672468,
+   "sha256": "d16e21f2b97c85085792f36cd2eda38aa448faa7d2cbb7b85a95db5ff786467f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240329_HC/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 957,
+   "sha256": "d8c93d0e7fb2c63108c88ee77ac82ff21be260fc2524bcabb965490750dc03a0"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240329_ST/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 6175662,
+   "sha256": "d560d89951bd13f467bc89e2a6d3694a3e9ca842730e840022cba9feb5688d49"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240329_ST/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 763,
+   "sha256": "26e71f9b14768a90f77377c2321ff0e5cfa6b8d40718f3e7060ba396f3a471d5"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.ld",
+   "bytes": 11647206,
+   "sha256": "e91c34211088409abc059d53014f0fd151da7e5d1bbcf236532c96c33c8c95a9"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.ldx",
+   "bytes": 1062,
+   "sha256": "a96109d932876e82660c8d8e082cb17bfdc2ce905413ad073910de3f1985f632"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.ld",
+   "bytes": 19322172,
+   "sha256": "a76ff0f32ba46a6b74cfb3dcc97d51f13aa69e69ffab5a0f4fa8579efb6828a5"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_12_123/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.ldx",
+   "bytes": 1553,
+   "sha256": "bb2b06b128c6bf4c8812c0ab8aa4c6cb68f87c55eea6e3c8ee750e32bd710b03"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.ld",
+   "bytes": 11379172,
+   "sha256": "768fab0a9f4c425b3c773b9ee1db284abf87ecccae796a897c4c34b45a0aa01e"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.ldx",
+   "bytes": 1062,
+   "sha256": "24affc33e4b39e8cfef490681a47244c0ab8f2daea3454362eb6db1ec9b39a36"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_6.ld",
+   "bytes": 19064954,
+   "sha256": "79566cac318adae5c3ad4f90d81e53b2f2e4ba1acaeea68637b728cf626dec2c"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240410_A_21_231/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_6.ldx",
+   "bytes": 1553,
+   "sha256": "906b4a786dfee4b31bbd445d24b3505bd0331a8e789b79ce7e3f25bac9683dd6"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_7.ld",
+   "bytes": 11467390,
+   "sha256": "b3746e0dedff1b306958bd17bee83970f96e08dc2f5fb289fb076a90c66104ba"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_7.ldx",
+   "bytes": 1142,
+   "sha256": "47d8f7c774d007c5879432bce6f551d294e0683ea43fdbbd654d4938442ba56b"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_8.ld",
+   "bytes": 19169058,
+   "sha256": "eea4cc73212d047d396c365f9e15a0efa4e6df3b8d093d73b3c32d42c471befc"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240411_A_12_312/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_8.ldx",
+   "bytes": 1652,
+   "sha256": "3ad024a59f3ea3dfb4fcea66e5693095df7be7053987a8b8627178ccac4b945a"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240417_HC/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 8765418,
+   "sha256": "e40de745446aa029537887500bdb307dbea33b50c0bbd887eec2192b6b46f957"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240417_HC/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 956,
+   "sha256": "96ec1a3a6b7606b438b94554655e34a033f444c1a5ec63a8831a370b4b5511dc"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 10585886,
+   "sha256": "6a5e03f03d7a1b4e9ad56720acf7a8021a31a1fe58ce03e9a1af92d763264266"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240423_IN/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "e348050ff228f85c86d158d292549f8b45bbe282a9e4d5852073077513cb77a2"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240424_KW/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9407618,
+   "sha256": "ecb24278f5f6376cd89ec0dd5dfb69c9257ac5e07d0fe1029c290137bb1cef78"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240424_KW/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "7fd7f0020c992173e5e955f74c7cf343f1006f376aadd2c6e94aca49ba5e231a"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240425_RRK/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9247068,
+   "sha256": "e8107fc606607e4ceacadf74c20399fd4ae47e558eb634e80b7106a1bb975f9a"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240425_RRK/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "58f67986aef679fdd792c202a871e28b07c19a944a6cac24af33c1aedcfef3e4"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240426_AB/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 12210652,
+   "sha256": "8bb799c7b462e3ca71c23fd14a807cde158d59c8cb9f74155e4b78dd750dd88b"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240426_AB/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1054,
+   "sha256": "e2390e785ad233518e08a87e5924e87d637c2591e63096a09d0a1bb1bb878c8f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240426_NiM/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_NiM_&_stint_1.ld",
+   "bytes": 20730280,
+   "sha256": "0a0ed78f18df41b69cf2179a1c653d9fbc611bc60324efa4907ce4cdb307b0c9"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/bmw_z4_gt3/20240426_NiM/laps/ks_red_bull_ring_&_bmw_z4_gt3_&_NiM_&_stint_1.ldx",
+   "bytes": 185,
+   "sha256": "bbe1d26f1844b2b79754e223df4331e1feefc2cbfbe56c85f07843ca74da9ec7"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240229_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 11436294,
+   "sha256": "0e6d55108c0365b0fc5dcc83359cf5e1d0f0168bbbb60557e002a3153d782c26"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240229_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 763,
+   "sha256": "5131d4d31c2390895feba7cf13f23a68f8d6d5b51d435438de690082d3b5a4b5"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240304_AB/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 13294956,
+   "sha256": "d6cf0b38c48e824114543ca417b4a6e78680a675bbaae70002257ec320bf578f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240304_AB/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1151,
+   "sha256": "9733d0cb64adc70b6965a0cdd7cd2e7274b9465db0471f339e9bdeee30fea207"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240313_OP/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 9787530,
+   "sha256": "4168995770703147b8c17af7fc89f14f2a2e1abd5bda3d8d65e70508e1b8c8e6"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240313_OP/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 1041,
+   "sha256": "8cfe3c175ca978a94e1bd05789864894eb965b8409f79e4a5e29b66ce3cfb8b8"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240329_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.ld",
+   "bytes": 13783704,
+   "sha256": "246a8c8663cb605441df427d95c6c793e3d6645e1835a328bdcbd6171c1823fa"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240329_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 1249,
+   "sha256": "ee4744861f5c687ed0103a3dc5772aeb561911004121f53223aa4e39bd433faa"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240329_ST/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9367734,
+   "sha256": "6153bf7ac9172c66e9c98e68019be68be80e56d3548c8af0de45620af8e5149a"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240329_ST/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "c67eea0b87fc5c78ad030482eb237e73b3db8caf164de9d274dd27174199c909"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240405_NH/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 4013476,
+   "sha256": "065d3996504256868bb903c67f85b3e0669c0b1692e991f6abb79ca1db1eda73"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240405_NH/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 730,
+   "sha256": "3e1de1099e3481f65b1b52bf5d54b13a1a793caccb844f1e61b3593e11248c2e"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240405_NH/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.ld",
+   "bytes": 9881832,
+   "sha256": "eca1ad372c2038d6118be13d8dd26f2791096c0551e6d8f895f7bacfe9eddd0b"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240405_NH/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 1033,
+   "sha256": "1e8aa65b93dfa0e2d1d8a63c7970f47e45eddf29695bcff9382de88c17fd0e07"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_1.ld",
+   "bytes": 1835742,
+   "sha256": "e0eaf9d82ed700b6f34f4c2dfb137335bb87aa6693e67389d842e52a60890b70"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_1.ldx",
+   "bytes": 1223,
+   "sha256": "801ec6d997aa26d8a705ea4974d9d72a1ada64514d12e92b1c5e596f0e8a5da4"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_2.ld",
+   "bytes": 3250948,
+   "sha256": "20c228603e2d9fc8c287e032b8177b8b217f9ff4ceeb2b643c4c96b5865ca4c6"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_2.ldx",
+   "bytes": 1418,
+   "sha256": "ad46dda58c39d013876f56553e44f7cf74a76151c94d3cb6779ea026489fb9dd"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_3.ld",
+   "bytes": 10449334,
+   "sha256": "15b1bd49abb92282e54f6d97541534853ef0e177a899e76b57e80a332eb87ce7"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240408_WL/laps/ks_red_bull_ring_&_dallara_f317_&_WL_&_stint_3.ldx",
+   "bytes": 1923,
+   "sha256": "8b9e57b74d13e2e410a632b005748e4e82deecba908994836061fc3f46d003a3"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_2.ld",
+   "bytes": 10593660,
+   "sha256": "4b73932eae8bb8f3fe0cbf30db4c59ad89110ca2a5d77a08a6a4575e71a1fb79"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_2.ldx",
+   "bytes": 1061,
+   "sha256": "1db46a6b58a0787284f3fa20e28bc82a8f8caf9695a5ea23b4494d503412048c"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_3.ld",
+   "bytes": 17663268,
+   "sha256": "23dc2b2a216065e1d6efee39ef479ccaaa695b075656427148caeae9d9bc3a9e"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_12_123/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_3.ldx",
+   "bytes": 1551,
+   "sha256": "b5e21884029a7d360e30756d7dd8fc29a98bb8f9fa6161cfafd8ed9548af3a3f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_4.ld",
+   "bytes": 10520990,
+   "sha256": "98445f3fd0a7dc09e08205d92ef10b16b1c08925549c7b38236b3f283e33d79c"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_4.ldx",
+   "bytes": 1061,
+   "sha256": "48a18aeef639a88f6f543da5d3780164b68ac852eb172b63c763395025d0bc73"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_5.ld",
+   "bytes": 17557136,
+   "sha256": "bfbdb500fb3d710dc84398b713033bad54b38e8635255505137cc07308592275"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240410_A_21_231/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_5.ldx",
+   "bytes": 1551,
+   "sha256": "77a374d610c4e99624509005021ef2a0ed27664a1244a5be87509cb664382689"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_6.ld",
+   "bytes": 10505442,
+   "sha256": "acf5f77ce71633afb3afcd542ab25b7cd400368914a4f50015ac58cd318b558c"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_6.ldx",
+   "bytes": 1061,
+   "sha256": "ba190273733146013a73657369678f1319842113064256e0e8cb9ad72a7c50f0"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_7.ld",
+   "bytes": 17558826,
+   "sha256": "8ea19b40a7676ad1236abbbdb27f9349ece01e9a887f3600d453ad0f0cf277b2"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240411_A_12_312/laps/ks_red_bull_ring_&_dallara_f317_&_KC Sim Racer_&_stint_7.ldx",
+   "bytes": 1551,
+   "sha256": "af7f0956f204204d5a8de4a737ec872ab835466bb573a7f88f5e372412dceeae"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240417_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9680046,
+   "sha256": "ae45b84a7f336a86df7b016280e2bde7a6784b2d118273bc0ce53b2d3341c656"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240417_HC/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1053,
+   "sha256": "34ff8014b8baf495f158ddf77b407464b6fa03cdf29b5d153d88e9e1be883c4b"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240423_IN/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 13713400,
+   "sha256": "9d731f3b9e7adccc50cfe8a90d9eb36c7695ed42cca9e971ab62cef8fa02c150"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240423_IN/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1151,
+   "sha256": "b800ea931702bb7ae6977cb66bad33fb50a3c52449d279993d9f7e6c7678f8d7"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240424_KW/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 13768832,
+   "sha256": "a83daa9d427b25165a31f0602d760b23ee5f61a586722b2fc536c79223f9d8a8"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240424_KW/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 956,
+   "sha256": "6fc65769adefc3764046c72d06dd0196074eebba59dbd958e57743c97f33812f"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240425_RRK/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9185552,
+   "sha256": "ef8e5db7013dce4136c4595c3fa41892fd7e672832637baf050aec3185023a26"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240425_RRK/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "7fdcedf112c8c8f7e40a423a2549ac3a8cbe62c5de24f6e2103be0501c08930e"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_AB/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 10302304,
+   "sha256": "b6823afa91084491d3144f48c70bba543e868a4908a24084ebd6e4ee18e1ac32"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_AB/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1054,
+   "sha256": "3ab0b7768f8dc23a6096b160151977a7ce9e8a4a80cd3a0eceb226fc00fdf980"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_M/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.ld",
+   "bytes": 4440032,
+   "sha256": "ca9f09f202c83ceee2420534cf84257d6574c1234bde7c12391d320aea0a9aca"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_M/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 569,
+   "sha256": "d0576c88a7ae713dd56d2abcc5d735a9699558afe9adce066346236448a8e749"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_M/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_3.ld",
+   "bytes": 4365334,
+   "sha256": "bc1007634ff40435fa23bd007927936cebf534a987e9ba59f61766fb50746997"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_M/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 666,
+   "sha256": "b60b02edf617075fc5a4ae336265e123f18be353bb69dea8c8d189119f33ded4"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_NiM/laps/ks_red_bull_ring_&_dallara_f317_&_NiM_&_stint_3.ld",
+   "bytes": 25603226,
+   "sha256": "c5557cfd293980bee2b880df34b26725112737b3987f309ebfe467e9e06cdf43"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_NiM/laps/ks_red_bull_ring_&_dallara_f317_&_NiM_&_stint_3.ldx",
+   "bytes": 969,
+   "sha256": "fc408f0124d4cb35fcb09fadf0b11f66c7251fd728801d5a6b226bdd78da03af"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_XX/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 10530454,
+   "sha256": "10a50b752e94dcfd4e353b88e8f701231b81f96b0230376eb00e035e807c0945"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/dallara_f317/20240426_XX/laps/ks_red_bull_ring_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 868,
+   "sha256": "a0a2d15683565abd576ee1388eee156185b90592b0501e98e808f4ff627be666"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240229_HC/laps/ks_red_bull_ring_&_ks_mazda_miata_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9832146,
+   "sha256": "5c9a2c2c678f5918593ae37e355b163de1d7f02bcd495459539579ec96d7ac1a"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240229_HC/laps/ks_red_bull_ring_&_ks_mazda_miata_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 666,
+   "sha256": "39723f755f68b34eee66dbecb9e508345e886405f7ec79500fb5049cfacd8dda"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240304_AB/laps/ks_red_bull_ring_&_ks_mazda_miata_&_adrianremonda_&_stint_1.ld",
+   "bytes": 5350604,
+   "sha256": "de207893dcf21d37420b3aa210bebba87113ef2684702c7cc5804f60efb4e956"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240304_AB/laps/ks_red_bull_ring_&_ks_mazda_miata_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 666,
+   "sha256": "7492a957b896697981c467d1c294289b62941affcfea48faf030b12f746d7a77"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240313_OP/laps/ks_red_bull_ring_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 19834918,
+   "sha256": "28e3fc462e64d0ca101eac9d455ac0a5993ccf5306e698b1371ce365dcc146bb"
+  },
+  {
+   "arquivo": "data_sets/ks_red_bull_ring-layout_gp/ks_mazda_miata/20240313_OP/laps/ks_red_bull_ring_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 1244,
+   "sha256": "ae0851356fd6f2b4d965cc446bd1944547845a2b2a0100ecee6bd998914ca50f"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240229_HC/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 13911806,
+   "sha256": "fc6702405e3f1a2f3046fd1178fb7ecb5e70e5a88d263a66ede454e9451146f9"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240229_HC/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 762,
+   "sha256": "f8a43aa046b54763aea10191e02eacf200f9aa55deacdb89f75f79379b6fec0b"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240313_OP/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 22099856,
+   "sha256": "5b56180aa3807ea132f97d66a3b4c0e4ce2227d303905231bdfb8464ab232851"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240313_OP/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 1450,
+   "sha256": "bc889058e359188f813b2fa3e1866d7de1bf7070c71012816bc5eb03ac015b3c"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240325_WL/laps/monza_&_bmw_z4_gt3_&_WL_&_stint_1.ld",
+   "bytes": 9988302,
+   "sha256": "7465f857be3bbb2ae1fe2476fffaba06225d676055bc808275e9f9fa8244f180"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240325_WL/laps/monza_&_bmw_z4_gt3_&_WL_&_stint_1.ldx",
+   "bytes": 1714,
+   "sha256": "fd4341bfcef6fafa41d4992a4f2c06054a17b01eed20c3591c7d5bbacd9a6c31"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240329_ST/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ld",
+   "bytes": 9218338,
+   "sha256": "fd511fca75c004f31736453fd10e768b2cb58f48a1f82bf53cec763cfc7fafe1"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240329_ST/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 859,
+   "sha256": "07a79ad7ebb3a7f35edd7e4a3886f1564269ea8601554d38e790dbc8a0e43510"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240410_A_21_231/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_2.ld",
+   "bytes": 13800266,
+   "sha256": "a3d2df43a323dd90b5ca66f68e9067c1267dc9492a6f0032628add4992eda061"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240410_A_21_231/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_2.ldx",
+   "bytes": 1142,
+   "sha256": "4ec34519e0f597f5334f961f497ddb4c20edf18a29e15e3a81f0e0fc3140d136"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240410_A_21_231/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.ld",
+   "bytes": 23342006,
+   "sha256": "712b27f2733c6f2e6ce076f9bf4cef6df4582ca87ed73cc7b1a038395dcb5314"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240410_A_21_231/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_3.ldx",
+   "bytes": 1655,
+   "sha256": "1e121de4b13b99b8b009a99951a5c2c12271f20e9d81738b7d294288eeb747a9"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240411_A_12_312/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.ld",
+   "bytes": 13864486,
+   "sha256": "da84f525316995c16c37fda780fc37e7f43412b2b2e9c052222e1c397b04e0d1"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240411_A_12_312/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_4.ldx",
+   "bytes": 1142,
+   "sha256": "f883d526a6bc5788f7491341919a23fea98c37604d7f6f3f740ce66e196205da"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240411_A_12_312/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.ld",
+   "bytes": 23296376,
+   "sha256": "21dd1e23b6f382cd7442b100fcc16ba69d6c7be050982b1cf8eaf4e466f609db"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240411_A_12_312/laps/monza_&_bmw_z4_gt3_&_KC Sim Racer_&_stint_5.ldx",
+   "bytes": 1655,
+   "sha256": "0babde47884ff675d37ced3c1fe2af88982dddbf0638d6f93782c764675b17b6"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240417_HC/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 10368552,
+   "sha256": "309fc60812a9a2eb249aaaa51409436b9bee15d89f669a06c0c33ed85a6147ea"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240417_HC/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "8fb04d025f36991bb1d3a54235852984b24c9a5089f0402a34bdc2b11ceba864"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240423_IN/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 11934844,
+   "sha256": "67428a49640927655d259cee626036904caca781f22b7dcef62ba87089076326"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240423_IN/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 956,
+   "sha256": "70e307d9ba4d395bd6e8c853fd9c69e7b95ad8498d897749c5818e72140b96a9"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240424_KW/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9107812,
+   "sha256": "3249ea9b5cf847a03fd3d847d2929a146986f1c094b65e3ac276ad635b74a894"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240424_KW/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 859,
+   "sha256": "91424bf1fd633828481d6d59ec42fba196c3c4a58974d8703683a4e6d3e23b08"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240425_RRK/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 11409254,
+   "sha256": "06f975413bd30f1cbe9eaaa152debd90695f5744609c44aa7791cab9978325b4"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240425_RRK/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 956,
+   "sha256": "9a55b5c6d6a5d83223ca10b942bfe80d761fc5c56966efd48412ba8eb40f093d"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240426_AB/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ld",
+   "bytes": 12822094,
+   "sha256": "fac701d4f1ca095dd65b82cb1d516f514166ccc98c2850383c78f2c943f59bcb"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240426_AB/laps/monza_&_bmw_z4_gt3_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 1134,
+   "sha256": "97722dfcba2233ad6f5cd878782be652b3f9a073bd28e99a20efdb8acebe396a"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240426_NiM/laps/monza_&_bmw_z4_gt3_&_NiM_&_stint_2.ld",
+   "bytes": 21559056,
+   "sha256": "5962a3d8523504ecfd704cd486121438b2ebdfa861539882bb401e4b7fd0c790"
+  },
+  {
+   "arquivo": "data_sets/monza/bmw_z4_gt3/20240426_NiM/laps/monza_&_bmw_z4_gt3_&_NiM_&_stint_2.ldx",
+   "bytes": 185,
+   "sha256": "bbe1d26f1844b2b79754e223df4331e1feefc2cbfbe56c85f07843ca74da9ec7"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240229_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 12220454,
+   "sha256": "90a6de1c8add93b9d35858e6a677b6903fd8be4b62eb934ba1e975759ecada1d"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240229_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 763,
+   "sha256": "352accc6477c6f8e7d3017eb739594f20862370b8056d77e42b5d0fb951224cc"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240304_AB/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9524566,
+   "sha256": "62ba7f64c40207203eeb0292fed3dce69bda5802c4538269881de6805bb2a940"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240304_AB/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 860,
+   "sha256": "6ab7f2956c2e41c17e27fcb6859e0a161b208a85529f595faec447e65526dfb0"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240313_OP/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 14146378,
+   "sha256": "96ac171618e3472008ee02ad2aef77662451e86e6ca330437545eb9dd4addf13"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240313_OP/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 1142,
+   "sha256": "bca86d352cf8d207a9326199a0479b4d14355b0a3725761a4d18bbd0204e2415"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240329_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_3.ld",
+   "bytes": 12266422,
+   "sha256": "dbd386eec1cabd603c7f6aedc8400e88a59ddadd72bed57d752fcd0b40202367"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240329_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_3.ldx",
+   "bytes": 1054,
+   "sha256": "41269797e50c382cee2e6df3b02275f609c54733373b6681c44b87bda149e7f2"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240329_ST/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 11225720,
+   "sha256": "f2d680116ec88c585e544ae21a305cfe00beeec7514641e88cb0aecf3c087455"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240329_ST/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "72d37d157e7eca39a6a7a80c8cbb6ac7ee00620e00265d80e5cf8d597e371ff7"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240405_NH/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 11331514,
+   "sha256": "93e2b66cba7b6bcc346f946f4759e7e1bf742d42aa221990d827500b6cc54985"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240405_NH/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "2261f1f8715b58fba35817c9664bd352b45b6eb954cc8e9b3ed494c056770853"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240408_WL/laps/monza_&_dallara_f317_&_WL_&_stint_1.ld",
+   "bytes": 7771698,
+   "sha256": "24341bda806fdbc65670c4646b54e5cb0285026cb01790d2353cac6a4b3af440"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240408_WL/laps/monza_&_dallara_f317_&_WL_&_stint_1.ldx",
+   "bytes": 1610,
+   "sha256": "4fd3a97e32aba1902535f358e6413980cd64a745e16b383b20058667f5df60ec"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_12_123/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_2.ld",
+   "bytes": 13018134,
+   "sha256": "1c17cc59c1fe8ccf3ce2ada4bdbaf9f34f27b1df0d2ec9f1df035f74a8e506f0"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_12_123/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_2.ldx",
+   "bytes": 1062,
+   "sha256": "a5ae44f3c391049857e64e7758d145546f7ca3bf7175bf84ca7284f7047a97f7"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_12_123/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_3.ld",
+   "bytes": 21858186,
+   "sha256": "d3a0f7cf7f69b13fe912c238a4aa95bb1b98c3d467a1b2aaf4dba78c44466389"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_12_123/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_3.ldx",
+   "bytes": 1554,
+   "sha256": "5e91a7586338003550cbf782e6d481685b83c98dd4266958b04babe2f889fb91"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_21_231/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_4.ld",
+   "bytes": 12917410,
+   "sha256": "e4381045c6ac037dd7fe779eb618aec48ecc47f2950ca9196d608a05538d3c8d"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_21_231/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_4.ldx",
+   "bytes": 1062,
+   "sha256": "31bef60271380e600abc7dedf024b4759aac25868e4ae3bc8680c6cee515a371"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_21_231/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_5.ld",
+   "bytes": 21792952,
+   "sha256": "47fd714d2fcb78f0227eca52c0dff85a0bf1b961005ca80260cdc804bbfd6f1a"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240410_A_21_231/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_5.ldx",
+   "bytes": 1554,
+   "sha256": "7ebc03b3235850770510f13ce12795620471fcb7ebc2f38dcb983ac6ae5a7f14"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240411_A_12_312/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_6.ld",
+   "bytes": 13374048,
+   "sha256": "09fac345878aaeef6aa829de78b7e751c1f936c3555d5e73df1b0c9dc6504a5d"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240411_A_12_312/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_6.ldx",
+   "bytes": 1062,
+   "sha256": "c55cb333ef4e455fb63cd1ee352674589eb6944c258d33bfe06ad6ebc32abd05"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240411_A_12_312/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_7.ld",
+   "bytes": 21994400,
+   "sha256": "7ea92e0f4ff639f401c563f673f79762e0504f2b384c2f26cddcfe7fe43ac00e"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240411_A_12_312/laps/monza_&_dallara_f317_&_KC Sim Racer_&_stint_7.ldx",
+   "bytes": 1554,
+   "sha256": "a03e68a304be121de6d3d764bd330c76323a2f0d91e002f128594cb43f4142e2"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240417_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 9627318,
+   "sha256": "8398a2a83699831e413fb565fc7ff022b87451bc657faa6ecf97152f2cd9a597"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240417_HC/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "c19e1cdd4e9a2e3bb571d1e3fdcee118032cf8730e0aa82dc6bf49527187e836"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240423_IN/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 7637512,
+   "sha256": "6636291543d61e5fa757a7c2e193acfc7f17cc8f6f0710cd18877bff2b0666bf"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240423_IN/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 762,
+   "sha256": "9e67ee65c73ca9876145cc6319fceb6c2ff6c0a5abdd6cbae8e8eb6d262d566d"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240423_IN/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_2.ld",
+   "bytes": 8171890,
+   "sha256": "1d17d915b63a4f0808bf61483302980a9174ce75e9c741da4d12c721695b7ec7"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240423_IN/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_2.ldx",
+   "bytes": 762,
+   "sha256": "da09ddc4664b7c16e07fa4ab617ea08e684315e31525f837f8039738877cab76"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240424_KW/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 10818768,
+   "sha256": "04791e46256c345057a0f7c1d1fb000da81e8d05b30946bb019a9f0130dbadf4"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240424_KW/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "a607642cad3b98753111c618432321f5fb3fd6524b6ae9e9a74e9357ccca3945"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240425_RRK/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 10225578,
+   "sha256": "a348488a78946eaaba853022e5fdbfa781b76e816872b4e7d89245cedd0421f7"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240425_RRK/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 957,
+   "sha256": "9d367327b9e0d818f3b7e4df2ed308b949a0df745d896d7f965d72c05b34f396"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240426_AB/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ld",
+   "bytes": 11955462,
+   "sha256": "1212953ae872bfdd3a7f6e399f0a708970939c22d87fd9f0aa87ba63c2816ef9"
+  },
+  {
+   "arquivo": "data_sets/monza/dallara_f317/20240426_AB/laps/monza_&_dallara_f317_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 956,
+   "sha256": "56feab58b0da8b3926e9c92a640104192ef2dcea45cbd0ce9db42b4f3a9f2ec4"
+  },
+  {
+   "arquivo": "data_sets/monza/ks_mazda_miata/20240229_HC/laps/monza_&_ks_mazda_miata_&_adrianremonda_&_stint_1.ld",
+   "bytes": 12999882,
+   "sha256": "4c1c8548b0c40dc66f4b1034c08fa77125d1ca924d6dda2dc0ed90108c0f1c99"
+  },
+  {
+   "arquivo": "data_sets/monza/ks_mazda_miata/20240229_HC/laps/monza_&_ks_mazda_miata_&_adrianremonda_&_stint_1.ldx",
+   "bytes": 666,
+   "sha256": "b71e14d4d57620d9cd9f1db44436bf8991ff6fee7322c628b27bb015ce4bd8ea"
+  },
+  {
+   "arquivo": "data_sets/monza/ks_mazda_miata/20240313_OP/laps/monza_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.ld",
+   "bytes": 26249820,
+   "sha256": "eb84afc16afac93abde592581cf11956fed2ff7a4a6e1c17bfa3225ed2f6bfe0"
+  },
+  {
+   "arquivo": "data_sets/monza/ks_mazda_miata/20240313_OP/laps/monza_&_ks_mazda_miata_&_KC Sim Racer_&_stint_1.ldx",
+   "bytes": 1162,
+   "sha256": "15ef1c2a215ce0b3f7a89f477bde6519ac9fcc5e9d5b91e9afd729238e063142"
+  }
+ ]
+}

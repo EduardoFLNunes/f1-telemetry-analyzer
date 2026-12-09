@@ -1,0 +1,16 @@
+# Pedido 52, 02/12 a tarde: as suites
+## backend (pytest, .venv)
+1144 passed, 37 warnings in 617.83s (0:10:17)
+depois da ultima correcao do Lua: test_nomes_e_acao, test_engenheiro e test_referencia_do_app: 86 passed
+## front
+tsc ok
+Test Files 16 passed; Tests 182 passed
+## desktop (node --test)
+tests 4, pass 4, fail 0
+## Lua (conferir_lua.py contra D:/SteamLibrary/steamapps/common/assettocorsa/extension/internal/lua-sdk/ac_apps/lib.lua)
+arquivo: tools\csp_app\radio_engenheiro\radio_engenheiro.lua
+tokens: 44766; erros de lexico: 0 []
+blocos: ok
+variaveis locais na funcao principal: 185 no nivel de cima, 186 no ponto mais cheio (o Lua aceita 200; folga ate 190)
+no SDK do CSP: todas existem
+metodos no SDK do CSP: todos existem

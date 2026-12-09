@@ -1,0 +1,244 @@
+{
+ "pista": "vhe_interlagos",
+ "nomes": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\pistas\\vhe_interlagos\\nomes_das_curvas.json",
+ "curvas": [
+  {
+   "trecho": "C01",
+   "nome": "S do Senna",
+   "tipo": "frenagem",
+   "picoG": 2.65,
+   "picoDaVoltaG": 2.65,
+   "classe": "forte",
+   "marcha": 2,
+   "textos": {
+    "iniciante": "S do Senna, à esquerda: freie forte entre a placa de 100 e a de 50.",
+    "amador": "S do Senna: pela direita, freie forte entre a placa de 100 e a de 50, reduza para a segunda, contorne controlando o freio e o acelerador e acelere no ápice.",
+    "pro": "S do Senna: freie forte 10 depois do 100, de 275 para 115 em 160 metros, reduza para a segunda. Vire no ponto de entrada, contorne controlando o freio e o acelerador, mínima 107 colado na borda. Acelere no ápice, saída na borda."
+   },
+   "ficha": "S do Senna, à esquerda. Freie forte entre a placa de 100 e a de 50. Reduza para a segunda. Contorne controlando o freio e o acelerador. Entre pela direita e tangencie a zebra da esquerda. Mínima de 105.",
+   "lembrete": "S do Senna: freie forte entre a placa de 100 e a de 50.",
+   "acaoCurta": "freie forte entre a placa de 100 e a de 50"
+  },
+  {
+   "trecho": "C02",
+   "nome": "S do Senna, segunda parte",
+   "tipo": "frenagem",
+   "picoG": 1.4,
+   "picoDaVoltaG": 2.65,
+   "classe": "médio",
+   "marcha": null,
+   "textos": {
+    "iniciante": "S do Senna, segunda parte, à direita: freie médio no começo da zebra à direita.",
+    "amador": "S do Senna, segunda parte: pelo meio, freie médio no começo da zebra à direita, contorne controlando o freio e o acelerador e acelere no ápice.",
+    "pro": "S do Senna, segunda parte: freie médio no começo da zebra à direita, de 130 para 120 em 5 metros. Vire no começo da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 107 colado na borda. Acelere no ápice, saída na borda."
+   },
+   "ficha": "S do Senna, segunda parte, à direita. Freie médio no começo da zebra à direita. Contorne controlando o freio e o acelerador. Tangencie a zebra da direita. Mínima de 105.",
+   "lembrete": "S do Senna, segunda parte: freie médio no começo da zebra à direita.",
+   "acaoCurta": "freie médio no começo da zebra à direita"
+  },
+  {
+   "trecho": "C03",
+   "nome": "Curva do Sol",
+   "tipo": "alívio",
+   "picoG": -0.46,
+   "picoDaVoltaG": 2.65,
+   "classe": null,
+   "marcha": null,
+   "textos": {
+    "iniciante": "Curva do Sol, à esquerda: tire o pé do acelerador antes da entrada, sem frear.",
+    "amador": "Curva do Sol: tire o pé do acelerador antes da entrada, sem frear, contorne controlando o acelerador e acelere na saída.",
+    "pro": "Curva do Sol: tire o pé do acelerador antes da entrada, mínima 117 ápice na zebra. Acelere na saída, saída na borda."
+   },
+   "ficha": "Curva do Sol, à esquerda. Tire o pé do acelerador antes da entrada, sem frear. Entre pela direita e tangencie a zebra da esquerda. Mínima de 115.",
+   "lembrete": "Curva do Sol: tire o pé do acelerador antes da entrada.",
+   "acaoCurta": "tire o pé do acelerador antes da entrada"
+  },
+  {
+   "trecho": "C04",
+   "nome": "Descida do Lago",
+   "tipo": "frenagem",
+   "picoG": 2.47,
+   "picoDaVoltaG": 2.65,
+   "classe": "forte",
+   "marcha": 3,
+   "textos": {
+    "iniciante": "Descida do Lago, à esquerda: freie forte quase na placa de 100.",
+    "amador": "Descida do Lago: pelo meio, freie forte quase na placa de 100, reduza para a terceira, contorne controlando o freio e o acelerador e acelere no ápice.",
+    "pro": "Descida do Lago: freie forte a 10 do 100, de 270 para 150 em 110 metros, reduza para a terceira. Vire 15 antes da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 133 a dois metros da borda. Acelere no ápice, saída na borda."
+   },
+   "ficha": "Descida do Lago, à esquerda. Freie forte entre a placa de 200 e a de 100. Reduza para a terceira. Contorne controlando o freio e o acelerador. Mínima de 135.",
+   "lembrete": "Descida do Lago: freie forte entre a placa de 200 e a de 100.",
+   "acaoCurta": "freie forte entre a placa de 200 e a de 100"
+  },
+  {
+   "trecho": "C05",
+   "nome": "Descida do Lago, segunda parte",
+   "tipo": "pé embaixo",
+   "picoG": -0.27,
+   "picoDaVoltaG": 2.65,
+   "classe": null,
+   "marcha": null,
+   "textos": {
+    "iniciante": "Descida do Lago, segunda parte, à esquerda: mantenha o pé embaixo.",
+    "amador": "Descida do Lago, segunda parte: mantenha o pé embaixo, pelo lado direito, passe perto da borda e abra na saída.",
+    "pro": "Descida do Lago, segunda parte: mantenha o pé embaixo, a 195 por hora no ápice, a um e meio da borda, saída na borda."
+   },
+   "ficha": "Descida do Lago, segunda parte, à esquerda. Mantenha o pé embaixo. Entre pela direita. Passe a 190.",
+   "lembrete": "Descida do Lago, segunda parte: mantenha o pé embaixo.",
+   "acaoCurta": "mantenha o pé embaixo"
+  },
+  {
+   "trecho": "C06",
+   "nome": "Ferradura",
+   "tipo": "frenagem",
+   "picoG": 2.62,
+   "picoDaVoltaG": 2.65,
+   "classe": "forte",
+   "marcha": 4,
+   "textos": {
+    "iniciante": "Ferradura, à direita: freie forte logo depois da placa de 50.",
+    "amador": "Ferradura: pelo meio, freie forte logo depois da placa de 50, reduza para a quarta, contorne controlando o freio e o acelerador e acelere no ápice.",
+    "pro": "Ferradura: freie forte 5 depois do 50, de 235 para 180 em 175 metros, reduza para a quarta. Vire 30 antes da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 176 a dois metros da borda. Acelere no ápice, saída a 2 metros da borda."
+   },
+   "ficha": "Ferradura, à direita. Freie forte logo depois da placa de 50. Reduza para a quarta. Contorne controlando o freio e o acelerador. Mínima de 175.",
+   "lembrete": "Ferradura: freie forte logo depois da placa de 50.",
+   "acaoCurta": "freie forte logo depois da placa de 50"
+  },
+  {
+   "trecho": "C07",
+   "nome": "Curva 7",
+   "tipo": "frenagem",
+   "picoG": 2.27,
+   "picoDaVoltaG": 2.65,
+   "classe": "forte",
+   "marcha": 2,
+   "textos": {
+    "iniciante": "Sete, à direita: freie forte 35 metros antes do começo da zebra à direita.",
+    "amador": "Sete: pela esquerda, freie forte 35 metros antes do começo da zebra à direita, reduza para a segunda, contorne controlando o freio e o acelerador e acelere na saída.",
+    "pro": "Sete: freie forte 35 metros antes do começo da zebra à direita, de 190 para 100 em 70 metros, reduza para a segunda. Vire no começo da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 92 a um e meio da borda. Acelere na saída, saída na borda."
+   },
+   "ficha": "Sete, à direita. Freie forte 35 metros antes do começo da zebra à direita. Reduza para a segunda. Contorne controlando o freio e o acelerador. Entre pela esquerda e tangencie a zebra da direita. Mínima de 90.",
+   "lembrete": "Sete: freie forte 35 metros antes do começo da zebra à direita.",
+   "acaoCurta": "freie forte 35 metros antes do começo da zebra à direita"
+  },
+  {
+   "trecho": "C08",
+   "nome": "Pinheirinho",
+   "tipo": "frenagem",
+   "picoG": 1.0,
+   "picoDaVoltaG": 2.65,
+   "classe": "leve",
+   "marcha": null,
+   "textos": {
+    "iniciante": "Pinheirinho, à esquerda: freie leve no começo da zebra à esquerda.",
+    "amador": "Pinheirinho: pelo meio, freie leve no começo da zebra à esquerda, contorne controlando o freio e o acelerador e acelere na saída.",
+    "pro": "Pinheirinho: freie leve no começo da zebra à esquerda, de 125 para 110 em 20 metros. Vire no começo da zebra, 1 segundo de rolagem, contorne controlando o freio e o acelerador, mínima 93 a um e meio da borda. Acelere na saída, saída a 3 metros da borda."
+   },
+   "ficha": "Pinheirinho, à esquerda. Freie leve no começo da zebra à esquerda. Contorne controlando o freio e o acelerador. Mínima de 95.",
+   "lembrete": "Pinheirinho: freie leve no começo da zebra à esquerda.",
+   "acaoCurta": "freie leve no começo da zebra à esquerda"
+  },
+  {
+   "trecho": "C09",
+   "nome": "Curva 9",
+   "tipo": "pé embaixo",
+   "picoG": -0.36,
+   "picoDaVoltaG": 2.65,
+   "classe": null,
+   "marcha": null,
+   "textos": {
+    "iniciante": "Nove, à direita: mantenha o pé embaixo.",
+    "amador": "Nove: mantenha o pé embaixo, pelo meio, passe perto da borda e saída a 3 da borda.",
+    "pro": "Nove: mantenha o pé embaixo, a 165 por hora no ápice, a três metros da borda, saída a 3 metros da borda."
+   },
+   "ficha": "Nove, à direita. Mantenha o pé embaixo. Passe a 175.",
+   "lembrete": "Nove: mantenha o pé embaixo.",
+   "acaoCurta": "mantenha o pé embaixo"
+  },
+  {
+   "trecho": "C10",
+   "nome": "Bico de Pato",
+   "tipo": "frenagem",
+   "picoG": 2.36,
+   "picoDaVoltaG": 2.65,
+   "classe": "forte",
+   "marcha": 1,
+   "textos": {
+    "iniciante": "Bico de Pato, à direita: freie forte e reto 10 metros antes do começo da zebra à direita.",
+    "amador": "Bico de Pato: pelo meio, freie forte 10 metros antes do começo da zebra à direita, reduza para a primeira, contorne controlando o freio e o acelerador e acelere na saída.",
+    "pro": "Bico de Pato: freie forte 10 metros antes do começo da zebra à direita, reto, de 180 para 90 em 80 metros, reduza para a primeira. Vire 15 antes da zebra, contorne controlando o freio e o acelerador, mínima 83 a 4 metros da borda. Acelere na saída, saída a 4 metros da borda."
+   },
+   "ficha": "Bico de Pato, à direita. Freie forte 10 metros antes do começo da zebra à direita. Reduza para a primeira. Contorne controlando o freio e o acelerador. Mínima de 85.",
+   "lembrete": "Bico de Pato: freie forte 10 metros antes do começo da zebra à direita.",
+   "acaoCurta": "freie forte 10 metros antes do começo da zebra à direita"
+  },
+  {
+   "trecho": "C11",
+   "nome": "Mergulho",
+   "tipo": "pé embaixo",
+   "picoG": -0.4,
+   "picoDaVoltaG": 2.65,
+   "classe": null,
+   "marcha": null,
+   "textos": {
+    "iniciante": "Mergulho, à esquerda: mantenha o pé embaixo.",
+    "amador": "Mergulho: mantenha o pé embaixo, pelo meio, passe perto da borda e saída a 4 da borda.",
+    "pro": "Mergulho: mantenha o pé embaixo, a 190 por hora no ápice, a dois metros da borda, saída a 4 metros da borda."
+   },
+   "ficha": "Mergulho, à esquerda. Mantenha o pé embaixo. Passe a 175.",
+   "lembrete": "Mergulho: mantenha o pé embaixo.",
+   "acaoCurta": "mantenha o pé embaixo"
+  },
+  {
+   "trecho": "C12",
+   "nome": "Junção",
+   "tipo": "frenagem",
+   "picoG": 2.38,
+   "picoDaVoltaG": 2.65,
+   "classe": "forte",
+   "marcha": 2,
+   "textos": {
+    "iniciante": "Junção, à esquerda: freie forte entre a placa de 100 e a de 50.",
+    "amador": "Junção: pelo meio, freie forte entre a placa de 100 e a de 50, reduza para a segunda, contorne controlando o freio e o acelerador e acelere no ápice.",
+    "pro": "Junção: freie forte 15 depois do 100, de 220 para 115 em 80 metros, reduza para a segunda. Vire no começo da zebra, contorne controlando o freio e o acelerador, mínima 112 a dois metros da borda. Acelere no ápice, saída na borda."
+   },
+   "ficha": "Junção, à esquerda. Freie forte entre a placa de 100 e a de 50. Reduza para a segunda. Contorne controlando o freio e o acelerador. Entre pela direita. Mínima de 110.",
+   "lembrete": "Junção: freie forte entre a placa de 100 e a de 50.",
+   "acaoCurta": "freie forte entre a placa de 100 e a de 50"
+  },
+  {
+   "trecho": "C13",
+   "nome": "Café",
+   "tipo": "pé embaixo",
+   "picoG": -0.41,
+   "picoDaVoltaG": 2.65,
+   "classe": null,
+   "marcha": null,
+   "textos": {
+    "iniciante": "Café, à esquerda: mantenha o pé embaixo.",
+    "amador": "Café: mantenha o pé embaixo, pelo lado direito, passe a 6 metros da borda e saída a 2 da borda.",
+    "pro": "Café: mantenha o pé embaixo, a 165 por hora no ápice, a 6 metros da borda, saída a 2 metros da borda."
+   },
+   "ficha": "Café, à esquerda. Mantenha o pé embaixo. Entre pela direita. Passe a 165.",
+   "lembrete": "Café: mantenha o pé embaixo.",
+   "acaoCurta": "mantenha o pé embaixo"
+  },
+  {
+   "trecho": "C14",
+   "nome": "Curva 14",
+   "tipo": "pé embaixo",
+   "picoG": -0.06,
+   "picoDaVoltaG": 2.65,
+   "classe": null,
+   "marcha": null,
+   "textos": {
+    "iniciante": "Catorze, à esquerda: mantenha o pé embaixo.",
+    "amador": "Catorze: mantenha o pé embaixo, pelo meio, passe perto da borda e abra na saída.",
+    "pro": "Catorze: mantenha o pé embaixo, a 215 por hora no ápice, a dois e meio da borda, saída na borda."
+   },
+   "ficha": "Catorze, à esquerda. Mantenha o pé embaixo. Passe a 220.",
+   "lembrete": "Catorze: mantenha o pé embaixo.",
+   "acaoCurta": "mantenha o pé embaixo"
+  }
+ ]
+}

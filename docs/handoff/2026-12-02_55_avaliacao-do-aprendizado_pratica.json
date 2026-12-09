@@ -1,0 +1,1600 @@
+{
+ "pedido": "55, a pergunta do desempenho com o engenheiro ligado (emenda de 03/12, 14h20)",
+ "gerado_em": "2026-12-03T23:07:15",
+ "linha_de_base": "2026-12-03_13-30-55_vhe_interlagos",
+ "pratica": "2026-12-03_22-32-32_vhe_interlagos",
+ "regras": {
+  "origem": "isAIControlled",
+  "completa": "como em historico_55_analise.py",
+  "limpa": "completa, conta no store, sem rodada (5 s numa curva contra a volta do modelo)",
+  "bootstrap": "semente 55, 10000 reamostragens, voltas sorteadas por fase, percentis",
+  "curvas": "a perda de cada curva contra a volta do modelo, no trecho do rádio (corner_segments)"
+ },
+ "registro_do_engenheiro": {
+  "falas": {
+   "C01": 4,
+   "C04": 8,
+   "C06": 4,
+   "C12": 8,
+   "C14": 4
+  },
+  "primeira_fala": {
+   "C01": "2026-12-03T22:50:46",
+   "C04": "2026-12-03T22:49:39",
+   "C06": "2026-12-03T22:49:52",
+   "C12": "2026-12-03T22:37:27",
+   "C14": "2026-12-03T22:50:35"
+  },
+  "bipes_planejados": {
+   "C01": 10,
+   "C02": 10,
+   "C04": 10,
+   "C06": 10,
+   "C07": 10,
+   "C08": 10,
+   "C10": 10,
+   "C12": 19
+  },
+  "mudancas_das_chaves": [
+   {
+    "em": "2026-12-03T22:47:40",
+    "nivel": "pro",
+    "escopo": "uma"
+   },
+   {
+    "em": "2026-12-03T22:47:41",
+    "nivel": "iniciante",
+    "escopo": "uma"
+   },
+   {
+    "em": "2026-12-03T22:47:41",
+    "nivel": "iniciante",
+    "escopo": "uma"
+   },
+   {
+    "em": "2026-12-03T22:47:42",
+    "nivel": "iniciante",
+    "escopo": "uma"
+   },
+   {
+    "em": "2026-12-03T22:47:44",
+    "nivel": "iniciante",
+    "escopo": "algumas"
+   },
+   {
+    "em": "2026-12-03T22:47:47",
+    "nivel": "iniciante",
+    "escopo": "inteira"
+   }
+  ]
+ },
+ "troca_das_chaves": "2026-12-03T22:47:44",
+ "voltas": {
+  "linha_de_base": [
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0000",
+    "sequence": 0,
+    "completa": false,
+    "limpa": false,
+    "rodada": true,
+    "box": true,
+    "tempo_s": 146.91499938474414,
+    "inicio": "2026-12-03 13:30:55.000000000"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0001",
+    "sequence": 1,
+    "completa": true,
+    "limpa": true,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 91.05722951769401,
+    "inicio": "2026-12-03 13:33:21.965361118"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0002",
+    "sequence": 2,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 99.09140630245714,
+    "inicio": "2026-12-03 13:34:53.004605055"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0003",
+    "sequence": 3,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 137.63684733170751,
+    "inicio": "2026-12-03 13:36:32.098809004"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0004",
+    "sequence": 4,
+    "completa": true,
+    "limpa": true,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 98.82827922475302,
+    "inicio": "2026-12-03 13:38:49.727041006"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0005",
+    "sequence": 5,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 108.73522998784406,
+    "inicio": "2026-12-03 13:40:28.559596062"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0006",
+    "sequence": 6,
+    "completa": true,
+    "limpa": true,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 92.60211768909089,
+    "inicio": "2026-12-03 13:42:17.288873196"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0007",
+    "sequence": 7,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 119.05500037723155,
+    "inicio": "2026-12-03 13:43:49.899317026"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0008",
+    "sequence": 8,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 224.36318607843486,
+    "inicio": "2026-12-03 13:45:48.943970919"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0009",
+    "sequence": 9,
+    "completa": true,
+    "limpa": true,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 90.97929945509753,
+    "inicio": "2026-12-03 13:49:37.945667982"
+   },
+   {
+    "lap_id": "2026-12-03_13-30-55_vhe_interlagos#0010",
+    "sequence": 10,
+    "completa": false,
+    "limpa": false,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 15.599757431426177,
+    "inicio": "2026-12-03 13:51:08.923295975"
+   }
+  ],
+  "pratica": [
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0000",
+    "sequence": 0,
+    "completa": false,
+    "limpa": false,
+    "rodada": true,
+    "box": true,
+    "tempo_s": 204.40275774740883,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:32:32.000000000",
+    "escopo": "uma"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0001",
+    "sequence": 1,
+    "completa": true,
+    "limpa": true,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 90.24090950057632,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:35:56.429886818",
+    "escopo": "uma"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0002",
+    "sequence": 2,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 105.9084007609779,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:37:26.688006878",
+    "escopo": "uma"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0003",
+    "sequence": 3,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 99.05088845020664,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:39:12.565485001",
+    "escopo": "uma"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0004",
+    "sequence": 4,
+    "completa": true,
+    "limpa": true,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 87.79324268487044,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:40:51.628447056",
+    "escopo": "uma"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0005",
+    "sequence": 5,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 214.91890927041493,
+    "fora_pelo_piloto": true,
+    "inicio": "2026-12-03 22:42:19.441709042",
+    "escopo": "uma"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0006",
+    "sequence": 6,
+    "completa": false,
+    "limpa": false,
+    "rodada": true,
+    "box": true,
+    "tempo_s": 97.69471000669692,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:45:57.197038889",
+    "escopo": "uma"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0007",
+    "sequence": 7,
+    "completa": true,
+    "limpa": true,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 87.600274916403,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:49:24.139015913",
+    "escopo": "inteira"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0008",
+    "sequence": 8,
+    "completa": true,
+    "limpa": false,
+    "rodada": true,
+    "box": false,
+    "tempo_s": 118.87515140495286,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:50:51.737347841",
+    "escopo": "inteira"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0009",
+    "sequence": 9,
+    "completa": true,
+    "limpa": true,
+    "rodada": false,
+    "box": false,
+    "tempo_s": 88.81769402120322,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:52:50.608763933",
+    "escopo": "inteira"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0010",
+    "sequence": 10,
+    "completa": false,
+    "limpa": false,
+    "rodada": true,
+    "box": true,
+    "tempo_s": 101.3578882388007,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:54:19.434182882",
+    "escopo": "inteira"
+   },
+   {
+    "lap_id": "2026-12-03_22-32-32_vhe_interlagos#0011",
+    "sequence": 11,
+    "completa": false,
+    "limpa": false,
+    "rodada": false,
+    "box": true,
+    "tempo_s": 501.38291471597324,
+    "fora_pelo_piloto": false,
+    "inicio": "2026-12-03 22:56:00.837466002",
+    "escopo": "inteira"
+   }
+  ]
+ },
+ "principal_toda_a_pratica": {
+  "voltas_completas": {
+   "linha_de_base": 9,
+   "pratica": 7
+  },
+  "voltas_limpas": {
+   "linha_de_base": 4,
+   "pratica": 4
+  },
+  "mediana_completas": {
+   "linha_de_base_s": 99.091,
+   "pratica_s": 90.241,
+   "diferenca_s": 8.85,
+   "ic95_s": [
+    -8.072,
+    38.586
+   ],
+   "passa": false,
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "taxa_limpas": {
+   "linha_de_base": 0.4444,
+   "pratica": 0.5714,
+   "diferenca": 0.127,
+   "ic95": [
+    -0.381,
+    0.635
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "desvio_limpas": {
+   "linha_de_base_s": 3.717,
+   "pratica_s": 1.21,
+   "diferenca_s": 2.507,
+   "ic95_s": [
+    -1.21,
+    3.918
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "iqr_limpas": {
+   "linha_de_base_s": 3.121,
+   "pratica_s": 1.428,
+   "diferenca_s": 1.692,
+   "ic95_s": [
+    -1.708,
+    7.19
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "mediana_limpas": {
+   "linha_de_base_s": 91.83,
+   "pratica_s": 88.305,
+   "diferenca_s": 3.524,
+   "ic95_s": [
+    1.489,
+    10.523
+   ],
+   "veredito": "a prática mais rápida"
+  },
+  "voltas_na_faixa": {
+   "linha_de_base": 0.3333,
+   "pratica": 0.4286,
+   "diferenca": 0.0952,
+   "ic95": [
+    -0.381,
+    0.603
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "melhor_limpa": {
+   "linha_de_base_s": 90.979,
+   "pratica_s": 87.6
+  },
+  "por_curva": [
+   {
+    "curva": "C01-esq",
+    "instruida": true,
+    "linha_de_base_s": 1.077,
+    "pratica_s": 0.468,
+    "diferenca_s": 0.609,
+    "ruido_s": 0.293,
+    "ic95_s": [
+     0.237,
+     0.837
+    ],
+    "passa": true
+   },
+   {
+    "curva": "C02-dir",
+    "instruida": true,
+    "linha_de_base_s": 0.163,
+    "pratica_s": 0.061,
+    "diferenca_s": 0.102,
+    "ruido_s": 0.276,
+    "ic95_s": [
+     -0.239,
+     0.229
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C03-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.348,
+    "pratica_s": 0.288,
+    "diferenca_s": 0.059,
+    "ruido_s": 0.355,
+    "ic95_s": [
+     -0.403,
+     0.33
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C04-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.845,
+    "pratica_s": 0.64,
+    "diferenca_s": 0.204,
+    "ruido_s": 0.746,
+    "ic95_s": [
+     -0.08,
+     0.915
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C05-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.672,
+    "pratica_s": 0.146,
+    "diferenca_s": 0.526,
+    "ruido_s": 5.382,
+    "ic95_s": [
+     0.022,
+     6.107
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C06-dir",
+    "instruida": true,
+    "linha_de_base_s": 0.67,
+    "pratica_s": 0.164,
+    "diferenca_s": 0.506,
+    "ruido_s": 0.42,
+    "ic95_s": [
+     0.166,
+     0.752
+    ],
+    "passa": true
+   },
+   {
+    "curva": "C07-dir",
+    "instruida": true,
+    "linha_de_base_s": 1.33,
+    "pratica_s": 0.363,
+    "diferenca_s": 0.968,
+    "ruido_s": 26.72,
+    "ic95_s": [
+     -0.04,
+     17.256
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C08-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.68,
+    "pratica_s": 0.338,
+    "diferenca_s": 0.342,
+    "ruido_s": 1.085,
+    "ic95_s": [
+     0.062,
+     1.049
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C09-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.262,
+    "pratica_s": 0.125,
+    "diferenca_s": 0.137,
+    "ruido_s": 0.309,
+    "ic95_s": [
+     -0.056,
+     0.482
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C10-dir",
+    "instruida": true,
+    "linha_de_base_s": 0.785,
+    "pratica_s": 0.196,
+    "diferenca_s": 0.589,
+    "ruido_s": 15.011,
+    "ic95_s": [
+     0.08,
+     26.429
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C11-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.659,
+    "pratica_s": 0.298,
+    "diferenca_s": 0.36,
+    "ruido_s": 0.471,
+    "ic95_s": [
+     -1.616,
+     0.844
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C12-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.683,
+    "pratica_s": 0.787,
+    "diferenca_s": -0.105,
+    "ruido_s": 0.518,
+    "ic95_s": [
+     -1.285,
+     0.391
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C13-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.143,
+    "pratica_s": 0.169,
+    "diferenca_s": -0.026,
+    "ruido_s": 6.312,
+    "ic95_s": [
+     -0.272,
+     0.392
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C14-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.284,
+    "pratica_s": 0.134,
+    "diferenca_s": 0.15,
+    "ruido_s": 0.889,
+    "ic95_s": [
+     -0.019,
+     0.611
+    ],
+    "passa": false
+   }
+  ],
+  "instruidas_contra_controle": {
+   "diferenca_dos_ganhos_relativos": 0.2274,
+   "ic95": [
+    -0.532,
+    1.674
+   ],
+   "veredito": "não conclusivo"
+  },
+  "grupos": {
+   "instruidas": {
+    "curvas": [
+     "C01-esq",
+     "C02-dir",
+     "C04-esq",
+     "C06-dir",
+     "C07-dir",
+     "C08-esq",
+     "C10-dir",
+     "C12-esq",
+     "C14-esq"
+    ],
+    "soma_linha_de_base_s": 11.263,
+    "soma_pratica_s": 3.654,
+    "diferenca_s": 7.609,
+    "ic95_s": [
+     -6.942,
+     27.887
+    ],
+    "ruido_da_soma_s": 39.949,
+    "ganho_relativo": 0.6756,
+    "ic95_relativo": [
+     -0.331,
+     0.895
+    ]
+   },
+   "controle": {
+    "curvas": [
+     "C03-esq",
+     "C05-esq",
+     "C09-dir",
+     "C11-esq",
+     "C13-esq"
+    ],
+    "soma_linha_de_base_s": 2.465,
+    "soma_pratica_s": 1.36,
+    "diferenca_s": 1.105,
+    "ic95_s": [
+     -2.051,
+     7.361
+    ],
+    "ruido_da_soma_s": 11.491,
+    "ganho_relativo": 0.4482,
+    "ic95_relativo": [
+     -0.897,
+     0.789
+    ]
+   }
+  }
+ },
+ "so_a_curva_de_foco_como_instruida": {
+  "voltas_completas": {
+   "linha_de_base": 9,
+   "pratica": 7
+  },
+  "voltas_limpas": {
+   "linha_de_base": 4,
+   "pratica": 4
+  },
+  "mediana_completas": {
+   "linha_de_base_s": 99.091,
+   "pratica_s": 90.241,
+   "diferenca_s": 8.85,
+   "ic95_s": [
+    -8.072,
+    38.586
+   ],
+   "passa": false,
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "taxa_limpas": {
+   "linha_de_base": 0.4444,
+   "pratica": 0.5714,
+   "diferenca": 0.127,
+   "ic95": [
+    -0.381,
+    0.635
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "desvio_limpas": {
+   "linha_de_base_s": 3.717,
+   "pratica_s": 1.21,
+   "diferenca_s": 2.507,
+   "ic95_s": [
+    -1.21,
+    3.918
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "iqr_limpas": {
+   "linha_de_base_s": 3.121,
+   "pratica_s": 1.428,
+   "diferenca_s": 1.692,
+   "ic95_s": [
+    -1.708,
+    7.19
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "mediana_limpas": {
+   "linha_de_base_s": 91.83,
+   "pratica_s": 88.305,
+   "diferenca_s": 3.524,
+   "ic95_s": [
+    1.489,
+    10.523
+   ],
+   "veredito": "a prática mais rápida"
+  },
+  "voltas_na_faixa": {
+   "linha_de_base": 0.3333,
+   "pratica": 0.4286,
+   "diferenca": 0.0952,
+   "ic95": [
+    -0.381,
+    0.603
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "melhor_limpa": {
+   "linha_de_base_s": 90.979,
+   "pratica_s": 87.6
+  },
+  "por_curva": [
+   {
+    "curva": "C01-esq",
+    "instruida": false,
+    "linha_de_base_s": 1.077,
+    "pratica_s": 0.468,
+    "diferenca_s": 0.609,
+    "ruido_s": 0.293,
+    "ic95_s": [
+     0.237,
+     0.837
+    ],
+    "passa": true
+   },
+   {
+    "curva": "C02-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.163,
+    "pratica_s": 0.061,
+    "diferenca_s": 0.102,
+    "ruido_s": 0.276,
+    "ic95_s": [
+     -0.239,
+     0.229
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C03-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.348,
+    "pratica_s": 0.288,
+    "diferenca_s": 0.059,
+    "ruido_s": 0.355,
+    "ic95_s": [
+     -0.403,
+     0.33
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C04-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.845,
+    "pratica_s": 0.64,
+    "diferenca_s": 0.204,
+    "ruido_s": 0.746,
+    "ic95_s": [
+     -0.08,
+     0.915
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C05-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.672,
+    "pratica_s": 0.146,
+    "diferenca_s": 0.526,
+    "ruido_s": 5.382,
+    "ic95_s": [
+     0.022,
+     6.107
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C06-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.67,
+    "pratica_s": 0.164,
+    "diferenca_s": 0.506,
+    "ruido_s": 0.42,
+    "ic95_s": [
+     0.166,
+     0.752
+    ],
+    "passa": true
+   },
+   {
+    "curva": "C07-dir",
+    "instruida": false,
+    "linha_de_base_s": 1.33,
+    "pratica_s": 0.363,
+    "diferenca_s": 0.968,
+    "ruido_s": 26.72,
+    "ic95_s": [
+     -0.04,
+     17.256
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C08-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.68,
+    "pratica_s": 0.338,
+    "diferenca_s": 0.342,
+    "ruido_s": 1.085,
+    "ic95_s": [
+     0.062,
+     1.049
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C09-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.262,
+    "pratica_s": 0.125,
+    "diferenca_s": 0.137,
+    "ruido_s": 0.309,
+    "ic95_s": [
+     -0.056,
+     0.482
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C10-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.785,
+    "pratica_s": 0.196,
+    "diferenca_s": 0.589,
+    "ruido_s": 15.011,
+    "ic95_s": [
+     0.08,
+     26.429
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C11-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.659,
+    "pratica_s": 0.298,
+    "diferenca_s": 0.36,
+    "ruido_s": 0.471,
+    "ic95_s": [
+     -1.616,
+     0.844
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C12-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.683,
+    "pratica_s": 0.787,
+    "diferenca_s": -0.105,
+    "ruido_s": 0.518,
+    "ic95_s": [
+     -1.285,
+     0.391
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C13-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.143,
+    "pratica_s": 0.169,
+    "diferenca_s": -0.026,
+    "ruido_s": 6.312,
+    "ic95_s": [
+     -0.272,
+     0.392
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C14-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.284,
+    "pratica_s": 0.134,
+    "diferenca_s": 0.15,
+    "ruido_s": 0.889,
+    "ic95_s": [
+     -0.019,
+     0.611
+    ],
+    "passa": false
+   }
+  ],
+  "instruidas_contra_controle": {
+   "diferenca_dos_ganhos_relativos": -0.8277,
+   "ic95": [
+    -3.502,
+    -0.251
+   ],
+   "veredito": "não conclusivo"
+  },
+  "grupos": {
+   "instruidas": {
+    "curvas": [
+     "C12-esq"
+    ],
+    "soma_linha_de_base_s": 0.683,
+    "soma_pratica_s": 0.787,
+    "diferenca_s": -0.105,
+    "ic95_s": [
+     -1.285,
+     0.391
+    ],
+    "ruido_da_soma_s": 0.518,
+    "ganho_relativo": -0.1532,
+    "ic95_relativo": [
+     -2.827,
+     0.444
+    ]
+   },
+   "controle": {
+    "curvas": [
+     "C01-esq",
+     "C02-dir",
+     "C03-esq",
+     "C04-esq",
+     "C05-esq",
+     "C06-dir",
+     "C07-dir",
+     "C08-esq",
+     "C09-dir",
+     "C10-dir",
+     "C11-esq",
+     "C13-esq",
+     "C14-esq"
+    ],
+    "soma_linha_de_base_s": 13.684,
+    "soma_pratica_s": 4.454,
+    "diferenca_s": 9.23,
+    "ic95_s": [
+     -6.1,
+     46.329
+    ],
+    "ruido_da_soma_s": 42.417,
+    "ganho_relativo": 0.6745,
+    "ic95_relativo": [
+     -0.451,
+     0.913
+    ]
+   }
+  }
+ },
+ "so_antes_da_troca_das_chaves": {
+  "voltas_completas": {
+   "linha_de_base": 9,
+   "pratica": 4
+  },
+  "voltas_limpas": {
+   "linha_de_base": 4,
+   "pratica": 2
+  },
+  "mediana_completas": {
+   "linha_de_base_s": 99.091,
+   "pratica_s": 94.646,
+   "diferenca_s": 4.446,
+   "ic95_s": [
+    -7.994,
+    38.586
+   ],
+   "passa": false,
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "taxa_limpas": {
+   "linha_de_base": 0.4444,
+   "pratica": 0.5,
+   "diferenca": 0.0556,
+   "ic95": [
+    -0.528,
+    0.639
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "desvio_limpas": {
+   "linha_de_base_s": 3.717,
+   "pratica_s": 1.731,
+   "diferenca_s": 1.986,
+   "ic95_s": [
+    -1.686,
+    4.509
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "iqr_limpas": {
+   "linha_de_base_s": 3.121,
+   "pratica_s": 1.224,
+   "diferenca_s": 1.897,
+   "ic95_s": [
+    -1.146,
+    7.791
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "mediana_limpas": {
+   "linha_de_base_s": 91.83,
+   "pratica_s": 89.017,
+   "diferenca_s": 2.813,
+   "ic95_s": [
+    0.777,
+    9.811
+   ],
+   "veredito": "a prática mais rápida"
+  },
+  "voltas_na_faixa": {
+   "linha_de_base": 0.3333,
+   "pratica": 0.5,
+   "diferenca": 0.1667,
+   "ic95": [
+    -0.417,
+    0.75
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "melhor_limpa": {
+   "linha_de_base_s": 90.979,
+   "pratica_s": 87.793
+  },
+  "por_curva": [
+   {
+    "curva": "C01-esq",
+    "instruida": false,
+    "linha_de_base_s": 1.077,
+    "pratica_s": 0.371,
+    "diferenca_s": 0.705,
+    "ruido_s": 0.293,
+    "ic95_s": [
+     0.159,
+     0.898
+    ],
+    "passa": true
+   },
+   {
+    "curva": "C02-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.163,
+    "pratica_s": 0.25,
+    "diferenca_s": -0.087,
+    "ruido_s": 0.276,
+    "ic95_s": [
+     -0.292,
+     0.128
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C03-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.348,
+    "pratica_s": 0.624,
+    "diferenca_s": -0.276,
+    "ruido_s": 0.355,
+    "ic95_s": [
+     -0.468,
+     0.114
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C04-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.845,
+    "pratica_s": 0.538,
+    "diferenca_s": 0.307,
+    "ruido_s": 0.746,
+    "ic95_s": [
+     -0.315,
+     0.971
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C05-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.672,
+    "pratica_s": 0.177,
+    "diferenca_s": 0.495,
+    "ruido_s": 5.382,
+    "ic95_s": [
+     0.024,
+     6.088
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C06-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.67,
+    "pratica_s": 0.129,
+    "diferenca_s": 0.541,
+    "ruido_s": 0.42,
+    "ic95_s": [
+     0.266,
+     0.801
+    ],
+    "passa": true
+   },
+   {
+    "curva": "C07-dir",
+    "instruida": false,
+    "linha_de_base_s": 1.33,
+    "pratica_s": 0.324,
+    "diferenca_s": 1.006,
+    "ruido_s": 26.72,
+    "ic95_s": [
+     0.037,
+     17.308
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C08-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.68,
+    "pratica_s": 0.342,
+    "diferenca_s": 0.338,
+    "ruido_s": 1.085,
+    "ic95_s": [
+     0.097,
+     1.046
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C09-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.262,
+    "pratica_s": 0.116,
+    "diferenca_s": 0.146,
+    "ruido_s": 0.309,
+    "ic95_s": [
+     -0.04,
+     0.509
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C10-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.785,
+    "pratica_s": 0.084,
+    "diferenca_s": 0.701,
+    "ruido_s": 15.011,
+    "ic95_s": [
+     0.222,
+     26.455
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C11-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.659,
+    "pratica_s": 0.342,
+    "diferenca_s": 0.316,
+    "ruido_s": 0.471,
+    "ic95_s": [
+     -15.691,
+     0.889
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C12-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.683,
+    "pratica_s": 1.263,
+    "diferenca_s": -0.581,
+    "ruido_s": 0.518,
+    "ic95_s": [
+     -9.362,
+     0.295
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C13-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.143,
+    "pratica_s": 0.138,
+    "diferenca_s": 0.005,
+    "ruido_s": 6.312,
+    "ic95_s": [
+     -0.567,
+     0.212
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C14-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.284,
+    "pratica_s": 0.125,
+    "diferenca_s": 0.159,
+    "ruido_s": 0.889,
+    "ic95_s": [
+     -0.078,
+     0.6
+    ],
+    "passa": false
+   }
+  ],
+  "instruidas_contra_controle": {
+   "diferenca_dos_ganhos_relativos": -1.5083,
+   "ic95": [
+    -14.522,
+    -0.372
+   ],
+   "veredito": "não conclusivo"
+  },
+  "grupos": {
+   "instruidas": {
+    "curvas": [
+     "C12-esq"
+    ],
+    "soma_linha_de_base_s": 0.683,
+    "soma_pratica_s": 1.263,
+    "diferenca_s": -0.581,
+    "ic95_s": [
+     -9.362,
+     0.295
+    ],
+    "ruido_da_soma_s": 0.518,
+    "ganho_relativo": -0.8501,
+    "ic95_relativo": [
+     -13.709,
+     0.388
+    ]
+   },
+   "controle": {
+    "curvas": [
+     "C01-esq",
+     "C02-dir",
+     "C03-esq",
+     "C04-esq",
+     "C05-esq",
+     "C06-dir",
+     "C07-dir",
+     "C08-esq",
+     "C09-dir",
+     "C10-dir",
+     "C11-esq",
+     "C13-esq",
+     "C14-esq"
+    ],
+    "soma_linha_de_base_s": 13.684,
+    "soma_pratica_s": 4.678,
+    "diferenca_s": 9.006,
+    "ic95_s": [
+     -5.933,
+     39.195
+    ],
+    "ruido_da_soma_s": 42.417,
+    "ganho_relativo": 0.6582,
+    "ic95_relativo": [
+     -0.62,
+     0.909
+    ]
+   }
+  }
+ },
+ "so_depois_da_troca_das_chaves": {
+  "voltas_completas": {
+   "linha_de_base": 9,
+   "pratica": 3
+  },
+  "voltas_limpas": {
+   "linha_de_base": 4,
+   "pratica": 2
+  },
+  "mediana_completas": {
+   "linha_de_base_s": 99.091,
+   "pratica_s": 88.818,
+   "diferenca_s": 10.274,
+   "ic95_s": [
+    -26.273,
+    31.455
+   ],
+   "passa": false,
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "taxa_limpas": {
+   "linha_de_base": 0.4444,
+   "pratica": 0.6667,
+   "diferenca": 0.2222,
+   "ic95": [
+    -0.444,
+    0.778
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "desvio_limpas": {
+   "linha_de_base_s": 3.717,
+   "pratica_s": 0.861,
+   "diferenca_s": 2.856,
+   "ic95_s": [
+    -0.816,
+    4.509
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "iqr_limpas": {
+   "linha_de_base_s": 3.121,
+   "pratica_s": 0.609,
+   "diferenca_s": 2.512,
+   "ic95_s": [
+    -0.531,
+    7.791
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "mediana_limpas": {
+   "linha_de_base_s": 91.83,
+   "pratica_s": 88.209,
+   "diferenca_s": 3.621,
+   "ic95_s": [
+    2.201,
+    10.619
+   ],
+   "veredito": "a prática mais rápida"
+  },
+  "voltas_na_faixa": {
+   "linha_de_base": 0.3333,
+   "pratica": 0.6667,
+   "diferenca": 0.3333,
+   "ic95": [
+    -0.333,
+    0.889
+   ],
+   "veredito": "sem diferença (o intervalo contém o zero)"
+  },
+  "melhor_limpa": {
+   "linha_de_base_s": 90.979,
+   "pratica_s": 87.6
+  },
+  "por_curva": [
+   {
+    "curva": "C01-esq",
+    "instruida": true,
+    "linha_de_base_s": 1.077,
+    "pratica_s": 0.476,
+    "diferenca_s": 0.601,
+    "ruido_s": 0.293,
+    "ic95_s": [
+     0.179,
+     0.744
+    ],
+    "passa": true
+   },
+   {
+    "curva": "C02-dir",
+    "instruida": true,
+    "linha_de_base_s": 0.163,
+    "pratica_s": -0.017,
+    "diferenca_s": 0.179,
+    "ruido_s": 0.276,
+    "ic95_s": [
+     0.034,
+     0.305
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C03-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.348,
+    "pratica_s": 0.122,
+    "diferenca_s": 0.225,
+    "ruido_s": 0.355,
+    "ic95_s": [
+     -0.033,
+     0.393
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C04-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.845,
+    "pratica_s": 0.64,
+    "diferenca_s": 0.204,
+    "ruido_s": 0.746,
+    "ic95_s": [
+     -0.12,
+     0.9
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C05-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.672,
+    "pratica_s": 0.136,
+    "diferenca_s": 0.536,
+    "ruido_s": 5.382,
+    "ic95_s": [
+     0.09,
+     6.107
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C06-dir",
+    "instruida": true,
+    "linha_de_base_s": 0.67,
+    "pratica_s": 0.227,
+    "diferenca_s": 0.443,
+    "ruido_s": 0.42,
+    "ic95_s": [
+     -12.811,
+     0.704
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C07-dir",
+    "instruida": true,
+    "linha_de_base_s": 1.33,
+    "pratica_s": 0.491,
+    "diferenca_s": 0.839,
+    "ruido_s": 26.72,
+    "ic95_s": [
+     -5.648,
+     11.624
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C08-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.68,
+    "pratica_s": 0.33,
+    "diferenca_s": 0.35,
+    "ruido_s": 1.085,
+    "ic95_s": [
+     -5.834,
+     0.816
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C09-dir",
+    "instruida": false,
+    "linha_de_base_s": 0.262,
+    "pratica_s": 0.186,
+    "diferenca_s": 0.077,
+    "ruido_s": 0.309,
+    "ic95_s": [
+     -1.601,
+     0.47
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C10-dir",
+    "instruida": true,
+    "linha_de_base_s": 0.785,
+    "pratica_s": 0.216,
+    "diferenca_s": 0.569,
+    "ruido_s": 15.011,
+    "ic95_s": [
+     -0.518,
+     25.517
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C11-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.659,
+    "pratica_s": 0.298,
+    "diferenca_s": 0.36,
+    "ruido_s": 0.471,
+    "ic95_s": [
+     -1.616,
+     0.829
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C12-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.683,
+    "pratica_s": 0.518,
+    "diferenca_s": 0.165,
+    "ruido_s": 0.518,
+    "ic95_s": [
+     -1.179,
+     0.427
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C13-esq",
+    "instruida": false,
+    "linha_de_base_s": 0.143,
+    "pratica_s": 0.208,
+    "diferenca_s": -0.066,
+    "ruido_s": 6.312,
+    "ic95_s": [
+     -0.278,
+     0.212
+    ],
+    "passa": false
+   },
+   {
+    "curva": "C14-esq",
+    "instruida": true,
+    "linha_de_base_s": 0.284,
+    "pratica_s": 0.226,
+    "diferenca_s": 0.059,
+    "ruido_s": 0.889,
+    "ic95_s": [
+     -0.022,
+     0.539
+    ],
+    "passa": false
+   }
+  ],
+  "instruidas_contra_controle": {
+   "diferenca_dos_ganhos_relativos": 0.1769,
+   "ic95": [
+    -2.35,
+    0.59
+   ],
+   "veredito": "não conclusivo"
+  },
+  "grupos": {
+   "instruidas": {
+    "curvas": [
+     "C01-esq",
+     "C02-dir",
+     "C04-esq",
+     "C06-dir",
+     "C07-dir",
+     "C08-esq",
+     "C10-dir",
+     "C12-esq",
+     "C14-esq"
+    ],
+    "soma_linha_de_base_s": 11.263,
+    "soma_pratica_s": 3.142,
+    "diferenca_s": 8.12,
+    "ic95_s": [
+     -24.4,
+     20.359
+    ],
+    "ruido_da_soma_s": 39.949,
+    "ganho_relativo": 0.721,
+    "ic95_relativo": [
+     -4.368,
+     0.895
+    ]
+   },
+   "controle": {
+    "curvas": [
+     "C03-esq",
+     "C05-esq",
+     "C09-dir",
+     "C11-esq",
+     "C13-esq"
+    ],
+    "soma_linha_de_base_s": 2.465,
+    "soma_pratica_s": 1.124,
+    "diferenca_s": 1.341,
+    "ic95_s": [
+     -2.901,
+     4.994
+    ],
+    "ruido_da_soma_s": 11.491,
+    "ganho_relativo": 0.5441,
+    "ic95_relativo": [
+     -2.018,
+     0.798
+    ]
+   }
+  }
+ }
+}

@@ -1,4 +1,5 @@
 import { resolveSampleMapPosition } from '../../utils/spatialTransform';
+import { eixoInvertido } from './CameraController';
 
 export type CarRenderOptions = {
   noGlow?: boolean;
@@ -179,8 +180,10 @@ export function drawOpponentCar(
     ? carId
     : `${carId} ${shortName(opponent.driverName) || 'Unknown'} ${Number.isFinite(opponent.speedKmh) ? `${Math.round(opponent.speedKmh)} km/h` : '-- km/h'}${spline}`;
 
+  // O eixo do mapa é invertido (pedido 29); o rótulo se escreve em pé, acima do carro.
+  if (eixoInvertido(ctx)) ctx.scale(1, -1);
   const fontSize = (labelMode === 'id' ? 9 : 10) / scale;
-  ctx.font = `600 ${fontSize}px Inter, system-ui, sans-serif`;
+  ctx.font = `600 ${fontSize}px 'Instrument Sans', system-ui, sans-serif`;
   const textWidth = ctx.measureText(label).width;
   const padX = (labelMode === 'id' ? 3 : 4) / scale;
   const padY = 2.25 / scale;
@@ -191,37 +194,6 @@ export function drawOpponentCar(
   ctx.fillRect(labelX - padX, labelY - fontSize, textWidth + padX * 2, fontSize + padY * 2);
   ctx.fillStyle = isStale ? 'rgba(203,213,225,0.86)' : 'rgba(248,250,252,0.94)';
   ctx.fillText(label, labelX, labelY);
-
-  ctx.restore();
-}
-
-export function drawTrajectory(ctx: CanvasRenderingContext2D, history: unknown[], scale: number) {
-  if (!history || history.length < 2) return;
-
-  ctx.save();
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  ctx.shadowBlur = 10 / scale;
-  ctx.shadowColor = 'rgba(34,211,238,0.35)';
-
-  for (let i = 1; i < history.length; i += 1) {
-    const a = history[i - 1];
-    const b = history[i];
-    const previous = resolveSampleMapPosition(a);
-    const current = resolveSampleMapPosition(b);
-    const ax = previous?.x;
-    const ay = previous?.y;
-    const bx = current?.x;
-    const by = current?.y;
-    if (!Number.isFinite(ax) || !Number.isFinite(ay) || !Number.isFinite(bx) || !Number.isFinite(by)) continue;
-    const alpha = Math.max(0.08, i / history.length);
-    ctx.beginPath();
-    ctx.moveTo(ax as number, ay as number);
-    ctx.lineTo(bx as number, by as number);
-    ctx.strokeStyle = `rgba(34,211,238,${alpha * 0.55})`;
-    ctx.lineWidth = 3 / scale;
-    ctx.stroke();
-  }
 
   ctx.restore();
 }

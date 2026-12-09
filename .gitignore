@@ -27,11 +27,16 @@ frontend/dist/
 logs/
 
 # Runtime recordings and generated caches (regenerated on demand, not source)
+/recordings/
 data/recordings/
 data/assisted_analysis/
 data/external_references/
 data/fastf1_cache/
 data/cache/
+# Pedido 28: a conferencia de cada sessao e a configuracao do app (repositorio
+# e referencia do coach), gravadas pelo backend na pasta de dados.
+data/verificacoes/
+data/configuracao/
 data/feature_store/
 data/telemetry_db/
 backend/data/fastf1_cache/
@@ -67,3 +72,30 @@ data/ml/
 # instalador precisa levar junto.
 data/reference_models/*.json
 !data/reference_models/*.optimal.json
+
+# Carimbo de build: regenerado por desktop/scripts/stamp-build-info.js a cada
+# empacotamento, e datado. Versionar guardaria a hora de um build de outra
+# maquina como se fosse a desta.
+desktop/build-info.json
+
+# Instaladores de todas as versoes do app (desktop/scripts/publish-version.js):
+# so o indice e versionado.
+versoes/*
+!versoes/LEIA-ME.md
+docs/estudos/*.mp4
+data/radio/
+# ADR 0033, decisoes de 02/12: o modo de demonstracao (as gravacoes, os registros e as capturas) fica fora do git
+data/demonstracao/
+
+# Pedido 47: as linhas da pista de teste derivam do fast_lane.ai do jogo e nunca vao para o git.
+data/pista_teste/
+*.ai
+# Pedido 48: o diagnostico da M1 v2 (casos e contas, regenerados pelo script)
+data/diagnostico_m1/
+# Pedido 49: a referencia por trecho deriva do fast_lane.ai do jogo e nunca vai para o git.
+data/modelo1_por_trecho/
+# Pedido 50: a linha do projeto (laterais, genes, contas e figuras); deriva das linhas do 47 e nunca vai para o git.
+data/linha_do_projeto/
+
+# Pedido 53: a base externa Assetto Corsa Gym (CC BY 4.0), baixada do Hugging Face
+data/externo/

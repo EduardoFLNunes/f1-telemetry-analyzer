@@ -1,0 +1,725 @@
+{
+ "pedido": 53,
+ "parte": "I",
+ "data": "2026-12-02",
+ "regra": "ADR 0023, emenda de 02/12 (commit 30edc715)",
+ "origem_do_anexo_a": {
+  "pedido": 38,
+  "rodada": 1,
+  "data": "2026-10-25",
+  "comando": "python -m ml.scripts.modelo2 todos",
+  "commit": "53d563f1",
+  "store": "laps_grid_v2.parquet de 22/10, sha256 581012ea... (nao existe mais)",
+  "saidas": "data/ml/modelo2/*.json da pasta principal, sha256 iguais aos registrados no resultados.json do 38"
+ },
+ "conta_nova": {
+  "comando": "python -m ml.scripts.reconferencia_modelo2 rodar (de backend/)",
+  "codigo": "develop depois do merge do 53",
+  "store": "laps_grid_v2.parquet atual (igual byte a byte desde 15/11)",
+  "voltas": {
+   "origem": 144,
+   "agora": 144,
+   "faltam": [],
+   "mudaram_de_origem": []
+  },
+  "ordem": "a ordem das voltas da origem; as 10 de fora do store pelo cache da origem",
+  "comparacao": {
+   "fases.json": {
+    "diferencas": 0,
+    "origem_intacta": true
+   },
+   "canais_e_conferencias.json": {
+    "diferencas": 0,
+    "origem_intacta": true
+   },
+   "erros_por_sessao.json": {
+    "diferencas": 0,
+    "origem_intacta": true
+   },
+   "tecnicas.json": {
+    "diferencas": 0,
+    "origem_intacta": true
+   },
+   "estilo.json": {
+    "diferencas": 0,
+    "origem_intacta": true
+   },
+   "modelo_leve.json": {
+    "diferencas": 0,
+    "origem_intacta": true
+   },
+   "rotulagem_gabarito.json": {
+    "diferencas": 0,
+    "origem_intacta": true
+   }
+  },
+  "passagens": {
+   "origem": 2016,
+   "agora": 2016,
+   "pares": 2016,
+   "colunas_diferentes": {}
+  }
+ },
+ "anexo_a": {
+  "origem": {
+   "A1": [
+    {
+     "sessao": "2026-10-16",
+     "fase": "frenagem",
+     "diferenca": -44.0008,
+     "desvios": -2.58
+    },
+    {
+     "sessao": "2026-10-17",
+     "fase": "frenagem",
+     "diferenca": -34.0006,
+     "desvios": -1.91
+    }
+   ],
+   "A2": [
+    {
+     "sessao": "2026-10-16",
+     "fase": "reta",
+     "diferenca": 1.017,
+     "desvios": 1.06
+    },
+    {
+     "sessao": "2026-10-24",
+     "fase": "meio",
+     "diferenca": 0.9072,
+     "desvios": 5.06
+    }
+   ],
+   "A3": [
+    {
+     "sessao": "2026-10-21",
+     "fase": "meio",
+     "diferenca": 6.1036,
+     "desvios": 5.37
+    }
+   ],
+   "A4": {
+    "C02-dir": {
+     "freia_ia": 1.0,
+     "freia_eu": 0.046,
+     "F2_ia": 1.0,
+     "F2_eu": 0.0
+    },
+    "C06-dir": {
+     "freia_ia": 1.0,
+     "freia_eu": 0.192,
+     "F2_ia": 1.0,
+     "F2_eu": 0.0
+    },
+    "C08-esq": {
+     "freia_ia": 1.0,
+     "freia_eu": 0.077,
+     "F2_ia": 1.0,
+     "F2_eu": 0.0
+    }
+   },
+   "A5": {
+    "curvas": [
+     "C01-esq",
+     "C02-dir",
+     "C04-esq",
+     "C06-dir",
+     "C07-dir",
+     "C08-esq",
+     "C10-dir",
+     "C12-esq"
+    ],
+    "ia_mediana_s": 0.03,
+    "eu_mediana_s": 0.5
+   },
+   "A6": {
+    "curvas": [
+     "C04-esq",
+     "C06-dir",
+     "C07-dir",
+     "C10-dir",
+     "C12-esq"
+    ],
+    "eu": {
+     "C04-esq": 0.868,
+     "C06-dir": 0.984,
+     "C07-dir": 0.93,
+     "C10-dir": 0.919,
+     "C12-esq": 0.802
+    },
+    "ia": {
+     "C04-esq": 0.071,
+     "C06-dir": 0.071,
+     "C07-dir": 0.077,
+     "C10-dir": 0.071,
+     "C12-esq": 0.071
+    }
+   },
+   "A7": {
+    "ia": {
+     "brake": 0.0563,
+     "throttle": 0.1861
+    },
+    "piloto": {
+     "brake": 0.1349,
+     "throttle": 0.2452
+    },
+    "nota": "na grade de 2 m; valores entre 0,05 e 0,95"
+   },
+   "A8": {
+    "lenta": {
+     "apice_ao_pleno_s": [
+      -0.54,
+      0.16
+     ],
+     "plato_s": [
+      -0.15,
+      0.03
+     ],
+     "vmin_sobre_ventrada": [
+      -0.15,
+      0.01
+     ],
+     "vmin_posicao": [
+      0.08,
+      -0.01
+     ]
+    },
+    "media": {
+     "apice_ao_pleno_s": [
+      -0.36,
+      0.04
+     ],
+     "plato_s": [
+      -0.02,
+      0.0
+     ],
+     "vmin_sobre_ventrada": [
+      0.0,
+      0.0
+     ],
+     "vmin_posicao": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "A9": {
+    "z_min": -0.55,
+    "z_max": 0.55,
+    "medidas": [
+     "plato_s",
+     "pico_fracao",
+     "taxa_soltura",
+     "acelerador_min_antes",
+     "taxa_entrada",
+     "apice_ao_pleno_s"
+    ],
+    "tipo": "lenta"
+   },
+   "A10": {
+    "2026-10-04": 2.0801,
+    "2026-10-05": 2.1667,
+    "2026-10-05-2": 1.9235,
+    "2026-10-09": 1.952,
+    "2026-10-10": 1.661,
+    "2026-10-11": 1.6186,
+    "2026-10-13": 1.3692,
+    "2026-10-16": 1.7995,
+    "2026-10-17": 1.6636,
+    "2026-10-17-2": 1.8176,
+    "2026-10-18": 1.6057,
+    "2026-10-21": 1.2332,
+    "2026-10-24": 1.4636
+   },
+   "A11": {
+    "C01-esq": 0.318,
+    "C02-dir": 0.014,
+    "C03-esq": 0.157,
+    "C04-esq": 0.262,
+    "C05-esq": 0.355,
+    "C06-dir": -0.044,
+    "C07-dir": -0.187,
+    "C08-esq": 0.161,
+    "C09-dir": 0.676,
+    "C10-dir": 0.257,
+    "C11-esq": -0.294,
+    "C12-esq": 0.501,
+    "C13-esq": -0.134,
+    "C14-esq": 0.251
+   },
+   "A12": {
+    "sem_pedal_s": [
+     [
+      "C01-esq",
+      "+"
+     ],
+     [
+      "C02-dir",
+      "+"
+     ],
+     [
+      "C03-esq",
+      "+"
+     ],
+     [
+      "C04-esq",
+      "+"
+     ],
+     [
+      "C06-dir",
+      "+"
+     ],
+     [
+      "C07-dir",
+      "+"
+     ],
+     [
+      "C09-dir",
+      "+"
+     ],
+     [
+      "C10-dir",
+      "+"
+     ],
+     [
+      "C11-esq",
+      "+"
+     ],
+     [
+      "C12-esq",
+      "+"
+     ]
+    ],
+    "uso_aderencia": [
+     [
+      "C01-esq",
+      "-"
+     ],
+     [
+      "C02-dir",
+      "-"
+     ],
+     [
+      "C03-esq",
+      "-"
+     ],
+     [
+      "C05-esq",
+      "-"
+     ],
+     [
+      "C06-dir",
+      "-"
+     ],
+     [
+      "C07-dir",
+      "-"
+     ],
+     [
+      "C08-esq",
+      "-"
+     ],
+     [
+      "C09-dir",
+      "-"
+     ],
+     [
+      "C10-dir",
+      "-"
+     ],
+     [
+      "C11-esq",
+      "-"
+     ],
+     [
+      "C12-esq",
+      "-"
+     ],
+     [
+      "C13-esq",
+      "-"
+     ],
+     [
+      "C14-esq",
+      "-"
+     ]
+    ]
+   },
+   "A13": [
+    {
+     "entrada": "sobreposicao_s",
+     "s_por_desvio": 0.3041,
+     "intervalo_90": [
+      0.1113,
+      0.3864
+     ],
+     "sinal_estavel": true
+    }
+   ],
+   "A14": 120
+  },
+  "agora": {
+   "A1": [
+    {
+     "sessao": "2026-10-16",
+     "fase": "frenagem",
+     "diferenca": -44.0008,
+     "desvios": -2.58
+    },
+    {
+     "sessao": "2026-10-17",
+     "fase": "frenagem",
+     "diferenca": -34.0006,
+     "desvios": -1.91
+    }
+   ],
+   "A2": [
+    {
+     "sessao": "2026-10-16",
+     "fase": "reta",
+     "diferenca": 1.017,
+     "desvios": 1.06
+    },
+    {
+     "sessao": "2026-10-24",
+     "fase": "meio",
+     "diferenca": 0.9072,
+     "desvios": 5.06
+    }
+   ],
+   "A3": [
+    {
+     "sessao": "2026-10-21",
+     "fase": "meio",
+     "diferenca": 6.1036,
+     "desvios": 5.37
+    }
+   ],
+   "A4": {
+    "C02-dir": {
+     "freia_ia": 1.0,
+     "freia_eu": 0.046,
+     "F2_ia": 1.0,
+     "F2_eu": 0.0
+    },
+    "C06-dir": {
+     "freia_ia": 1.0,
+     "freia_eu": 0.192,
+     "F2_ia": 1.0,
+     "F2_eu": 0.0
+    },
+    "C08-esq": {
+     "freia_ia": 1.0,
+     "freia_eu": 0.077,
+     "F2_ia": 1.0,
+     "F2_eu": 0.0
+    }
+   },
+   "A5": {
+    "curvas": [
+     "C01-esq",
+     "C02-dir",
+     "C04-esq",
+     "C06-dir",
+     "C07-dir",
+     "C08-esq",
+     "C10-dir",
+     "C12-esq"
+    ],
+    "ia_mediana_s": 0.03,
+    "eu_mediana_s": 0.5
+   },
+   "A6": {
+    "curvas": [
+     "C04-esq",
+     "C06-dir",
+     "C07-dir",
+     "C10-dir",
+     "C12-esq"
+    ],
+    "eu": {
+     "C04-esq": 0.868,
+     "C06-dir": 0.984,
+     "C07-dir": 0.93,
+     "C10-dir": 0.919,
+     "C12-esq": 0.802
+    },
+    "ia": {
+     "C04-esq": 0.071,
+     "C06-dir": 0.071,
+     "C07-dir": 0.077,
+     "C10-dir": 0.071,
+     "C12-esq": 0.071
+    }
+   },
+   "A7": {
+    "ia": {
+     "brake": 0.0563,
+     "throttle": 0.1861
+    },
+    "piloto": {
+     "brake": 0.1349,
+     "throttle": 0.2452
+    },
+    "nota": "na grade de 2 m; valores entre 0,05 e 0,95"
+   },
+   "A8": {
+    "lenta": {
+     "apice_ao_pleno_s": [
+      -0.54,
+      0.16
+     ],
+     "plato_s": [
+      -0.15,
+      0.03
+     ],
+     "vmin_sobre_ventrada": [
+      -0.15,
+      0.01
+     ],
+     "vmin_posicao": [
+      0.08,
+      -0.01
+     ]
+    },
+    "media": {
+     "apice_ao_pleno_s": [
+      -0.36,
+      0.04
+     ],
+     "plato_s": [
+      -0.02,
+      0.0
+     ],
+     "vmin_sobre_ventrada": [
+      0.0,
+      0.0
+     ],
+     "vmin_posicao": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "A9": {
+    "z_min": -0.55,
+    "z_max": 0.55,
+    "medidas": [
+     "plato_s",
+     "pico_fracao",
+     "taxa_soltura",
+     "acelerador_min_antes",
+     "taxa_entrada",
+     "apice_ao_pleno_s"
+    ],
+    "tipo": "lenta"
+   },
+   "A10": {
+    "2026-10-04": 2.0801,
+    "2026-10-05": 2.1667,
+    "2026-10-05-2": 1.9235,
+    "2026-10-09": 1.952,
+    "2026-10-10": 1.661,
+    "2026-10-11": 1.6186,
+    "2026-10-13": 1.3692,
+    "2026-10-16": 1.7995,
+    "2026-10-17": 1.6636,
+    "2026-10-17-2": 1.8176,
+    "2026-10-18": 1.6057,
+    "2026-10-21": 1.2332,
+    "2026-10-24": 1.4636
+   },
+   "A11": {
+    "C01-esq": 0.318,
+    "C02-dir": 0.014,
+    "C03-esq": 0.157,
+    "C04-esq": 0.262,
+    "C05-esq": 0.355,
+    "C06-dir": -0.044,
+    "C07-dir": -0.187,
+    "C08-esq": 0.161,
+    "C09-dir": 0.676,
+    "C10-dir": 0.257,
+    "C11-esq": -0.294,
+    "C12-esq": 0.501,
+    "C13-esq": -0.134,
+    "C14-esq": 0.251
+   },
+   "A12": {
+    "sem_pedal_s": [
+     [
+      "C01-esq",
+      "+"
+     ],
+     [
+      "C02-dir",
+      "+"
+     ],
+     [
+      "C03-esq",
+      "+"
+     ],
+     [
+      "C04-esq",
+      "+"
+     ],
+     [
+      "C06-dir",
+      "+"
+     ],
+     [
+      "C07-dir",
+      "+"
+     ],
+     [
+      "C09-dir",
+      "+"
+     ],
+     [
+      "C10-dir",
+      "+"
+     ],
+     [
+      "C11-esq",
+      "+"
+     ],
+     [
+      "C12-esq",
+      "+"
+     ]
+    ],
+    "uso_aderencia": [
+     [
+      "C01-esq",
+      "-"
+     ],
+     [
+      "C02-dir",
+      "-"
+     ],
+     [
+      "C03-esq",
+      "-"
+     ],
+     [
+      "C05-esq",
+      "-"
+     ],
+     [
+      "C06-dir",
+      "-"
+     ],
+     [
+      "C07-dir",
+      "-"
+     ],
+     [
+      "C08-esq",
+      "-"
+     ],
+     [
+      "C09-dir",
+      "-"
+     ],
+     [
+      "C10-dir",
+      "-"
+     ],
+     [
+      "C11-esq",
+      "-"
+     ],
+     [
+      "C12-esq",
+      "-"
+     ],
+     [
+      "C13-esq",
+      "-"
+     ],
+     [
+      "C14-esq",
+      "-"
+     ]
+    ]
+   },
+   "A13": [
+    {
+     "entrada": "sobreposicao_s",
+     "s_por_desvio": 0.3041,
+     "intervalo_90": [
+      0.1113,
+      0.3864
+     ],
+     "sinal_estavel": true
+    }
+   ],
+   "A14": 120
+  }
+ },
+ "anexo_b": {
+  "B1": {
+   "monografia": "150 voltas, 15 sessoes, 136 do piloto (equipamento atual) e 14 da IA",
+   "origem": "pedido 44, D.1 e D.2 (02/11), data/ml/models/metrics.json (lista das 150), store v2 de 22/10 (sha256 581012ea...)",
+   "agora": {
+    "no_store_atual": 150,
+    "sessoes": 15,
+    "origem_campo_do_store": {
+     "humano": 136,
+     "ia": 13,
+     "misturada": 1
+    },
+    "origem_pelo_indicador": {
+     "humano": 80,
+     "desconhecida": 55,
+     "ia": 15
+    }
+   },
+   "nota": "2026-10-22_09-46-01#0001: o campo origem do store atual diz misturada (fonte detector), mas o indicador diz ia, que e o rotulo usado pelo pedido 44; pela mesma conta, 150 = 136 + 14",
+   "muda_no_texto": false
+  },
+  "B2": {
+   "monografia": "grade x jogo no maximo 2 ms; as 70 fases somam a volta sem diferenca",
+   "origem": "pedido 38, Parte B (as 10 voltas de fora do store) e Parte C (fechamento)",
+   "agora": {
+    "max_10_voltas_ms": 2.57,
+    "max_10_voltas_origem_ms": 2.57,
+    "fechamento_s": 0.0,
+    "informativo_150_voltas_max_ms": 11.74,
+    "informativo_150_voltas_p95_ms": 3.44
+   },
+   "nota": "a maior diferenca nas 10 voltas e 2,57 ms, igual na origem e hoje; o relatorio do 38 e a monografia arredondaram para 2 ms (89,106 contra 89,104 s)",
+   "muda_no_texto": false
+  },
+  "B3": {
+   "monografia": "LSTM geradora: skill 0,042 (10 de 15 sessoes positivas); -0,003 com a F1",
+   "origem": "pedido 44 (29/10 a 04/11), store de 22/10, data/ml/models/metrics.json e data/ml/retreino_lstm/",
+   "refeito": false,
+   "afetado_pela_regravacao": "improvavel: 144 das 150 voltas sao as do Modelo 2, cujas grades deram as mesmas passagens no store atual; nao conferido coluna a coluna para a LSTM",
+   "custo": "a regua do ADR 0006 com 45 rodadas levou 5,3 h no pedido 44, mais o treino final"
+  },
+  "B4": {
+   "monografia": "M1 v2: skill 0,487 contra a persistencia a 0,5 s, 0,207 contra a fisica, 6 de 7 criterios, deriva ate 6 graus",
+   "origem": "pedido 46 (07/11), grades proprias das 5 sessoes de treino lidas das gravacoes em 24/10 (data/ml/modelo_carro/grade_*.parquet), sem o store",
+   "refeito": false,
+   "afetado_pela_regravacao": "nao: nao le o store",
+   "custo": "validar-v2: 1 h 35 min so na fase de treino, mais a fase de teste"
+  },
+  "B5": {
+   "monografia": "correlacao medidor x cronometro 0,36 nas 150 voltas; o medidor inverte a ordem da melhor volta do piloto e da IA",
+   "origem": "origem nao encontrada: o numero so aparece no texto do relatorio do pedido 46 (busca, incerteza); nenhuma saida guarda a conta",
+   "refeito": false,
+   "afetado_pela_regravacao": "improvavel: as 150 voltas do pedido 44 (ver B3)",
+   "custo": "rodar o medidor nas 150 voltas (minutos), depois de achar a configuracao exata"
+  },
+  "B6": {
+   "monografia": "Spearman medidor x jogo por microssetor 0,48",
+   "origem": "pedido 50 (12 a 15/11), _medidor.json, voltas da copia da pista (fora do store)",
+   "refeito": false,
+   "afetado_pela_regravacao": "nao: nao le o store",
+   "custo": "nao se aplica"
+  }
+ },
+ "sobreposicao_44_38": 144
+}
