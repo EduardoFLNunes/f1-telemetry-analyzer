@@ -1,0 +1,86 @@
+{
+    "sessao":  "2026-12-03_13-30-55_vhe_interlagos",
+    "lido_em":  "2026-12-03T14:14:17",
+    "race_ini_escrito_em":  "2026-12-03T13:30:18",
+    "assists_ini_escrito_em":  "2026-12-03T13:30:18",
+    "race":  {
+                 "CAR_0":  {
+                               "SETUP":  "",
+                               "SKIN":  "04_launch",
+                               "MODEL":  "-",
+                               "MODEL_CONFIG":  "",
+                               "BALLAST":  "0",
+                               "RESTRICTOR":  "0",
+                               "__CM_DRIVEN_DISTANCE":  "1691084.61615146",
+                               "DRIVER_NAME":  "Dokamiii",
+                               "NATIONALITY":  "ITA",
+                               "NATION_CODE":  "ITA"
+                           },
+                 "DYNAMIC_TRACK":  {
+                                       "LAP_GAIN":  "1",
+                                       "RANDOMNESS":  "0",
+                                       "SESSION_START":  "100",
+                                       "SESSION_TRANSFER":  "100"
+                                   },
+                 "LIGHTING":  {
+                                  "CLOUD_SPEED":  "0.200",
+                                  "SUN_ANGLE":  "-16.00",
+                                  "TIME_MULT":  "1.0",
+                                  "__TRACK_GEOTAG_LAT":  "-23.7011111111111",
+                                  "__TRACK_GEOTAG_LONG":  "-46.6972222222222",
+                                  "__TRACK_TIMEZONE_BASE_OFFSET":  "-10800",
+                                  "__TRACK_TIMEZONE_DTS":  "0",
+                                  "__TRACK_TIMEZONE_OFFSET":  "-10800",
+                                  "__CM_WEATHER_TYPE":  "15",
+                                  "__CM_WEATHER_CONTROLLER":  "pureCtrl"
+                              },
+                 "RACE":  {
+                              "AI_LEVEL":  "100",
+                              "CARS":  "1",
+                              "CONFIG_TRACK":  "gp",
+                              "DRIFT_MODE":  "0",
+                              "FIXED_SETUP":  "0",
+                              "JUMP_START_PENALTY":  "0",
+                              "MODEL":  "rss_formula_rss_3_v6_2026",
+                              "MODEL_CONFIG":  "",
+                              "PENALTIES":  "1",
+                              "RACE_LAPS":  "2",
+                              "SKIN":  "04_launch",
+                              "TRACK":  "vhe_interlagos"
+                          },
+                 "SESSION_0":  {
+                                   "NAME":  "Practice",
+                                   "TYPE":  "1",
+                                   "DURATION_MINUTES":  "0",
+                                   "SPAWN_SET":  "PIT"
+                               },
+                 "TEMPERATURE":  {
+                                     "AMBIENT":  "26",
+                                     "ROAD":  "25"
+                                 },
+                 "WEATHER":  {
+                                 "NAME":  "sol_32_drizzle"
+                             },
+                 "WIND":  {
+                              "DIRECTION_DEG":  "175",
+                              "SPEED_KMH_MAX":  "0",
+                              "SPEED_KMH_MIN":  "0"
+                          }
+             },
+    "assists":  {
+                    "IDEAL_LINE":  "0",
+                    "AUTO_BLIP":  "0",
+                    "STABILITY_CONTROL":  "0",
+                    "AUTO_BRAKE":  "0",
+                    "AUTO_SHIFTER":  "0",
+                    "ABS":  "1",
+                    "TRACTION_CONTROL":  "1",
+                    "AUTO_CLUTCH":  "0",
+                    "VISUALDAMAGE":  "1",
+                    "DAMAGE":  "100",
+                    "FUEL_RATE":  "1",
+                    "TYRE_WEAR":  "1",
+                    "TYRE_BLANKETS":  "0",
+                    "SLIPSTREAM":  "1"
+                }
+}
