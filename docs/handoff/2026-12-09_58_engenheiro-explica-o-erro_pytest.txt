@@ -1,0 +1,173 @@
+........................................................................ [ 51%]
+............................................................s......      [100%]
+138 passed, 1 skipped in 4.90s
+
+--- test_ml_service.py ---
+EEEEss                                                                   [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of ServiceContractTest.test_a_clean_lap_is_accepted_and_compared _
+
+cls = <class 'tests.test_ml_service.ServiceContractTest'>
+
+    @classmethod
+    def setUpClass(cls):
+        # A referencia sintetica e a propria centerline; basta para exercitar o
+        # contrato, e mantem o teste independente de `data/ml/`.
+        service = RacingLineService.__new__(RacingLineService)
+        from ml.track.corners import detect_corners
+        from ml.track.geometry import load_geometry
+        from ml.track.microsectors import build_microsectors
+    
+        service.root = ARTIFACTS
+>       service.track = load_geometry()
+
+tests\test_ml_service.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = None, step = None, curvature_smoothing_m = 12.0
+centerline_smoothing_m = 60.0
+
+    def load_geometry(
+        path: Optional[Path] = None,
+        step: Optional[float] = None,
+        curvature_smoothing_m: float = config.CURVATURE_SMOOTHING_M,
+        centerline_smoothing_m: float = config.CENTERLINE_SMOOTHING_M,
+    ) -> TrackGeometry:
+        """Le o cache de geometria de pista e devolve a grade uniforme."""
+        geometry_path = (
+            Path(path) if path else config.track_cache_root() / config.INTERLAGOS_GEOMETRY_FILE
+        )
+        if not geometry_path.exists():
+>           raise FileNotFoundError(
+                f"geometria de pista nao encontrada em {geometry_path}. "
+                "Ela e gerada pelo backend a partir dos arquivos do Assetto Corsa."
+            )
+E           FileNotFoundError: geometria de pista nao encontrada em C:\Users\Dokas\Desktop\f1-telemetry-analyzer\.claude\worktrees\reverent-swanson-e34de9\data\cache\tracks\vhe_interlagos_gp_kn5_surface_interval_geometry.json. Ela e gerada pelo backend a partir dos arquivos do Assetto Corsa.
+
+ml\track\geometry.py:526: FileNotFoundError
+_ ERROR at setup of ServiceContractTest.test_a_lap_without_pedals_is_refused_with_a_reason _
+
+cls = <class 'tests.test_ml_service.ServiceContractTest'>
+
+    @classmethod
+    def setUpClass(cls):
+        # A referencia sintetica e a propria centerline; basta para exercitar o
+        # contrato, e mantem o teste independente de `data/ml/`.
+        service = RacingLineService.__new__(RacingLineService)
+        from ml.track.corners import detect_corners
+        from ml.track.geometry import load_geometry
+        from ml.track.microsectors import build_microsectors
+    
+        service.root = ARTIFACTS
+>       service.track = load_geometry()
+
+tests\test_ml_service.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = None, step = None, curvature_smoothing_m = 12.0
+centerline_smoothing_m = 60.0
+
+    def load_geometry(
+        path: Optional[Path] = None,
+        step: Optional[float] = None,
+        curvature_smoothing_m: float = config.CURVATURE_SMOOTHING_M,
+        centerline_smoothing_m: float = config.CENTERLINE_SMOOTHING_M,
+    ) -> TrackGeometry:
+        """Le o cache de geometria de pista e devolve a grade uniforme."""
+        geometry_path = (
+            Path(path) if path else config.track_cache_root() / config.INTERLAGOS_GEOMETRY_FILE
+        )
+        if not geometry_path.exists():
+>           raise FileNotFoundError(
+                f"geometria de pista nao encontrada em {geometry_path}. "
+                "Ela e gerada pelo backend a partir dos arquivos do Assetto Corsa."
+            )
+E           FileNotFoundError: geometria de pista nao encontrada em C:\Users\Dokas\Desktop\f1-telemetry-analyzer\.claude\worktrees\reverent-swanson-e34de9\data\cache\tracks\vhe_interlagos_gp_kn5_surface_interval_geometry.json. Ela e gerada pelo backend a partir dos arquivos do Assetto Corsa.
+
+ml\track\geometry.py:526: FileNotFoundError
+_ ERROR at setup of ServiceContractTest.test_no_samples_is_refused_not_crashed _
+
+cls = <class 'tests.test_ml_service.ServiceContractTest'>
+
+    @classmethod
+    def setUpClass(cls):
+        # A referencia sintetica e a propria centerline; basta para exercitar o
+        # contrato, e mantem o teste independente de `data/ml/`.
+        service = RacingLineService.__new__(RacingLineService)
+        from ml.track.corners import detect_corners
+        from ml.track.geometry import load_geometry
+        from ml.track.microsectors import build_microsectors
+    
+        service.root = ARTIFACTS
+>       service.track = load_geometry()
+
+tests\test_ml_service.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = None, step = None, curvature_smoothing_m = 12.0
+centerline_smoothing_m = 60.0
+
+    def load_geometry(
+        path: Optional[Path] = None,
+        step: Optional[float] = None,
+        curvature_smoothing_m: float = config.CURVATURE_SMOOTHING_M,
+        centerline_smoothing_m: float = config.CENTERLINE_SMOOTHING_M,
+    ) -> TrackGeometry:
+        """Le o cache de geometria de pista e devolve a grade uniforme."""
+        geometry_path = (
+            Path(path) if path else config.track_cache_root() / config.INTERLAGOS_GEOMETRY_FILE
+        )
+        if not geometry_path.exists():
+>           raise FileNotFoundError(
+                f"geometria de pista nao encontrada em {geometry_path}. "
+                "Ela e gerada pelo backend a partir dos arquivos do Assetto Corsa."
+            )
+E           FileNotFoundError: geometria de pista nao encontrada em C:\Users\Dokas\Desktop\f1-telemetry-analyzer\.claude\worktrees\reverent-swanson-e34de9\data\cache\tracks\vhe_interlagos_gp_kn5_surface_interval_geometry.json. Ela e gerada pelo backend a partir dos arquivos do Assetto Corsa.
+
+ml\track\geometry.py:526: FileNotFoundError
+_ ERROR at setup of ServiceContractTest.test_the_api_payload_is_serialisable __
+
+cls = <class 'tests.test_ml_service.ServiceContractTest'>
+
+    @classmethod
+    def setUpClass(cls):
+        # A referencia sintetica e a propria centerline; basta para exercitar o
+        # contrato, e mantem o teste independente de `data/ml/`.
+        service = RacingLineService.__new__(RacingLineService)
+        from ml.track.corners import detect_corners
+        from ml.track.geometry import load_geometry
+        from ml.track.microsectors import build_microsectors
+    
+        service.root = ARTIFACTS
+>       service.track = load_geometry()
+
+tests\test_ml_service.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = None, step = None, curvature_smoothing_m = 12.0
+centerline_smoothing_m = 60.0
+
+    def load_geometry(
+        path: Optional[Path] = None,
+        step: Optional[float] = None,
+        curvature_smoothing_m: float = config.CURVATURE_SMOOTHING_M,
+        centerline_smoothing_m: float = config.CENTERLINE_SMOOTHING_M,
+    ) -> TrackGeometry:
+        """Le o cache de geometria de pista e devolve a grade uniforme."""
+        geometry_path = (
+            Path(path) if path else config.track_cache_root() / config.INTERLAGOS_GEOMETRY_FILE
+        )
+        if not geometry_path.exists():
+>           raise FileNotFoundError(
+                f"geometria de pista nao encontrada em {geometry_path}. "
+                "Ela e gerada pelo backend a partir dos arquivos do Assetto Corsa."
+            )
+E           FileNotFoundError: geometria de pista nao encontrada em C:\Users\Dokas\Desktop\f1-telemetry-analyzer\.claude\worktrees\reverent-swanson-e34de9\data\cache\tracks\vhe_interlagos_gp_kn5_surface_interval_geometry.json. Ela e gerada pelo backend a partir dos arquivos do Assetto Corsa.
+
+ml\track\geometry.py:526: FileNotFoundError
+=========================== short test summary info ===========================
+ERROR tests/test_ml_service.py::ServiceContractTest::test_a_clean_lap_is_accepted_and_compared
+ERROR tests/test_ml_service.py::ServiceContractTest::test_a_lap_without_pedals_is_refused_with_a_reason
+ERROR tests/test_ml_service.py::ServiceContractTest::test_no_samples_is_refused_not_crashed
+ERROR tests/test_ml_service.py::ServiceContractTest::test_the_api_payload_is_serialisable
+2 skipped, 4 errors in 1.70s
