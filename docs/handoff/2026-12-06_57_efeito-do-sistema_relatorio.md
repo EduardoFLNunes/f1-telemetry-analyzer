@@ -416,6 +416,10 @@
     - O `d` só se separa do `e` pela variação dentro dos blocos.
   - por curva: as instruídas (9) contra o controle (5), A1 contra B1 mais B2, com a mesma ressalva.
 - **A retenção não depende do A2:** a medida principal é A1 contra a retenção.
+- **(fixado em 10/12, antes da retenção) As curvas do critério do ADR 0035 na retenção** (ADR 0036, item 4):
+  - as instruídas são as da prática de 03/12 (`2026-12-03_22-32-32`) somadas às de B1 e B2, pela mesma regra (`instruidas_pelo_registro`);
+  - os três registros dão as mesmas 9 curvas: C01, C02, C04, C06, C07, C08, C10, C12 e C14;
+  - **o controle são as 5 curvas sem instrução: C03, C05, C09, C11 e C13.** O critério é calculado com controle, e a previsão "sem controle" da Parte B também não vale para a retenção.
 
 ### D.3 O resultado (10/12, depois do commit `27a67c1e`)
 
@@ -449,9 +453,8 @@
 
 1. **Todas as completas:** 1:30,562 (7) sem o sistema e 1:28,939 (18) com ele. A diferença é de +1,623 s, com intervalo de −12,739 a +5,060 s: **não confirmado**. O intervalo é largo por causa das 7 rodadas de B.
 2. **A taxa de voltas limpas:** 1,00 sem o sistema e 0,61 com ele. A diferença é de −0,389, com intervalo de −0,611 a −0,167: **menos consistente com o sistema**.
-   - Aqui a ordem joga a favor do sistema, porque a prática do dia deveria reduzir as rodadas. Então a falta do A2 não explica essa queda.
-   - Ela bate com o que o Eduardo declarou: as rodadas ao frear forte, como o rádio pedia, na Ferradura e na Junção.
-   - O cansaço ao longo da sessão não é separável sem o A2.
+   - **A mesma ressalva do D.2 vale aqui.** Sem o A2, a queda também não se separa da ordem do dia: o ritmo subiu ao longo do dia, e volta mais rápida roda mais. O cansaço também entra.
+   - A queda coincide com o que o Eduardo declarou: as rodadas ao frear forte, como o rádio pedia, na Ferradura e na Junção.
 3. **Os pares vizinhos:**
    - A1 − B1: +2,358 s, com intervalo de +0,054 a +5,435 s;
    - A2 − B2: **não calculável** (sem gravação). "Os dois apontam para o mesmo lado?" também não é calculável.
@@ -492,7 +495,7 @@
 
 ### Resultado da sessão ABBA (seção 4.8)
 
-> A sessão ABBA foi feita em 10 de dezembro, com o engenheiro no nível iniciante e instruindo a volta inteira, e não se completou. O último bloco sem o sistema foi dirigido, mas não foi gravado, e por isso a comparação ficou entre o primeiro bloco sem o sistema e os dois blocos com o sistema. Nenhum bloco chegou às oito voltas limpas previstas, com sete no bloco sem o sistema e cinco e seis nos dois blocos com o sistema. A mediana das voltas limpas foi de 90,56 s sem o sistema e de 88,07 s com o sistema, uma diferença de 2,49 s com intervalo de 95% de 0,05 a 5,44 s. Esse intervalo fica acima de zero, mas a diferença não pode ser atribuída ao sistema, porque todas as voltas sem o sistema foram as primeiras do dia, e o piloto foi de 93,46 s na primeira volta limpa para 87,84 s na última dentro desse mesmo bloco. Na regressão do tempo das voltas limpas pela condição e pela ordem da volta no dia, o coeficiente do sistema foi de −1,07 s, com intervalo de −3,40 a +1,54 s, que contém o zero, e a ordem teve efeito de −0,08 s por volta, com intervalo todo abaixo de zero. Com o sistema, a fração de voltas limpas caiu de 1,00 para 0,61, com intervalo da diferença de −0,61 a −0,17, e o piloto relatou que rodou ao frear forte como o rádio pedia na Ferradura e na Junção. Por curva, tanto as nove curvas instruídas quanto as cinco sem instrução ficaram mais rápidas, e as sem instrução ganharam proporcionalmente mais, o que aponta para a familiaridade com a pista e não para um efeito específico do engenheiro. Por este teste, o efeito do sistema sobre o tempo de volta não pode ser afirmado.
+> A sessão ABBA foi feita em 10 de dezembro, com o engenheiro no nível iniciante e no escopo da volta inteira, que instruiu nove das catorze curvas, e não se completou. O último bloco sem o sistema foi dirigido, mas não foi gravado, e por isso a comparação ficou entre o primeiro bloco sem o sistema e os dois blocos com o sistema. Nenhum bloco chegou às oito voltas limpas previstas, com sete no bloco sem o sistema e cinco e seis nos dois blocos com o sistema. A mediana das voltas limpas foi de 90,56 s sem o sistema e de 88,07 s com o sistema, uma diferença de 2,49 s com intervalo de 95% de 0,05 a 5,44 s. Esse intervalo fica acima de zero, mas a diferença não pode ser atribuída ao sistema, porque todas as voltas sem o sistema foram as primeiras do dia, e o piloto foi de 93,46 s na primeira volta limpa para 87,84 s na última dentro desse mesmo bloco. Na regressão do tempo das voltas limpas pela condição e pela ordem da volta no dia, o coeficiente do sistema foi de −1,07 s, com intervalo de −3,40 a +1,54 s, que contém o zero, e a ordem teve efeito de −0,08 s por volta, com intervalo todo abaixo de zero. Com o sistema, a fração de voltas limpas caiu de 1,00 para 0,61, com intervalo da diferença de −0,61 a −0,17, uma queda que também não se separa da ordem do dia sem o último bloco, e o piloto relatou que rodou ao frear forte como o rádio pedia na Ferradura e na Junção. Por curva, tanto as nove curvas instruídas quanto as cinco sem instrução ficaram mais rápidas, e as sem instrução ganharam proporcionalmente mais, o que aponta para a familiaridade com a pista e não para um efeito específico do engenheiro. Por este teste, o efeito do sistema sobre o tempo de volta não pode ser afirmado.
 
 ### Objetivo h (capítulo 5)
 
@@ -503,8 +506,8 @@ Fica para depois da retenção, porque depende dos três resultados.
 | teste | medida | valor | intervalo de 95% | critério | veredito |
 |---|---|---|---|---|---|
 | série temporal interrompida (04/10 a 26/11) | o degrau `c` no nível a partir de 18/10, controlado pela curva de aprendizado | −0,06 s | −1,42 a +1,79 s | o intervalo todo abaixo de zero | **não confirmado** |
-| sessão ABBA (10/12, sem o A2) | a mediana das limpas sem o sistema (só A1) menos com o sistema (B1 e B2) | +2,49 s | +0,05 a +5,44 s | o intervalo todo acima de zero | **não interpretável**: o A2 não foi gravado, e a ordem do dia favorece B. Descontada a ordem, o `d` é −1,07 s (−3,40 a +1,54), não confirmado |
-| sessão ABBA, a taxa de limpas | as limpas sobre as completas, com o sistema menos sem | −0,39 | −0,61 a −0,17 | (secundária) | menos consistente com o sistema |
+| sessão ABBA (10/12, sem o A2) | a mediana das limpas sem o sistema (só A1) menos com o sistema (B1 e B2) | +2,49 s | +0,05 a +5,44 s | o intervalo todo acima de zero | **não interpretável** (o A2 não foi gravado, e a ordem do dia favorece B). Descontada a ordem, o `d` é −1,07 s (−3,40 a +1,54), não confirmado |
+| sessão ABBA, a taxa de limpas | as limpas sobre as completas, com o sistema menos sem | −0,39 | −0,61 a −0,17 | (secundária) | menos consistente com o sistema (com a mesma ressalva, sem o A2) |
 | retenção | a mediana das limpas de A1 menos a da retenção | pendente | pendente | o intervalo todo acima de zero | pendente |
 
 ## O que falta
