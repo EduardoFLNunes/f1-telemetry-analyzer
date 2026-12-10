@@ -13,7 +13,7 @@
   - o commit das contas da Parte D (o script, o JSON, a figura e este relatório): o hash está no chat e no `git log`.
 - **Envio:** `etapa/efeito-do-sistema` foi enviada ao GitHub às 11h50 de 09/12 (`a08a2f2f`, branch nova) e de novo depois de cada parte, até `1047102d` (10/12, 20h11). Sempre por avanço simples.
   - **Quem pediu:** os envios seguiram o texto do pedido 57, item "Envio ao GitHub" ("só da branch `etapa/efeito-do-sistema`, por avanço simples"). Nenhum desses envios teve um pedido seu no chat.
-  - **A partir de 20h26 de 10/12,** a coordenação avisou que entende que o pedido 57 não aprova envio ao remoto. Por isso, os commits a partir de `2ee782af` ficam só na pasta local até você pedir. O comando está em "O que falta".
+  - **A partir de 20h26 de 10/12,** a coordenação avisou que entende que o pedido 57 não aprova envio ao remoto. Às 20h32, ela reconheceu a linha do pedido e pediu que os commits continuem só na pasta local até o seu pedido. Por isso, os commits a partir de `2ee782af` ficam só na pasta local até você pedir. O comando está em "O que falta".
 - **Sem merge em `develop`** neste pedido.
 - **Arquivos de handoff gerados:**
   - este relatório;
@@ -629,6 +629,10 @@
   - o envio ao GitHub às 20h06 (`4fb6693a`), quando a gravação do novo A2 começava (20h06:03);
   - a minha mensagem final do turno anterior, com a tabela das primeiras contas, repassada à coordenação por volta de 20h10, no meio do novo A2.
 - Não sei se algum desses números chegou ao Eduardo antes das 20h25. Perguntei à coordenação, que decide se isso entra na monografia.
+- **A resposta da coordenação (20h32):**
+  - nenhum número das primeiras contas passou por ela até o Eduardo. Ela não abriu a parte da ABBA do relatório nem o JSON, e as notas que recebeu não traziam números;
+  - ela só avisou ao Eduardo que as contas sem o A2 existiam e que não devia abri-las antes do bloco;
+  - se ele abriu o relatório ou o GitHub por conta própria, ainda não se sabe. A coordenação vai perguntar.
 
 ## Parte F — O texto para a monografia e o quadro (parcial: a série temporal e a ABBA)
 
