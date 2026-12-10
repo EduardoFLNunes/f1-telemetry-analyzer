@@ -21,10 +21,11 @@
   - `docs/handoff/2026-12-06_57_efeito-do-sistema_abba.json`, os números da ABBA, com uma linha por volta;
   - `docs/monografia/imagens/fig_4_efeito_abba.png`, a figura da ABBA;
   - o script `backend/ml/scripts/efeito_57_abba.py`.
-- **Situação em 10/12, às 20h:**
-  - as Partes 0, A, B, C e D estão feitas. **Na D, o A2 não foi gravado,** e a medida principal fica "não interpretável";
-  - a Parte F está feita para a série temporal e para a ABBA;
-  - a Parte E (a retenção) pode ser feita a partir de **11/12, às 19h41**.
+- **Situação em 10/12, às 20h15:**
+  - as Partes 0, A, B e C estão feitas;
+  - **a Parte D está em aberto.** O A2 das 19h23 não foi gravado (o Eduardo não rodou o backend), e o Eduardo decidiu às 20h01 refazer o A2 (item D.4);
+  - as contas sem o A2 (item D.3) já tinham sido feitas e enviadas antes de a decisão e o pedido de "segurar" chegarem a esta sessão. Ficam registradas como as primeiras contas e serão refeitas com o novo A2;
+  - a Parte E (a retenção) passa a contar do fim do novo A2.
 
 ## Parte 0 — A pasta
 
@@ -185,6 +186,7 @@
 ### 2. A retenção (pelo menos 24 horas depois do fim de A2)
 
 - **A hora mínima:** a conta usa o último quadro de A2 e o começo da gravação da retenção. Eu digo a hora mínima exata na conferência da ABBA.
+  - **(substituído às 20h15 de 10/12: a hora mínima passa a ser 24 h depois do último quadro da gravação do novo A2, item D.4.)** O texto anterior fica abaixo, como registro.
   - **(acrescentado em 10/12, na Parte D) A hora mínima é 11/12, às 19h41.** O A2 não foi gravado (Parte D, item D.1), então não há último quadro. Uso o fim mais tardio que existe: o fim da rodada do jogo do A2, às 19h40:14 de 10/12 (o `log.txt` e o `race_out.json` do jogo). O último quadro de B2 é anterior, às 19h22:46.
 - **(acrescentado em 10/12) Confira que está gravando.** Depois da volta de saída, antes das voltas que contam, confira se apareceu uma pasta nova em `C:\Users\Dokas\Desktop\f1-telemetry-analyzer\data\recordings`, com a data e a hora da retenção. Se não aparecer, pare e me chame. Foi essa a falha do A2.
 - **O app do jogo já fica fora** depois de A2. **Não o reinstale** até a retenção. Confira o **False** do passo 2.
@@ -352,6 +354,18 @@
   - na prática de 03/12, foram 29,7 °C e 44,4 °C;
   - na linha de base 1 de 03/12, com garoa, foram 19,0 °C e 24,6 °C.
   - Pela telemetria, os três blocos gravados tiveram as mesmas temperaturas da prática de 03/12.
+- **(acrescentado às 20h15) Os resumos do Content Manager de cada sessão** (`AppData\Local\AcTools Content Manager\Progress\Sessions`, gravados no fim de cada sessão) mostram que **o clima mudou a cada bloco:**
+
+  | sessão | resumo | clima | pista | ar |
+  |---|---|---|---|---|
+  | A1 | `261210-182706` | `sol_11_mist` | 24 °C | 26 °C |
+  | B1 | `261210-185702` | `2_light_fog` | 21 °C | 26 °C |
+  | B2 | `261210-192251` | `3_clear` | 37 °C | 26 °C |
+  | A2 perdido | `261210-194018` | `4_mid_clear` | 37 °C | 26 °C |
+
+  - Todos trazem `__CM_WEATHER_CONTROLLER=pureCtrl` e `__CM_WEATHER_TYPE=15`.
+  - Não há resumo do Content Manager da prática de 03/12 à noite. O `sol_04_windy` com 29 °C vem do `race.ini` lido pelo pedido 55.
+  - **Isso é um desvio do item 3.1 (o mesmo preset nos quatro blocos).** A telemetria (o ar a 30,0 °C, a pista a 44,4 °C, a aderência da superfície 1,0, nas três gravações) não acompanha esses valores. Registro as duas coisas sem explicar a diferença.
 
 **As chaves do engenheiro**
 
@@ -388,8 +402,9 @@
 - Quase desligou o engenheiro, que estava atrapalhando nesses dois pontos.
 - O engenheiro ajudou muito no S do Senna (C01).
 - O engenheiro não explicou por que ele rodou.
+- **(19h42) A câmera, o combustível e o pneu:** "Sim, os mesmos" nos quatro blocos.
+- **(19h50) Sobre o A2:** "não rodei o backend". O A2 das 19h23 não foi gravado.
 - **Ainda não vieram:**
-  - a câmera, o combustível e o pneu;
   - as janelas abertas em B1 e B2;
   - a porta 8000 nas trocas;
   - o bloco reiniciado;
@@ -421,7 +436,9 @@
   - os três registros dão as mesmas 9 curvas: C01, C02, C04, C06, C07, C08, C10, C12 e C14;
   - **o controle são as 5 curvas sem instrução: C03, C05, C09, C11 e C13.** O critério é calculado com controle, e a previsão "sem controle" da Parte B também não vale para a retenção.
 
-### D.3 O resultado (10/12, depois do commit `27a67c1e`)
+### D.3 As primeiras contas, sem o A2 (10/12, depois do commit `27a67c1e`)
+
+> **Aviso (20h15):** estas contas foram feitas às 20h06, antes de chegarem a esta sessão a decisão de refazer o A2 e o pedido de não calcular a medida principal (item D.4). Elas ficam como registro e serão refeitas com o novo A2, se ele for gravado.
 
 - **O comando:**
   ```
@@ -483,6 +500,22 @@
 - Mostra o tempo de cada volta pela ordem no dia, com as limpas cheias, as completas que não são limpas vazias e a mediana das limpas de cada bloco.
 - O espaço do A2 fica marcado como não gravado.
 
+### D.4 O novo A2 (decisão do Eduardo, 10/12, 20h01)
+
+- **A ordem das mensagens.** A coordenação mandou três mensagens: às 19h42 (as declarações), às 19h50 ("não rodei o backend"; segurar a medida principal) e às 20h01 ("Refazer o A2 agora").
+  - As três só foram entregues a esta sessão às 20h09.
+  - Antes disso, o tratamento do A2 ausente foi commitado às 19h52 (`27a67c1e`), e as contas foram feitas e enviadas às 20h06 (`4fb6693a`) e às 20h08 (`ed418e44`).
+  - Avisei a coordenação às 20h10.
+- **O desvio, registrado antes das contas com o novo A2:**
+  - o A2 das 19h23 às 19h40 foi perdido por falta do backend: 9 voltas, 5 válidas pelo jogo, sem telemetria;
+  - o novo A2 vem depois. Ele tem o tempo sem a pausa de 5 minutos e o treino a mais sem o sistema (o A2 perdido), o que favorece o lado A;
+  - a retenção passa a contar do último quadro da gravação do novo A2;
+  - o clima do novo A2 é conferido pela gravação e pelo resumo do Content Manager, depois de dirigido. A coordenação pediu ao Eduardo que repita o mesmo Quick Drive da B2.
+- **Quando o Eduardo disser "terminei o A2":**
+  - o novo A2 é uma gravação, que entra como o bloco A2 pelas regras do ADR 0036, item 3.1;
+  - a conferência, e depois as contas do item 3, com os quatro blocos;
+  - o D.3 fica como as primeiras contas.
+
 ## Parte F — O texto para a monografia e o quadro (parcial: a série temporal e a ABBA)
 
 ### Método (seção 3.10)
@@ -512,6 +545,8 @@ Fica para depois da retenção, porque depende dos três resultados.
 
 ## O que falta
 
+- **O pytest** (10/12, 19h56 a 20h09, `-k "not ServiceContractTest"` e `-x`, a partir de `backend/`): `1126 passed, 42 skipped, 4 deselected, 39 warnings in 751.91s`.
+
 - **As suas declarações da ABBA que ainda faltam:**
   - a câmera, o combustível e o pneu;
   - as janelas abertas em B1 e B2;
@@ -521,6 +556,6 @@ Fica para depois da retenção, porque depende dos três resultados.
   - a entrada nos boxes;
   - e por que o A2 não gravou (se o backend estava aberto, em que pasta e com que comando).
   - Uma entrada nos boxes declarada muda as contas, e eu as refaço. As outras declarações só entram no registro.
-- **Se aparecer uma gravação do A2,** refaço a Parte D com os quatro blocos.
-- **A Parte E (a retenção):** a partir de **11/12, às 19h41**, sem o app do jogo e sem instalar a versão do pedido 58 antes dela. Confira que a gravação começou (roteiro, item 2).
+- **O novo A2:** depois de "terminei o A2", a conferência e as contas com os quatro blocos (item D.4). O parágrafo da ABBA na Parte F e a linha do quadro são reescritos.
+- **A Parte E (a retenção):** a partir de 24 h depois do último quadro da gravação do novo A2, sem o app do jogo e sem instalar a versão do pedido 58 antes dela. Confira que a gravação começou (roteiro, item 2).
 - **A Parte F:** o resultado da retenção, o objetivo h e a última linha do quadro saem depois da retenção.
