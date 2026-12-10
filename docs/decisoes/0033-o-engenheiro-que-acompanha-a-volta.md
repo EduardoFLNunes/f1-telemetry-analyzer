@@ -871,3 +871,4 @@ Nunca foi implementado: a volta com rodada saía da análise (item 1 desta decis
 - Saída antes do ápice sem chegar 8 km/h mais rápido nem frear 10 m mais tarde não é "chegou rápido demais": o fato dito é que não foi isso.
 - No debriefing, o "até passar limpo" de uma curva que já saiu da cautela vira "depois você passou limpo".
 - Na cautela, o ponto passa a ser o da passagem limpa dele, mas sempre ao menos 20 m antes do da referência: na Junção, as passagens que frearam de 15 m antes até o ponto rodaram ou saíram em 6 de 11, e as que frearam mais cedo, em 0 de 29. E, quando a causa é o acelerador, o conselho sobre ele continua na frase junto da mudança.
+- Com cautela, a frase "Mude" diz quantos metros mais cedo, porque o ponto novo pode ser dito por outro marco.

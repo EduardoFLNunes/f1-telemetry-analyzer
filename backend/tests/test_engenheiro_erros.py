@@ -181,7 +181,8 @@ def test_rodar_de_novo_na_mesma_curva_muda_o_ponto_e_a_forca():
     assert depois["cautela"] and e.cautela["C02"]["sFreada"] < antes["sFreada"]
     assert depois["sFreada"] == pytest.approx(e.cautela["C02"]["sFreada"], abs=0.1)
     assert depois["intensidade"] == A.um_abaixo(antes["intensidade"])
-    assert "Mude:" in e.tirar_mensagens()[-1]["texto"]
+    texto = e.tirar_mensagens()[-1]["texto"]
+    assert "Mude:" in texto and "20 metros mais cedo que o normal, até passar limpo." in texto
 
 
 def test_duas_passagens_limpas_desfazem_a_cautela():

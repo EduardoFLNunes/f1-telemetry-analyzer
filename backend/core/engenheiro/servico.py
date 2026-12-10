@@ -999,6 +999,10 @@ class Engenheiro:
             self._fichas_com_cautela.pop(nome, None)
             self._planejar_o_foco()
             mudanca = (self._ficha_de(nome) or {}).get("acaoCurta")
+            # o marco do ponto novo pode ser outro: sem dizer o quanto, nao se ouve que e mais cedo
+            cedo = int(5 * round(((float(fb["sFreada"]) - ponto) % self.L) / 5))
+            if mudanca and 0 < cedo < self.L / 2:
+                mudanca = f"{mudanca}, {cedo} metros mais cedo que o normal"
         texto = I.fala_do_erro(N.falado(nome), ev["tipo"], c, vez, fb.get("acaoCurta") if vez == 1 else None, mudanca)
         self._mensagens.append(self._mensagem(f"erro · {N.escrito(nome)}", texto, 12.0, ordem=ORDEM_DO_TREINO))
         self.bloco["erros"].setdefault(nome, []).append(texto)
