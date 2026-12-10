@@ -527,7 +527,7 @@
   - vai de 20h06:03 a 20h25:18 (19,3 min de pista, acima dos 15 do item 3.1);
   - o `player.jsonl` parou de receber escrita às 20h25:19. Às 20h26, o backend ainda ocupava a porta 8000 (processo 33316), e a coordenação pediu ao Eduardo que o feche. A leitura foi feita às 20h26, com o arquivo já parado;
   - foi lida com o mesmo `historico_55_ler.py`, em 10 s;
-  - **(conferido às 20h35)** o `player.jsonl` continuava com o mesmo tamanho (289.733.557 bytes) e a mesma hora (20h25:19), e a porta 8000 já estava livre. A gravação estava completa quando foi lida.
+  - **(conferido às 20h30)** o `player.jsonl` continuava com o mesmo tamanho (289.733.557 bytes) e a mesma hora (20h25:19), e a porta 8000 já estava livre. A gravação estava completa quando foi lida.
 - **As voltas:**
 
   | `sequence` | início | tempo | situação |
@@ -554,10 +554,10 @@
   - não há resumo do Content Manager desta sessão;
   - a telemetria dá o mesmo dos outros blocos: o ar a 30,0 °C, a pista a 44,4 °C na mediana e a aderência da superfície 1,0;
   - **o clima pelo `race.ini` é outro desvio do item 3.1,** somado aos do item D.1. Registro sem explicar;
-  - **(conferido às 20h35) o vento e a chuva:**
+  - **(conferido às 20h30) o vento e a chuva:**
     - o `race.ini` do novo A2 e os quatro resumos do Content Manager (A1, B1, B2 e o A2 perdido) têm o vento parado (`SPEED_KMH_MIN=0`, `SPEED_KMH_MAX=0`, direção 175°);
     - nenhum deles tem chave de chuva, umidade ou poças;
-    - às 20h35, ainda não havia resumo do Content Manager do novo A2.
+    - às 20h30, ainda não havia resumo do Content Manager do novo A2.
 - **As pausas:**
   - o último quadro de B2 foi às 19h22:46. O A2 perdido rodou das 19h23:54 às 19h40:14, e o jogo abriu de novo às 20h05:28;
   - o novo A2 vem cerca de 43 min depois de B2, com cerca de 16 min de pista sem o sistema e sem gravação no meio (item D.4).
