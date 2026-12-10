@@ -178,6 +178,8 @@
 ### 2. A retenção (pelo menos 24 horas depois do fim de A2)
 
 - **A hora mínima:** a conta usa o último quadro de A2 e o começo da gravação da retenção. Eu digo a hora mínima exata na conferência da ABBA.
+  - **(acrescentado em 10/12, na Parte D) A hora mínima é 11/12, às 19h41.** O A2 não foi gravado (Parte D, item D.1), então não há último quadro. Uso o fim mais tardio que existe: o fim da rodada do jogo do A2, às 19h40:14 de 10/12 (o `log.txt` e o `race_out.json` do jogo). O último quadro de B2 é anterior, às 19h22:46.
+- **(acrescentado em 10/12) Confira que está gravando.** Depois da volta de saída, antes das voltas que contam, confira se apareceu uma pasta nova em `C:\Users\Dokas\Desktop\f1-telemetry-analyzer\data\recordings`, com a data e a hora da retenção. Se não aparecer, pare e me chame. Foi essa a falha do A2.
 - **O app do jogo já fica fora** depois de A2. **Não o reinstale** até a retenção. Confira o **False** do passo 2.
 - **Os passos:**
   1. abra o backend com o engenheiro desligado (o passo 3);
@@ -287,6 +289,126 @@
 - **Chave `voltas`:** uma linha por volta (C.1).
 - **Chave `sessoes`:** uma linha por sessão, com a mediana das limpas, a mediana das voltas acumuladas, a curva sem o sistema e o modelo.
 - **Chaves `principal` e `sensibilidades`:** os coeficientes e os intervalos.
+
+## Parte D — A sessão ABBA (10/12)
+
+- **A sessão foi em 10/12, entre 18h13 e 19h40.** O aviso "terminei a ABBA" chegou pela sessão de coordenação às 19h40 de 10/12.
+- **A conferência e o tratamento do A2 ausente** (itens D.1 e D.2) foram escritos e commitados **antes de qualquer conta** da ABBA. Até esse commit, eu tinha visto só a classificação das voltas (os tempos volta a volta, as limpas e as completas). Não tinha calculado nenhuma mediana, diferença ou intervalo.
+- Todas as horas são locais (as dos nomes das gravações).
+
+### D.1 A conferência da sessão (ADR 0036, item 3.5)
+
+**Os blocos e a ordem**
+
+| bloco | gravação | do primeiro ao último quadro | voltas gravadas | completas | limpas | registro do engenheiro |
+|---|---|---|---|---|---|---|
+| A1 | `2026-12-10_18-13-16_vhe_interlagos` | 18h13:14 a 18h26:56 (13,7 min) | 9 | 7 | 7 | não existe |
+| B1 | `2026-12-10_18-30-00_vhe_interlagos` | 18h29:59 a 18h56:55 (26,9 min) | 13 | 10 | 5 | existe |
+| B2 | `2026-12-10_19-07-20_vhe_interlagos` | 19h07:19 a 19h22:46 (15,4 min) | 10 | 8 | 6 | existe |
+| A2 | **nenhuma** | o jogo rodou de 19h23:54 a 19h40:14 | — | — | — | — |
+
+- **O A2 não foi gravado.**
+  - O jogo foi aberto de novo depois de B2: o `race.ini` e o `assists.ini` foram gravados às 19h23:54, e o `log.txt` e o `race_out.json` às 19h40:14.
+  - Nesse intervalo, nenhuma pasta `data\recordings` ganhou gravação: nem a principal, nem a das outras pastas do repositório, nem a do app instalado. Nada dentro de `data\` mudou depois de 19h23.
+  - O `race_out.json` é o registro do próprio jogo dessa rodada: 9 voltas (a volta 0 é a de saída). O jogo marca 5 como válidas: 1:28,344, 1:27,792, 1:27,423, 1:28,085 e 1:30,177. As voltas 3, 5 e 6 têm corte.
+  - Esse arquivo fica só registrado aqui. Ele não tem o `isAIControlled`, as perdas por curva nem a conferência da rodada e do relógio. Por isso, ele não entra em nenhuma medida (ADR 0036, item 1: um bloco que falha "fica como veio" e "não é trocado por outro escolhido depois").
+  - Perguntei à coordenação se o backend estava aberto no A2, em que pasta e com que comando. **Se aparecer uma gravação do A2, refaço as contas.**
+- **Os outros desvios do item 3.1:**
+  - **Nenhum bloco chegou a 8 limpas:** A1 teve 7, B1 5 e B2 6. Cada bloco entra como veio, com todas as suas voltas completas: A1 7, B1 10 e B2 8.
+  - **O tempo de pista:**
+    - B1 ficou com 26,9 min, acima dos 15. Ele inclui uma parada nos boxes: o carro parou na pista perto de 18h40:49, foi para os boxes às 18h41:19 e saiu às 18h44:27.
+    - B2 ficou com 15,4 min, pouco acima.
+  - **As pausas entre os blocos:**
+    - A1→B1: cerca de 3 min (18h26:56 a 18h29:59);
+    - B1→B2: cerca de 10 min (18h56:55 a 19h07:19);
+    - B2→A2: cerca de 1 min (19h22:46 a 19h23:54, a abertura do jogo).
+    - Duas ficam abaixo dos 5 min do item 3.1.
+  - **B1 e B2 foram gravados pelo mesmo backend.** A gravação de B1 foi fechada às 19h07:20, e a de B2 começou no mesmo segundo. As de A1 e B2 não têm a hora de fim no `metadata.json`, o que acontece quando o backend é fechado com o terminal.
+  - **As 13 voltas gravadas em B1 batem com as 13 que o Eduardo declarou.**
+  - **A volta de B1 depois da parada:**
+    - a `sequence` 5 contém a ida aos boxes e a saída, e já fica fora (boxes);
+    - a `sequence` 6 (1:28,203, limpa) começa às 18h46:02, já em volta lançada, e conta.
+
+**O preset**
+
+- Os arquivos do jogo são sobrescritos a cada abertura. Só sobraram o `race.ini` e o `assists.ini` da abertura das 19h23:54, a do A2, que não tem gravação.
+- **O `race.ini` dessa abertura:**
+  - `vhe_interlagos`, traçado `gp`, `rss_formula_rss_3_v6_2026`, acerto padrão;
+  - `WEATHER.NAME=4_mid_clear`, `AMBIENT=26`, `ROAD=37`, `SUN_ANGLE=-16`.
+- **A diferença registrada:**
+  - a prática de 03/12 foi com `sol_04_windy` e `ROAD=29` (relatório da prática do pedido 55);
+  - o ADR 0036 e o roteiro pediam esse preset.
+  - Registro a diferença sem explicar.
+- **O `assists.ini` dessa abertura:** ABS 1, controle de tração 1, as outras ajudas desligadas, dano 100, consumo e desgaste 1.
+- **A telemetria de cada bloco** (o ar e a pista, uma amostra a cada 300 quadros):
+  - nas três gravações, o ar ficou em 30,0 °C e a pista em 44,4 °C, na mediana;
+  - na prática de 03/12, foram 29,7 °C e 44,4 °C;
+  - na linha de base 1 de 03/12, com garoa, foram 19,0 °C e 24,6 °C.
+  - Pela telemetria, os três blocos gravados tiveram as mesmas temperaturas da prática de 03/12.
+
+**As chaves do engenheiro**
+
+- O `data\radio\engenheiro_config.json` continua o de 03/12, às 22h47: ligado, iniciante, escopo "inteira", 8 voltas, voz `piper:pt_BR-cadu-medium`.
+- Nos registros de B1 e B2, não há nenhuma entrada `config`, e todos os planos são iniciante/"inteira". **As chaves não mudaram.**
+
+**O sistema desligado em A e ligado em B**
+
+- **O registro do engenheiro** (`.engenheiro.jsonl`):
+  - não existe em A1;
+  - existe em B1, com 146 entradas (57 lembretes, 46 com voz) e B2 com 129 (41 lembretes, 37 com voz).
+- **O registro do rádio** (`.jsonl`):
+  - **existe em A1,** com 13 entradas: 7 resumos, 4 do coach e 2 análises, nenhuma do engenheiro;
+  - a linha de base 1 de 03/12, também sem retorno, tem o mesmo tipo de registro: 10 entradas, 7 resumos e 3 do coach;
+  - o registro mostra que o backend produziu as entradas, não que alguma tocou no jogo;
+  - B1 tem 21 entradas (8 do engenheiro), e B2 tem 23 (16 do engenheiro).
+- **O app do jogo:**
+  - na abertura do A2, o `log.txt` do jogo não cita `radio_engenheiro` nenhuma vez, e a pasta `apps\lua` não tem o app, como o roteiro pede;
+  - para A1, os arquivos do jogo já foram sobrescritos;
+  - a declaração do Eduardo sobre o app ainda não chegou.
+
+**As curvas instruídas** (a regra do pedido 55, `instruidas_pelo_registro`, nos registros de B1 e B2)
+
+- **9 das 14 curvas foram instruídas:**
+  - com fala: C01, C04, C06, C12 e C14;
+  - só com bipe planejado: C02, C07, C08 e C10.
+- **5 curvas ficaram sem nenhuma fala ou bipe:** C03, C05, C09, C11 e C13.
+- **Há controle.** A previsão que fiz na Parte B e no ADR 0036, item 5 ("com o escopo inteira, a conta por curva fica sem controle"), estava errada. Pela regra do ADR, a comparação do item 3.3.5 é feita.
+
+**O que o Eduardo declarou** (repassado pela coordenação às 19h40 de 10/12)
+
+- Fez 13 voltas em B1 e não sabe quantas contaram.
+- Toda instrução de frenagem do rádio era "freie forte". Toda vez que freou forte, o carro rodou: na Ferradura (C06), quando o rádio pedia para frear depois da placa de 50, e na Junção (C12).
+- Quase desligou o engenheiro, que estava atrapalhando nesses dois pontos.
+- O engenheiro ajudou muito no S do Senna (C01).
+- O engenheiro não explicou por que ele rodou.
+- **Ainda não vieram:**
+  - a câmera, o combustível e o pneu;
+  - as janelas abertas em B1 e B2;
+  - a porta 8000 nas trocas;
+  - o bloco reiniciado;
+  - o retorno em A1 ou A2;
+  - a entrada nos boxes.
+- **A curva de maior perda nas voltas com rodada** (só descrição, não é medida):
+  - em B1: C12 (Junção) duas vezes, C07, C10 duas vezes (uma delas na volta dos boxes) e C05;
+  - em B2: C06 (Ferradura) e C05;
+  - em A1: nenhuma rodada nas voltas completas.
+
+### D.2 Como o A2 ausente entra nas contas (decidido antes das contas)
+
+- **A regra:** o ADR 0036, item 1, aplicado ao pé da letra. O A2 fica registrado como não gravado. As contas usam o que existe: **"sem o sistema" é só A1, e "com o sistema" é B1 mais B2.** O bootstrap continua estratificado por bloco (A1, B1, B2), com 10.000 reamostragens, a semente 57 e os percentis.
+- **O que se perde:** o desenho ABBA existe para equilibrar a prática do dia (item 3.4).
+  - Sem A2, todas as voltas sem o sistema são as primeiras do dia, e todas as com o sistema vêm depois.
+  - A prática do próprio dia favorece B.
+  - **Por isso, qualquer que seja o intervalo, a diferença não pode ser lida como o efeito do sistema.** O critério do item 3.2 é calculado e relatado, mas o veredito fica **"não interpretável (ABBA incompleta, sem A2)"**.
+  - O objetivo h não diz "confirmado" com base nesta conta.
+- **As medidas secundárias:**
+  - todas as completas e a taxa de limpas: calculadas como no item 3.3, com a mesma ressalva;
+  - os pares vizinhos: só A1 − B1; A2 − B2 fica **"não calculável"**;
+  - a regressão: `d` e `e` são calculados e relatados com o aviso.
+    - Sem A2, B e "ordem" quase coincidem: as limpas de A1 têm ordem de 1 a 7, e as de B, de 12 a 30.
+    - O `d` só se separa do `e` pela variação dentro dos blocos.
+  - por curva: as instruídas (9) contra o controle (5), A1 contra B1 mais B2, com a mesma ressalva.
+- **A retenção não depende do A2:** a medida principal é A1 contra a retenção.
 
 ## Parte F — O texto para a monografia e o quadro (parcial: só a série temporal)
 
