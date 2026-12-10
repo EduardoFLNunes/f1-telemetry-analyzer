@@ -193,11 +193,13 @@ def test_a_causa_do_engenheiro_vem_da_causa_do_45():
 # ── os blocos e o s_fala ────────────────────────────────────────────────
 
 def _volta_de_teste(track, v_ms=50.0):
-    """Uma volta a velocidade constante: freia de 380 a 420 m e acelera cheio desde 470 m."""
+    """Uma volta a velocidade constante fora da C02: freia de 380 a 420 m, tira 80 km/h (de 180 para 100 em 440 m,
+    pedido 58: sem queda de velocidade a freada e "so um toque") e acelera cheio desde 470 m."""
     s = np.asarray(track.s, float)
     freio = np.where((s >= 380) & (s < 420), 0.8, 0.0)
     acel = np.where((s >= 380) & (s < 470), 0.2, 1.0)
-    return {"elapsed": s / v_ms, "velocidade": np.full(s.size, v_ms * 3.6), "freio": freio, "acelerador": acel,
+    v = v_ms * 3.6 - 80.0 * np.interp(s, [380.0, 440.0, 470.0], [0.0, 1.0, 0.0])
+    return {"elapsed": s / v_ms, "velocidade": v, "freio": freio, "acelerador": acel,
             "lateral": np.zeros(s.size)}
 
 
@@ -984,19 +986,20 @@ def test_os_textos_dos_tres_niveis_saem_das_medidas_e_se_adaptam():
     seguinte = E._seguinte(E.tipo_da_curva(g, track, trechos, 0), 1)
     t = E.textos_da_curva(m, 2, E.tipo_da_curva(g, track, trechos, 1), seguinte, L)
     # decisoes de 02/12 a tarde, item 9: o iniciante recebe a referencia e a acao mais importante; o amador, as acoes;
-    # o pro, tambem a minima e os numeros (sem `acao`, a intensidade padrao e forte)
-    assert t["iniciante"] == "Dois, à esquerda: freie forte e reto quase na placa de 100."
-    assert t["amador"] == ("Dois: pela direita, freie forte quase na placa de 100, contorne controlando o freio e o "
+    # o pro, tambem a minima e os numeros. Pedido 58: sem `acao`, a intensidade sai das velocidades da passagem
+    # (180 para 110 e 39 %: médio), nunca "forte" por padrao
+    assert t["iniciante"] == "Dois, à esquerda: freie médio e reto quase na placa de 100."
+    assert t["amador"] == ("Dois: pela direita, freie médio quase na placa de 100, contorne controlando o freio e o "
                            "acelerador e acelere no ápice.")
-    assert t["pro"].startswith("Dois: freie forte a 10 do 100, reto, de 180 para ") and "mínima 11" in t["pro"]
-    ta = E.textos_da_curva(m, 2, "frenagem", seguinte, L, acao={"classe": "médio", "marcha": 3})
-    assert ta["iniciante"] == "Dois, à esquerda: freie médio e reto quase na placa de 100."
-    assert "freie médio quase na placa de 100, reduza para a terceira, contorne" in ta["amador"]
+    assert t["pro"].startswith("Dois: freie médio a 10 do 100, reto, de 180 para ") and "mínima 11" in t["pro"]
+    ta = E.textos_da_curva(m, 2, "frenagem", seguinte, L, acao={"classe": "forte", "marcha": 3})
+    assert ta["iniciante"] == "Dois, à esquerda: freie forte e reto quase na placa de 100."
+    assert "freie forte quase na placa de 100, reduza para a terceira, contorne" in ta["amador"]
     assert ", reduza para a terceira." in ta["pro"]
     # a referencia nova freia 50 m antes e acelera 30 m depois da minima: a frase muda sozinha
     g2 = _volta_da_c02(track, freada=340.0, cheio=485.0)
     t2 = E.textos_da_curva(E.medidas_da_curva(g2, track, trechos, 1, "esquerda", PLACA_E_ZEBRA), 2, "frenagem", seguinte, L)
-    assert "freie forte e reto 50 metros antes da placa de 100." in t2["iniciante"]
+    assert "freie médio e reto 50 metros antes da placa de 100." in t2["iniciante"]
     assert "acelere na saída" in t2["amador"]
 
 
@@ -1176,7 +1179,7 @@ def test_o_retorno_depois_da_curva_e_a_prioridade_da_curva_seguinte():
         ditas += Engenheiro.no_quadro(e, float(s), 180.0, True, False)
     r = e._retornos_da_volta["C02"]
     # decisoes de 02/12 a tarde, item 11: o que aconteceu e o que fazer na proxima volta
-    assert r["texto"] == "Dois: freou 44 metros antes do ponto. Na próxima, freie forte antes da placa de 100." \
+    assert r["texto"] == "Dois: freou 44 metros antes do ponto. Na próxima, freie médio antes da placa de 100." \
         and r["aplicada"] is False
     assert r["agendado"] and r["dito"] and r["sFala"] == pytest.approx(610.0 + 3.0 * 50.0, abs=10.0)
     assert [f["tipo"] for f in ditas] == ["ficha", "retorno"]

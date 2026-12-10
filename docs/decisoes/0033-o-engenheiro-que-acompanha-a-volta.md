@@ -863,3 +863,10 @@ Nunca foi implementado: a volta com rodada saía da análise (item 1 desta decis
 **Repetir o erro muda a orientação.** Na segunda vez na mesma curva da sessão, a ficha passa a pedir uma classe a menos e o ponto de frenagem seguro do piloto (a última passagem limpa dele ou, sem ela, 20 m antes da referência), até 2 passagens limpas.
 
 **A explicação.** A frase do erro termina com a técnica da curva. Com o carro parado por 10 s e ao menos uma volta contada no bloco, o debriefing sai sem esperar as `treinoVoltas` voltas (hoje contaram 5 de 13, e o bloco de 8 nunca fechou).
+
+**Ajustes de 10/12, DEPOIS de ver as gravações** (o que está acima foi fixado antes). Os replays das sessões de 03/12 e de 10/12 mostraram quatro falhas, e as regras abaixo as corrigem. Elas foram escolhidas olhando para essas gravações, então os replays seguintes não são uma validação independente.
+- Um erro dentro da freada de uma curva (de 20 m antes do ponto da referência até a saída) é dessa curva, mesmo que o ápice de uma curva de pé embaixo esteja mais perto. Sem isso, a rodada na freada do Bico de Pato saía como erro da Curva 9.
+- Uma passagem com o carro de lado, fora da pista ou abaixo de 40 km/h não serve de passagem limpa nem gera aviso de traçado. Sem isso, saía "mínima 4 contra 83".
+- Uma freada que começa com menos de 85 % da velocidade da referência não vira passagem limpa de comparação. Sem isso, saía "chegou 46 quilômetros por hora mais rápido que na sua volta limpa".
+- Saída antes do ápice sem chegar 8 km/h mais rápido nem frear 10 m mais tarde não é "chegou rápido demais": o fato dito é que não foi isso.
+- No debriefing, o "até passar limpo" de uma curva que já saiu da cautela vira "depois você passou limpo".

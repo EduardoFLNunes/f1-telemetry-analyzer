@@ -116,7 +116,7 @@ def test_o_detalhe_compara_com_a_passagem_limpa_dele():
     assert c["detalhe"] == "freou 20 metros depois da sua volta limpa"
     c = I.causa(_evento(freio=0.9), 350.0, L, {"sFreada": 240.0, "vFreadaKmh": 232.0},
                 {"sFreada": 240.0, "vFreadaKmh": 220.0})
-    assert c["detalhe"] == "chegou 12 quilômetros por hora mais rápido que o da sua volta limpa"
+    assert c["detalhe"] == "chegou 12 quilômetros por hora mais rápido que na sua volta limpa"
 
 
 def test_a_frase_diz_o_porque_e_na_segunda_vez_muda_a_orientacao():
@@ -187,6 +187,7 @@ def test_duas_passagens_limpas_desfazem_a_cautela():
     for n in range(2):
         amostras, k = _rodada_na_c02(e, 100.0 * n)
         _dirigir(e, amostras)
+    e.rastreador.zerar()                    # as voltas seguintes nao tem o carro de lado
     for _ in range(3):                      # a primeira fecha a passagem da rodada, que nao conta
         e._fechar_a_passagem(e._k("C02"), True)
     assert "C02" not in e.cautela and not e._ficha_de("C02")["cautela"]
@@ -203,3 +204,31 @@ def test_parado_nos_boxes_o_debriefing_traz_o_erro_sem_esperar_o_bloco():
     ms = e.tirar_mensagens()
     assert e.debriefing["entregue"] and any("você rodou" in m["texto"] for m in ms)
     assert not any("Box" in m["texto"] for m in ms)
+
+
+def test_o_que_o_replay_mostrou_curva_de_pe_embaixo_nao_toma_a_freada_da_seguinte():
+    from types import SimpleNamespace
+
+    from core.engenheiro.servico import Engenheiro
+
+    def trecho(nome, entrada, apice, saida):
+        return SimpleNamespace(nome=nome, tem_curva=True, entrada_s=entrada, apice_s=apice, saida_s=saida)
+
+    e = SimpleNamespace(L=4000.0, trechos=[trecho("C09", 2500, 2580, 2640), trecho("C10", 2680, 2760, 2800)],
+                        fichas_base={"C09": {"sFreada": None}, "C10": {"sFreada": 2620.0}})
+    assert Engenheiro._curva_de(e, 2660.0) == 1      # mais perto do apice da C09, mas ja na freada da C10
+    assert Engenheiro._curva_de(e, 2570.0) == 0
+
+
+def test_a_saida_antes_do_apice_sem_chegar_mais_rapido_nem_mais_tarde_nao_e_chegou_rapido():
+    c = I.causa(_evento("saída", s=200.0), 350.0, L, {"sFreada": 210.0, "vFreadaKmh": 211.0},
+                {"sFreada": 240.0, "vFreadaKmh": 220.0})
+    assert c["codigo"] == "saiu na entrada" and "não foi por chegar mais rápido" in c["fato"]
+
+
+def test_a_passagem_quase_parada_ou_fora_da_pista_nao_serve_de_limpa():
+    r = I.Rastreador(L)
+    for i, (v, rodas) in enumerate([(200.0, 0), (30.0, 0), (80.0, 0)]):
+        r.quadro({"t": i * 0.1, "s": 100.0 + 10 * i, "v": v, "freio": 0.0, "acelerador": 0.0, "latg": 0.0,
+                  "deriva": 0.0, "rodasFora": rodas})
+    assert r.passou_mal(90.0, 150.0) and not r.passou_mal(115.0, 150.0)

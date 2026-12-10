@@ -55,7 +55,10 @@ PARADO_KMH = 5.0                  # item 6: os boxes, com o carro parado
 PARADO_PARA_O_DEBRIEFING_S = 10.0
 MESMO_ERRO_S = 15.0               # outro disparo na mesma curva antes disto e o mesmo erro
 LIMPAS_PARA_VOLTAR = 2
+FOLGA_DA_FRENAGEM_M = 20.0
+FRACAO_DA_CHEGADA_LIMPA = 0.85
 RECUO_SEM_PASSAGEM_LIMPA_M = 20.0
+ANTES_DA_FRENAGEM_DA_REFERENCIA_M = 80.0   # o piloto freia antes da referencia (34 a 50 m na sessao de 10/12)
 TRACADO_PERDIDO_M = 2.5
 TRACADO_PERDIDO_S = 0.5
 VOLTAS_ENTRE_AVISOS_DE_TRACADO = 2
@@ -912,20 +915,28 @@ class Engenheiro:
         return self._fichas_com_cautela[nome]
 
     def _curva_de(self, s: float) -> Optional[int]:
-        """A curva do erro em `s`: da frenagem (ou 50 m antes da entrada) a 80 m depois da saida; fora, a mais perto."""
+        """A curva do erro em `s`: de 80 m antes da frenagem da referencia (sem ela, 50 m antes da entrada) a 80 m
+        depois da saida; em duas, a que ja esta na frenagem ou dentro dela (uma curva de pe embaixo nao toma a freada
+        da curva seguinte) e depois a de apice mais perto; em nenhuma, a mais perto."""
         melhor = None
         for k, t in enumerate(self.trechos):
             if not t.tem_curva:
                 continue
             fb = self.fichas_base.get(t.nome) or {}
-            de = float(fb["sFreada"]) if fb.get("sFreada") is not None else float(t.entrada_s) - 50.0
+            de = (float(fb["sFreada"]) - ANTES_DA_FRENAGEM_DA_REFERENCIA_M if fb.get("sFreada") is not None
+                  else float(t.entrada_s) - 50.0)
             ate = float(t.saida_s) + 80.0
             vao = (ate - de) % self.L
             pos = (float(s) - de) % self.L
             fora = 0.0 if pos <= vao else min(pos - vao, self.L - pos)
             apice = abs((float(s) - float(t.apice_s) + self.L / 2) % self.L - self.L / 2)
-            if melhor is None or (fora, apice) < melhor[0]:
-                melhor = ((fora, apice), k)
+            na_freada = False
+            if fb.get("sFreada") is not None:
+                ini = float(fb["sFreada"]) - FOLGA_DA_FRENAGEM_M
+                na_freada = (float(s) - ini) % self.L <= (float(t.saida_s) - ini) % self.L
+            ordem = (fora, not na_freada, apice)
+            if melhor is None or ordem < melhor[0]:
+                melhor = (ordem, k)
         return None if melhor is None else melhor[1]
 
     def amostra(self, quadro: Dict[str, Any], pos: Dict[str, Any], ia: bool = False) -> None:
@@ -1008,8 +1019,19 @@ class Engenheiro:
             return
         self._ultima_suja.discard(nome)
         busca = R.inicio_da_busca_da_freada(self.trechos, k)
+        fb = self.fichas_base.get(nome) or {}
+        sf = None if fb.get("sFreada") is None else float(fb["sFreada"])
+        de = busca
+        if sf is not None and (float(x.apice_s) - (sf - 150.0)) % self.L > (float(x.apice_s) - busca) % self.L:
+            de = sf - 150.0
+        if self.rastreador.passou_mal(de, float(x.saida_s)):
+            return          # nem limpa, nem tracado: o erro foi contado na curva vizinha
         fr = self.rastreador.frenagem(busca, float(x.apice_s))
-        if fr is not None:
+        # quem chega na freada muito devagar (acabou de se recuperar) nao e comparacao para a proxima
+        v0 = None
+        if sf is not None and self.modelo is not None:
+            v0, _ = A.velocidades(self.modelo["grade"], self.track, sf, float(x.saida_s))
+        if fr is not None and (v0 is None or fr["vFreadaKmh"] >= FRACAO_DA_CHEGADA_LIMPA * v0):
             self.limpas[nome] = fr
         c = self.cautela.get(nome)
         if c is not None:
@@ -1261,7 +1283,12 @@ class Engenheiro:
         itens: List[Dict[str, Any]] = []
         # pedido 58: os erros primeiro (a ultima frase de cada curva, que ja traz a causa e o que mudar)
         for nome, textos in b["erros"].items():
-            itens.append({"tipo": "erro", "trecho": nome, "texto": textos[-1]})
+            texto = textos[-1]
+            if " Mude: " in texto and nome not in self.cautela:     # ja saiu da cautela: o "ate passar limpo" venceu
+                acao = (self.fichas_base.get(nome) or {}).get("acaoCurta")
+                texto = texto[:texto.index(" Mude: ")] + " Depois você passou limpo." + (
+                    f" Siga: {acao}." if acao else "")
+            itens.append({"tipo": "erro", "trecho": nome, "texto": texto})
         for nome, rs in b["retornos"].items():
             fb = self._ficha_de(nome)
             if fb is None or not rs:
@@ -1279,7 +1306,8 @@ class Engenheiro:
             texto = E.texto_da_curva_no_bloco(nome, R.numero_da_curva(nome), sum(ps), difs, nivel, exp.get("medidas"),
                                               self.L, self.pontos_dos_marcos,
                                               (exp.get("textos") or {}).get("iniciante") if nivel == "iniciante" else None,
-                                              acao_curta=(self._ficha_de(nome) or {}).get("acaoCurta"))
+                                              acao_curta=((self._ficha_de(nome) if nome in self.cautela
+                                                           else self.fichas_base.get(nome)) or {}).get("acaoCurta"))
             curvas.append({"tipo": "curva", "trecho": nome, "perdaNoBlocoS": round(sum(ps), 3), "texto": texto})
         curvas.sort(key=lambda c: -c["perdaNoBlocoS"])
         itens.extend(curvas)
