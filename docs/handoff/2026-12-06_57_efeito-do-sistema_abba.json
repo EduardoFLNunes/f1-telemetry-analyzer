@@ -1,0 +1,1742 @@
+{
+ "pedido": "57, Parte D: a sessão ABBA (ADR 0036, item 3)",
+ "gerado_em": "2026-12-10T19:54:44",
+ "blocos_dados": {
+  "A1": "2026-12-10_18-13-16_vhe_interlagos",
+  "B1": "2026-12-10_18-30-00_vhe_interlagos",
+  "B2": "2026-12-10_19-07-20_vhe_interlagos"
+ },
+ "blocos_sem_gravacao": [
+  "A2"
+ ],
+ "fora_pelo_piloto": [],
+ "regras": {
+  "origem": "isAIControlled",
+  "completa_limpa_rodada": "historico_55_analise.classificar",
+  "por_bloco": "as 8 primeiras limpas; as completas até o fim da 8.ª limpa; com menos de 8, todas",
+  "bootstrap": "estratificado por bloco, semente 57, 10000 reamostragens, percentis"
+ },
+ "curvas": [
+  "C01-esq",
+  "C02-dir",
+  "C03-esq",
+  "C04-esq",
+  "C05-esq",
+  "C06-dir",
+  "C07-dir",
+  "C08-esq",
+  "C09-dir",
+  "C10-dir",
+  "C11-esq",
+  "C12-esq",
+  "C13-esq",
+  "C14-esq"
+ ],
+ "instruidas": [
+  "C01",
+  "C02",
+  "C04",
+  "C06",
+  "C07",
+  "C08",
+  "C10",
+  "C12",
+  "C14"
+ ],
+ "nao_instruidas": [
+  "C03",
+  "C05",
+  "C09",
+  "C11",
+  "C13"
+ ],
+ "registros_do_engenheiro": {
+  "B1": {
+   "falas": {
+    "C01": 10,
+    "C04": 25,
+    "C06": 14,
+    "C12": 8,
+    "C14": 10
+   },
+   "primeira_fala": {
+    "C01": "2026-12-10T18:34:18",
+    "C04": "2026-12-10T18:32:50",
+    "C06": "2026-12-10T18:33:04",
+    "C12": "2026-12-10T18:37:59",
+    "C14": "2026-12-10T18:34:06"
+   },
+   "bipes_planejados": {
+    "C01": 7,
+    "C02": 7,
+    "C04": 7,
+    "C06": 7,
+    "C07": 7,
+    "C08": 7,
+    "C10": 7,
+    "C12": 7
+   },
+   "mudancas_das_chaves": []
+  },
+  "B2": {
+   "falas": {
+    "C01": 8,
+    "C04": 19,
+    "C06": 13,
+    "C12": 7,
+    "C14": 8
+   },
+   "primeira_fala": {
+    "C01": "2026-12-10T19:11:04",
+    "C04": "2026-12-10T19:09:56",
+    "C06": "2026-12-10T19:10:09",
+    "C12": "2026-12-10T19:17:19",
+    "C14": "2026-12-10T19:10:53"
+   },
+   "bipes_planejados": {
+    "C01": 7,
+    "C02": 7,
+    "C04": 7,
+    "C06": 7,
+    "C07": 7,
+    "C08": 7,
+    "C10": 7,
+    "C12": 7
+   },
+   "mudancas_das_chaves": []
+  }
+ },
+ "blocos": {
+  "A1": {
+   "sessao": "2026-12-10_18-13-16_vhe_interlagos",
+   "voltas_gravadas": 9,
+   "completas": 7,
+   "limpas": 7,
+   "completas_com_rodada": 0,
+   "mediana_limpas_s": 90.562,
+   "melhor_limpa_s": 87.838,
+   "mediana_completas_s": 90.562,
+   "taxa_limpas": 1.0,
+   "menos_de_8_limpas": true
+  },
+  "B1": {
+   "sessao": "2026-12-10_18-30-00_vhe_interlagos",
+   "voltas_gravadas": 13,
+   "completas": 10,
+   "limpas": 5,
+   "completas_com_rodada": 5,
+   "mediana_limpas_s": 88.203,
+   "melhor_limpa_s": 87.884,
+   "mediana_completas_s": 95.332,
+   "taxa_limpas": 0.5,
+   "menos_de_8_limpas": true
+  },
+  "B2": {
+   "sessao": "2026-12-10_19-07-20_vhe_interlagos",
+   "voltas_gravadas": 10,
+   "completas": 8,
+   "limpas": 6,
+   "completas_com_rodada": 2,
+   "mediana_limpas_s": 88.029,
+   "melhor_limpa_s": 87.422,
+   "mediana_completas_s": 88.422,
+   "taxa_limpas": 0.75,
+   "menos_de_8_limpas": true
+  }
+ },
+ "principal": {
+  "sem_o_sistema_s": 90.562,
+  "com_o_sistema_s": 88.074,
+  "voltas_limpas": {
+   "sem": 7,
+   "com": 11
+  },
+  "diferenca_s": 2.488,
+  "ic95_s": [
+   0.054,
+   5.435
+  ],
+  "pelo_criterio_do_item_3_2": "confirmado (o intervalo todo acima de zero)",
+  "veredito": "não interpretável (ABBA incompleta, sem A2)"
+ },
+ "completas": {
+  "sem_o_sistema_s": 90.562,
+  "com_o_sistema_s": 88.939,
+  "voltas_completas": {
+   "sem": 7,
+   "com": 18
+  },
+  "diferenca_s": 1.623,
+  "ic95_s": [
+   -12.739,
+   5.06
+  ],
+  "pelo_criterio": "não confirmado (o intervalo contém o zero)"
+ },
+ "taxa_limpas": {
+  "sem_o_sistema": 1.0,
+  "com_o_sistema": 0.6111,
+  "diferenca": -0.3889,
+  "ic95": [
+   -0.611,
+   -0.167
+  ],
+  "pelo_criterio": "menos consistente com o sistema"
+ },
+ "pares_vizinhos": {
+  "A1-B1": {
+   "diferenca_s": 2.358,
+   "ic95_s": [
+    0.054,
+    5.435
+   ]
+  },
+  "A2-B2": "não calculável (bloco sem gravação)",
+  "mesmo_lado": "não calculável (só um par)"
+ },
+ "regressao": {
+  "voltas": 18,
+  "a_s": 91.066,
+  "d_s": -1.073,
+  "e_s_por_volta": -0.0757,
+  "ic95_d_s": [
+   -3.404,
+   1.543
+  ],
+  "ic95_e_s": [
+   -0.19,
+   -0.005
+  ],
+  "reamostragens_que_falharam": 0,
+  "correlacao_B_ordem": 0.8871,
+  "nao_estimavel": false
+ },
+ "por_curva": {
+  "completas": {
+   "voltas": {
+    "sem": 7,
+    "com": 18
+   },
+   "por_curva": [
+    {
+     "curva": "C01-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.765,
+     "com_o_sistema_s": 0.376,
+     "diferenca_s": 0.389,
+     "ic95_s": [
+      0.143,
+      0.735
+     ]
+    },
+    {
+     "curva": "C02-dir",
+     "instruida": true,
+     "sem_o_sistema_s": 0.213,
+     "com_o_sistema_s": -0.012,
+     "diferenca_s": 0.225,
+     "ic95_s": [
+      0.062,
+      0.33
+     ]
+    },
+    {
+     "curva": "C03-esq",
+     "instruida": false,
+     "sem_o_sistema_s": 0.341,
+     "com_o_sistema_s": 0.327,
+     "diferenca_s": 0.014,
+     "ic95_s": [
+      -0.096,
+      0.259
+     ]
+    },
+    {
+     "curva": "C04-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.784,
+     "com_o_sistema_s": 0.586,
+     "diferenca_s": 0.198,
+     "ic95_s": [
+      -0.005,
+      0.867
+     ]
+    },
+    {
+     "curva": "C05-esq",
+     "instruida": false,
+     "sem_o_sistema_s": 0.097,
+     "com_o_sistema_s": 0.103,
+     "diferenca_s": -0.007,
+     "ic95_s": [
+      -0.12,
+      0.086
+     ]
+    },
+    {
+     "curva": "C06-dir",
+     "instruida": true,
+     "sem_o_sistema_s": 0.408,
+     "com_o_sistema_s": 0.357,
+     "diferenca_s": 0.05,
+     "ic95_s": [
+      -0.495,
+      0.673
+     ]
+    },
+    {
+     "curva": "C07-dir",
+     "instruida": true,
+     "sem_o_sistema_s": 0.461,
+     "com_o_sistema_s": 0.441,
+     "diferenca_s": 0.02,
+     "ic95_s": [
+      -0.113,
+      0.442
+     ]
+    },
+    {
+     "curva": "C08-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.257,
+     "com_o_sistema_s": 0.385,
+     "diferenca_s": -0.128,
+     "ic95_s": [
+      -0.292,
+      -0.002
+     ]
+    },
+    {
+     "curva": "C09-dir",
+     "instruida": false,
+     "sem_o_sistema_s": 0.27,
+     "com_o_sistema_s": 0.109,
+     "diferenca_s": 0.161,
+     "ic95_s": [
+      0.029,
+      0.292
+     ]
+    },
+    {
+     "curva": "C10-dir",
+     "instruida": true,
+     "sem_o_sistema_s": 0.412,
+     "com_o_sistema_s": 0.268,
+     "diferenca_s": 0.143,
+     "ic95_s": [
+      -0.214,
+      0.342
+     ]
+    },
+    {
+     "curva": "C11-esq",
+     "instruida": false,
+     "sem_o_sistema_s": 0.587,
+     "com_o_sistema_s": 0.281,
+     "diferenca_s": 0.306,
+     "ic95_s": [
+      -0.157,
+      0.369
+     ]
+    },
+    {
+     "curva": "C12-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.925,
+     "com_o_sistema_s": 0.684,
+     "diferenca_s": 0.241,
+     "ic95_s": [
+      -0.225,
+      0.483
+     ]
+    },
+    {
+     "curva": "C13-esq",
+     "instruida": false,
+     "sem_o_sistema_s": 0.124,
+     "com_o_sistema_s": 0.12,
+     "diferenca_s": 0.004,
+     "ic95_s": [
+      -0.246,
+      0.07
+     ]
+    },
+    {
+     "curva": "C14-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.118,
+     "com_o_sistema_s": 0.218,
+     "diferenca_s": -0.099,
+     "ic95_s": [
+      -0.23,
+      0.063
+     ]
+    }
+   ],
+   "grupos": {
+    "instruidas": {
+     "curvas": [
+      "C01-esq",
+      "C02-dir",
+      "C04-esq",
+      "C06-dir",
+      "C07-dir",
+      "C08-esq",
+      "C10-dir",
+      "C12-esq",
+      "C14-esq"
+     ],
+     "soma_sem_s": 4.413,
+     "soma_com_s": 3.489,
+     "diferenca_s": 0.924,
+     "ic95_s": [
+      -9.862,
+      3.798
+     ],
+     "ganho_relativo": 0.2094,
+     "ic95_relativo": [
+      -2.27,
+      0.555
+     ]
+    },
+    "controle": {
+     "curvas": [
+      "C03-esq",
+      "C05-esq",
+      "C09-dir",
+      "C11-esq",
+      "C13-esq"
+     ],
+     "soma_sem_s": 1.597,
+     "soma_com_s": 1.063,
+     "diferenca_s": 0.534,
+     "ic95_s": [
+      -0.476,
+      1.023
+     ],
+     "ganho_relativo": 0.3345,
+     "ic95_relativo": [
+      -0.545,
+      0.594
+     ]
+    },
+    "instruidas_menos_controle": {
+     "diferenca_dos_ganhos_relativos": -0.1251,
+     "ic95": [
+      -2.211,
+      0.188
+     ],
+     "leitura": "não confirmado (o intervalo contém o zero)"
+    }
+   }
+  },
+  "limpas": {
+   "voltas": {
+    "sem": 7,
+    "com": 11
+   },
+   "por_curva": [
+    {
+     "curva": "C01-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.765,
+     "com_o_sistema_s": 0.323,
+     "diferenca_s": 0.442,
+     "ic95_s": [
+      0.144,
+      0.783
+     ]
+    },
+    {
+     "curva": "C02-dir",
+     "instruida": true,
+     "sem_o_sistema_s": 0.213,
+     "com_o_sistema_s": -0.02,
+     "diferenca_s": 0.232,
+     "ic95_s": [
+      0.081,
+      0.364
+     ]
+    },
+    {
+     "curva": "C03-esq",
+     "instruida": false,
+     "sem_o_sistema_s": 0.341,
+     "com_o_sistema_s": 0.298,
+     "diferenca_s": 0.043,
+     "ic95_s": [
+      -0.137,
+      0.333
+     ]
+    },
+    {
+     "curva": "C04-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.784,
+     "com_o_sistema_s": 0.603,
+     "diferenca_s": 0.181,
+     "ic95_s": [
+      -0.005,
+      0.926
+     ]
+    },
+    {
+     "curva": "C05-esq",
+     "instruida": false,
+     "sem_o_sistema_s": 0.097,
+     "com_o_sistema_s": 0.09,
+     "diferenca_s": 0.006,
+     "ic95_s": [
+      -0.071,
+      0.121
+     ]
+    },
+    {
+     "curva": "C06-dir",
+     "instruida": true,
+     "sem_o_sistema_s": 0.408,
+     "com_o_sistema_s": 0.338,
+     "diferenca_s": 0.069,
+     "ic95_s": [
+      -0.242,
+      0.713
+     ]
+    },
+    {
+     "curva": "C07-dir",
+     "instruida": true,
+     "sem_o_sistema_s": 0.461,
+     "com_o_sistema_s": 0.386,
+     "diferenca_s": 0.075,
+     "ic95_s": [
+      -0.065,
+      0.486
+     ]
+    },
+    {
+     "curva": "C08-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.257,
+     "com_o_sistema_s": 0.336,
+     "diferenca_s": -0.079,
+     "ic95_s": [
+      -0.201,
+      0.068
+     ]
+    },
+    {
+     "curva": "C09-dir",
+     "instruida": false,
+     "sem_o_sistema_s": 0.27,
+     "com_o_sistema_s": 0.085,
+     "diferenca_s": 0.185,
+     "ic95_s": [
+      0.064,
+      0.318
+     ]
+    },
+    {
+     "curva": "C10-dir",
+     "instruida": true,
+     "sem_o_sistema_s": 0.412,
+     "com_o_sistema_s": 0.252,
+     "diferenca_s": 0.159,
+     "ic95_s": [
+      -0.084,
+      0.358
+     ]
+    },
+    {
+     "curva": "C11-esq",
+     "instruida": false,
+     "sem_o_sistema_s": 0.587,
+     "com_o_sistema_s": 0.228,
+     "diferenca_s": 0.359,
+     "ic95_s": [
+      -0.021,
+      0.381
+     ]
+    },
+    {
+     "curva": "C12-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.925,
+     "com_o_sistema_s": 0.576,
+     "diferenca_s": 0.349,
+     "ic95_s": [
+      -0.049,
+      0.575
+     ]
+    },
+    {
+     "curva": "C13-esq",
+     "instruida": false,
+     "sem_o_sistema_s": 0.124,
+     "com_o_sistema_s": 0.07,
+     "diferenca_s": 0.054,
+     "ic95_s": [
+      -0.075,
+      0.11
+     ]
+    },
+    {
+     "curva": "C14-esq",
+     "instruida": true,
+     "sem_o_sistema_s": 0.118,
+     "com_o_sistema_s": 0.112,
+     "diferenca_s": 0.007,
+     "ic95_s": [
+      -0.05,
+      0.118
+     ]
+    }
+   ],
+   "grupos": {
+    "instruidas": {
+     "curvas": [
+      "C01-esq",
+      "C02-dir",
+      "C04-esq",
+      "C06-dir",
+      "C07-dir",
+      "C08-esq",
+      "C10-dir",
+      "C12-esq",
+      "C14-esq"
+     ],
+     "soma_sem_s": 4.413,
+     "soma_com_s": 2.803,
+     "diferenca_s": 1.61,
+     "ic95_s": [
+      0.015,
+      4.101
+     ],
+     "ganho_relativo": 0.3649,
+     "ic95_relativo": [
+      0.005,
+      0.592
+     ]
+    },
+    "controle": {
+     "curvas": [
+      "C03-esq",
+      "C05-esq",
+      "C09-dir",
+      "C11-esq",
+      "C13-esq"
+     ],
+     "soma_sem_s": 1.597,
+     "soma_com_s": 0.668,
+     "diferenca_s": 0.929,
+     "ic95_s": [
+      0.053,
+      1.188
+     ],
+     "ganho_relativo": 0.5818,
+     "ic95_relativo": [
+      0.063,
+      0.658
+     ]
+    },
+    "instruidas_menos_controle": {
+     "diferenca_dos_ganhos_relativos": -0.2169,
+     "ic95": [
+      -0.333,
+      0.129
+     ],
+     "leitura": "não confirmado (o intervalo contém o zero)"
+    }
+   }
+  }
+ },
+ "voltas": [
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 0,
+   "ordem": 0,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0000",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": true,
+   "completa": false,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 33.0469,
+   "fora_pelo_piloto": false,
+   "completa_conta": false,
+   "limpa_conta": false,
+   "tempo_s": 160.49107512553417,
+   "perdas": [
+    33.0469,
+    2.804,
+    4.0013,
+    5.398,
+    6.0563,
+    4.6554,
+    0.7197,
+    0.7386,
+    1.1248,
+    0.275,
+    0.6438,
+    1.315,
+    3.7141,
+    11.4465
+   ]
+  },
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 1,
+   "ordem": 1,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0001",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 1.6178,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 93.45651397550023,
+   "perdas": [
+    1.0741,
+    0.4097,
+    0.4609,
+    1.6178,
+    0.1812,
+    0.9992,
+    0.5822,
+    0.3612,
+    0.3395,
+    0.5153,
+    0.5934,
+    1.4414,
+    0.1803,
+    0.1488
+   ]
+  },
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 2,
+   "ordem": 2,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0002",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.9763,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 90.56164772401,
+   "perdas": [
+    0.8179,
+    0.1985,
+    0.314,
+    0.784,
+    0.0965,
+    0.1743,
+    0.461,
+    0.1639,
+    0.432,
+    0.7187,
+    0.5998,
+    0.9763,
+    0.1549,
+    0.1184
+   ]
+  },
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 3,
+   "ordem": 3,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0003",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 1.6152,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 93.87951546467474,
+   "perdas": [
+    1.4538,
+    0.2838,
+    1.6152,
+    1.3437,
+    0.127,
+    1.0189,
+    0.8954,
+    0.4534,
+    0.3879,
+    0.2511,
+    0.2076,
+    0.9252,
+    0.1437,
+    0.2211
+   ]
+  },
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 4,
+   "ordem": 4,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0004",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 1.1,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 90.45842502238462,
+   "perdas": [
+    0.7654,
+    0.0878,
+    0.5056,
+    0.8352,
+    0.0803,
+    0.5667,
+    0.3765,
+    0.0633,
+    0.0403,
+    0.5443,
+    0.5872,
+    1.1,
+    0.1243,
+    0.2298
+   ]
+  },
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 5,
+   "ordem": 5,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0005",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 1.001,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 90.69741843066076,
+   "perdas": [
+    0.6872,
+    0.2126,
+    0.3246,
+    0.6867,
+    0.188,
+    0.4077,
+    0.8278,
+    0.257,
+    0.2699,
+    0.4117,
+    1.001,
+    0.7663,
+    0.024,
+    0.0814
+   ]
+  },
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 6,
+   "ordem": 6,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0006",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.6361,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 88.45096003955585,
+   "perdas": [
+    0.5258,
+    0.0425,
+    0.341,
+    0.6177,
+    0.0198,
+    0.1203,
+    0.3922,
+    0.3205,
+    0.1579,
+    0.3003,
+    0.2376,
+    0.6361,
+    0.0787,
+    0.1088
+   ]
+  },
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 7,
+   "ordem": 7,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0007",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.5297,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 87.83817538461356,
+   "perdas": [
+    0.4333,
+    0.2498,
+    0.3063,
+    0.5297,
+    0.0292,
+    0.0635,
+    0.4004,
+    0.2491,
+    0.1819,
+    0.0388,
+    0.3296,
+    0.3862,
+    0.0027,
+    0.086
+   ]
+  },
+  {
+   "bloco": "A1",
+   "session_id": "2026-12-10_18-13-16_vhe_interlagos",
+   "sequence": 8,
+   "ordem": 8,
+   "lap_id": "2026-12-10_18-13-16_vhe_interlagos#0008",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": false,
+   "completa": false,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 5.1066,
+   "fora_pelo_piloto": false,
+   "completa_conta": false,
+   "limpa_conta": false,
+   "tempo_s": 26.36905964630024,
+   "perdas": [
+    -0.8797,
+    0.2392,
+    5.1066,
+    -7.5975,
+    -5.8732,
+    -7.5611,
+    -4.4603,
+    -5.4141,
+    -2.5249,
+    -5.2121,
+    -5.7208,
+    -4.7593,
+    -3.7908,
+    -9.7345
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 0,
+   "ordem": 9,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0000",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": true,
+   "completa": false,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 55.1099,
+   "fora_pelo_piloto": false,
+   "completa_conta": false,
+   "limpa_conta": false,
+   "tempo_s": 155.76380846069543,
+   "perdas": [
+    55.1099,
+    3.124,
+    1.6968,
+    1.9917,
+    1.2287,
+    2.9945,
+    0.8631,
+    0.9658,
+    0.8507,
+    0.3356,
+    1.0007,
+    0.9169,
+    0.0835,
+    0.0504
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 1,
+   "ordem": 10,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0001",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": false,
+   "completa": true,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 15.9253,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": false,
+   "tempo_s": 108.51916689620471,
+   "perdas": [
+    0.4618,
+    0.1527,
+    0.3771,
+    0.8071,
+    0.0959,
+    3.0702,
+    0.4244,
+    0.4057,
+    0.2414,
+    0.2028,
+    0.4106,
+    15.9253,
+    0.907,
+    0.4856
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 2,
+   "ordem": 11,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0002",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": false,
+   "completa": true,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 15.1289,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": false,
+   "tempo_s": 127.14193505555912,
+   "perdas": [
+    0.7213,
+    0.2466,
+    0.4212,
+    0.4955,
+    0.1954,
+    0.1617,
+    2.1004,
+    9.4234,
+    0.1647,
+    10.1663,
+    1.1015,
+    15.1289,
+    0.834,
+    1.4294
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 3,
+   "ordem": 12,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0003",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.5845,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 87.88430264304547,
+   "perdas": [
+    0.4828,
+    -0.114,
+    0.0098,
+    0.5693,
+    0.2203,
+    0.3526,
+    0.2594,
+    0.5845,
+    0.0523,
+    0.026,
+    0.2241,
+    0.5283,
+    0.0338,
+    0.1035
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 4,
+   "ordem": 13,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0004",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": false,
+   "completa": true,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 11.7395,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": false,
+   "tempo_s": 110.10088164686317,
+   "perdas": [
+    0.4697,
+    0.2074,
+    0.3814,
+    0.3527,
+    0.4708,
+    0.8062,
+    11.7395,
+    0.6393,
+    0.9859,
+    0.1529,
+    3.8679,
+    3.3739,
+    1.0081,
+    1.0934
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 5,
+   "ordem": 14,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0005",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": true,
+   "completa": false,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 24.4373,
+   "fora_pelo_piloto": false,
+   "completa_conta": false,
+   "limpa_conta": false,
+   "tempo_s": 84.01185854265847,
+   "perdas": [
+    -2.5488,
+    -0.0036,
+    0.1538,
+    0.6226,
+    0.0884,
+    0.1245,
+    0.3521,
+    0.1827,
+    0.0158,
+    24.4373,
+    -5.7113,
+    -4.7533,
+    -3.7852,
+    -9.7147
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 6,
+   "ordem": 15,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0006",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.7079,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 88.20324702404751,
+   "perdas": [
+    0.5745,
+    -0.0253,
+    0.0821,
+    0.7079,
+    0.1496,
+    0.0263,
+    0.6243,
+    0.2933,
+    0.1186,
+    0.1868,
+    0.2185,
+    0.5254,
+    0.0502,
+    0.1197
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 7,
+   "ordem": 16,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0007",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": false,
+   "completa": true,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 10.8337,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": false,
+   "tempo_s": 100.57720054168365,
+   "perdas": [
+    0.6226,
+    -0.0585,
+    -0.0133,
+    0.6434,
+    0.1741,
+    0.2177,
+    0.3119,
+    0.5555,
+    0.0998,
+    10.8337,
+    0.8767,
+    0.6827,
+    0.457,
+    0.6224
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 8,
+   "ordem": 17,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0008",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.4977,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 88.0211231088746,
+   "perdas": [
+    0.323,
+    -0.1301,
+    0.4529,
+    0.3846,
+    0.0905,
+    0.2811,
+    0.4575,
+    0.4357,
+    0.1471,
+    0.1978,
+    0.2935,
+    0.4977,
+    0.0134,
+    0.025
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 9,
+   "ordem": 18,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0009",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.642,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 88.39663897905501,
+   "perdas": [
+    0.2779,
+    0.0399,
+    0.3409,
+    0.642,
+    0.0329,
+    0.068,
+    0.3857,
+    0.4788,
+    0.0845,
+    0.496,
+    0.2682,
+    0.5778,
+    0.0699,
+    0.0826
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 10,
+   "ordem": 19,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0010",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": false,
+   "completa": true,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 21.1358,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": false,
+   "tempo_s": 125.63137418656653,
+   "perdas": [
+    0.3707,
+    -0.1029,
+    0.3124,
+    1.8484,
+    21.1358,
+    2.7204,
+    1.0598,
+    0.8939,
+    0.5814,
+    1.1204,
+    0.8431,
+    9.7028,
+    0.3703,
+    0.2233
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 11,
+   "ordem": 20,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0011",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.764,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 90.08606137229148,
+   "perdas": [
+    0.4143,
+    0.1512,
+    0.4618,
+    0.6672,
+    0.19,
+    0.764,
+    0.4844,
+    0.3635,
+    0.1399,
+    0.4633,
+    0.4844,
+    0.6904,
+    0.158,
+    0.1021
+   ]
+  },
+  {
+   "bloco": "B1",
+   "session_id": "2026-12-10_18-30-00_vhe_interlagos",
+   "sequence": 12,
+   "ordem": 21,
+   "lap_id": "2026-12-10_18-30-00_vhe_interlagos#0012",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": false,
+   "completa": false,
+   "limpa": false,
+   "rodada": false,
+   "perda_max_s": 1.6528,
+   "fora_pelo_piloto": false,
+   "completa_conta": false,
+   "limpa_conta": false,
+   "tempo_s": 71.86635213297623,
+   "perdas": [
+    -2.7278,
+    0.4516,
+    0.448,
+    0.4391,
+    0.0492,
+    0.237,
+    0.3848,
+    0.3654,
+    0.3896,
+    0.3734,
+    1.6528,
+    -1.2232,
+    -3.7908,
+    -9.7345
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 0,
+   "ordem": 22,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0000",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": true,
+   "completa": false,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 39.733,
+   "fora_pelo_piloto": false,
+   "completa_conta": false,
+   "limpa_conta": false,
+   "tempo_s": 141.67940874214855,
+   "perdas": [
+    39.733,
+    7.2286,
+    1.5315,
+    0.9794,
+    0.8392,
+    1.4932,
+    0.6394,
+    0.3677,
+    0.299,
+    0.1897,
+    0.4413,
+    0.7393,
+    1.7372,
+    0.9093
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 1,
+   "ordem": 23,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0001",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.7381,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 89.10649203538811,
+   "perdas": [
+    0.2629,
+    0.2462,
+    0.4872,
+    0.6224,
+    0.0445,
+    0.3823,
+    0.5054,
+    0.1307,
+    0.094,
+    0.2842,
+    0.3785,
+    0.7381,
+    0.1242,
+    0.2542
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 2,
+   "ordem": 24,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0002",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.4592,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 87.42179815605405,
+   "perdas": [
+    0.2845,
+    -0.1257,
+    0.1365,
+    0.35,
+    0.0603,
+    0.3384,
+    0.2969,
+    0.2573,
+    0.0494,
+    0.1863,
+    0.1882,
+    0.4592,
+    0.1161,
+    0.2727
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 3,
+   "ordem": 25,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0003",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 12.7582,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": false,
+   "tempo_s": 104.81910495689192,
+   "perdas": [
+    0.3394,
+    0.102,
+    0.4603,
+    0.2995,
+    0.0302,
+    12.7582,
+    0.7456,
+    0.327,
+    0.1187,
+    0.1886,
+    0.1827,
+    0.6558,
+    0.5209,
+    3.5386
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 4,
+   "ordem": 26,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0004",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.9592,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 88.77104663432858,
+   "perdas": [
+    0.3818,
+    -0.0479,
+    0.2981,
+    0.3833,
+    0.0597,
+    0.4674,
+    0.304,
+    0.2337,
+    -0.0213,
+    0.6145,
+    0.1974,
+    0.9592,
+    0.1341,
+    0.2555
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 5,
+   "ordem": 27,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0005",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.4835,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 87.98415388436915,
+   "perdas": [
+    0.383,
+    -0.0049,
+    0.215,
+    0.4181,
+    0.0495,
+    0.3623,
+    0.342,
+    0.3261,
+    0.0331,
+    0.3342,
+    0.2329,
+    0.4835,
+    0.0992,
+    0.1584
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 6,
+   "ordem": 28,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0006",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.6852,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 88.07354785049748,
+   "perdas": [
+    0.3054,
+    0.0066,
+    0.5292,
+    0.6487,
+    0.1056,
+    0.1944,
+    0.3869,
+    0.3364,
+    0.0974,
+    -0.0707,
+    0.1687,
+    0.6852,
+    0.0307,
+    0.0974
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 7,
+   "ordem": 29,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0007",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": false,
+   "rodada": true,
+   "perda_max_s": 6.089,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": false,
+   "tempo_s": 102.32819161167116,
+   "perdas": [
+    0.127,
+    -0.1014,
+    0.2471,
+    0.3033,
+    6.089,
+    2.9777,
+    0.5071,
+    0.5277,
+    1.1807,
+    0.9498,
+    3.3759,
+    1.2921,
+    0.0889,
+    0.2118
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 8,
+   "ordem": 30,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0008",
+   "origem_ind": "humano",
+   "valid": true,
+   "box": false,
+   "completa": true,
+   "limpa": true,
+   "rodada": false,
+   "perda_max_s": 0.6028,
+   "fora_pelo_piloto": false,
+   "completa_conta": true,
+   "limpa_conta": true,
+   "tempo_s": 87.81110446530647,
+   "perdas": [
+    0.2913,
+    -0.0198,
+    0.1724,
+    0.6028,
+    0.1006,
+    0.2862,
+    0.1794,
+    0.3651,
+    0.0697,
+    0.2524,
+    0.2282,
+    0.5763,
+    0.0434,
+    0.1115
+   ]
+  },
+  {
+   "bloco": "B2",
+   "session_id": "2026-12-10_19-07-20_vhe_interlagos",
+   "sequence": 9,
+   "ordem": 31,
+   "lap_id": "2026-12-10_19-07-20_vhe_interlagos#0009",
+   "origem_ind": "humano",
+   "valid": false,
+   "box": false,
+   "completa": false,
+   "limpa": false,
+   "rodada": false,
+   "perda_max_s": 1.5372,
+   "fora_pelo_piloto": false,
+   "completa_conta": false,
+   "limpa_conta": false,
+   "tempo_s": 47.970678623385695,
+   "perdas": [
+    -1.9204,
+    0.0267,
+    0.2395,
+    0.3254,
+    -0.015,
+    0.3822,
+    1.5372,
+    -5.4141,
+    -2.5249,
+    -5.2121,
+    -5.7208,
+    -4.7593,
+    -3.7908,
+    -9.7345
+   ]
+  }
+ ]
+}

@@ -6,18 +6,25 @@
   - `7e36c78a` (09/12, 11h43) Pedido 57: o texto do pedido;
   - **`229e8944` (09/12, 11h49) Pedido 57, Parte A: o ADR 0036, antes de qualquer número novo;**
   - `a08a2f2f` (09/12, 11h50) Pedido 57, Parte B: o roteiro da sessão ABBA e da retenção; o relatório;
-  - o commit da Parte C (o script, o JSON, a figura e este relatório): o hash está no chat e no `git log`.
-- **Envio:** `etapa/efeito-do-sistema` foi enviada ao GitHub às 11h50 (`a08a2f2f`, branch nova), e de novo depois da Parte C. Só avanço simples.
+  - `a4bab36b` (09/12, 11h55) Pedido 57, Parte C: a série temporal interrompida; o script, o JSON, a figura e o relatório;
+  - `dd86bb06` e `ffa5fd6e` (09/12, 11h58) o roteiro com a porta 8000 e o JSON da série com todas as voltas minhas (nenhum número muda);
+  - `14c7f1fe` (09/12, 15h37) a sua decisão sobre as chaves do engenheiro nos blocos B;
+  - **`27a67c1e` (10/12, 19h52) Pedido 57, Parte D: a conferência da sessão ABBA e o tratamento do A2 não gravado, antes de qualquer conta;**
+  - o commit das contas da Parte D (o script, o JSON, a figura e este relatório): o hash está no chat e no `git log`.
+- **Envio:** `etapa/efeito-do-sistema` foi enviada ao GitHub às 11h50 de 09/12 (`a08a2f2f`, branch nova) e de novo depois de cada parte. Só avanço simples.
 - **Sem merge em `develop`** neste pedido.
 - **Arquivos de handoff gerados:**
   - este relatório;
   - `docs/handoff/2026-12-06_57_efeito-do-sistema_serie.json`, os números da série temporal;
   - `docs/monografia/imagens/fig_4_efeito_serie_temporal.png`, a figura da série temporal;
-  - o script `backend/ml/scripts/efeito_57_serie.py`.
-- **Situação em 09/12, 12h:**
-  - as Partes 0, A, B e C estão feitas;
-  - a Parte F está feita só para a série temporal;
-  - as Partes D e E esperam você dirigir.
+  - o script `backend/ml/scripts/efeito_57_serie.py`;
+  - `docs/handoff/2026-12-06_57_efeito-do-sistema_abba.json`, os números da ABBA, com uma linha por volta;
+  - `docs/monografia/imagens/fig_4_efeito_abba.png`, a figura da ABBA;
+  - o script `backend/ml/scripts/efeito_57_abba.py`.
+- **Situação em 10/12, às 20h:**
+  - as Partes 0, A, B, C e D estão feitas. **Na D, o A2 não foi gravado,** e a medida principal fica "não interpretável";
+  - a Parte F está feita para a série temporal e para a ABBA;
+  - a Parte E (a retenção) pode ser feita a partir de **11/12, às 19h41**.
 
 ## Parte 0 — A pasta
 
@@ -410,7 +417,70 @@
   - por curva: as instruídas (9) contra o controle (5), A1 contra B1 mais B2, com a mesma ressalva.
 - **A retenção não depende do A2:** a medida principal é A1 contra a retenção.
 
-## Parte F — O texto para a monografia e o quadro (parcial: só a série temporal)
+### D.3 O resultado (10/12, depois do commit `27a67c1e`)
+
+- **O comando:**
+  ```
+  python -I backend/ml/scripts/efeito_57_abba.py <pasta de trabalho p57> docs/handoff/2026-12-06_57_efeito-do-sistema_abba.json docs/monografia/imagens/fig_4_efeito_abba.png A1=2026-12-10_18-13-16_vhe_interlagos B1=2026-12-10_18-30-00_vhe_interlagos B2=2026-12-10_19-07-20_vhe_interlagos
+  ```
+- **A leitura das gravações:**
+  - as três gravações novas foram lidas com o `historico_55_ler.py` desta pasta, na pasta de trabalho do pedido (`p57`). As gravações da pasta principal só foram lidas;
+  - antes, tirei do cache a leitura de 26/11 (`2026-11-26_21-49-14`), copiada do 55, e o mesmo leitor a refez. **As duas leituras são iguais byte a byte.** O código mesclado lê como o do 55;
+  - nenhuma volta foi declarada como entrada nos boxes. As voltas que passaram pelos boxes já ficam fora pela regra da completa.
+
+**Por bloco**
+
+| bloco | completas | limpas | completas com rodada | mediana das limpas | melhor limpa | mediana das completas | taxa de limpas |
+|---|---|---|---|---|---|---|---|
+| A1 | 7 | 7 | 0 | 1:30,562 | 1:27,838 | 1:30,562 | 1,00 |
+| B1 | 10 | 5 | 5 | 1:28,203 | 1:27,884 | 1:35,332 | 0,50 |
+| B2 | 8 | 6 | 2 | 1:28,029 | 1:27,422 | 1:28,422 | 0,75 |
+
+**A medida principal (item 3.2)**
+
+- **Sem o sistema (só A1, 7 limpas):** 1:30,562. **Com o sistema (B1 e B2, 11 limpas):** 1:28,074.
+- **A diferença é de +2,488 s, com intervalo de 95% de +0,054 a +5,435 s.**
+- **Pelo critério do item 3.2, o intervalo fica todo acima de zero.** Mas, pelo item D.2, decidido antes da conta, **o veredito é "não interpretável (ABBA incompleta, sem A2)"**.
+  - Sem A2, as 7 voltas sem o sistema são as primeiras do dia, e as 11 com o sistema vêm todas depois.
+  - A1 mostra a prática do próprio dia: a primeira e a terceira limpas foram de 1:33,5 e 1:33,9, e as duas últimas de 1:28,5 e 1:27,8.
+  - A regressão, logo abaixo, separa as duas coisas, e ela não confirma o efeito.
+
+**As medidas secundárias (item 3.3), todas com a mesma ressalva**
+
+1. **Todas as completas:** 1:30,562 (7) sem o sistema e 1:28,939 (18) com ele. A diferença é de +1,623 s, com intervalo de −12,739 a +5,060 s: **não confirmado**. O intervalo é largo por causa das 7 rodadas de B.
+2. **A taxa de voltas limpas:** 1,00 sem o sistema e 0,61 com ele. A diferença é de −0,389, com intervalo de −0,611 a −0,167: **menos consistente com o sistema**.
+   - Aqui a ordem joga a favor do sistema, porque a prática do dia deveria reduzir as rodadas. Então a falta do A2 não explica essa queda.
+   - Ela bate com o que o Eduardo declarou: as rodadas ao frear forte, como o rádio pedia, na Ferradura e na Junção.
+   - O cansaço ao longo da sessão não é separável sem o A2.
+3. **Os pares vizinhos:**
+   - A1 − B1: +2,358 s, com intervalo de +0,054 a +5,435 s;
+   - A2 − B2: **não calculável** (sem gravação). "Os dois apontam para o mesmo lado?" também não é calculável.
+   - O intervalo do par é igual ao da medida principal até o milésimo, e conferi que isso não é erro. As 10.000 medianas são diferentes nas duas contas (só 38% coincidem), mas os percentis caem nos mesmos valores. É que A1 tem só 7 voltas, e a mediana sorteada de A1 é sempre uma delas e domina a variação.
+4. **A regressão das limpas** (`tempo = a + d·B + e·ordem`, 18 voltas):
+   - **`d` = −1,073 s, com intervalo de −3,404 a +1,543 s: contém o zero.** Descontada a ordem, a diferença entre com e sem o sistema não é confirmada;
+   - `e` = −0,076 s por volta, com intervalo de −0,190 a −0,005 s: a prática do dia, de cerca de 0,08 s por volta gravada;
+   - a correlação entre B e a ordem é de 0,887, e nenhuma reamostragem falhou.
+5. **Por curva** (a perda contra a volta do modelo, A1 menos B1 e B2; as 9 instruídas contra as 5 sem instrução):
+
+   | voltas | grupo | soma sem o sistema | soma com o sistema | ganho | intervalo do ganho | ganho relativo | intervalo |
+   |---|---|---|---|---|---|---|---|
+   | limpas (7 e 11) | instruídas (9) | 4,413 s | 2,803 s | +1,610 s | +0,015 a +4,101 | 36,5% | 0,5% a 59,2% |
+   | limpas | controle (5) | 1,597 s | 0,668 s | +0,929 s | +0,053 a +1,188 | 58,2% | 6,3% a 65,8% |
+   | completas (7 e 18) | instruídas | 4,413 s | 3,489 s | +0,924 s | −9,862 a +3,798 | 20,9% | −227% a 55,5% |
+   | completas | controle | 1,597 s | 1,063 s | +0,534 s | −0,476 a +1,023 | 33,5% | −54,5% a 59,4% |
+
+   - **As instruídas menos o controle, no ganho relativo:**
+     - nas limpas, −0,217, com intervalo de −0,333 a +0,129;
+     - nas completas, −0,125, com intervalo de −2,211 a +0,188.
+     - **Não confirmado nos dois.**
+   - Nas limpas, os dois grupos ganharam, e as curvas sem instrução ganharam proporcionalmente mais. É o padrão que o ADR 0035 chama de familiaridade, e não de efeito do engenheiro.
+   - A tabela das 14 curvas está no JSON (`por_curva`).
+
+**A figura:** `docs/monografia/imagens/fig_4_efeito_abba.png`, 1600 × 900, fundo branco.
+- Mostra o tempo de cada volta pela ordem no dia, com as limpas cheias, as completas que não são limpas vazias e a mediana das limpas de cada bloco.
+- O espaço do A2 fica marcado como não gravado.
+
+## Parte F — O texto para a monografia e o quadro (parcial: a série temporal e a ABBA)
 
 ### Método (seção 3.10)
 
@@ -420,20 +490,34 @@
 
 > Na série temporal, o modelo foi ajustado com 149 voltas limpas de 20 sessões, 100 delas antes de 18 de outubro e 49 depois. A curva de aprendizado foi confirmada, com coeficiente de −0,85 s por unidade do logaritmo das voltas acumuladas e intervalo de 95% de −2,19 a −0,11 s. O degrau no nível a partir de 18 de outubro foi de −0,06 s, com intervalo de −1,42 a +1,79 s, que contém o zero. Por este teste, o efeito do sistema sobre o nível de desempenho não foi confirmado. A diferença bruta de 1,42 s entre as medianas das voltas limpas de antes e de depois de 18 de outubro é compatível com a continuação da curva de aprendizado que já vinha antes do sistema. As quatro análises de sensibilidade levaram ao mesmo veredito, com o eixo em dias, só com o indicador de quem pilotava, com dois degraus em 18 de outubro e 20 de novembro e com a mediana por sessão. A principal limitação é que o degrau é medido contra a extensão da curva ajustada, e o logaritmo das voltas cresce junto com o período com o sistema, e por isso o intervalo do degrau tem cerca de 3,2 s de largura, o que deixa sem detecção um salto da ordem de 1,5 s ou menor.
 
+### Resultado da sessão ABBA (seção 4.8)
+
+> A sessão ABBA foi feita em 10 de dezembro, com o engenheiro no nível iniciante e instruindo a volta inteira, e não se completou. O último bloco sem o sistema foi dirigido, mas não foi gravado, e por isso a comparação ficou entre o primeiro bloco sem o sistema e os dois blocos com o sistema. Nenhum bloco chegou às oito voltas limpas previstas, com sete no bloco sem o sistema e cinco e seis nos dois blocos com o sistema. A mediana das voltas limpas foi de 90,56 s sem o sistema e de 88,07 s com o sistema, uma diferença de 2,49 s com intervalo de 95% de 0,05 a 5,44 s. Esse intervalo fica acima de zero, mas a diferença não pode ser atribuída ao sistema, porque todas as voltas sem o sistema foram as primeiras do dia, e o piloto foi de 93,46 s na primeira volta limpa para 87,84 s na última dentro desse mesmo bloco. Na regressão do tempo das voltas limpas pela condição e pela ordem da volta no dia, o coeficiente do sistema foi de −1,07 s, com intervalo de −3,40 a +1,54 s, que contém o zero, e a ordem teve efeito de −0,08 s por volta, com intervalo todo abaixo de zero. Com o sistema, a fração de voltas limpas caiu de 1,00 para 0,61, com intervalo da diferença de −0,61 a −0,17, e o piloto relatou que rodou ao frear forte como o rádio pedia na Ferradura e na Junção. Por curva, tanto as nove curvas instruídas quanto as cinco sem instrução ficaram mais rápidas, e as sem instrução ganharam proporcionalmente mais, o que aponta para a familiaridade com a pista e não para um efeito específico do engenheiro. Por este teste, o efeito do sistema sobre o tempo de volta não pode ser afirmado.
+
 ### Objetivo h (capítulo 5)
 
-Fica para depois da ABBA e da retenção, porque depende dos três resultados.
+Fica para depois da retenção, porque depende dos três resultados.
 
 ### Quadro-resumo
 
 | teste | medida | valor | intervalo de 95% | critério | veredito |
 |---|---|---|---|---|---|
 | série temporal interrompida (04/10 a 26/11) | o degrau `c` no nível a partir de 18/10, controlado pela curva de aprendizado | −0,06 s | −1,42 a +1,79 s | o intervalo todo abaixo de zero | **não confirmado** |
-| sessão ABBA | a mediana das limpas sem o sistema menos com o sistema | pendente | pendente | o intervalo todo acima de zero | pendente |
+| sessão ABBA (10/12, sem o A2) | a mediana das limpas sem o sistema (só A1) menos com o sistema (B1 e B2) | +2,49 s | +0,05 a +5,44 s | o intervalo todo acima de zero | **não interpretável**: o A2 não foi gravado, e a ordem do dia favorece B. Descontada a ordem, o `d` é −1,07 s (−3,40 a +1,54), não confirmado |
+| sessão ABBA, a taxa de limpas | as limpas sobre as completas, com o sistema menos sem | −0,39 | −0,61 a −0,17 | (secundária) | menos consistente com o sistema |
 | retenção | a mediana das limpas de A1 menos a da retenção | pendente | pendente | o intervalo todo acima de zero | pendente |
 
 ## O que falta
 
-- **A Parte D (a ABBA):** espera você dirigir pelo roteiro da Parte B e me dizer "terminei a ABBA". Antes da conta, eu releio uma gravação do cache com o código desta pasta, para conferir que o código mesclado lê igual ao do 55.
-- **A Parte E (a retenção):** pelo menos 24 h depois do fim de A2.
-- **A Parte F:** os resultados da ABBA e da retenção, o objetivo h e o quadro completo saem depois de cada sessão.
+- **As suas declarações da ABBA que ainda faltam:**
+  - a câmera, o combustível e o pneu;
+  - as janelas abertas em B1 e B2;
+  - a porta 8000 nas trocas;
+  - o bloco reiniciado;
+  - o retorno em A1 ou A2;
+  - a entrada nos boxes;
+  - e por que o A2 não gravou (se o backend estava aberto, em que pasta e com que comando).
+  - Uma entrada nos boxes declarada muda as contas, e eu as refaço. As outras declarações só entram no registro.
+- **Se aparecer uma gravação do A2,** refaço a Parte D com os quatro blocos.
+- **A Parte E (a retenção):** a partir de **11/12, às 19h41**, sem o app do jogo e sem instalar a versão do pedido 58 antes dela. Confira que a gravação começou (roteiro, item 2).
+- **A Parte F:** o resultado da retenção, o objetivo h e a última linha do quadro saem depois da retenção.
