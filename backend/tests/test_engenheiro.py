@@ -228,6 +228,7 @@ def test_o_bloco_vai_da_retomada_anterior_a_1_s_antes_da_primeira_acao():
 
 
 def _engenheiro_sem_arquivos(blocos, lista, Lt=1000.0, falas=None):
+    from core.engenheiro import incidente as I
     from core.engenheiro.servico import Engenheiro
 
     e = Engenheiro.__new__(Engenheiro)
@@ -248,6 +249,9 @@ def _engenheiro_sem_arquivos(blocos, lista, Lt=1000.0, falas=None):
     # decisoes de 26/11: o bloco, o debriefing, o retorno e o plano de cada curva
     e.bloco, e.debriefing = Engenheiro._bloco_novo(), None
     e._instruidas_na_volta, e._retornos_da_volta, e.planos_das_curvas = set(), {}, {}
+    # pedido 58: o rastreador dos erros
+    e.rastreador = I.Rastreador(Lt)
+    Engenheiro._zerar_os_erros(e)
     return e
 
 

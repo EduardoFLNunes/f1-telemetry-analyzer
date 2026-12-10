@@ -306,8 +306,11 @@ def textos_da_curva(m: Dict[str, Any], numero: Optional[int], tipo: str, seguint
     (`acao.da_curva`, decisoes de 02/12 a tarde, itens 7 a 12). Toda fala tem a referencia e a acao: o iniciante, uma
     acao so (a mais importante); o amador, as acoes; o profissional, tambem a minima e os numeros."""
     nome = _nome(numero, m["trecho"])
-    acao = acao or {}
-    intensidade = acao.get("classe") or "forte"
+    acao = dict(acao or {})
+    if not acao.get("classe") and m.get("freada") is not None:
+        acao["classe"] = A.classe(m.get("vFreadaKmh"), m.get("minimaKmh"))
+    freie = A.freie(acao.get("classe"))
+    solte = ", soltando aos poucos ao virar" if acao.get("solta") and acao.get("classe") != A.TOQUE else ""
     reduza = A.reduza(acao.get("marcha"))
     lado = m["lado"]
     chegada = {"meio": "pelo meio da pista", "esquerda": "pelo lado esquerdo", "direita": "pelo lado direito"}[m["chegada"]]
@@ -316,18 +319,18 @@ def textos_da_curva(m: Dict[str, Any], numero: Optional[int], tipo: str, seguint
     v5 = _m5(m["minimaKmh"])
     if tipo == "frenagem" and m.get("freada") is not None:
         fr, vi = _onde_frear(m, L, pontos), _onde_virar(m)
-        forte = f"{intensidade} e reto " if m.get("reta") else f"{intensidade} "
+        reto = "e reto " if m.get("reta") and not solte else ""
         # o iniciante: a referencia e a acao mais importante, a frenagem
-        ini = [f"{nome}, à {lado}: freie {forte}{fr['longo']}."]
+        ini = [f"{nome}, à {lado}: {freie} {reto}{fr['longo']}{solte}."]
         curta = {"meio": "pelo meio", "esquerda": "pela esquerda", "direita": "pela direita"}[m["chegada"]]
-        partes = [curta, f"freie {intensidade} {fr['curto']}"]
+        partes = [curta, f"{freie} {fr['curto']}{solte}"]
         if reduza:
             partes.append(reduza)
         partes.append("contorne controlando o freio e o acelerador")
         ama = f"{_cap(nome)}: {', '.join(partes)} e {ac['curto']}."
         rolar = m["semPedalM"] >= ROLAR_M
         segundos = round(m["semPedalM"] / max(float(m["minimaKmh"]) / 3.6, 1.0), 1)
-        pro = (f"{_cap(nome)}: freie {intensidade} {fr['pro']}, {'reto, ' if m.get('reta') else ''}de {_m5(m['vFreadaKmh'])} para "
+        pro = (f"{_cap(nome)}: {freie} {fr['pro']}{solte}, {'reto, ' if reto else ''}de {_m5(m['vFreadaKmh'])} para "
                f"{_m5(m['vFimDaFrenagemKmh'])} em {_m5(m['frenagemM'])} metros"
                + (f", {reduza}" if reduza else "") + f". Vire {vi['curto']}"
                + (f", {segundos:.0f} segundo{'s' if segundos >= 1.5 else ''} de rolagem".replace(".", ",") if rolar else "")
