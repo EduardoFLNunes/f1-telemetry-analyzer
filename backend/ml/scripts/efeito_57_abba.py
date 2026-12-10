@@ -259,8 +259,13 @@ def desenhar(d: pd.DataFrame, res: dict, figura: Path):
                     fontsize=11, va="top")
         ax.axvspan(g["ordem"].min() - 0.5, g["ordem"].max() + 0.5, color=cores[b], alpha=0.05)
     fim = d["ordem"].max()
-    ax.text(fim + 1.5, 92.5, "A2: não gravado\n(o jogo rodou de\n19h23 a 19h40)", fontsize=11, color="#495057",
-            va="top")
+    if "A2" in set(d["bloco"]):
+        x = d.loc[d["bloco"] == "A2", "ordem"].min() - 0.5
+        ax.text(x + 0.3, 92.5, "entre B2 e A2: o A2 perdido\n(19h23 a 19h40, sem gravação)", fontsize=10,
+                color="#495057", va="top")
+    else:
+        ax.text(fim + 1.5, 92.5, "A2: não gravado\n(o jogo rodou de\n19h23 a 19h40)", fontsize=11, color="#495057",
+                va="top")
     ax.set_xlim(-1, fim + 8)
     ax.set_ylim(86.5, teto + 0.5)
     ax.set_xlabel("ordem da volta no dia (todas as voltas gravadas, válidas ou não)", fontsize=12)
