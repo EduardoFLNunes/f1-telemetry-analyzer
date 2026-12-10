@@ -516,6 +516,48 @@
   - a conferência, e depois as contas do item 3, com os quatro blocos;
   - o D.3 fica como as primeiras contas.
 
+### D.5 A conferência do novo A2 (10/12, escrita antes das contas com os quatro blocos)
+
+- **O aviso** "terminei o A2" chegou pela coordenação às 20h25. Ela conferiu, só lendo: o `acs.exe` fechado, o app do jogo fora da pasta do jogo e a gravação `2026-12-10_20-06-03_vhe_interlagos`.
+- **A gravação:**
+  - vai de 20h06:03 a 20h25:18 (19,3 min de pista, acima dos 15 do item 3.1);
+  - o `player.jsonl` parou de receber escrita às 20h25:19. Às 20h26, o backend ainda ocupava a porta 8000 (processo 33316), e a coordenação pediu ao Eduardo que o feche. A leitura foi feita às 20h26, com o arquivo já parado;
+  - foi lida com o mesmo `historico_55_ler.py`, em 10 s.
+- **As voltas:**
+
+  | `sequence` | início | tempo | situação |
+  |---|---|---|---|
+  | 0 | 20h06:03 | 1:49,806 | saída dos boxes |
+  | 1 | 20h07:52 | 1:37,272 | passou pelos boxes, fora |
+  | 2 | 20h11:06 | 1:30,825 | limpa |
+  | 3 | 20h12:37 | 1:29,852 | limpa |
+  | 4 | 20h14:07 | 1:30,407 | limpa |
+  | 5 | 20h15:37 | 2:30,563 | completa com rodada (inválida) |
+  | 6 | 20h18:08 | 1:45,671 | passou pelos boxes, fora |
+  | 7 | 20h19:56 | 1:29,241 | limpa |
+  | 8 | 20h21:25 | 1:28,698 | limpa |
+  | 9 | 20h22:54 | 2:10,988 | completa com rodada (inválida) |
+  | 10 | 20h25:05 | — | incompleta, fim da gravação |
+
+  - **5 limpas e 7 completas.** Menos de 8 limpas: o bloco entra como veio (item 3.1).
+- **O sistema desligado:**
+  - não há registro do engenheiro (`.engenheiro.jsonl`);
+  - o registro do rádio tem 9 entradas (7 resumos, 1 do coach e 1 análise), o mesmo tipo de A1;
+  - o `log.txt` do jogo (20h25:20) não cita `radio_engenheiro`, e a pasta `apps\lua` não tem o app.
+- **O clima:**
+  - o `race.ini` desta abertura (20h05:28) traz `sol_46_hurricane`, pista a 20 °C e ar a 26 °C, com `pureCtrl`;
+  - não há resumo do Content Manager desta sessão;
+  - a telemetria dá o mesmo dos outros blocos: o ar a 30,0 °C, a pista a 44,4 °C na mediana e a aderência da superfície 1,0;
+  - **o clima pelo `race.ini` é outro desvio do item 3.1,** somado aos do item D.1. Registro sem explicar.
+- **As pausas:**
+  - o último quadro de B2 foi às 19h22:46. O A2 perdido rodou das 19h23:54 às 19h40:14, e o jogo abriu de novo às 20h05:28;
+  - o novo A2 vem cerca de 43 min depois de B2, com cerca de 16 min de pista sem o sistema e sem gravação no meio (item D.4).
+- **A máquina carregada no começo do A2** (limitação):
+  - a coordenação registra que a suíte completa de testes do pedido 58 rodava quando o `acs.exe` abriu, às 20h05, e só foi encerrada perto das 20h10;
+  - **a suíte desta sessão também rodou nesse intervalo:** de 19h56 a 20h09 (o pytest da Parte D);
+  - então a volta de saída (`sequence` 0) e a `sequence` 1 correram com duas suítes de testes rodando. A primeira limpa (`sequence` 2) começa às 20h11:06, depois das duas.
+- **A ordem no dia:** as voltas do novo A2 vêm depois das 32 voltas gravadas de A1, B1 e B2. As 9 voltas do A2 perdido não foram gravadas e não entram na ordem.
+
 ## Parte F — O texto para a monografia e o quadro (parcial: a série temporal e a ABBA)
 
 ### Método (seção 3.10)
