@@ -632,7 +632,8 @@
 - **A resposta da coordenação (20h32):**
   - nenhum número das primeiras contas passou por ela até o Eduardo. Ela não abriu a parte da ABBA do relatório nem o JSON, e as notas que recebeu não traziam números;
   - ela só avisou ao Eduardo que as contas sem o A2 existiam e que não devia abri-las antes do bloco;
-  - se ele abriu o relatório ou o GitHub por conta própria, ainda não se sabe. A coordenação vai perguntar.
+  - se ele abriu o relatório ou o GitHub por conta própria, ainda não se sabia. A coordenação perguntou.
+- **A declaração do Eduardo (10/12, 20h34, repassada pela coordenação):** à pergunta se abriu o relatório ou o GitHub antes do novo A2, ele respondeu "não, não abri".
 
 ## Parte F — O texto para a monografia e o quadro (parcial: a série temporal e a ABBA)
 
