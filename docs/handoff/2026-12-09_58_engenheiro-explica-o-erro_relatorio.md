@@ -13,7 +13,11 @@
 
 ## Estado
 
-TESTES_ESTADO
+**PARCIAL: falta uma rodada de testes e replays, esperando o jogo fechar.**
+- Testes do engenheiro e do rádio: 122 passaram antes da última mudança (o ponto da cautela 20 m antes).
+- Suíte completa do backend: 1.153 passaram, 42 pulados, 1 falhou (um teste antigo da classe pelo pico, já reescrito e ainda não rodado) e 4 erros em `test_ml_service.py`, que este trabalho não toca (causa não conferida).
+- **Trava descumprida sem querer:** uma segunda rodada da suíte começou com o jogo fechado, o `acs.exe` abriu às 20:05 e ela só foi encerrada por volta das 20:10. Eu conferia o jogo só antes de começar. Os replays dessa rodada não chegaram a começar.
+- Leitura apenas: nenhum arquivo de `data/` da pasta principal foi escrito entre 19:40 e 20:02, quando os replays rodaram.
 
 ## 1. Por que toda frenagem saía como "forte"
 
@@ -65,12 +69,13 @@ Os limites foram fixados no ADR 0033 antes de abrir as gravações. Cinco ajuste
 
 ## 4. O que o engenheiro novo falaria
 
-REPLAY_FALAS
+*(A preencher, rodada a rodada, depois da última rodada de replays.)*
 
 ## 5. Limites
 
 - **Ainda não foi ouvido no jogo.**
-- O engenheiro novo fala mais: só na sessão das 18-30 são FALAS_1830 em 13 voltas. Você disse que o antigo atrapalhava, então vale decidir se os avisos de traçado ficam.
+- O engenheiro novo fala bem mais: numa sessão de 13 voltas podem sair mais de vinte falas novas, entre erros e traçado. Você disse que o antigo atrapalhava, então vale decidir se os avisos de traçado ficam.
+- O debriefing de carro parado não confere se o carro está nos boxes: parado 10 s na pista depois de uma batida, ele sai, e pode ter mais de 15 itens.
 - As causas são regras simples sobre freio, acelerador, força lateral e velocidade. Volante e escorregamento por roda não entram. "Confira o ponto em que você vira" é genérico.
 - Uma batida (Curva do Sol, 23 g) sai como rodada.
 - A mudança na segunda vez é sempre na freada, mesmo quando a causa foi o acelerador (o conselho sobre o pé direito continua na frase).
