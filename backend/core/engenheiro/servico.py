@@ -57,7 +57,7 @@ MESMO_ERRO_S = 15.0               # outro disparo na mesma curva antes disto e o
 LIMPAS_PARA_VOLTAR = 2
 FOLGA_DA_FRENAGEM_M = 20.0
 FRACAO_DA_CHEGADA_LIMPA = 0.85
-RECUO_SEM_PASSAGEM_LIMPA_M = 20.0
+RECUO_MINIMO_NA_CAUTELA_M = 20.0
 ANTES_DA_FRENAGEM_DA_REFERENCIA_M = 80.0   # o piloto freia antes da referencia (34 a 50 m na sessao de 10/12)
 TRACADO_PERDIDO_M = 2.5
 TRACADO_PERDIDO_S = 0.5
@@ -989,11 +989,12 @@ class Engenheiro:
         lista.append({"tipo": ev["tipo"], "causa": c["codigo"], "s": ev["s"]})
         vez, mudanca = len(lista), None
         if vez >= 2 and fb.get("sFreada") is not None:
-            ponto = (self.limpas[nome]["sFreada"] if nome in self.limpas
-                     else (float(fb["sFreada"]) - RECUO_SEM_PASSAGEM_LIMPA_M) % self.L)
-            # o ponto seguro nunca e depois do da referencia
-            if (ponto - float(fb["sFreada"]) + self.L / 2) % self.L - self.L / 2 > 0:
-                ponto = float(fb["sFreada"])
+            # o ponto seguro: o da passagem limpa dele, mas sempre ao menos 20 m antes do da referencia
+            ponto = (float(fb["sFreada"]) - RECUO_MINIMO_NA_CAUTELA_M) % self.L
+            if nome in self.limpas:
+                dele = self.limpas[nome]["sFreada"]
+                if (dele - ponto + self.L / 2) % self.L - self.L / 2 < 0:
+                    ponto = dele
             self.cautela[nome] = {"sFreada": round(ponto, 1), "limpas": 0}
             self._fichas_com_cautela.pop(nome, None)
             self._planejar_o_foco()

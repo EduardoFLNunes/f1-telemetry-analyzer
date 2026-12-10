@@ -230,6 +230,8 @@ def fala_do_erro(nome: str, tipo: str, c: Dict[str, Any], vez: int, tecnica: Opt
     if c.get("detalhe"):
         partes.append(f"{c['detalhe'][0].upper()}{c['detalhe'][1:]}.")
     if mudanca:
+        if c["codigo"] in ("acelerador", "tirou o pé"):    # a freada mais segura nao corrige o pe direito
+            partes.append(f"{c['conselho'][0].upper()}{c['conselho'][1:]}.")
         partes.append(f"Mude: {mudanca}, até passar limpo.")
     else:
         partes.append(f"{c['conselho'][0].upper()}{c['conselho'][1:]}.")

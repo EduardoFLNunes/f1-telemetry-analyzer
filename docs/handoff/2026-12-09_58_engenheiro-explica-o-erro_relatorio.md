@@ -1,56 +1,91 @@
-# Pedido 58 — o engenheiro explica o erro (relatório PARCIAL)
+# Pedido 58 — o engenheiro explica o erro (relatório)
 
 - **Pedido:** `docs/prompts/2026-12-09_58_engenheiro-explica-o-erro.md`
 - **Branch:** `etapa/engenheiro-explica-o-erro`, a partir de `develop` (`7bb2a7e0`). Sem merge e sem envio.
-- **Commits:** `d8fee03e` (o texto do pedido), `927e8928` (a emenda do ADR 0033 com os limites) e o commit deste relatório com o código.
-- **Arquivos de handoff:** só este.
-- **Datas:** as gravações da sessão ABBA saíram com 10/12 no relógio da máquina (o pedido fala em 09/12).
+- **Commits:**
+  - `d8fee03e` — Pedido 58: o texto do pedido (o engenheiro explica o erro)
+  - `927e8928` — emenda do ADR 0033 com os limites, antes de abrir as gravações
+  - `ebbc01e7` — a frenagem pelo que a curva pede e o erro explicado (então não testado), relatório parcial
+  - `be65692a` — o que os replays mostraram, e os testes
+  - o commit deste relatório
+- **Arquivos de handoff:** este relatório e `2026-12-09_58_engenheiro-explica-o-erro_replay.py`.
+- **Datas:** as sessões de "hoje" saíram com 10/12 no relógio da máquina (o pedido fala em 09/12).
 
 ## Estado
 
-O código e os testes estão escritos, **mas nada foi executado**: o `acs.exe` está aberto desde antes do começo desta sessão. Só a sintaxe foi conferida. A telemetria das rodadas (`player.jsonl`) **não foi aberta**.
+TESTES_ESTADO
 
-## 1. Por que toda frenagem sai como "forte"
+## 1. Por que toda frenagem saía como "forte"
 
-A classe vinha do **pico** de desaceleração da curva contra o pico da volta. A volta de referência é pilotada pela IA, que usa o freio a 0,99 em quase toda freada: o pico satura e não separa as curvas. Na volta de referência:
+A classe vinha do **pico** de desaceleração da curva contra o pico da volta. A volta de referência é pilotada pela IA, que usa o freio a 0,99 em quase toda freada. O pico satura e não separa as curvas. Havia ainda dois "forte" por padrão no código. O engenheiro não pede pressão de pedal: pede o ponto e a palavra.
 
-| Curva | v na frenagem → mínima (km/h) | quanto tira | pico (regra antiga) | antes | depois |
-|---|---|---|---|---|---|
-| S do Senna | 277 → 107 | 61 % | 100 % | forte | forte |
-| S do Senna, 2ª | 131 → 117 | 11 % | 53 % | médio | só um toque |
-| Descida do Lago | 270 → 133 | 51 % | 93 % | forte | forte |
-| **Ferradura** | 236 → 175 | **26 %** | 99 % | **forte** | **leve** |
-| Curva 7 | 191 → 92 | 52 % | 86 % | forte | forte |
-| Pinheirinho | 124 → 97 | 22 % | 38 % | leve | leve |
-| Bico de Pato | 181 → 83 | 54 % | 89 % | forte | forte |
-| Junção | 221 → 112 | 49 % | 90 % | forte | forte, soltando aos poucos |
+| Curva | v na frenagem → mínima (km/h) | quanto tira | antes | depois |
+|---|---|---|---|---|
+| S do Senna | 277 → 107 | 61 % | forte | forte |
+| S do Senna, 2ª | 131 → 117 | 11 % | médio | só um toque |
+| Descida do Lago | 270 → 133 | 51 % | forte | forte |
+| **Ferradura** | 236 → 175 | **26 %** | **forte** | **leve** |
+| Curva 7 | 191 → 92 | 52 % | forte | forte |
+| Pinheirinho | 124 → 97 | 22 % | leve | leve |
+| Bico de Pato | 181 → 83 | 54 % | forte | forte |
+| Junção | 221 → 112 | 49 % | forte | forte, soltando aos poucos |
 
-Havia ainda dois "forte" por padrão no código (`acao.classe` sem o pico da volta e `explicacao.textos_da_curva` sem `acao`). Os dois saíram.
+### O ponto pedido é fazível para ele?
 
-**Registro de hoje (`2026-12-10_18-30-00`):** na Ferradura ele freou 34 a 50 m antes do ponto pedido (1904 m) nas voltas em que a medida saiu; na Junção, 10 a 40 m antes do ponto (3124 m). O engenheiro seguiu pedindo o ponto da IA. Se esse ponto é fazível para ele ainda depende da telemetria.
+Passagens das cinco sessões em que ele chegou na freada com 85 % ou mais da velocidade da referência. "Rodou/saiu" é deriva de 45° ou mais, ou 3 rodas fora, em algum ponto da passagem.
 
-## 2. O que faltava sobre o erro
+| Onde ele freou, contra o ponto pedido | Ferradura (1904 m) | Junção (3124 m) | S do Senna |
+|---|---|---|---|
+| 30 m ou mais antes | 2 de 8 | 0 de 16 | 0 de 8 |
+| 15 a 30 m antes | 0 de 3 | 0 de 13 | 0 de 8 |
+| no ponto (de 15 m antes a 5 m depois) | 1 de 1 | **6 de 11** | 0 de 21 |
+| mais tarde | — | — | 0 de 10 |
 
-- **Nunca foi implementado.** A decisão do pedido 52 tira a volta com rodada da análise ("Trechos sem medida (volta incompleta, com rodada) ficam fora"). A volta com rodada só é descartada, e o motivo aparece na janela. O rádio só considera rodada uma curva que perdeu mais de 5 s.
-- **O retorno** depois da curva só mede o ponto de frenagem. Sem a medida, ele fica calado (`motivo: sem a medida`; várias vezes na Ferradura hoje).
-- **A explicação das curvas existe, mas nunca chegou a ele.** No nível iniciante o texto longo vai só para o debriefing, que sai a cada 8 voltas que contam. Contaram 5 (voltas 4, 7, 9, 10 e 12), e o registro não tem nenhuma linha de bloco nem de debriefing. É um defeito de desenho.
+- **Junção:** o ponto é fazível, mas não com folga: 5 passagens limpas em 11 no ponto, contra 29 em 29 freando 15 m ou mais antes.
+- **Ferradura:** ele quase nunca freou no ponto. Na única vez em velocidade, com 40 % de pedal, rodou. Costuma frear de 25 a 55 m antes, com 40 % a 95 % de pedal. **A amostra não permite dizer que o ponto é impossível.** Ela mostra que "forte depois da placa de 50" não é o que ele consegue fazer. Na sessão das 18-30, em várias voltas ele nem freou para a Ferradura (só tirou o pé).
+- **S do Senna:** freia em reta, com 61 % da velocidade a tirar, e nenhuma rodada. Por isso "forte" funcionou ali. Na Ferradura a referência freia já com o carro virando (até 4,2 g laterais).
 
-## 3. A correção (escrita, não testada)
+Isto é uma associação nos dados dele, não uma prova de causa.
 
-- **Frenagem** (`acao.py`, `ficha.py`, `explicacao.py`): forte, médio, leve ou "só um toque" pela fração de velocidade que a curva tira; "soltando aos poucos ao virar" onde a referência segura o freio para dentro da curva.
-- **Erro** (`incidente.py`, novo; `servico.py`): rodada (deriva de 45° ou mais), saída de pista (3 rodas) e traçado perdido, com a causa lida no instante em que o carro escapa e uma frase na frente da fila do rádio.
-- **Erro repetido:** uma classe a menos e o ponto de frenagem da passagem limpa dele (sem ela, 20 m antes), até 2 passagens limpas.
-- **Explicação:** a primeira frase do erro termina com a técnica da curva; com o carro parado por 10 s o debriefing sai sem esperar as 8 voltas.
-- **Rádio** (`core/radio/servico.py`): passa o quadro inteiro para o engenheiro. O app do jogo não muda.
-- **Testes:** `backend/tests/test_engenheiro_erros.py` (novo) e o auxiliar de `test_engenheiro.py`. Alguns testes antigos esperam "forte" em curvas que agora são "médio"; serão conferidos um a um ao rodar.
+## 2. Por que o engenheiro não dizia por que ele rodou
 
-## Falta (com o jogo fechado)
+- **Nunca foi implementado.** A decisão do pedido 52 tira a volta com rodada da análise. O rádio só considerava rodada uma curva que perdia mais de 5 s.
+- **O retorno** depois da curva só media o ponto de frenagem. Sem a medida, ficava calado.
+- **A explicação das curvas existia e nunca chegou a ele** (defeito de desenho). No iniciante, o texto longo só saía no debriefing, a cada 8 voltas que contam. Na sessão das 18-30 contaram **5 de 13** (voltas 4, 7, 9, 10 e 12 do registro).
 
-1. Rodar o `pytest` e ajustar as expectativas antigas.
-2. Abrir a telemetria de hoje e de 03/12: conferir o sinal da velocidade local, os limites do detector, o que ele fazia em cada rodada, e se o ponto da Ferradura e da Junção é fazível para ele.
-3. Passar as gravações pelo detector e conferir as frases.
-4. Escrever como testar no jogo.
+## 3. O que mudou
 
-## Atenção ao experimento
+- **Frenagem:** forte, médio, leve ou "só um toque" pela fração de velocidade que a curva tira, e "soltando aos poucos ao virar" onde a referência segura o freio para dentro da curva.
+- **Erro:** rodada, saída de pista e traçado perdido, com a causa lida no instante em que o carro escapa e uma frase na frente da fila do rádio.
+- **Erro repetido:** uma classe a menos e o ponto da passagem limpa dele, sempre ao menos 20 m antes da referência, até 2 passagens limpas.
+- **Explicação:** a primeira frase do erro termina com a técnica da curva. Parado por 10 s, o debriefing sai sem esperar as 8 voltas.
+- O app do jogo não muda. Só o backend.
 
-Instalar esta correção antes da retenção muda a condição "com o sistema" da ABBA. A decisão de quando trazer é do Eduardo. Nada foi tocado na pasta principal.
+Os limites foram fixados no ADR 0033 antes de abrir as gravações. Cinco ajustes vieram **depois** de vê-las e estão anotados lá, com data. Os replays posteriores aos ajustes não são uma validação independente.
+
+## 4. O que o engenheiro novo falaria
+
+REPLAY_FALAS
+
+## 5. Limites
+
+- **Ainda não foi ouvido no jogo.**
+- O engenheiro novo fala mais: só na sessão das 18-30 são FALAS_1830 em 13 voltas. Você disse que o antigo atrapalhava, então vale decidir se os avisos de traçado ficam.
+- As causas são regras simples sobre freio, acelerador, força lateral e velocidade. Volante e escorregamento por roda não entram. "Confira o ponto em que você vira" é genérico.
+- Uma batida (Curva do Sol, 23 g) sai como rodada.
+- A mudança na segunda vez é sempre na freada, mesmo quando a causa foi o acelerador (o conselho sobre o pé direito continua na frase).
+- A frase sai cerca de 2 s depois do erro, e o rádio ainda espera a janela dele.
+- Não conferi se toda rodada que você teve foi detectada.
+
+## 6. Como testar no jogo, depois da retenção
+
+Não traga antes da retenção: a correção mudaria a condição "com o sistema" da ABBA.
+
+1. Passada a retenção, peça para levar a branch `etapa/engenheiro-explica-o-erro` para `develop` e para a pasta principal.
+2. Reinicie o backend como de costume. Não precisa rodar o `instalar.ps1`.
+3. Na Ferradura, ouça "freie leve", não "forte".
+4. Rode uma vez na Junção: depois de uns segundos deve vir "Junção: você rodou: ..." com o porquê.
+5. Rode de novo no mesmo lugar: a frase deve começar o conselho com "Mude:" e pedir freada antes.
+6. Passe limpo duas vezes: a orientação normal volta.
+7. Pare o carro por 10 s com ao menos uma volta contada: o debriefing deve sair.
+8. O que ele falou fica em `data\radio\<sessão>.engenheiro.jsonl`, nas linhas `erro do piloto`.

@@ -64,10 +64,10 @@ def test_o_radio_diz_o_nome_da_curva():
 
 # ── a intensidade e a marcha ───────────────────────────────────────────
 
-def test_a_classe_da_freada_e_relativa_ao_pico_da_volta():
-    assert A.classe(2.5, 2.5) == "forte" and A.classe(1.75, 2.5) == "forte"          # 70 %
-    assert A.classe(1.7, 2.5) == "médio" and A.classe(1.0, 2.5) == "médio"           # 40 %
-    assert A.classe(0.99, 2.5) == "leve" and A.classe(0.0, 2.5) == "leve"
+def test_a_classe_da_freada_vem_da_velocidade_que_a_curva_tira():       # pedido 58: era o pico da volta
+    assert A.classe(250.0, 150.0) == "forte" and A.classe(200.0, 135.0) == "médio"      # 40 % e 32,5 %
+    assert A.classe(200.0, 160.0) == "leve" and A.classe(200.0, 180.0) == "toque"       # 20 % e 10 %
+    assert A.classe(None, 100.0) is None                                              # sem dado, sem classe
     assert A.freie("forte") == "freie forte" and A.reduza(3) == "reduza para a terceira" and A.reduza(None) is None
 
 

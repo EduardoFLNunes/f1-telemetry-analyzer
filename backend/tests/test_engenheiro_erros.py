@@ -126,6 +126,8 @@ def test_a_frase_diz_o_porque_e_na_segunda_vez_muda_a_orientacao():
     assert "A curva pede: freie leve" in um
     dois = I.fala_do_erro("Ferradura", "rodada", c, 2, None, "freie leve antes da placa de 50")
     assert "de novo, 2 vezes" in dois and "Mude: freie leve antes da placa de 50, até passar limpo." in dois
+    pe = I.fala_do_erro("Mergulho", "rodada", I.causa(_evento(acel=1.0), 350.0, L), 2, None, "freie leve")
+    assert "Acelere aos poucos, desvirando o volante. Mude: freie leve" in pe
 
 
 # ── o engenheiro ────────────────────────────────────────────────────────
