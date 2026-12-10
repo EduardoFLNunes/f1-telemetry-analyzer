@@ -442,7 +442,7 @@
 
 ### D.3 As primeiras contas, sem o A2 (10/12, depois do commit `27a67c1e`)
 
-> **Aviso (20h15):** estas contas foram feitas às 20h06, antes de chegarem a esta sessão a decisão de refazer o A2 e o pedido de não calcular a medida principal (item D.4). Elas ficam como registro. **Foram substituídas pelas contas com os quatro blocos (item D.6).**
+> **Aviso (20h15):** estas contas foram feitas às 20h06, antes de chegarem a esta sessão a decisão de refazer o A2 e o pedido de não calcular a medida principal (item D.4). Elas ficam como registro. **Foram substituídas pelas contas com os quatro blocos (item D.6).** O JSON e a figura destas primeiras contas estão no commit `4fb6693a`. Os arquivos atuais são os do D.6.
 
 - **O comando:**
   ```
@@ -526,7 +526,8 @@
 - **A gravação:**
   - vai de 20h06:03 a 20h25:18 (19,3 min de pista, acima dos 15 do item 3.1);
   - o `player.jsonl` parou de receber escrita às 20h25:19. Às 20h26, o backend ainda ocupava a porta 8000 (processo 33316), e a coordenação pediu ao Eduardo que o feche. A leitura foi feita às 20h26, com o arquivo já parado;
-  - foi lida com o mesmo `historico_55_ler.py`, em 10 s.
+  - foi lida com o mesmo `historico_55_ler.py`, em 10 s;
+  - **(conferido às 20h35)** o `player.jsonl` continuava com o mesmo tamanho (289.733.557 bytes) e a mesma hora (20h25:19), e a porta 8000 já estava livre. A gravação estava completa quando foi lida.
 - **As voltas:**
 
   | `sequence` | início | tempo | situação |
@@ -552,7 +553,11 @@
   - o `race.ini` desta abertura (20h05:28) traz `sol_46_hurricane`, pista a 20 °C e ar a 26 °C, com `pureCtrl`;
   - não há resumo do Content Manager desta sessão;
   - a telemetria dá o mesmo dos outros blocos: o ar a 30,0 °C, a pista a 44,4 °C na mediana e a aderência da superfície 1,0;
-  - **o clima pelo `race.ini` é outro desvio do item 3.1,** somado aos do item D.1. Registro sem explicar.
+  - **o clima pelo `race.ini` é outro desvio do item 3.1,** somado aos do item D.1. Registro sem explicar;
+  - **(conferido às 20h35) o vento e a chuva:**
+    - o `race.ini` do novo A2 e os quatro resumos do Content Manager (A1, B1, B2 e o A2 perdido) têm o vento parado (`SPEED_KMH_MIN=0`, `SPEED_KMH_MAX=0`, direção 175°);
+    - nenhum deles tem chave de chuva, umidade ou poças;
+    - às 20h35, ainda não havia resumo do Content Manager do novo A2.
 - **As pausas:**
   - o último quadro de B2 foi às 19h22:46. O A2 perdido rodou das 19h23:54 às 19h40:14, e o jogo abriu de novo às 20h05:28;
   - o novo A2 vem cerca de 43 min depois de B2, com cerca de 16 min de pista sem o sistema e sem gravação no meio (item D.4).
@@ -600,7 +605,8 @@
 4. **A regressão das limpas** (`tempo = a + d·B + e·ordem`, 23 voltas):
    - **`d` = −1,872 s, com intervalo de −2,760 a −0,979 s: mais rápido com o sistema, descontada a ordem;**
    - `e` = −0,036 s por volta, com intervalo de −0,077 a +0,013 s;
-   - a correlação entre B e a ordem é de 0,165, e nenhuma reamostragem falhou.
+   - a correlação entre B e a ordem é de 0,165, e nenhuma reamostragem falhou;
+   - a ordem segue a regra do ADR e conta só as voltas gravadas. As 9 voltas do A2 perdido ficam fora dela, então o A2 aparece na ordem mais cedo do que de fato veio.
 5. **Por curva** (a perda contra a volta do modelo, A1 e A2 menos B1 e B2; as 9 instruídas contra as 5 sem instrução):
 
    | voltas | grupo | soma sem o sistema | soma com o sistema | ganho | intervalo do ganho | ganho relativo | intervalo |
@@ -618,7 +624,11 @@
 
 **A figura:** `docs/monografia/imagens/fig_4_efeito_abba.png`, refeita com os quatro blocos e com uma nota no lugar do A2 perdido.
 
-**Uma limitação a mais:** as primeiras contas (D.3) foram enviadas ao GitHub às 20h06 (`4fb6693a`), e a gravação do novo A2 começou às 20h06:03. Não sei se o Eduardo viu esses números antes ou durante o novo A2. A coordenação decide se isso entra na monografia.
+**Uma limitação a mais: os números provisórios circularam enquanto o novo A2 era dirigido.**
+- Eles saíram desta sessão por dois caminhos:
+  - o envio ao GitHub às 20h06 (`4fb6693a`), quando a gravação do novo A2 começava (20h06:03);
+  - a minha mensagem final do turno anterior, com a tabela das primeiras contas, repassada à coordenação por volta de 20h10, no meio do novo A2.
+- Não sei se algum desses números chegou ao Eduardo antes das 20h25. Perguntei à coordenação, que decide se isso entra na monografia.
 
 ## Parte F — O texto para a monografia e o quadro (parcial: a série temporal e a ABBA)
 
