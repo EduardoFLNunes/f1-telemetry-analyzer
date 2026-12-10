@@ -528,6 +528,8 @@
 
 ### Resultado da sessão ABBA (seção 4.8)
 
+**Provisório:** escrito com as primeiras contas, sem o A2 (D.3). É reescrito depois do novo A2 (D.4), e o mesmo vale para as duas linhas da ABBA no quadro.
+
 > A sessão ABBA foi feita em 10 de dezembro, com o engenheiro no nível iniciante e no escopo da volta inteira, que instruiu nove das catorze curvas, e não se completou. O último bloco sem o sistema foi dirigido, mas não foi gravado, e por isso a comparação ficou entre o primeiro bloco sem o sistema e os dois blocos com o sistema. Nenhum bloco chegou às oito voltas limpas previstas, com sete no bloco sem o sistema e cinco e seis nos dois blocos com o sistema. A mediana das voltas limpas foi de 90,56 s sem o sistema e de 88,07 s com o sistema, uma diferença de 2,49 s com intervalo de 95% de 0,05 a 5,44 s. Esse intervalo fica acima de zero, mas a diferença não pode ser atribuída ao sistema, porque todas as voltas sem o sistema foram as primeiras do dia, e o piloto foi de 93,46 s na primeira volta limpa para 87,84 s na última dentro desse mesmo bloco. Na regressão do tempo das voltas limpas pela condição e pela ordem da volta no dia, o coeficiente do sistema foi de −1,07 s, com intervalo de −3,40 a +1,54 s, que contém o zero, e a ordem teve efeito de −0,08 s por volta, com intervalo todo abaixo de zero. Com o sistema, a fração de voltas limpas caiu de 1,00 para 0,61, com intervalo da diferença de −0,61 a −0,17, uma queda que também não se separa da ordem do dia sem o último bloco, e o piloto relatou que rodou ao frear forte como o rádio pedia na Ferradura e na Junção. Por curva, tanto as nove curvas instruídas quanto as cinco sem instrução ficaram mais rápidas, e as sem instrução ganharam proporcionalmente mais, o que aponta para a familiaridade com a pista e não para um efeito específico do engenheiro. Por este teste, o efeito do sistema sobre o tempo de volta não pode ser afirmado.
 
 ### Objetivo h (capítulo 5)
@@ -545,7 +547,7 @@ Fica para depois da retenção, porque depende dos três resultados.
 
 ## O que falta
 
-- **O pytest** (10/12, 19h56 a 20h09, `-k "not ServiceContractTest"` e `-x`, a partir de `backend/`): `1126 passed, 42 skipped, 4 deselected, 39 warnings in 751.91s`.
+- **(feito) O pytest** (10/12, 19h56 a 20h09, `-k "not ServiceContractTest"` e `-x`, a partir de `backend/`): `1126 passed, 42 skipped, 4 deselected, 39 warnings in 751.91s`.
 
 - **As suas declarações da ABBA que ainda faltam:**
   - a câmera, o combustível e o pneu;
