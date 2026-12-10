@@ -149,6 +149,20 @@ class Rastreador:
     def frenagem(self, de: float, ate: float, antes_de_t: Optional[float] = None) -> Optional[Dict[str, float]]:
         """A ultima passagem de `de` a `ate` que o rastreador guarda: o ponto em que o freio passou de 0,15 e a
         velocidade nele. None: sem frenagem (ou sem a passagem)."""
+        for a in self._passagem(de, ate, antes_de_t):
+            if a["freio"] >= R.FREIO_DA_FREADA:
+                return {"sFreada": a["s"], "vFreadaKmh": a["v"]}
+        return None
+
+    def passou_mal(self, de: float, ate: float) -> bool:
+        """A ultima passagem de `de` a `ate` teve o carro de lado, fora da pista ou quase parado: ela nao serve de
+        passagem limpa, mesmo que o erro tenha sido contado em outra curva."""
+        return any(a["v"] < RECUPERADO_KMH or a["rodasFora"] >= RODAS_FORA
+                   or (a["deriva"] is not None and a["deriva"] >= DERIVA_DE_RODADA_GRAUS)
+                   for a in self._passagem(de, ate))
+
+    def _passagem(self, de: float, ate: float, antes_de_t: Optional[float] = None) -> List[Dict[str, Any]]:
+        """As amostras da ultima passagem de `de` a `ate`, na ordem do tempo."""
         vao = (float(ate) - float(de)) % self.L
         dentro: List[Dict[str, Any]] = []
         for a in reversed(self.passado):
@@ -158,10 +172,7 @@ class Rastreador:
                 dentro.append(a)
             elif dentro:
                 break
-        for a in reversed(dentro):
-            if a["freio"] >= R.FREIO_DA_FREADA:
-                return {"sFreada": a["s"], "vFreadaKmh": a["v"]}
-        return None
+        return dentro[::-1]
 
 
 def causa(evento: Dict[str, Any], apice_s: float, L: float, agora: Optional[Dict[str, float]] = None,
@@ -169,6 +180,7 @@ def causa(evento: Dict[str, Any], apice_s: float, L: float, agora: Optional[Dict
     """O codigo, o fato e o conselho. `agora`: a frenagem desta passagem; `limpa`: a da passagem limpa de comparacao
     (a do piloto; `limpa_e_dele` False quando e a da referencia)."""
     de_quem = "da sua volta limpa" if limpa_e_dele else "da referência"
+    do_que = "na sua volta limpa" if limpa_e_dele else "na referência"
     detalhe = None
     mais_rapido = mais_tarde = None
     if agora and limpa:
@@ -177,12 +189,15 @@ def causa(evento: Dict[str, Any], apice_s: float, L: float, agora: Optional[Dict
         if mais_tarde >= MAIS_TARDE_M:
             detalhe = f"freou {int(5 * round(mais_tarde / 5))} metros depois {de_quem}"
         elif mais_rapido >= MAIS_RAPIDO_KMH:
-            detalhe = f"chegou {int(round(mais_rapido))} quilômetros por hora mais rápido que o {de_quem}".replace(
-                "que o da", "que na")
+            detalhe = f"chegou {int(round(mais_rapido))} quilômetros por hora mais rápido que {do_que}"
     antes_do_apice = _d(evento["s"], apice_s, L) < 0
     freio, acel, latg = evento["freio"], evento["acelerador"], evento["latg"]
 
-    if evento["tipo"] == "saída" and antes_do_apice:
+    sem_pressa = (mais_rapido is not None and mais_rapido < MAIS_RAPIDO_KMH and mais_tarde < MAIS_TARDE_M)
+    if evento["tipo"] == "saída" and antes_do_apice and sem_pressa:
+        codigo, fato = "saiu na entrada", "saiu antes do ápice, e não foi por chegar mais rápido nem frear mais tarde"
+        conselho = "confira o ponto em que você vira"
+    elif evento["tipo"] == "saída" and antes_do_apice:
         codigo, fato, conselho = "chegou rápido", "chegou rápido demais para virar", "freie mais cedo"
     elif freio >= R.FREIO_DA_FREADA and latg >= CURVANDO_G:
         forte = "forte " if freio >= FREIO_FORTE else ""
