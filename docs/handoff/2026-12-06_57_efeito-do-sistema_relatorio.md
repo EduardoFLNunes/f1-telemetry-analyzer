@@ -21,10 +21,12 @@
   - `29f9697a` (11/12, 21h49) a ida aos boxes na volta 8 (item E.4);
   - `3d7bb715` (11/12, 21h51) as voltas de compensação e o pytest;
   - `6cbc38d0` (11/12, 22h00) a conta da prática do pedido 55 corrigida;
-  - o commit do histórico do pedido 55 corrigido: o hash está no chat e no `git log`.
+  - `a759c58e` (11/12, 22h05) o histórico do pedido 55 corrigido;
+  - o commit do registro do envio: o hash está no chat e no `git log`.
 - **Envio:** `etapa/efeito-do-sistema` foi enviada ao GitHub às 11h50 de 09/12 (`a08a2f2f`, branch nova) e de novo depois de cada parte, até `1047102d` (10/12, 20h11). Sempre por avanço simples.
   - **Quem pediu:** os envios seguiram o texto do pedido 57, item "Envio ao GitHub" ("só da branch `etapa/efeito-do-sistema`, por avanço simples"). Nenhum desses envios teve um pedido seu no chat.
   - **A partir de 20h26 de 10/12,** a coordenação avisou que entende que o pedido 57 não aprova envio ao remoto. Às 20h32, ela reconheceu a linha do pedido e pediu que os commits continuem só na pasta local até o seu pedido. Por isso, os commits a partir de `2ee782af` ficam só na pasta local até você pedir. O comando está em "O que falta".
+  - **Às 22h15 de 11/12, o Eduardo pediu o envio** no chat desta sessão ("pode enviar ao GitHub"). Foram os commits de `2ee782af` até o que traz esta linha, por avanço simples.
 - **Sem merge em `develop`** neste pedido.
 - **Arquivos de handoff gerados:**
   - este relatório;
@@ -44,7 +46,7 @@
   - **Série temporal:** o salto com o sistema **não foi confirmado** (−0,06 s, de −1,42 a +1,79).
   - **ABBA:** o ganho com o sistema ligado **foi confirmado** pelo critério (+2,36 s, de +0,78 a +2,71), com os desvios dos itens D.1, D.4 e D.5.
   - **Retenção:** a permanência do ganho sem o sistema **não foi confirmada** (+1,70 s, de −0,50 a +5,27). O critério do ADR 0035 deu "familiaridade" (item E.3). A ida aos boxes na volta 8, declarada às 21h46, foi corrigida e não mudou nenhum veredito (item E.4).
-  - Faltam as suas declarações da ABBA e, se você pedir, o envio.
+  - Faltam as suas declarações da ABBA.
 
 ## Parte 0 — A pasta
 
@@ -868,8 +870,4 @@ Um parágrafo de apoio, se couber na discussão:
   - o bloco reiniciado;
   - o retorno em A1 ou A2.
   - Elas só entram no registro. As idas aos boxes saem da gravação (item E.4) e já estão fora das contas.
-- **O envio** dos commits locais a partir de `2ee782af`, só se você pedir:
-  ```powershell
-  git -C C:\Users\Dokas\Desktop\f1-telemetry-analyzer-57 push origin refs/heads/etapa/efeito-do-sistema:refs/heads/etapa/efeito-do-sistema
-  ```
 - **O merge em `develop`** não faz parte deste pedido.
