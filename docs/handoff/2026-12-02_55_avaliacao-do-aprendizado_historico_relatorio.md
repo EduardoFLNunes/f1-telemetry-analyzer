@@ -21,6 +21,49 @@
   - `backend/ml/scripts/historico_55_ler.py`, `historico_55_analise.py` e `historico_55_figuras.py` (os scripts).
 - **Não mexi** no relatório principal do 55 nem no ADR 0035, que são da coordenação.
 
+## Correção de 11/12: as voltas com ida aos boxes
+
+**Os números do resto deste relatório são os de 03/12, sem a correção. Onde houver diferença, valem os desta seção. Nenhum veredito mudou.**
+
+- **Quem pediu:** o Eduardo, em 11/12, às 22h01 ("Sim, procure").
+- **O que foi procurado:** em todos os quadros das 43 gravações (as 37 deste relatório, a prática, a ABBA e a retenção), o carro que salta para a vaga dos boxes com o combustível subindo no meio da volta. A leitura foi só leitura.
+- **O que apareceu:** 15 voltas contavam como completas e têm ida aos boxes que o detector (`ai_detector.pit_lap`) não marcou: 14 do histórico e a da linha de base 1.
+  - Elas estão em 04/10 (3), 05/10 (3), 09/10 (1), 16/10 (1), 24/10 (2), 01/11 (3), 21/11 (1) e 03/12 (1).
+  - Pela regra, a volta que passa pelo box não é completa. As 15 saem. A regra é a mesma, e a correção foi feita depois de ver os números.
+- **O que não muda,** porque nenhuma das 15 é limpa nem válida no store v2:
+  - as 153 voltas limpas e as medianas delas;
+  - a melhor volta, a tela Evolução e as voltas abaixo de 1:28,000;
+  - a figura da evolução, que sai idêntica byte a byte.
+- **A conferência do script:** sem a correção, ele repete a conta de 03/12 em todos os campos.
+
+| sessão | completas | taxa de limpas |
+|---|---|---|
+| 04/10 | 18 → 15 | 61% → 73% |
+| 05/10 | 13 → 10 | 54% → 70% |
+| 09/10 | 6 → 5 | 50% → 60% |
+| 16/10 | 15 → 14 | 73% → 79% |
+| 24/10 | 14 → 12 | 57% → 67% |
+| 01/11 | 11 → 8 | 55% → 75% |
+| 21/11 | 7 → 6 | 57% → 67% |
+| 03/12 (linha de base 1) | 9 → 8 | 44% → 50% |
+| **todas** | 241 → 226 | — |
+
+| comparação da taxa de limpas | 03/12 | corrigida | veredito |
+|---|---|---|---|
+| engenheiro contra todas as de antes de 20/11 | 47% e 66%; −18,5 pontos (−43,5 a +6,4) | **50% (8 de 16) e 70% (141 de 202); −19,8 pontos (−45,0 a +5,2)** | não confirmado, igual |
+| engenheiro contra o rádio sem o engenheiro | 47% e 59%; −12,0 (−38,8 a +14,5) | 50% e 64%; −13,9 (−40,9 a +13,0) | não confirmado, igual |
+| rádio sem o engenheiro contra sem ferramenta | 59% e 68%; −9,4 (−23,4 a +4,5) | 64% e 72%; −8,5 (−22,7 a +5,5) | não confirmado, igual |
+| com o sistema contra sem o sistema | 57% e 68%; −11,5 (−24,5 a +1,4) | 61% e 72%; −11,2 (−24,1 a +1,9) | não confirmado, igual |
+
+- **As voltas na faixa e a mediana das completas** mudam pouco, com os mesmos vereditos. A conta só pelo `isAIControlled` também mantém todos.
+- **A mediana das limpas** tem os mesmos valores. Os intervalos mudam no máximo 0,07 s, pelo sorteio. A vantagem com o sistema segue em 1,423 s, com intervalo de 0,4 a 2,3 s.
+- **A faixa da taxa nas sessões sem o engenheiro** passa de "entre 50% e 89%" para "entre 53% e 89%".
+- **Os arquivos:**
+  - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_voltas_com_box.json`, as 15 voltas, com o segundo da volta e o combustível;
+  - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico_sem_boxes.json`, a conta corrigida;
+  - `docs/monografia/imagens/fig_4_historico_consistencia_sem_boxes.png`, a figura de consistência corrigida.
+- **O detector não foi mexido.** Ele só olha perto da linha de chegada e perde a ida aos boxes feita por salto no meio da volta. O store v2 não foi afetado, porque as 15 voltas já eram inválidas.
+
 ## A decisão do Eduardo: o começo de outubro com as anotações
 
 - **A decisão é do Eduardo** (03/12, 14h49, pela coordenação): "Com as anotações". Vale a versão da tela Evolução no começo de outubro.

@@ -1,0 +1,180 @@
+{
+ "pedido": "55, correção de 11/12: as voltas completas do histórico com ida aos boxes que o pit_lap não marcou",
+ "como": "o carro salta para a vaga dos boxes (s 224 m, 21,6 m fora do centro da pista) e o combustível sobe no meio da volta; varredura de todos os quadros das gravações",
+ "voltas": {
+  "2026-10-04_02-24-04_vhe_interlagos#0008": [
+   {
+    "segundo_da_volta": 30.2,
+    "salto_m": 881,
+    "combustivel_l": [
+     21.9,
+     27.0
+    ]
+   }
+  ],
+  "2026-10-04_02-24-04_vhe_interlagos#0017": [
+   {
+    "segundo_da_volta": 47.1,
+    "salto_m": 823,
+    "combustivel_l": [
+     20.4,
+     27.0
+    ]
+   }
+  ],
+  "2026-10-04_03-42-10_vhe_interlagos#0004": [
+   {
+    "segundo_da_volta": 70.3,
+    "salto_m": 437,
+    "combustivel_l": [
+     19.1,
+     27.0
+    ]
+   }
+  ],
+  "2026-10-04_23-51-42_vhe_interlagos#0001": [
+   {
+    "segundo_da_volta": 92.8,
+    "salto_m": 0,
+    "combustivel_l": [
+     26.3,
+     30.0
+    ]
+   },
+   {
+    "segundo_da_volta": 92.8,
+    "salto_m": 424,
+    "combustivel_l": [
+     30.0,
+     30.0
+    ]
+   },
+   {
+    "segundo_da_volta": 165.0,
+    "salto_m": 367,
+    "combustivel_l": [
+     29.7,
+     30.0
+    ]
+   }
+  ],
+  "2026-10-04_23-51-42_vhe_interlagos#0002": [
+   {
+    "segundo_da_volta": 174.9,
+    "salto_m": 616,
+    "combustivel_l": [
+     28.0,
+     30.0
+    ]
+   }
+  ],
+  "2026-10-04_23-51-42_vhe_interlagos#0013": [
+   {
+    "segundo_da_volta": 185.6,
+    "salto_m": 818,
+    "combustivel_l": [
+     7.9,
+     30.0
+    ]
+   }
+  ],
+  "2026-10-08_23-56-13_vhe_interlagos#0002": [
+   {
+    "segundo_da_volta": 66.9,
+    "salto_m": 410,
+    "combustivel_l": [
+     25.4,
+     30.0
+    ]
+   }
+  ],
+  "2026-10-15_23-24-50_vhe_interlagos#0009": [
+   {
+    "segundo_da_volta": 191.3,
+    "salto_m": 844,
+    "combustivel_l": [
+     12.0,
+     30.0
+    ]
+   }
+  ],
+  "2026-10-24_13-43-32_vhe_interlagos#0004": [
+   {
+    "segundo_da_volta": 62.2,
+    "salto_m": 447,
+    "combustivel_l": [
+     21.0,
+     30.0
+    ]
+   }
+  ],
+  "2026-10-24_13-43-32_vhe_interlagos#0006": [
+   {
+    "segundo_da_volta": 12.7,
+    "salto_m": 58,
+    "combustivel_l": [
+     26.2,
+     30.0
+    ]
+   }
+  ],
+  "2026-11-01_19-47-03_vhe_interlagos#0002": [
+   {
+    "segundo_da_volta": 115.4,
+    "salto_m": 797,
+    "combustivel_l": [
+     25.6,
+     30.0
+    ]
+   }
+  ],
+  "2026-11-01_19-47-03_vhe_interlagos#0003": [
+   {
+    "segundo_da_volta": 63.0,
+    "salto_m": 393,
+    "combustivel_l": [
+     27.6,
+     30.0
+    ]
+   }
+  ],
+  "2026-11-01_19-47-03_vhe_interlagos#0008": [
+   {
+    "segundo_da_volta": 25.1,
+    "salto_m": 534,
+    "combustivel_l": [
+     20.4,
+     30.0
+    ]
+   }
+  ],
+  "2026-11-21_18-10-46_vhe_interlagos#0005": [
+   {
+    "segundo_da_volta": 107.6,
+    "salto_m": 450,
+    "combustivel_l": [
+     22.9,
+     30.0
+    ]
+   }
+  ],
+  "2026-12-03_13-30-55_vhe_interlagos#0008": [
+   {
+    "segundo_da_volta": 54.0,
+    "salto_m": 594,
+    "combustivel_l": [
+     13.0,
+     30.0
+    ]
+   },
+   {
+    "segundo_da_volta": 80.6,
+    "salto_m": 533,
+    "combustivel_l": [
+     29.6,
+     30.0
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,4631 @@
+{
+ "pedido": "55, Parte D e estudo da consistência (03/12)",
+ "gerado_em": "2026-12-11T22:03:58",
+ "regras": {
+  "minha": "origem humano pela anotação do piloto onde ele anotou (anotação de sessão de 04/10 23h51 a 13/10 e rótulos volta a volta de 04/10), e pelo isAIControlled no resto: a decisão do Eduardo de 03/12, 14h49 ('Com as anotações'). A conta só pelo isAIControlled está em so_pelo_indicador",
+  "completa": "minha, cobre a pista (faltam no máximo 6 m) e não passa pelo box (ai_detector.pit_lap)",
+  "limpa": "completa, válida e única no store v2, relógio conferido e não suspeito, equipamento atual, sem rodada",
+  "rodada": "alguma das 14 curvas perdeu mais de 5.0 s contra a volta do modelo (1:24,552)",
+  "tempo": "lap_time_s: a grade com o relógio zerado na linha (régua do store v2 e da tela Evolução)",
+  "faixa": "completas a até 1.500 s da mediana das limpas da própria sessão",
+  "bootstrap": "semente 55, 10000 reamostragens, voltas sorteadas dentro de cada grupo, percentis",
+  "sessao": "as gravações juntadas como na tela Evolução (group_sessions, pausa de 3 h)"
+ },
+ "ferramentas": [
+  {
+   "data": "2026-10-01",
+   "rotulo": "volante e pedais novos",
+   "chave": "equipamento",
+   "fonte": "ADR 0015 (o equipamento atual desde 01/10)"
+  },
+  {
+   "data": "2026-10-18 09:34",
+   "rotulo": "rádio no jogo",
+   "chave": "radio",
+   "fonte": "app do jogo 0.1.0 (1477ce0a, 18/10 09h34; merge 4d40f8c2, 18/10 10h00); primeiro registro do rádio 18/10 12h38"
+  },
+  {
+   "data": "2026-10-19 00:42",
+   "rotulo": "minimapa com fantasma e diferença",
+   "chave": "minimapa",
+   "fonte": "app do jogo 0.2.0 (ed009592, 19/10 00h42; merge 6e7cbee1, 21/10 10h24); teste no jogo de 21/10"
+  },
+  {
+   "data": "2026-10-22 09:08",
+   "rotulo": "freada da referência no minimapa e replay da curva",
+   "chave": "marca_minimapa",
+   "fonte": "app do jogo 0.4.0 (19282168, 22/10 09h08; merge 3262b4a8, 22/10 09h18)"
+  },
+  {
+   "data": "2026-11-20 19:06",
+   "rotulo": "engenheiro e marca no asfalto",
+   "chave": "engenheiro",
+   "fonte": "app do jogo 0.7.0 (626db885, 15/11) e 0.8.0 (9a40c004, 20/11); primeiro registro .engenheiro.jsonl 20/11 19h06"
+  }
+ ],
+ "gravacoes_fora": [
+  {
+   "sessao": "2026-05-26_19-06-59_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-05-26T19:06:59.712158",
+   "player_mb": 131.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-05-26_21-12-57_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-05-26T21:12:57.174144",
+   "player_mb": 0.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-05-26_21-13-07_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-05-26T21:13:07.985752",
+   "player_mb": 0.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-05-26_21-13-21_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-05-26T21:13:21.962526",
+   "player_mb": 0.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-05-26_21-13-34_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-05-26T21:13:34.472072",
+   "player_mb": 0.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-05-26_21-13-47_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-05-26T21:13:47.529841",
+   "player_mb": 5.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-05-26_21-19-32_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-05-26T21:19:32.582007",
+   "player_mb": 19.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-05-29_20-22-25_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-05-29T20:22:25.126671",
+   "player_mb": 302.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_13-39-13_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T13:39:13.021816",
+   "player_mb": 60.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_14-22-37_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T14:22:37.843334",
+   "player_mb": 0.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_14-22-56_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T14:22:56.026078",
+   "player_mb": 8.4,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_14-26-50_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T14:26:50.839397",
+   "player_mb": 54.5,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_15-03-48_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T15:03:48.707238",
+   "player_mb": 3.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_15-05-10_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T15:05:10.177505",
+   "player_mb": 627.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_18-08-50_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T18:08:50.729373",
+   "player_mb": 129.4,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_18-26-01_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T18:26:01.532478",
+   "player_mb": 9.5,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_18-36-55_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T18:36:55.668505",
+   "player_mb": 32.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_18-52-15_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T18:52:15.648029",
+   "player_mb": 156.5,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_19-46-56_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T19:46:56.011516",
+   "player_mb": 8.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_19-49-39_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T19:49:39.614023",
+   "player_mb": 173.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_20-45-15_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T20:45:15.039506",
+   "player_mb": 5.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-01_20-46-59_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-01T20:46:59.215050",
+   "player_mb": 386.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-02_01-15-01_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-02T01:15:01.743852",
+   "player_mb": 60.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-02_13-37-11_vhe_interlagos_gp_InterlagosPitAccessAsphaltMergeFix",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-02T13:37:11.623688",
+   "player_mb": 29.4,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-02_23-43-23_vhe_interlagos_gp_InterlagosPitAccessAsphaltMergeFix",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-02T23:43:23.793923",
+   "player_mb": 0.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-02_23-44-58_vhe_interlagos_gp_InterlagosPitAccessAsphaltMergeFix",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-02T23:44:58.027941",
+   "player_mb": 60.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-07_19-21-36_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-07T19:21:36.503262",
+   "player_mb": 3.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-07_19-23-35_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-07T19:23:35.138379",
+   "player_mb": 5.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-07_19-27-12_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-07T19:27:12.099993",
+   "player_mb": 31.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-07_20-07-04_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-07T20:07:04.539818",
+   "player_mb": 36.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-08_10-35-09_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-08T10:35:09.254258",
+   "player_mb": 0.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-08_11-14-51_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-08T11:14:51.167606",
+   "player_mb": 0.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-08_11-36-29_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-08T11:36:29.344546",
+   "player_mb": 0.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_13-03-31_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T13:03:31.383548",
+   "player_mb": 25.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_13-56-22_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T13:56:22.421801",
+   "player_mb": 0.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_14-11-23_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T14:11:23.110766",
+   "player_mb": 0.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_14-15-54_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T14:15:54.735748",
+   "player_mb": 0.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_14-16-46_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T14:16:46.111856",
+   "player_mb": 0.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_14-20-06_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T14:20:06.251766",
+   "player_mb": 0.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_14-24-16_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T14:24:16.673681",
+   "player_mb": 0.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_18-34-33_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T18:34:33.293458",
+   "player_mb": 5.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_19-07-16_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T19:07:16.680840",
+   "player_mb": 0.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_20-42-20_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T20:42:20.271277",
+   "player_mb": 0.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_20-43-01_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T20:43:01.889174",
+   "player_mb": 0.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_20-45-19_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T20:45:19.653308",
+   "player_mb": 1.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-13_21-17-21_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-13T21:17:21.409039",
+   "player_mb": 4.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_10-09-39_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T10:09:39.533988",
+   "player_mb": 2.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_10-15-25_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T10:15:25.495098",
+   "player_mb": 156.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_10-43-46_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T10:43:46.093708",
+   "player_mb": 110.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-03-51_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:03:51.570596",
+   "player_mb": 19.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-12-42_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:12:42.257120",
+   "player_mb": 34.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-22-17_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:22:17.257499",
+   "player_mb": 13.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-24-17_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:24:17.932680",
+   "player_mb": 2.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-29-22_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:29:22.256789",
+   "player_mb": 14.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-30-32_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:30:32.508947",
+   "player_mb": 1.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-36-21_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:36:21.356810",
+   "player_mb": 7.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-37-35_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:37:35.200688",
+   "player_mb": 4.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-38-30_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:38:30.257763",
+   "player_mb": 11.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-40-01_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:40:01.432697",
+   "player_mb": 2.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_11-45-28_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T11:45:28.642963",
+   "player_mb": 279.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_12-23-46_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T12:23:46.550883",
+   "player_mb": 153.5,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_12-44-04_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T12:44:04.767432",
+   "player_mb": 176.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_13-16-06_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T13:16:06.388947",
+   "player_mb": 34.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_13-26-54_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T13:26:54.652243",
+   "player_mb": 107.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_14-03-29_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T14:03:29.197749",
+   "player_mb": 194.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_15-14-42_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T15:14:42.858760",
+   "player_mb": 18.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_15-21-10_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T15:21:10.094024",
+   "player_mb": 10.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_15-38-47_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T15:38:47.142631",
+   "player_mb": 42.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_15-46-58_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T15:46:58.372204",
+   "player_mb": 7.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_15-53-20_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T15:53:20.139193",
+   "player_mb": 3.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_15-59-17_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T15:59:17.464449",
+   "player_mb": 22.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_18-37-47_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T18:37:47.239205",
+   "player_mb": 18.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-14_18-42-07_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-14T18:42:07.951444",
+   "player_mb": 84.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-16_19-04-54_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-16T19:04:54.123914",
+   "player_mb": 116.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-18_20-06-03_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-18T20:06:03.782305",
+   "player_mb": 420.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-19_11-08-15_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-19T11:08:15.759767",
+   "player_mb": 21.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-19_19-46-21_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-19T19:46:21.943441",
+   "player_mb": 972.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-19_23-24-46_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-19T23:24:46.395568",
+   "player_mb": 85.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-19_23-36-46_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-19T23:36:46.051007",
+   "player_mb": 122.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-19_23-48-39_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-19T23:48:39.301279",
+   "player_mb": 115.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-20_13-04-20_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-20T13:04:20.336710",
+   "player_mb": 63.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-20_13-09-57_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-20T13:09:57.107528",
+   "player_mb": 34.4,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-06-20_13-13-02_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-06-20T13:13:02.179415",
+   "player_mb": 764.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-07_20-10-03_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-07T20:10:03.069458",
+   "player_mb": 2.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-07_20-13-11_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-07T20:13:11.116685",
+   "player_mb": 12.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-07_20-27-52_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-07T20:27:52.899278",
+   "player_mb": 1312.4,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_11-40-43_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T11:40:43.908787",
+   "player_mb": 74.4,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_11-52-03_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T11:52:03.061875",
+   "player_mb": 7.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_11-58-41_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T11:58:41.993461",
+   "player_mb": 290.0,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_12-23-51_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T12:23:51.484018",
+   "player_mb": 652.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_13-18-00_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T13:18:00.155842",
+   "player_mb": 47.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_13-22-07_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T13:22:07.023466",
+   "player_mb": 252.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_16-38-27_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T16:38:27.173368",
+   "player_mb": 115.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_16-52-13_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T16:52:13.051772",
+   "player_mb": 95.5,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-08_17-04-15_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-08T17:04:15.704224",
+   "player_mb": 1555.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_10-17-32_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T10:17:32.008901",
+   "player_mb": 29.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_10-27-39_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T10:27:39.039969",
+   "player_mb": 1108.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_12-04-40_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T12:04:40.438275",
+   "player_mb": 147.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_12-21-19_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T12:21:19.033811",
+   "player_mb": 144.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_12-37-42_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T12:37:42.180465",
+   "player_mb": 288.4,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_13-02-49_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T13:02:49.795064",
+   "player_mb": 474.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_13-42-29_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T13:42:29.579918",
+   "player_mb": 397.5,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_14-16-51_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T14:16:51.639414",
+   "player_mb": 255.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_14-40-07_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T14:40:07.979783",
+   "player_mb": 33.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_14-44-00_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T14:44:00.402453",
+   "player_mb": 163.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_14-58-46_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T14:58:46.242547",
+   "player_mb": 143.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_15-10-52_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T15:10:52.259306",
+   "player_mb": 1246.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_16-53-03_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T16:53:03.770460",
+   "player_mb": 76.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_17-00-01_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T17:00:01.111540",
+   "player_mb": 63.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_17-05-12_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T17:05:12.979936",
+   "player_mb": 7.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_17-06-41_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T17:06:41.231444",
+   "player_mb": 173.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_17-23-56_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T17:23:56.058102",
+   "player_mb": 162.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_17-37-33_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T17:37:33.197888",
+   "player_mb": 534.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_18-22-00_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T18:22:00.628686",
+   "player_mb": 226.5,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_18-41-18_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T18:41:18.710546",
+   "player_mb": 65.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_18-47-11_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T18:47:11.260645",
+   "player_mb": 396.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_19-10-41_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T19:10:41.429930",
+   "player_mb": 46.8,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_19-15-35_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T19:15:35.248875",
+   "player_mb": 31.7,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-09_19-20-59_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-09T19:20:59.574834",
+   "player_mb": 786.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-16_03-30-14_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-16T03:30:14.388098",
+   "player_mb": 353.3,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-16_03-58-36_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-16T03:58:36.369962",
+   "player_mb": 40.1,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-19_20-57-37_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-19T20:57:37.864293",
+   "player_mb": 6.9,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-19_20-58-36_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-19T20:58:36.575733",
+   "player_mb": 598.6,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-19_21-45-59_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-19T21:45:59.809090",
+   "player_mb": 441.4,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-08-19_22-23-14_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-08-19T22:23:14.721943",
+   "player_mb": 333.2,
+   "motivo": "carro nao registrado"
+  },
+  {
+   "sessao": "2026-10-11_13-56-20_vhe_interlagos",
+   "pasta": "C:\\Users\\Dokas\\AppData\\Roaming\\Automobilista Telemetria\\data\\recordings",
+   "carro_gravado": null,
+   "carro": null,
+   "demonstracao": false,
+   "app": null,
+   "app_commit": null,
+   "inicio": "2026-10-11T13:56:20.803960",
+   "player_mb": 0.0,
+   "motivo": "carro nao registrado"
+  }
+ ],
+ "sessoes": {
+  "2026-10-04": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 53,
+   "voltas_validas_por_origem": {
+    "humano": 11,
+    "ia": 13,
+    "misturada": 2,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 21,
+   "que_contam_pela_anotacao": 1,
+   "minhas_que_contam_no_store": 11,
+   "melhor_store_s": 89.39,
+   "mediana_store_s": 93.458,
+   "completas": 15,
+   "limpas": 11,
+   "taxa_limpas": 0.7333,
+   "completas_com_rodada": 4,
+   "mediana_completas_s": 94.025,
+   "melhor_limpa_s": 89.39,
+   "mediana_limpas_s": 93.458,
+   "desvio_limpas_s": 2.397,
+   "iqr_limpas_s": 2.201,
+   "voltas_na_faixa": 6,
+   "fracao_na_faixa": 0.4,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-04_02-24-04_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 20
+    },
+    {
+     "id": "2026-10-04_03-21-52_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 8
+    },
+    {
+     "id": "2026-10-04_03-35-57_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 1
+    },
+    {
+     "id": "2026-10-04_03-36-35_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 1
+    },
+    {
+     "id": "2026-10-04_03-40-32_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 1
+    },
+    {
+     "id": "2026-10-04_03-42-10_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 21
+    },
+    {
+     "id": "2026-10-04_04-22-39_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 1
+    }
+   ],
+   "data": "2026-10-04",
+   "inicio": "2026-10-04T02:24:04",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-05": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 16,
+   "voltas_validas_por_origem": {
+    "humano": 7,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 7,
+   "minhas_que_contam_no_store": 7,
+   "melhor_store_s": 90.218,
+   "mediana_store_s": 91.396,
+   "completas": 10,
+   "limpas": 7,
+   "taxa_limpas": 0.7,
+   "completas_com_rodada": 3,
+   "mediana_completas_s": 92.344,
+   "melhor_limpa_s": 90.218,
+   "mediana_limpas_s": 91.396,
+   "desvio_limpas_s": 1.205,
+   "iqr_limpas_s": 1.834,
+   "voltas_na_faixa": 6,
+   "fracao_na_faixa": 0.6,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-04_23-51-42_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 16
+    }
+   ],
+   "data": "2026-10-05",
+   "inicio": "2026-10-04T23:51:42",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-05-2": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 25,
+   "voltas_validas_por_origem": {
+    "humano": 11,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 10,
+   "minhas_que_contam_no_store": 10,
+   "melhor_store_s": 90.629,
+   "mediana_store_s": 92.596,
+   "completas": 12,
+   "limpas": 10,
+   "taxa_limpas": 0.8333,
+   "completas_com_rodada": 1,
+   "mediana_completas_s": 93.523,
+   "melhor_limpa_s": 90.629,
+   "mediana_limpas_s": 92.596,
+   "desvio_limpas_s": 3.537,
+   "iqr_limpas_s": 3.033,
+   "voltas_na_faixa": 5,
+   "fracao_na_faixa": 0.4167,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-05_20-33-47_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 25
+    }
+   ],
+   "data": "2026-10-05",
+   "inicio": "2026-10-05T20:33:47",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-09": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 10,
+   "voltas_validas_por_origem": {
+    "humano": 4,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 4,
+   "minhas_que_contam_no_store": 4,
+   "melhor_store_s": 90.614,
+   "mediana_store_s": 92.849,
+   "completas": 5,
+   "limpas": 3,
+   "taxa_limpas": 0.6,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 93.667,
+   "melhor_limpa_s": 90.614,
+   "mediana_limpas_s": 92.03,
+   "desvio_limpas_s": 1.528,
+   "iqr_limpas_s": 1.527,
+   "voltas_na_faixa": 2,
+   "fracao_na_faixa": 0.4,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-08_23-56-13_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 10
+    }
+   ],
+   "data": "2026-10-09",
+   "inicio": "2026-10-08T23:56:13",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-10": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 21,
+   "voltas_validas_por_origem": {
+    "humano": 12,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 11,
+   "minhas_que_contam_no_store": 11,
+   "melhor_store_s": 90.313,
+   "mediana_store_s": 92.206,
+   "completas": 17,
+   "limpas": 10,
+   "taxa_limpas": 0.5882,
+   "completas_com_rodada": 7,
+   "mediana_completas_s": 92.651,
+   "melhor_limpa_s": 90.313,
+   "mediana_limpas_s": 91.873,
+   "desvio_limpas_s": 1.276,
+   "iqr_limpas_s": 1.77,
+   "voltas_na_faixa": 8,
+   "fracao_na_faixa": 0.4706,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-10_09-57-09_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 21
+    }
+   ],
+   "data": "2026-10-10",
+   "inicio": "2026-10-10T09:57:09",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-11": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 24,
+   "voltas_validas_por_origem": {
+    "humano": 16,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 16,
+   "minhas_que_contam_no_store": 16,
+   "melhor_store_s": 87.594,
+   "mediana_store_s": 89.547,
+   "completas": 18,
+   "limpas": 16,
+   "taxa_limpas": 0.8889,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 89.653,
+   "melhor_limpa_s": 87.594,
+   "mediana_limpas_s": 89.547,
+   "desvio_limpas_s": 1.263,
+   "iqr_limpas_s": 2.463,
+   "voltas_na_faixa": 11,
+   "fracao_na_faixa": 0.6111,
+   "minhas_abaixo_de_1_28": 4,
+   "gravacoes": [
+    {
+     "id": "2026-10-11_14-16-34_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 1
+    },
+    {
+     "id": "2026-10-11_14-19-52_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 23
+    }
+   ],
+   "data": "2026-10-11",
+   "inicio": "2026-10-11T14:16:34",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-13": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 15,
+   "voltas_validas_por_origem": {
+    "humano": 9,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 7,
+   "minhas_que_contam_no_store": 7,
+   "melhor_store_s": 89.768,
+   "mediana_store_s": 90.365,
+   "completas": 11,
+   "limpas": 7,
+   "taxa_limpas": 0.6364,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 91.697,
+   "melhor_limpa_s": 89.768,
+   "mediana_limpas_s": 90.365,
+   "desvio_limpas_s": 0.98,
+   "iqr_limpas_s": 1.12,
+   "voltas_na_faixa": 6,
+   "fracao_na_faixa": 0.5455,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-13_19-24-10_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": null,
+     "voltas": 15
+    }
+   ],
+   "data": "2026-10-13",
+   "inicio": "2026-10-13T19:24:10",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-16": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 20,
+   "voltas_validas_por_origem": {
+    "humano": 11,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 11,
+   "melhor_store_s": 87.014,
+   "mediana_store_s": 90.861,
+   "completas": 14,
+   "limpas": 11,
+   "taxa_limpas": 0.7857,
+   "completas_com_rodada": 3,
+   "mediana_completas_s": 91.382,
+   "melhor_limpa_s": 87.014,
+   "mediana_limpas_s": 90.861,
+   "desvio_limpas_s": 3.439,
+   "iqr_limpas_s": 3.764,
+   "voltas_na_faixa": 4,
+   "fracao_na_faixa": 0.2857,
+   "minhas_abaixo_de_1_28": 2,
+   "gravacoes": [
+    {
+     "id": "2026-10-15_23-24-50_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": "0.3.0-coleta-modelos",
+     "voltas": 20
+    }
+   ],
+   "data": "2026-10-16",
+   "inicio": "2026-10-15T23:24:50",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-17": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 22,
+   "voltas_validas_por_origem": {
+    "humano": 12,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 11,
+   "melhor_store_s": 87.619,
+   "mediana_store_s": 91.2,
+   "completas": 17,
+   "limpas": 11,
+   "taxa_limpas": 0.6471,
+   "completas_com_rodada": 5,
+   "mediana_completas_s": 93.016,
+   "melhor_limpa_s": 87.619,
+   "mediana_limpas_s": 91.2,
+   "desvio_limpas_s": 2.238,
+   "iqr_limpas_s": 3.158,
+   "voltas_na_faixa": 4,
+   "fracao_na_faixa": 0.2353,
+   "minhas_abaixo_de_1_28": 1,
+   "gravacoes": [
+    {
+     "id": "2026-10-17_01-02-22_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": "0.3.0-coleta-modelos",
+     "voltas": 22
+    }
+   ],
+   "data": "2026-10-17",
+   "inicio": "2026-10-17T01:02:22",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-17-2": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 24,
+   "voltas_validas_por_origem": {
+    "humano": 16,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 15,
+   "melhor_store_s": 88.132,
+   "mediana_store_s": 91.75,
+   "completas": 19,
+   "limpas": 14,
+   "taxa_limpas": 0.7368,
+   "completas_com_rodada": 4,
+   "mediana_completas_s": 92.034,
+   "melhor_limpa_s": 88.132,
+   "mediana_limpas_s": 91.605,
+   "desvio_limpas_s": 1.974,
+   "iqr_limpas_s": 2.205,
+   "voltas_na_faixa": 6,
+   "fracao_na_faixa": 0.3158,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-17_16-17-08_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [],
+     "grupo": "sem ferramenta no jogo",
+     "nota": "antes do app do jogo",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 24
+    }
+   ],
+   "data": "2026-10-17",
+   "inicio": "2026-10-17T16:17:08",
+   "equipamento": "atual",
+   "ferramentas_existentes": [],
+   "grupo": "sem ferramenta no jogo"
+  },
+  "2026-10-18": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 19,
+   "voltas_validas_por_origem": {
+    "humano": 9,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 9,
+   "melhor_store_s": 89.061,
+   "mediana_store_s": 90.271,
+   "completas": 14,
+   "limpas": 9,
+   "taxa_limpas": 0.6429,
+   "completas_com_rodada": 5,
+   "mediana_completas_s": 92.062,
+   "melhor_limpa_s": 89.061,
+   "mediana_limpas_s": 90.271,
+   "desvio_limpas_s": 1.581,
+   "iqr_limpas_s": 1.115,
+   "voltas_na_faixa": 7,
+   "fracao_na_faixa": 0.5,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-18_12-18-08_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [
+      "rádio no jogo"
+     ],
+     "grupo": "não confirmado",
+     "nota": "gravada pelo app instalado; o registro do rádio dele fica fora das pastas lidas",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 3
+    },
+    {
+     "id": "2026-10-18_12-38-44_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo"
+     ],
+     "grupo": "rádio, sem engenheiro",
+     "nota": "registro do rádio na pasta principal",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 16
+    }
+   ],
+   "data": "2026-10-18",
+   "inicio": "2026-10-18T12:18:08",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo"
+   ],
+   "grupo": "não confirmado + rádio, sem engenheiro"
+  },
+  "2026-10-21": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 21,
+   "voltas_validas_por_origem": {
+    "humano": 9,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 9,
+   "melhor_store_s": 86.876,
+   "mediana_store_s": 89.52,
+   "completas": 15,
+   "limpas": 8,
+   "taxa_limpas": 0.5333,
+   "completas_com_rodada": 7,
+   "mediana_completas_s": 90.793,
+   "melhor_limpa_s": 86.876,
+   "mediana_limpas_s": 89.03,
+   "desvio_limpas_s": 1.362,
+   "iqr_limpas_s": 1.984,
+   "voltas_na_faixa": 6,
+   "fracao_na_faixa": 0.4,
+   "minhas_abaixo_de_1_28": 1,
+   "gravacoes": [
+    {
+     "id": "2026-10-21_20-30-54_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença"
+     ],
+     "grupo": "rádio, sem engenheiro",
+     "nota": "registro do rádio na pasta principal",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 21
+    }
+   ],
+   "data": "2026-10-21",
+   "inicio": "2026-10-21T20:30:54",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença"
+   ],
+   "grupo": "rádio, sem engenheiro"
+  },
+  "2026-10-21 (sem volta válida)": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 3,
+   "voltas_validas_por_origem": {
+    "humano": 0,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 1,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 0,
+   "melhor_store_s": null,
+   "mediana_store_s": null,
+   "completas": 0,
+   "limpas": 0,
+   "taxa_limpas": null,
+   "completas_com_rodada": 0,
+   "mediana_completas_s": null,
+   "melhor_limpa_s": null,
+   "mediana_limpas_s": null,
+   "desvio_limpas_s": null,
+   "iqr_limpas_s": null,
+   "voltas_na_faixa": null,
+   "fracao_na_faixa": null,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-21_10-51-25_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença"
+     ],
+     "grupo": "rádio, sem engenheiro",
+     "nota": "registro do rádio na pasta principal",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 1
+    },
+    {
+     "id": "2026-10-21_11-44-59_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença"
+     ],
+     "grupo": "não confirmado",
+     "nota": "sem registro do rádio",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 2
+    }
+   ],
+   "data": "2026-10-21",
+   "inicio": "2026-10-21T10:51:25",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença"
+   ],
+   "grupo": "não confirmado + rádio, sem engenheiro"
+  },
+  "2026-10-22": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 3,
+   "voltas_validas_por_origem": {
+    "humano": 0,
+    "ia": 1,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 3,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 0,
+   "melhor_store_s": null,
+   "mediana_store_s": null,
+   "completas": 0,
+   "limpas": 0,
+   "taxa_limpas": null,
+   "completas_com_rodada": 0,
+   "mediana_completas_s": null,
+   "melhor_limpa_s": null,
+   "mediana_limpas_s": null,
+   "desvio_limpas_s": null,
+   "iqr_limpas_s": null,
+   "voltas_na_faixa": null,
+   "fracao_na_faixa": null,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-10-22_09-46-01_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva"
+     ],
+     "grupo": "não confirmado",
+     "nota": "sem registro do rádio",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 3
+    }
+   ],
+   "data": "2026-10-22",
+   "inicio": "2026-10-22T09:46:01",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva"
+   ],
+   "grupo": "não confirmado"
+  },
+  "2026-10-24": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 19,
+   "voltas_validas_por_origem": {
+    "humano": 9,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 8,
+   "melhor_store_s": 86.568,
+   "mediana_store_s": 88.58,
+   "completas": 12,
+   "limpas": 8,
+   "taxa_limpas": 0.6667,
+   "completas_com_rodada": 3,
+   "mediana_completas_s": 89.206,
+   "melhor_limpa_s": 86.568,
+   "mediana_limpas_s": 88.58,
+   "desvio_limpas_s": 0.988,
+   "iqr_limpas_s": 1.307,
+   "voltas_na_faixa": 7,
+   "fracao_na_faixa": 0.5833,
+   "minhas_abaixo_de_1_28": 2,
+   "gravacoes": [
+    {
+     "id": "2026-10-24_13-26-12_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva"
+     ],
+     "grupo": "rádio, sem engenheiro",
+     "nota": "registro do rádio na pasta principal",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 6
+    },
+    {
+     "id": "2026-10-24_13-43-32_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva"
+     ],
+     "grupo": "rádio, sem engenheiro",
+     "nota": "registro do rádio na pasta principal",
+     "app_do_windows": "0.4.0-redesenho",
+     "voltas": 13
+    }
+   ],
+   "data": "2026-10-24",
+   "inicio": "2026-10-24T13:26:12",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva"
+   ],
+   "grupo": "rádio, sem engenheiro"
+  },
+  "2026-11-01": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 14,
+   "voltas_validas_por_origem": {
+    "humano": 6,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 6,
+   "melhor_store_s": 89.433,
+   "mediana_store_s": 91.635,
+   "completas": 8,
+   "limpas": 6,
+   "taxa_limpas": 0.75,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 92.596,
+   "melhor_limpa_s": 89.433,
+   "mediana_limpas_s": 91.635,
+   "desvio_limpas_s": 2.614,
+   "iqr_limpas_s": 2.949,
+   "voltas_na_faixa": 2,
+   "fracao_na_faixa": 0.25,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-11-01_19-47-03_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva"
+     ],
+     "grupo": "rádio, sem engenheiro",
+     "nota": "registro do rádio na pasta principal",
+     "app_do_windows": "0.5.0-radio-e-replay",
+     "voltas": 14
+    }
+   ],
+   "data": "2026-11-01",
+   "inicio": "2026-11-01T19:47:03",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva"
+   ],
+   "grupo": "rádio, sem engenheiro"
+  },
+  "2026-11-07": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 15,
+   "voltas_validas_por_origem": {
+    "humano": 7,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 7,
+   "melhor_store_s": 88.247,
+   "mediana_store_s": 90.364,
+   "completas": 8,
+   "limpas": 6,
+   "taxa_limpas": 0.75,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 91.947,
+   "melhor_limpa_s": 88.247,
+   "mediana_limpas_s": 89.89,
+   "desvio_limpas_s": 4.545,
+   "iqr_limpas_s": 3.975,
+   "voltas_na_faixa": 3,
+   "fracao_na_faixa": 0.375,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-11-07_18-46-00_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva"
+     ],
+     "grupo": "rádio, sem engenheiro",
+     "nota": "registro do rádio na pasta principal",
+     "app_do_windows": "0.7.0-radio-que-ensina",
+     "voltas": 10
+    },
+    {
+     "id": "2026-11-07_19-52-33_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva"
+     ],
+     "grupo": "não confirmado",
+     "nota": "gravada pelo app instalado; o registro do rádio dele fica fora das pastas lidas",
+     "app_do_windows": "0.7.0-radio-que-ensina",
+     "voltas": 5
+    }
+   ],
+   "data": "2026-11-07",
+   "inicio": "2026-11-07T18:46:00",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva"
+   ],
+   "grupo": "não confirmado + rádio, sem engenheiro"
+  },
+  "2026-11-12": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 10,
+   "voltas_validas_por_origem": {
+    "humano": 4,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 4,
+   "melhor_store_s": 87.963,
+   "mediana_store_s": 90.207,
+   "completas": 7,
+   "limpas": 4,
+   "taxa_limpas": 0.5714,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 91.342,
+   "melhor_limpa_s": 87.963,
+   "mediana_limpas_s": 90.207,
+   "desvio_limpas_s": 1.565,
+   "iqr_limpas_s": 2.07,
+   "voltas_na_faixa": 3,
+   "fracao_na_faixa": 0.4286,
+   "minhas_abaixo_de_1_28": 1,
+   "gravacoes": [
+    {
+     "id": "2026-11-12_22-57-03_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva"
+     ],
+     "grupo": "rádio, sem engenheiro",
+     "nota": "registro do rádio na pasta principal",
+     "app_do_windows": "0.7.0-radio-que-ensina",
+     "voltas": 10
+    }
+   ],
+   "data": "2026-11-12",
+   "inicio": "2026-11-12T22:57:03",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva"
+   ],
+   "grupo": "rádio, sem engenheiro"
+  },
+  "2026-11-20": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 5,
+   "voltas_validas_por_origem": {
+    "humano": 1,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 1,
+   "melhor_store_s": 92.075,
+   "mediana_store_s": 92.075,
+   "completas": 3,
+   "limpas": 1,
+   "taxa_limpas": 0.3333,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 102.054,
+   "melhor_limpa_s": 92.075,
+   "mediana_limpas_s": 92.075,
+   "desvio_limpas_s": null,
+   "iqr_limpas_s": null,
+   "voltas_na_faixa": 1,
+   "fracao_na_faixa": 0.3333,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-11-20_19-06-14_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": true,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva",
+      "engenheiro e marca no asfalto"
+     ],
+     "grupo": "engenheiro",
+     "nota": "engenheiro ligado (registro .engenheiro.jsonl)",
+     "app_do_windows": "0.9.0-engenheiro",
+     "voltas": 5
+    }
+   ],
+   "data": "2026-11-20",
+   "inicio": "2026-11-20T19:06:14",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva",
+    "engenheiro e marca no asfalto"
+   ],
+   "grupo": "engenheiro"
+  },
+  "2026-11-21": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 12,
+   "voltas_validas_por_origem": {
+    "humano": 4,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 4,
+   "melhor_store_s": 91.185,
+   "mediana_store_s": 93.296,
+   "completas": 6,
+   "limpas": 4,
+   "taxa_limpas": 0.6667,
+   "completas_com_rodada": 2,
+   "mediana_completas_s": 95.158,
+   "melhor_limpa_s": 91.185,
+   "mediana_limpas_s": 93.296,
+   "desvio_limpas_s": 2.253,
+   "iqr_limpas_s": 2.021,
+   "voltas_na_faixa": 2,
+   "fracao_na_faixa": 0.3333,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-11-21_18-10-46_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": true,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva",
+      "engenheiro e marca no asfalto"
+     ],
+     "grupo": "engenheiro",
+     "nota": "engenheiro ligado (registro .engenheiro.jsonl)",
+     "app_do_windows": "0.9.0-engenheiro",
+     "voltas": 12
+    }
+   ],
+   "data": "2026-11-21",
+   "inicio": "2026-11-21T18:10:46",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva",
+    "engenheiro e marca no asfalto"
+   ],
+   "grupo": "engenheiro"
+  },
+  "2026-11-22": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 10,
+   "voltas_validas_por_origem": {
+    "humano": 2,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 2,
+   "melhor_store_s": 90.403,
+   "mediana_store_s": 94.487,
+   "completas": 4,
+   "limpas": 1,
+   "taxa_limpas": 0.25,
+   "completas_com_rodada": 3,
+   "mediana_completas_s": 105.815,
+   "melhor_limpa_s": 90.403,
+   "mediana_limpas_s": 90.403,
+   "desvio_limpas_s": null,
+   "iqr_limpas_s": null,
+   "voltas_na_faixa": 1,
+   "fracao_na_faixa": 0.25,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-11-22_21-42-31_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": true,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva",
+      "engenheiro e marca no asfalto"
+     ],
+     "grupo": "engenheiro",
+     "nota": "engenheiro ligado (registro .engenheiro.jsonl)",
+     "app_do_windows": "0.9.0-engenheiro",
+     "voltas": 5
+    },
+    {
+     "id": "2026-11-22_22-16-02_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": true,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva",
+      "engenheiro e marca no asfalto"
+     ],
+     "grupo": "engenheiro",
+     "nota": "engenheiro ligado (registro .engenheiro.jsonl)",
+     "app_do_windows": "0.9.0-engenheiro",
+     "voltas": 5
+    }
+   ],
+   "data": "2026-11-22",
+   "inicio": "2026-11-22T21:42:31",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva",
+    "engenheiro e marca no asfalto"
+   ],
+   "grupo": "engenheiro"
+  },
+  "2026-11-26": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 7,
+   "voltas_validas_por_origem": {
+    "humano": 3,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 2,
+   "melhor_store_s": 87.884,
+   "mediana_store_s": 88.67,
+   "completas": 3,
+   "limpas": 2,
+   "taxa_limpas": 0.6667,
+   "completas_com_rodada": 0,
+   "mediana_completas_s": 87.972,
+   "melhor_limpa_s": 87.884,
+   "mediana_limpas_s": 88.67,
+   "desvio_limpas_s": 1.111,
+   "iqr_limpas_s": 0.786,
+   "voltas_na_faixa": 3,
+   "fracao_na_faixa": 1.0,
+   "minhas_abaixo_de_1_28": 1,
+   "gravacoes": [
+    {
+     "id": "2026-11-26_21-49-14_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": true,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva",
+      "engenheiro e marca no asfalto"
+     ],
+     "grupo": "engenheiro",
+     "nota": "engenheiro ligado (registro .engenheiro.jsonl)",
+     "app_do_windows": "0.9.0-engenheiro",
+     "voltas": 7
+    }
+   ],
+   "data": "2026-11-26",
+   "inicio": "2026-11-26T21:49:14",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva",
+    "engenheiro e marca no asfalto"
+   ],
+   "grupo": "engenheiro"
+  },
+  "2026-12-02 (sem volta válida)": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": null,
+   "desconhecidas_mediana_s": null,
+   "voltas_gravadas": 4,
+   "voltas_validas_por_origem": {
+    "humano": 0,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 0,
+   "melhor_store_s": null,
+   "mediana_store_s": null,
+   "completas": 0,
+   "limpas": 0,
+   "taxa_limpas": null,
+   "completas_com_rodada": 0,
+   "mediana_completas_s": null,
+   "melhor_limpa_s": null,
+   "mediana_limpas_s": null,
+   "desvio_limpas_s": null,
+   "iqr_limpas_s": null,
+   "voltas_na_faixa": null,
+   "fracao_na_faixa": null,
+   "minhas_abaixo_de_1_28": 0,
+   "gravacoes": [
+    {
+     "id": "2026-12-02_08-59-46_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva",
+      "engenheiro e marca no asfalto"
+     ],
+     "grupo": "não confirmado",
+     "nota": "gravada pelo app instalado; o registro do rádio dele fica fora das pastas lidas",
+     "app_do_windows": "0.8.0-volta-do-modelo",
+     "voltas": 2
+    },
+    {
+     "id": "2026-12-02_09-02-25_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": false,
+     "registro_do_engenheiro": false,
+     "pasta": "app instalado",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva",
+      "engenheiro e marca no asfalto"
+     ],
+     "grupo": "não confirmado",
+     "nota": "gravada pelo app instalado; o registro do rádio dele fica fora das pastas lidas",
+     "app_do_windows": "0.8.0-volta-do-modelo",
+     "voltas": 2
+    }
+   ],
+   "data": "2026-12-02",
+   "inicio": "2026-12-02T08:59:46",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva",
+    "engenheiro e marca no asfalto"
+   ],
+   "grupo": "não confirmado"
+  },
+  "2026-12-03": {
+   "desconhecidas_validas": 0,
+   "desconhecidas_melhor_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "desconhecidas_mediana_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "voltas_gravadas": 11,
+   "voltas_validas_por_origem": {
+    "humano": 5,
+    "ia": 0,
+    "misturada": 0,
+    "desconhecida": 0
+   },
+   "voltas_ia_ou_mistas_todas": 0,
+   "que_contam_pela_anotacao": 0,
+   "minhas_que_contam_no_store": 4,
+   "melhor_store_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "mediana_store_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "completas": 8,
+   "limpas": 4,
+   "taxa_limpas": 0.5,
+   "completas_com_rodada": 4,
+   "mediana_completas_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "melhor_limpa_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "mediana_limpas_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "desvio_limpas_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "iqr_limpas_s": "retido até a análise da prática (ADR 0035, item 12)",
+   "voltas_na_faixa": "retido até a análise da prática (ADR 0035, item 12)",
+   "fracao_na_faixa": "retido até a análise da prática (ADR 0035, item 12)",
+   "minhas_abaixo_de_1_28": "retido até a análise da prática (ADR 0035, item 12)",
+   "gravacoes": [
+    {
+     "id": "2026-12-03_13-30-55_vhe_interlagos",
+     "equipamento": "atual",
+     "registro_do_radio": true,
+     "registro_do_engenheiro": false,
+     "pasta": "pasta principal",
+     "ferramentas_existentes": [
+      "rádio no jogo",
+      "minimapa com fantasma e diferença",
+      "freada da referência no minimapa e replay da curva",
+      "engenheiro e marca no asfalto"
+     ],
+     "grupo": "linha de base 1 (sem retorno)",
+     "nota": "app do jogo fora da pasta do jogo (ADR 0035)",
+     "app_do_windows": "0.9.0-engenheiro",
+     "voltas": 11
+    }
+   ],
+   "data": "2026-12-03",
+   "inicio": "2026-12-03T13:30:55",
+   "equipamento": "atual",
+   "ferramentas_existentes": [
+    "rádio no jogo",
+    "minimapa com fantasma e diferença",
+    "freada da referência no minimapa e replay da curva",
+    "engenheiro e marca no asfalto"
+   ],
+   "grupo": "linha de base 1 (sem retorno)"
+  }
+ },
+ "respostas": {
+  "mais_limpas": [
+   {
+    "sessao": "2026-10-11",
+    "limpas": 16,
+    "completas": 18,
+    "taxa": 0.8889
+   },
+   {
+    "sessao": "2026-10-17-2",
+    "limpas": 14,
+    "completas": 19,
+    "taxa": 0.7368
+   },
+   {
+    "sessao": "2026-10-04",
+    "limpas": 11,
+    "completas": 15,
+    "taxa": 0.7333
+   },
+   {
+    "sessao": "2026-10-16",
+    "limpas": 11,
+    "completas": 14,
+    "taxa": 0.7857
+   },
+   {
+    "sessao": "2026-10-17",
+    "limpas": 11,
+    "completas": 17,
+    "taxa": 0.6471
+   }
+  ],
+  "maior_taxa_com_5_ou_mais_completas": [
+   {
+    "sessao": "2026-10-11",
+    "limpas": 16,
+    "completas": 18,
+    "taxa": 0.8889
+   },
+   {
+    "sessao": "2026-10-05-2",
+    "limpas": 10,
+    "completas": 12,
+    "taxa": 0.8333
+   },
+   {
+    "sessao": "2026-10-16",
+    "limpas": 11,
+    "completas": 14,
+    "taxa": 0.7857
+   },
+   {
+    "sessao": "2026-11-01",
+    "limpas": 6,
+    "completas": 8,
+    "taxa": 0.75
+   },
+   {
+    "sessao": "2026-11-07",
+    "limpas": 6,
+    "completas": 8,
+    "taxa": 0.75
+   }
+  ],
+  "comparacoes": [
+   {
+    "comparacao": "engenheiro contra todas as sessões de antes de 20/11",
+    "grupo_a": [
+     "sem ferramenta no jogo",
+     "rádio, sem engenheiro",
+     "não confirmado"
+    ],
+    "grupo_b": [
+     "engenheiro"
+    ],
+    "sessoes_a": [
+     "2026-10-04",
+     "2026-10-05",
+     "2026-10-05-2",
+     "2026-10-09",
+     "2026-10-10",
+     "2026-10-11",
+     "2026-10-13",
+     "2026-10-16",
+     "2026-10-17",
+     "2026-10-17-2",
+     "2026-10-18",
+     "2026-10-21",
+     "2026-10-24",
+     "2026-11-01",
+     "2026-11-07",
+     "2026-11-12"
+    ],
+    "sessoes_b": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-26"
+    ],
+    "taxa_limpas": {
+     "n_a": 202,
+     "n_b": 16,
+     "a": 0.698,
+     "b": 0.5,
+     "diferenca": -0.198,
+     "ic95": [
+      -0.4499,
+      0.052
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "voltas_na_faixa": {
+     "n_a": 202,
+     "n_b": 16,
+     "a": 0.4257,
+     "b": 0.4375,
+     "diferenca": 0.0118,
+     "ic95": [
+      -0.2333,
+      0.2717
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_completas": {
+     "mediana_a_s": 92.027,
+     "mediana_b_s": 95.158,
+     "diferenca_s": -3.131,
+     "ic95_s": [
+      -18.499,
+      1.003
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_limpas": {
+     "mediana_a_s": 90.741,
+     "mediana_b_s": 91.63,
+     "diferenca_s": -0.889,
+     "ic95_s": [
+      -2.953,
+      1.176
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    }
+   },
+   {
+    "comparacao": "engenheiro contra as sessões com o rádio sem o engenheiro",
+    "grupo_a": [
+     "rádio, sem engenheiro"
+    ],
+    "grupo_b": [
+     "engenheiro"
+    ],
+    "sessoes_a": [
+     "2026-10-18",
+     "2026-10-21",
+     "2026-10-24",
+     "2026-11-01",
+     "2026-11-07",
+     "2026-11-12"
+    ],
+    "sessoes_b": [
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-26"
+    ],
+    "taxa_limpas": {
+     "n_a": 61,
+     "n_b": 16,
+     "a": 0.6393,
+     "b": 0.5,
+     "diferenca": -0.1393,
+     "ic95": [
+      -0.4088,
+      0.1301
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "voltas_na_faixa": {
+     "n_a": 61,
+     "n_b": 16,
+     "a": 0.4426,
+     "b": 0.4375,
+     "diferenca": -0.0051,
+     "ic95": [
+      -0.2684,
+      0.2643
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_completas": {
+     "mediana_a_s": 91.024,
+     "mediana_b_s": 95.158,
+     "diferenca_s": -4.133,
+     "ic95_s": [
+      -19.509,
+      0.67
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_limpas": {
+     "mediana_a_s": 89.52,
+     "mediana_b_s": 91.63,
+     "diferenca_s": -2.11,
+     "ic95_s": [
+      -4.146,
+      0.064
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    }
+   },
+   {
+    "comparacao": "rádio sem o engenheiro contra as sessões sem ferramenta no jogo",
+    "grupo_a": [
+     "sem ferramenta no jogo"
+    ],
+    "grupo_b": [
+     "rádio, sem engenheiro"
+    ],
+    "sessoes_a": [
+     "2026-10-04",
+     "2026-10-05",
+     "2026-10-05-2",
+     "2026-10-09",
+     "2026-10-10",
+     "2026-10-11",
+     "2026-10-13",
+     "2026-10-16",
+     "2026-10-17",
+     "2026-10-17-2"
+    ],
+    "sessoes_b": [
+     "2026-10-18",
+     "2026-10-21",
+     "2026-10-24",
+     "2026-11-01",
+     "2026-11-07",
+     "2026-11-12"
+    ],
+    "taxa_limpas": {
+     "n_a": 138,
+     "n_b": 61,
+     "a": 0.7246,
+     "b": 0.6393,
+     "diferenca": -0.0853,
+     "ic95": [
+      -0.2271,
+      0.0546
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "voltas_na_faixa": {
+     "n_a": 138,
+     "n_b": 61,
+     "a": 0.4203,
+     "b": 0.4426,
+     "diferenca": 0.0223,
+     "ic95": [
+      -0.1268,
+      0.1733
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_completas": {
+     "mediana_a_s": 92.197,
+     "mediana_b_s": 91.024,
+     "diferenca_s": 1.173,
+     "ic95_s": [
+      -1.325,
+      2.629
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_limpas": {
+     "mediana_a_s": 91.137,
+     "mediana_b_s": 89.52,
+     "diferenca_s": 1.617,
+     "ic95_s": [
+      0.613,
+      2.399
+     ],
+     "veredito": "b mais rápido"
+    }
+   },
+   {
+    "comparacao": "com o sistema no jogo (18/10 em diante) contra sem o sistema (antes de 18/10)",
+    "grupo_a": [
+     "sem o sistema (antes de 18/10)"
+    ],
+    "grupo_b": [
+     "com o sistema no jogo (18/10 em diante)"
+    ],
+    "sessoes_a": [
+     "2026-10-04",
+     "2026-10-05",
+     "2026-10-05-2",
+     "2026-10-09",
+     "2026-10-10",
+     "2026-10-11",
+     "2026-10-13",
+     "2026-10-16",
+     "2026-10-17",
+     "2026-10-17-2"
+    ],
+    "sessoes_b": [
+     "2026-10-18",
+     "2026-10-21",
+     "2026-10-24",
+     "2026-11-01",
+     "2026-11-07",
+     "2026-11-12",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-26"
+    ],
+    "taxa_limpas": {
+     "n_a": 138,
+     "n_b": 80,
+     "a": 0.7246,
+     "b": 0.6125,
+     "diferenca": -0.1121,
+     "ic95": [
+      -0.2411,
+      0.0188
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "voltas_na_faixa": {
+     "n_a": 138,
+     "n_b": 80,
+     "a": 0.4203,
+     "b": 0.4375,
+     "diferenca": 0.0172,
+     "ic95": [
+      -0.1197,
+      0.1522
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_completas": {
+     "mediana_a_s": 92.197,
+     "mediana_b_s": 91.761,
+     "diferenca_s": 0.436,
+     "ic95_s": [
+      -1.758,
+      2.028
+     ],
+     "veredito": "sem diferença (o intervalo contém o zero)"
+    },
+    "mediana_limpas": {
+     "mediana_a_s": 91.137,
+     "mediana_b_s": 89.714,
+     "diferenca_s": 1.423,
+     "ic95_s": [
+      0.404,
+      2.274
+     ],
+     "veredito": "b mais rápido"
+    }
+   }
+  ]
+ },
+ "parte_d_item_3": {
+  "melhor_de_todas": {
+   "lap_id": "2026-10-24_13-43-32_vhe_interlagos#0003",
+   "sessao": "2026-10-24",
+   "tempo_s": 86.568,
+   "tempo": "1:26,568",
+   "limpa": true
+  },
+  "abaixo_de_1_28": {
+   "voltas": 12,
+   "por_sessao": {
+    "2026-10-11": 4,
+    "2026-10-16": 2,
+    "2026-10-17": 1,
+    "2026-10-21": 1,
+    "2026-10-24": 2,
+    "2026-11-12": 1,
+    "2026-11-26": 1
+   },
+   "tempos": [
+    {
+     "lap_id": "2026-10-24_13-43-32_vhe_interlagos#0003",
+     "tempo": "1:26,568"
+    },
+    {
+     "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0017",
+     "tempo": "1:26,876"
+    },
+    {
+     "lap_id": "2026-10-15_23-24-50_vhe_interlagos#0008",
+     "tempo": "1:27,014"
+    },
+    {
+     "lap_id": "2026-10-24_13-26-12_vhe_interlagos#0003",
+     "tempo": "1:27,382"
+    },
+    {
+     "lap_id": "2026-10-15_23-24-50_vhe_interlagos#0007",
+     "tempo": "1:27,438"
+    },
+    {
+     "lap_id": "2026-10-11_14-19-52_vhe_interlagos#0019",
+     "tempo": "1:27,594"
+    },
+    {
+     "lap_id": "2026-10-17_01-02-22_vhe_interlagos#0019",
+     "tempo": "1:27,619"
+    },
+    {
+     "lap_id": "2026-10-11_14-19-52_vhe_interlagos#0018",
+     "tempo": "1:27,666"
+    },
+    {
+     "lap_id": "2026-10-11_14-19-52_vhe_interlagos#0020",
+     "tempo": "1:27,795"
+    },
+    {
+     "lap_id": "2026-11-26_21-49-14_vhe_interlagos#0003",
+     "tempo": "1:27,884"
+    },
+    {
+     "lap_id": "2026-10-11_14-19-52_vhe_interlagos#0011",
+     "tempo": "1:27,917"
+    },
+    {
+     "lap_id": "2026-11-12_22-57-03_vhe_interlagos#0007",
+     "tempo": "1:27,963"
+    }
+   ]
+  },
+  "primeira_semana_de_outubro": {
+   "de": "2026-10-01",
+   "ate_antes_de": "2026-10-08",
+   "voltas": 28,
+   "sessoes": [
+    "2026-10-04",
+    "2026-10-05",
+    "2026-10-05-2"
+   ],
+   "melhor_s": 89.39,
+   "mediana_s": 92.746,
+   "melhor": "1:29,390",
+   "mediana": "1:32,746"
+  },
+  "fim_de_outubro": {
+   "de": "2026-10-21",
+   "ate_antes_de": "2026-11-01",
+   "voltas": 17,
+   "sessoes": [
+    "2026-10-21",
+    "2026-10-24"
+   ],
+   "melhor_s": 86.568,
+   "mediana_s": 88.841,
+   "melhor": "1:26,568",
+   "mediana": "1:28,841"
+  },
+  "novembro": {
+   "de": "2026-11-01",
+   "ate_antes_de": "2026-12-01",
+   "voltas": 26,
+   "sessoes": [
+    "2026-11-01",
+    "2026-11-07",
+    "2026-11-12",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-26"
+   ],
+   "melhor_s": 87.884,
+   "mediana_s": 91.263,
+   "melhor": "1:27,884",
+   "mediana": "1:31,263"
+  }
+ },
+ "so_pelo_indicador": {
+  "nota": "a mesma conta so com o isAIControlled (sem as anotacoes), para comparar",
+  "respostas": {
+   "mais_limpas": [
+    {
+     "sessao": "2026-10-17-2",
+     "limpas": 14,
+     "completas": 19,
+     "taxa": 0.7368
+    },
+    {
+     "sessao": "2026-10-16",
+     "limpas": 11,
+     "completas": 14,
+     "taxa": 0.7857
+    },
+    {
+     "sessao": "2026-10-17",
+     "limpas": 11,
+     "completas": 17,
+     "taxa": 0.6471
+    },
+    {
+     "sessao": "2026-10-04",
+     "limpas": 10,
+     "completas": 14,
+     "taxa": 0.7143
+    },
+    {
+     "sessao": "2026-10-18",
+     "limpas": 9,
+     "completas": 14,
+     "taxa": 0.6429
+    }
+   ],
+   "maior_taxa_com_5_ou_mais_completas": [
+    {
+     "sessao": "2026-10-16",
+     "limpas": 11,
+     "completas": 14,
+     "taxa": 0.7857
+    },
+    {
+     "sessao": "2026-11-01",
+     "limpas": 6,
+     "completas": 8,
+     "taxa": 0.75
+    },
+    {
+     "sessao": "2026-11-07",
+     "limpas": 6,
+     "completas": 8,
+     "taxa": 0.75
+    },
+    {
+     "sessao": "2026-10-17-2",
+     "limpas": 14,
+     "completas": 19,
+     "taxa": 0.7368
+    },
+    {
+     "sessao": "2026-10-04",
+     "limpas": 10,
+     "completas": 14,
+     "taxa": 0.7143
+    }
+   ],
+   "comparacoes": [
+    {
+     "comparacao": "engenheiro contra todas as sessões de antes de 20/11",
+     "grupo_a": [
+      "sem ferramenta no jogo",
+      "rádio, sem engenheiro",
+      "não confirmado"
+     ],
+     "grupo_b": [
+      "engenheiro"
+     ],
+     "sessoes_a": [
+      "2026-10-04",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-17-2",
+      "2026-10-18",
+      "2026-10-21",
+      "2026-10-24",
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-12"
+     ],
+     "sessoes_b": [
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-26"
+     ],
+     "taxa_limpas": {
+      "n_a": 128,
+      "n_b": 16,
+      "a": 0.6797,
+      "b": 0.5,
+      "diferenca": -0.1797,
+      "ic95": [
+       -0.4297,
+       0.0781
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "voltas_na_faixa": {
+      "n_a": 128,
+      "n_b": 16,
+      "a": 0.375,
+      "b": 0.4375,
+      "diferenca": 0.0625,
+      "ic95": [
+       -0.1953,
+       0.3203
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_completas": {
+      "mediana_a_s": 92.096,
+      "mediana_b_s": 95.158,
+      "diferenca_s": -3.062,
+      "ic95_s": [
+       -18.163,
+       1.24
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_limpas": {
+      "mediana_a_s": 90.402,
+      "mediana_b_s": 91.63,
+      "diferenca_s": -1.228,
+      "ic95_s": [
+       -3.364,
+       1.041
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     }
+    },
+    {
+     "comparacao": "engenheiro contra as sessões com o rádio sem o engenheiro",
+     "grupo_a": [
+      "rádio, sem engenheiro"
+     ],
+     "grupo_b": [
+      "engenheiro"
+     ],
+     "sessoes_a": [
+      "2026-10-18",
+      "2026-10-21",
+      "2026-10-24",
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-12"
+     ],
+     "sessoes_b": [
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-26"
+     ],
+     "taxa_limpas": {
+      "n_a": 61,
+      "n_b": 16,
+      "a": 0.6393,
+      "b": 0.5,
+      "diferenca": -0.1393,
+      "ic95": [
+       -0.4088,
+       0.1301
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "voltas_na_faixa": {
+      "n_a": 61,
+      "n_b": 16,
+      "a": 0.4426,
+      "b": 0.4375,
+      "diferenca": -0.0051,
+      "ic95": [
+       -0.2684,
+       0.2643
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_completas": {
+      "mediana_a_s": 91.024,
+      "mediana_b_s": 95.158,
+      "diferenca_s": -4.133,
+      "ic95_s": [
+       -19.509,
+       0.67
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_limpas": {
+      "mediana_a_s": 89.52,
+      "mediana_b_s": 91.63,
+      "diferenca_s": -2.11,
+      "ic95_s": [
+       -4.146,
+       0.064
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     }
+    },
+    {
+     "comparacao": "rádio sem o engenheiro contra as sessões sem ferramenta no jogo",
+     "grupo_a": [
+      "sem ferramenta no jogo"
+     ],
+     "grupo_b": [
+      "rádio, sem engenheiro"
+     ],
+     "sessoes_a": [
+      "2026-10-04",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-17-2"
+     ],
+     "sessoes_b": [
+      "2026-10-18",
+      "2026-10-21",
+      "2026-10-24",
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-12"
+     ],
+     "taxa_limpas": {
+      "n_a": 64,
+      "n_b": 61,
+      "a": 0.7188,
+      "b": 0.6393,
+      "diferenca": -0.0794,
+      "ic95": [
+       -0.2403,
+       0.0807
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "voltas_na_faixa": {
+      "n_a": 64,
+      "n_b": 61,
+      "a": 0.3125,
+      "b": 0.4426,
+      "diferenca": 0.1301,
+      "ic95": [
+       -0.0456,
+       0.2941
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_completas": {
+      "mediana_a_s": 92.839,
+      "mediana_b_s": 91.024,
+      "diferenca_s": 1.815,
+      "ic95_s": [
+       -1.138,
+       3.666
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_limpas": {
+      "mediana_a_s": 91.746,
+      "mediana_b_s": 89.52,
+      "diferenca_s": 2.226,
+      "ic95_s": [
+       0.763,
+       2.87
+      ],
+      "veredito": "b mais rápido"
+     }
+    },
+    {
+     "comparacao": "com o sistema no jogo (18/10 em diante) contra sem o sistema (antes de 18/10)",
+     "grupo_a": [
+      "sem o sistema (antes de 18/10)"
+     ],
+     "grupo_b": [
+      "com o sistema no jogo (18/10 em diante)"
+     ],
+     "sessoes_a": [
+      "2026-10-04",
+      "2026-10-16",
+      "2026-10-17",
+      "2026-10-17-2"
+     ],
+     "sessoes_b": [
+      "2026-10-18",
+      "2026-10-21",
+      "2026-10-24",
+      "2026-11-01",
+      "2026-11-07",
+      "2026-11-12",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-26"
+     ],
+     "taxa_limpas": {
+      "n_a": 64,
+      "n_b": 80,
+      "a": 0.7188,
+      "b": 0.6125,
+      "diferenca": -0.1062,
+      "ic95": [
+       -0.2562,
+       0.0469
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "voltas_na_faixa": {
+      "n_a": 64,
+      "n_b": 80,
+      "a": 0.3125,
+      "b": 0.4375,
+      "diferenca": 0.125,
+      "ic95": [
+       -0.0312,
+       0.2781
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_completas": {
+      "mediana_a_s": 92.839,
+      "mediana_b_s": 91.761,
+      "diferenca_s": 1.079,
+      "ic95_s": [
+       -1.476,
+       3.076
+      ],
+      "veredito": "sem diferença (o intervalo contém o zero)"
+     },
+     "mediana_limpas": {
+      "mediana_a_s": 91.746,
+      "mediana_b_s": 89.714,
+      "diferenca_s": 2.032,
+      "ic95_s": [
+       0.533,
+       2.667
+      ],
+      "veredito": "b mais rápido"
+     }
+    }
+   ]
+  },
+  "parte_d_item_3": {
+   "melhor_de_todas": {
+    "lap_id": "2026-10-24_13-43-32_vhe_interlagos#0003",
+    "sessao": "2026-10-24",
+    "tempo_s": 86.568,
+    "tempo": "1:26,568",
+    "limpa": true
+   },
+   "abaixo_de_1_28": {
+    "voltas": 8,
+    "por_sessao": {
+     "2026-10-16": 2,
+     "2026-10-17": 1,
+     "2026-10-21": 1,
+     "2026-10-24": 2,
+     "2026-11-12": 1,
+     "2026-11-26": 1
+    },
+    "tempos": [
+     {
+      "lap_id": "2026-10-24_13-43-32_vhe_interlagos#0003",
+      "tempo": "1:26,568"
+     },
+     {
+      "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0017",
+      "tempo": "1:26,876"
+     },
+     {
+      "lap_id": "2026-10-15_23-24-50_vhe_interlagos#0008",
+      "tempo": "1:27,014"
+     },
+     {
+      "lap_id": "2026-10-24_13-26-12_vhe_interlagos#0003",
+      "tempo": "1:27,382"
+     },
+     {
+      "lap_id": "2026-10-15_23-24-50_vhe_interlagos#0007",
+      "tempo": "1:27,438"
+     },
+     {
+      "lap_id": "2026-10-17_01-02-22_vhe_interlagos#0019",
+      "tempo": "1:27,619"
+     },
+     {
+      "lap_id": "2026-11-26_21-49-14_vhe_interlagos#0003",
+      "tempo": "1:27,884"
+     },
+     {
+      "lap_id": "2026-11-12_22-57-03_vhe_interlagos#0007",
+      "tempo": "1:27,963"
+     }
+    ]
+   },
+   "primeira_semana_de_outubro": {
+    "de": "2026-10-01",
+    "ate_antes_de": "2026-10-08",
+    "voltas": 10,
+    "sessoes": [
+     "2026-10-04"
+    ],
+    "melhor_s": 89.39,
+    "mediana_s": 93.231,
+    "melhor": "1:29,390",
+    "mediana": "1:33,231"
+   },
+   "fim_de_outubro": {
+    "de": "2026-10-21",
+    "ate_antes_de": "2026-11-01",
+    "voltas": 17,
+    "sessoes": [
+     "2026-10-21",
+     "2026-10-24"
+    ],
+    "melhor_s": 86.568,
+    "mediana_s": 88.841,
+    "melhor": "1:26,568",
+    "mediana": "1:28,841"
+   },
+   "novembro": {
+    "de": "2026-11-01",
+    "ate_antes_de": "2026-12-01",
+    "voltas": 26,
+    "sessoes": [
+     "2026-11-01",
+     "2026-11-07",
+     "2026-11-12",
+     "2026-11-20",
+     "2026-11-21",
+     "2026-11-22",
+     "2026-11-26"
+    ],
+    "melhor_s": 87.884,
+    "mediana_s": 91.263,
+    "melhor": "1:27,884",
+    "mediana": "1:31,263"
+   }
+  },
+  "sessoes": {
+   "2026-10-04": {
+    "minhas_que_contam_no_store": 10,
+    "melhor_store_s": 89.39,
+    "mediana_store_s": 93.231,
+    "completas": 14,
+    "limpas": 10,
+    "taxa_limpas": 0.7143,
+    "fracao_na_faixa": 0.4286
+   },
+   "2026-10-05": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-05-2": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-09": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-10": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-11": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-13": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-16": {
+    "minhas_que_contam_no_store": 11,
+    "melhor_store_s": 87.014,
+    "mediana_store_s": 90.861,
+    "completas": 14,
+    "limpas": 11,
+    "taxa_limpas": 0.7857,
+    "fracao_na_faixa": 0.2857
+   },
+   "2026-10-17": {
+    "minhas_que_contam_no_store": 11,
+    "melhor_store_s": 87.619,
+    "mediana_store_s": 91.2,
+    "completas": 17,
+    "limpas": 11,
+    "taxa_limpas": 0.6471,
+    "fracao_na_faixa": 0.2353
+   },
+   "2026-10-17-2": {
+    "minhas_que_contam_no_store": 15,
+    "melhor_store_s": 88.132,
+    "mediana_store_s": 91.75,
+    "completas": 19,
+    "limpas": 14,
+    "taxa_limpas": 0.7368,
+    "fracao_na_faixa": 0.3158
+   },
+   "2026-10-18": {
+    "minhas_que_contam_no_store": 9,
+    "melhor_store_s": 89.061,
+    "mediana_store_s": 90.271,
+    "completas": 14,
+    "limpas": 9,
+    "taxa_limpas": 0.6429,
+    "fracao_na_faixa": 0.5
+   },
+   "2026-10-21": {
+    "minhas_que_contam_no_store": 9,
+    "melhor_store_s": 86.876,
+    "mediana_store_s": 89.52,
+    "completas": 15,
+    "limpas": 8,
+    "taxa_limpas": 0.5333,
+    "fracao_na_faixa": 0.4
+   },
+   "2026-10-21 (sem volta válida)": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-22": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-10-24": {
+    "minhas_que_contam_no_store": 8,
+    "melhor_store_s": 86.568,
+    "mediana_store_s": 88.58,
+    "completas": 12,
+    "limpas": 8,
+    "taxa_limpas": 0.6667,
+    "fracao_na_faixa": 0.5833
+   },
+   "2026-11-01": {
+    "minhas_que_contam_no_store": 6,
+    "melhor_store_s": 89.433,
+    "mediana_store_s": 91.635,
+    "completas": 8,
+    "limpas": 6,
+    "taxa_limpas": 0.75,
+    "fracao_na_faixa": 0.25
+   },
+   "2026-11-07": {
+    "minhas_que_contam_no_store": 7,
+    "melhor_store_s": 88.247,
+    "mediana_store_s": 90.364,
+    "completas": 8,
+    "limpas": 6,
+    "taxa_limpas": 0.75,
+    "fracao_na_faixa": 0.375
+   },
+   "2026-11-12": {
+    "minhas_que_contam_no_store": 4,
+    "melhor_store_s": 87.963,
+    "mediana_store_s": 90.207,
+    "completas": 7,
+    "limpas": 4,
+    "taxa_limpas": 0.5714,
+    "fracao_na_faixa": 0.4286
+   },
+   "2026-11-20": {
+    "minhas_que_contam_no_store": 1,
+    "melhor_store_s": 92.075,
+    "mediana_store_s": 92.075,
+    "completas": 3,
+    "limpas": 1,
+    "taxa_limpas": 0.3333,
+    "fracao_na_faixa": 0.3333
+   },
+   "2026-11-21": {
+    "minhas_que_contam_no_store": 4,
+    "melhor_store_s": 91.185,
+    "mediana_store_s": 93.296,
+    "completas": 6,
+    "limpas": 4,
+    "taxa_limpas": 0.6667,
+    "fracao_na_faixa": 0.3333
+   },
+   "2026-11-22": {
+    "minhas_que_contam_no_store": 2,
+    "melhor_store_s": 90.403,
+    "mediana_store_s": 94.487,
+    "completas": 4,
+    "limpas": 1,
+    "taxa_limpas": 0.25,
+    "fracao_na_faixa": 0.25
+   },
+   "2026-11-26": {
+    "minhas_que_contam_no_store": 2,
+    "melhor_store_s": 87.884,
+    "mediana_store_s": 88.67,
+    "completas": 3,
+    "limpas": 2,
+    "taxa_limpas": 0.6667,
+    "fracao_na_faixa": 1.0
+   },
+   "2026-12-02 (sem volta válida)": {
+    "minhas_que_contam_no_store": 0,
+    "melhor_store_s": null,
+    "mediana_store_s": null,
+    "completas": 0,
+    "limpas": 0,
+    "taxa_limpas": null,
+    "fracao_na_faixa": null
+   },
+   "2026-12-03": {
+    "minhas_que_contam_no_store": 4,
+    "melhor_store_s": "retido até a análise da prática (ADR 0035, item 12)",
+    "mediana_store_s": "retido até a análise da prática (ADR 0035, item 12)",
+    "completas": 8,
+    "limpas": 4,
+    "taxa_limpas": 0.5,
+    "fracao_na_faixa": "retido até a análise da prática (ADR 0035, item 12)"
+   }
+  }
+ },
+ "conferencia_da_rodada_com_o_radio": {
+  "voltas_pareadas": 82,
+  "concordam": 67,
+  "discordam": [
+   {
+    "lap_id": "2026-10-18_12-38-44_vhe_interlagos#0003",
+    "tempo": "1:40,074",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 5.901
+   },
+   {
+    "lap_id": "2026-10-18_12-38-44_vhe_interlagos#0005",
+    "tempo": "1:45,368",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 10.382
+   },
+   {
+    "lap_id": "2026-10-18_12-38-44_vhe_interlagos#0009",
+    "tempo": "2:39,750",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 42.54
+   },
+   {
+    "lap_id": "2026-10-18_12-38-44_vhe_interlagos#0010",
+    "tempo": "1:44,318",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 11.807
+   },
+   {
+    "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0001",
+    "tempo": "2:16,195",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 43.46
+   },
+   {
+    "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0002",
+    "tempo": "1:44,988",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 16.45
+   },
+   {
+    "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0003",
+    "tempo": "1:34,333",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 5.532
+   },
+   {
+    "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0004",
+    "tempo": "1:55,448",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 26.092
+   },
+   {
+    "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0005",
+    "tempo": "1:54,297",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 25.059
+   },
+   {
+    "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0006",
+    "tempo": "1:34,495",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 5.191
+   },
+   {
+    "lap_id": "2026-10-21_20-30-54_vhe_interlagos#0011",
+    "tempo": "1:43,200",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 12.876
+   },
+   {
+    "lap_id": "2026-10-24_13-26-12_vhe_interlagos#0001",
+    "tempo": "3:11,656",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 87.508
+   },
+   {
+    "lap_id": "2026-10-24_13-43-32_vhe_interlagos#0005",
+    "tempo": "1:39,918",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 7.073
+   },
+   {
+    "lap_id": "2026-10-24_13-43-32_vhe_interlagos#0007",
+    "tempo": "1:53,754",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 21.214
+   },
+   {
+    "lap_id": "2026-11-01_19-47-03_vhe_interlagos#0009",
+    "tempo": "2:25,969",
+    "rodada_aqui": true,
+    "rodada_no_radio": false,
+    "perda_max_s": 45.971
+   }
+  ]
+ },
+ "conferencia_tela_evolucao": {
+  "arquivo": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer\\data\\ml\\evolucao\\resumo.json",
+  "store_da_tela": {
+   "arquivo": "C:\\Users\\Dokas\\Desktop\\f1-telemetry-analyzer-47\\data\\ml\\laps_grid_v2.parquet",
+   "sha256": "8fcaddf17783d50cc9b51955f884366a9e8fcfd6c50406da9292509c77041c81",
+   "commit_do_store": "85b549cf94f9fddd606add767e995c4aeb662ad4",
+   "geometry_id": "0ed16f0dd2225990"
+  },
+  "sessoes": [
+   {
+    "sessao": "2026-10-04",
+    "evolucao": {
+     "voltas": 11,
+     "melhor_s": 89.39,
+     "mediana_s": 93.458
+    },
+    "aqui": {
+     "voltas": 11,
+     "melhor_s": 89.39,
+     "mediana_s": 93.458
+    },
+    "store_v2": {
+     "voltas": 11,
+     "melhor_s": 89.39,
+     "mediana_s": 93.458,
+     "fontes_da_origem": {
+      "indicador": 10,
+      "anotacao": 1
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-05",
+    "evolucao": {
+     "voltas": 7,
+     "melhor_s": 90.218,
+     "mediana_s": 91.396
+    },
+    "aqui": {
+     "voltas": 7,
+     "melhor_s": 90.218,
+     "mediana_s": 91.396
+    },
+    "store_v2": {
+     "voltas": 7,
+     "melhor_s": 90.218,
+     "mediana_s": 91.396,
+     "fontes_da_origem": {
+      "anotacao_sessao": 7
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-05-2",
+    "evolucao": {
+     "voltas": 10,
+     "melhor_s": 90.629,
+     "mediana_s": 92.596
+    },
+    "aqui": {
+     "voltas": 10,
+     "melhor_s": 90.629,
+     "mediana_s": 92.596
+    },
+    "store_v2": {
+     "voltas": 10,
+     "melhor_s": 90.629,
+     "mediana_s": 92.596,
+     "fontes_da_origem": {
+      "anotacao_sessao": 10
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-09",
+    "evolucao": {
+     "voltas": 4,
+     "melhor_s": 90.614,
+     "mediana_s": 92.849
+    },
+    "aqui": {
+     "voltas": 4,
+     "melhor_s": 90.614,
+     "mediana_s": 92.849
+    },
+    "store_v2": {
+     "voltas": 4,
+     "melhor_s": 90.614,
+     "mediana_s": 92.849,
+     "fontes_da_origem": {
+      "anotacao_sessao": 4
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-10",
+    "evolucao": {
+     "voltas": 11,
+     "melhor_s": 90.313,
+     "mediana_s": 92.206
+    },
+    "aqui": {
+     "voltas": 11,
+     "melhor_s": 90.313,
+     "mediana_s": 92.206
+    },
+    "store_v2": {
+     "voltas": 11,
+     "melhor_s": 90.313,
+     "mediana_s": 92.206,
+     "fontes_da_origem": {
+      "anotacao_sessao": 11
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-11",
+    "evolucao": {
+     "voltas": 16,
+     "melhor_s": 87.594,
+     "mediana_s": 89.547
+    },
+    "aqui": {
+     "voltas": 16,
+     "melhor_s": 87.594,
+     "mediana_s": 89.547
+    },
+    "store_v2": {
+     "voltas": 16,
+     "melhor_s": 87.594,
+     "mediana_s": 89.547,
+     "fontes_da_origem": {
+      "anotacao_sessao": 16
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-13",
+    "evolucao": {
+     "voltas": 7,
+     "melhor_s": 89.768,
+     "mediana_s": 90.365
+    },
+    "aqui": {
+     "voltas": 7,
+     "melhor_s": 89.768,
+     "mediana_s": 90.365
+    },
+    "store_v2": {
+     "voltas": 7,
+     "melhor_s": 89.768,
+     "mediana_s": 90.365,
+     "fontes_da_origem": {
+      "anotacao_sessao": 7
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-16",
+    "evolucao": {
+     "voltas": 11,
+     "melhor_s": 87.014,
+     "mediana_s": 90.861
+    },
+    "aqui": {
+     "voltas": 11,
+     "melhor_s": 87.014,
+     "mediana_s": 90.861
+    },
+    "store_v2": {
+     "voltas": 11,
+     "melhor_s": 87.014,
+     "mediana_s": 90.861,
+     "fontes_da_origem": {
+      "indicador": 11
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-17",
+    "evolucao": {
+     "voltas": 11,
+     "melhor_s": 87.619,
+     "mediana_s": 91.2
+    },
+    "aqui": {
+     "voltas": 11,
+     "melhor_s": 87.619,
+     "mediana_s": 91.2
+    },
+    "store_v2": {
+     "voltas": 11,
+     "melhor_s": 87.619,
+     "mediana_s": 91.2,
+     "fontes_da_origem": {
+      "indicador": 11
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-17-2",
+    "evolucao": {
+     "voltas": 15,
+     "melhor_s": 88.132,
+     "mediana_s": 91.75
+    },
+    "aqui": {
+     "voltas": 15,
+     "melhor_s": 88.132,
+     "mediana_s": 91.75
+    },
+    "store_v2": {
+     "voltas": 15,
+     "melhor_s": 88.132,
+     "mediana_s": 91.75,
+     "fontes_da_origem": {
+      "indicador": 15
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-18",
+    "evolucao": {
+     "voltas": 9,
+     "melhor_s": 89.061,
+     "mediana_s": 90.271
+    },
+    "aqui": {
+     "voltas": 9,
+     "melhor_s": 89.061,
+     "mediana_s": 90.271
+    },
+    "store_v2": {
+     "voltas": 9,
+     "melhor_s": 89.061,
+     "mediana_s": 90.271,
+     "fontes_da_origem": {
+      "indicador": 9
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-21",
+    "evolucao": {
+     "voltas": 9,
+     "melhor_s": 86.876,
+     "mediana_s": 89.52
+    },
+    "aqui": {
+     "voltas": 9,
+     "melhor_s": 86.876,
+     "mediana_s": 89.52
+    },
+    "store_v2": {
+     "voltas": 9,
+     "melhor_s": 86.876,
+     "mediana_s": 89.52,
+     "fontes_da_origem": {
+      "indicador": 9
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-10-24",
+    "evolucao": {
+     "voltas": 8,
+     "melhor_s": 86.568,
+     "mediana_s": 88.58
+    },
+    "aqui": {
+     "voltas": 8,
+     "melhor_s": 86.568,
+     "mediana_s": 88.58
+    },
+    "store_v2": {
+     "voltas": 8,
+     "melhor_s": 86.568,
+     "mediana_s": 88.58,
+     "fontes_da_origem": {
+      "indicador": 8
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-11-01",
+    "evolucao": {
+     "voltas": 6,
+     "melhor_s": 89.433,
+     "mediana_s": 91.635
+    },
+    "aqui": {
+     "voltas": 6,
+     "melhor_s": 89.433,
+     "mediana_s": 91.635
+    },
+    "store_v2": {
+     "voltas": 6,
+     "melhor_s": 89.433,
+     "mediana_s": 91.635,
+     "fontes_da_origem": {
+      "indicador": 6
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-11-07",
+    "evolucao": {
+     "voltas": 7,
+     "melhor_s": 88.247,
+     "mediana_s": 90.364
+    },
+    "aqui": {
+     "voltas": 7,
+     "melhor_s": 88.247,
+     "mediana_s": 90.364
+    },
+    "store_v2": {
+     "voltas": 7,
+     "melhor_s": 88.247,
+     "mediana_s": 90.364,
+     "fontes_da_origem": {
+      "indicador": 7
+     }
+    },
+    "bate": true
+   },
+   {
+    "sessao": "2026-11-12",
+    "evolucao": {
+     "voltas": 4,
+     "melhor_s": 87.963,
+     "mediana_s": 90.207
+    },
+    "aqui": {
+     "voltas": 4,
+     "melhor_s": 87.963,
+     "mediana_s": 90.207
+    },
+    "store_v2": {
+     "voltas": 4,
+     "melhor_s": 87.963,
+     "mediana_s": 90.207,
+     "fontes_da_origem": {
+      "indicador": 4
+     }
+    },
+    "bate": true
+   }
+  ]
+ },
+ "sessoes_retidas": [
+  "2026-12-03"
+ ]
+}

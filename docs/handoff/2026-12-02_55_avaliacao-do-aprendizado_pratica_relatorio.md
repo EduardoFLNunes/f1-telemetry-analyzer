@@ -51,7 +51,7 @@
   ```
   python -I backend/ml/scripts/pratica_55_analise.py <pasta de trabalho> docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_sem_boxes.json 2026-12-03_13-30-55_vhe_interlagos 2026-12-03_22-32-32_vhe_interlagos 5 8
   ```
-- **O que não conferi:** as outras sessões do histórico do 55 (04/10 a 26/11). O mesmo detector foi usado nelas. Se houver volta assim, ela pode mudar a taxa de limpas e as outras medidas com voltas completas. As medianas das voltas limpas não mudam por isso, se essas voltas tiverem rodada, como as três achadas até aqui.
+- **As outras sessões do histórico** foram conferidas depois, às 22h de 11/12. O resultado está em `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico_relatorio.md`, seção "Correção de 11/12".
 
 ## Resposta curta
 

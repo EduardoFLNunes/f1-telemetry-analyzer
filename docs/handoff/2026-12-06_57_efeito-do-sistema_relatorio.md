@@ -20,7 +20,8 @@
   - `b741695e` e `aeb65b38` (11/12, 21h41) a redação do objetivo h e as declarações da retenção;
   - `29f9697a` (11/12, 21h49) a ida aos boxes na volta 8 (item E.4);
   - `3d7bb715` (11/12, 21h51) as voltas de compensação e o pytest;
-  - o commit da conta do pedido 55 corrigida: o hash está no chat e no `git log`.
+  - `6cbc38d0` (11/12, 22h00) a conta da prática do pedido 55 corrigida;
+  - o commit do histórico do pedido 55 corrigido: o hash está no chat e no `git log`.
 - **Envio:** `etapa/efeito-do-sistema` foi enviada ao GitHub às 11h50 de 09/12 (`a08a2f2f`, branch nova) e de novo depois de cada parte, até `1047102d` (10/12, 20h11). Sempre por avanço simples.
   - **Quem pediu:** os envios seguiram o texto do pedido 57, item "Envio ao GitHub" ("só da branch `etapa/efeito-do-sistema`, por avanço simples"). Nenhum desses envios teve um pedido seu no chat.
   - **A partir de 20h26 de 10/12,** a coordenação avisou que entende que o pedido 57 não aprova envio ao remoto. Às 20h32, ela reconheceu a linha do pedido e pediu que os commits continuem só na pasta local até o seu pedido. Por isso, os commits a partir de `2ee782af` ficam só na pasta local até você pedir. O comando está em "O que falta".
@@ -37,8 +38,9 @@
   - `docs/monografia/imagens/fig_4_efeito_retencao.png`, a figura da retenção;
   - o script `backend/ml/scripts/efeito_57_retencao.py`;
   - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_sem_boxes.json`, a conta do pedido 55 corrigida;
-  - `docs/monografia/imagens/fig_4_pratica_sem_e_com_o_sistema_sem_boxes.png` e `docs/monografia/imagens/fig_4_pratica_por_curva_sem_boxes.png`, as figuras do pedido 55 corrigidas.
-- **Situação em 11/12, às 22h00: as Partes 0, A, B, C, D, E e F estão feitas.**
+  - `docs/monografia/imagens/fig_4_pratica_sem_e_com_o_sistema_sem_boxes.png` e `docs/monografia/imagens/fig_4_pratica_por_curva_sem_boxes.png`, as figuras do pedido 55 corrigidas;
+  - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_voltas_com_box.json`, `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico_sem_boxes.json` e `docs/monografia/imagens/fig_4_historico_consistencia_sem_boxes.png`, o histórico do pedido 55 corrigido.
+- **Situação em 11/12, às 22h05: as Partes 0, A, B, C, D, E e F estão feitas.**
   - **Série temporal:** o salto com o sistema **não foi confirmado** (−0,06 s, de −1,42 a +1,79).
   - **ABBA:** o ganho com o sistema ligado **foi confirmado** pelo critério (+2,36 s, de +0,78 a +2,71), com os desvios dos itens D.1, D.4 e D.5.
   - **Retenção:** a permanência do ganho sem o sistema **não foi confirmada** (+1,70 s, de −0,50 a +5,27). O critério do ADR 0035 deu "familiaridade" (item E.3). A ida aos boxes na volta 8, declarada às 21h46, foi corrigida e não mudou nenhum veredito (item E.4).
@@ -783,6 +785,9 @@ Estes números já estão com a correção dos boxes (item E.4), feita depois de
   | **as duas corrigidas (a que vale)** | 8 e 11 | +0,049 | −0,242 a +0,574 | familiaridade | 0,50 e 0,82 | sem diferença |
 
 - **O pedido 55 foi refeito sem a `sequence` 8,** a pedido do Eduardo (11/12, 21h57). Nenhum veredito mudou. A tabela está em `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_relatorio.md`, seção "Correção de 11/12".
+- **O histórico do pedido 55 também foi conferido,** a pedido do Eduardo (11/12, 22h01): 43 gravações, todos os quadros. Havia mais 14 voltas completas com ida aos boxes, nenhuma limpa. Nenhum veredito mudou. A tabela está em `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_historico_relatorio.md`, seção "Correção de 11/12".
+- **A série temporal (Parte C) não muda.** Ela usa só as voltas limpas, e o eixo conta todas as voltas gravadas. Muda só a contagem descritiva das completas, de 232 para 218.
+- **A ABBA e a retenção** foram varridas de novo do mesmo jeito, e não apareceu nenhuma outra volta.
 
 **A figura:** `docs/monografia/imagens/fig_4_efeito_retencao.png`, 1600 × 900, fundo branco. **Os números:** `docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json`, com uma linha por volta e as perdas por curva. Nas chaves do critério do ADR 0035, "pratica" quer dizer a retenção, porque a função é a do pedido 55.
 
@@ -826,6 +831,12 @@ Um parágrafo de apoio, se couber na discussão:
 
 - No parágrafo da análise por curva, mudam dois números: a Junção ficou **0,204 s** mais lenta (era 0,105 s), e as cinco curvas sem instrução somam **1,0 s** de ganho (era 1,1 s).
 
+**Uma frase da seção da evolução do piloto, pela correção do histórico:**
+
+> As quatro sessões de teste do engenheiro, de 20 a 26 de novembro, tiveram 50% de voltas limpas, contra 70% nas sessões anteriores, uma diferença também não confirmada.
+
+- No texto atual, são 47% e 66%. A Figura 4.9 não muda.
+
 **Os trechos que dizem que a retenção não foi feita,** que agora contradizem os resultados:
 
 - o resumo e o abstract, na última frase;
@@ -861,5 +872,4 @@ Um parágrafo de apoio, se couber na discussão:
   ```powershell
   git -C C:\Users\Dokas\Desktop\f1-telemetry-analyzer-57 push origin refs/heads/etapa/efeito-do-sistema:refs/heads/etapa/efeito-do-sistema
   ```
-- **O histórico do pedido 55** (04/10 a 26/11) não foi conferido contra voltas com ida aos boxes que o detector não marcou. Isso pode mudar a taxa de limpas dele.
 - **O merge em `develop`** não faz parte deste pedido.
