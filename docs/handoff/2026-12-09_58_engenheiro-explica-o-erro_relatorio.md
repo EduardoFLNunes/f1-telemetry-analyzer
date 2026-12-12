@@ -11,7 +11,8 @@
   - `3f6fe767` — relatório parcial
   - `95bb1e5e` — "Mude" diz quantos metros mais cedo; testado, replays refeitos
   - `17532196` — o relatório final
-  - `026680c2` — o merge em `develop` (pasta `-53`); `99d4e39c` — a pasta principal, em `etapa/engenheiro`
+  - `026680c2` — o merge em `develop` (pasta `-53`), **sem conflito**; `6735d8ac` — o merge do relatório da entrega
+  - Pasta principal, em `etapa/engenheiro`: `99d4e39c`, `6bc80c82` e `a39398cd`. São cherry-picks, por isso os hashes diferem dos da branch. Quando `etapa/engenheiro` chegar a `develop`, as mudanças do pedido 58 aparecem duas vezes com o mesmo conteúdo; não se espera conflito.
   - o commit desta atualização
 - **Arquivos de handoff** (`docs/handoff/2026-12-09_58_engenheiro-explica-o-erro…`): `_relatorio.md`, `_falas-por-rodada.md`, `_replay.py`, `_replay.json`, `_pytest.txt`, `.patch`.
 - **Datas:** as sessões de "hoje" saíram com 10/12 no relógio da máquina (o pedido fala em 09/12).
@@ -117,12 +118,19 @@ A retenção do pedido 57 foi dirigida em 11/12 (21h10 a 21h32), e o Eduardo man
 4. **Pasta principal**, `etapa/engenheiro`, que **não mudou de branch**: `etapa/engenheiro` (`f0b0c00f`) está dentro de `develop`, mas passar a pasta para `develop` levaria 65 commits de outros pedidos (47, 53, 55…). Por isso apliquei só os 8 commits do pedido 58 com `cherry-pick` numa branch temporária sobre `f0b0c00f`, testei essa árvore (138 passaram, 1 pulado) e fiz `merge --ff-only`. A branch foi a `99d4e39c`. Nada foi enviado ao remoto.
 5. A branch temporária `tmp/58-sobre-52` fica local, só como apoio.
 
-Os arquivos que o pedido 58 muda são iguais em `f0b0c00f` e em `develop`, por isso o código é o mesmo nas duas pastas.
+Só os arquivos que o pedido 58 muda são iguais em `f0b0c00f` e em `develop`. **A pasta principal continua com a árvore do pedido 52, sem os 65 commits dos pedidos 47, 53 e 55 que `develop` tem.**
 
 **O Eduardo, para testar** (o `instalar.ps1` **é** necessário: conferi só leitura e o app `radio_engenheiro` não está em `D:\SteamLibrary\steamapps\common\assettocorsa\apps\lua`):
-1. Com o jogo fechado, rode `tools\csp_app\instalar.ps1` da pasta principal.
-2. Suba o backend da pasta principal como de costume, **sem** `AT_ENGENHEIRO=desligado` (só no "sem retorno" da ABBA). As chaves do engenheiro e o `engenheiro_config.json` ficam como estão.
-3. A primeira partida não deve ser mais lenta: os arquivos mudados não entram na chave do cache do coach.
+1. Com o jogo fechado, na pasta principal:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File tools\csp_app\instalar.ps1 -PastaDoJogo "D:\SteamLibrary\steamapps\common\assettocorsa"
+   ```
+2. Se o backend já estiver rodando, feche e suba de novo, na pasta principal e **sem** `AT_ENGENHEIRO=desligado` (esse valor é só do "sem retorno" da ABBA):
+   ```powershell
+   .venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir backend
+   ```
+   As chaves do engenheiro e o `engenheiro_config.json` ficam como estão.
+3. A primeira partida não deve ser mais lenta: conferi as listas `INVENTORY_CODE` e `STORE_CODE` de `backend/ml/data/session_cache.py` inteiras e só têm arquivos de `ml/`, nenhum do engenheiro nem do rádio.
 4. Na Ferradura, ouça "freie leve", não "forte".
 5. Rode uma vez na Junção: depois de uns segundos deve vir "Junção: você rodou: …" com o porquê.
 6. Rode de novo no mesmo lugar: deve vir "Mude: …, 20 metros mais cedo que o normal".
