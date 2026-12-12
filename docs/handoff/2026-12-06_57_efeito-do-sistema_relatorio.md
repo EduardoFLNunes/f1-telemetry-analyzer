@@ -635,6 +635,60 @@
   - se ele abriu o relatório ou o GitHub por conta própria, ainda não se sabia. A coordenação perguntou.
 - **A declaração do Eduardo (10/12, 20h34, repassada pela coordenação):** à pergunta se abriu o relatório ou o GitHub antes do novo A2, ele respondeu "não, não abri".
 
+## Parte E — A retenção (11/12)
+
+- **O aviso** "terminei a retenção" chegou pela coordenação às 21h32 de 11/12, e às 21h33 o de que o jogo e o backend foram fechados.
+- **Os itens E.1 e E.2 foram escritos e commitados antes de qualquer conta da retenção.** Até esse commit, eu tinha visto só a classificação das voltas, com os tempos volta a volta. Não tinha calculado nenhuma mediana, diferença ou intervalo.
+
+### E.1 A conferência da sessão
+
+- **A gravação:** `2026-12-11_21-10-25_vhe_interlagos`, de 21h10:25 a 21h32:42 (22,3 min, dentro dos 25).
+  - Às 21h33, o `acs.exe` estava fechado e a porta 8000 livre. O `player.jsonl` parou às 21h32:43.
+  - Foi lida com o mesmo `historico_55_ler.py`.
+- **As 24 horas:** o último quadro de A2 foi às 20h25:18 de 10/12. A retenção começou 24 h e 45 min depois. **Cumprido.**
+- **As voltas:** 14 gravadas, todas minhas pelo `isAIControlled`, 12 completas e **9 limpas**.
+
+  | `sequence` | início | tempo | situação |
+  |---|---|---|---|
+  | 0 | 21h10:25 | 2:20,061 | saída dos boxes |
+  | 1 | 21h12:45 | 1:29,059 | limpa |
+  | 2 | 21h14:14 | 1:30,226 | limpa |
+  | 3 | 21h15:44 | 1:28,955 | limpa |
+  | 4 | 21h17:13 | 1:28,860 | limpa |
+  | 5 | 21h18:42 | 1:28,188 | limpa |
+  | 6 | 21h20:10 | 1:29,008 | limpa |
+  | 7 | 21h21:39 | 2:45,802 | completa com rodada |
+  | 8 | 21h24:26 | 1:27,941 | limpa |
+  | 9 | 21h25:54 | 1:43,679 | completa com rodada |
+  | 10 | 21h27:38 | 1:56,046 | completa com rodada |
+  | 11 | 21h29:34 | 1:27,991 | limpa |
+  | 12 | 21h31:02 | 1:27,162 | limpa |
+  | 13 | 21h32:29 | — | incompleta, fim da gravação |
+
+  - **O desvio:** faltou 1 limpa para as 10 do ADR 0036, item 4.
+- **O sistema desligado:**
+  - não há registro do engenheiro (`.engenheiro.jsonl`);
+  - a pasta `apps\lua` do jogo não tem o app às 21h33, e a coordenação conferiu o mesmo;
+  - o registro do rádio tem 14 entradas (10 resumos, 2 análises, 1 do coach e 1 de curva). Elas são emitidas pelo backend pela posição do carro, com ou sem o app. Não mostram que algo tocou;
+  - o `log.txt` desta sessão foi sobrescrito às 21h32:56, depois do fim dela. Por isso, ele não serve de prova.
+- **O clima e o preset:**
+  - o resumo do Content Manager (`261211-213249`) traz `7_heavy_clouds`, pista a 23 °C, ar a 26 °C, vento parado, `pureCtrl`, o mesmo carro e o mesmo traçado;
+  - A1 teve `sol_11_mist` e pista a 24 °C. O nome do clima é outro desvio, como na ABBA;
+  - a telemetria dá o ar a 30,0 °C, a pista a 44,4 °C na mediana e a aderência 1,0, iguais às de A1;
+  - o `assists.ini` (21h09:44) é igual ao da ABBA.
+- **Entre a ABBA e a retenção:** não há gravação nova em `data\recordings` nem resumo do Content Manager. A declaração do Eduardo ainda não chegou.
+
+### E.2 As contas, fixadas antes dos números
+
+- **A principal** (ADR 0036, item 4): a mediana das limpas de A1 (7) menos a da retenção.
+  - A retenção tem menos de 10 limpas e **entra como veio** (item 1), com as 9. Nenhuma volta é acrescentada nem tirada.
+  - O bootstrap sorteia as voltas dentro de A1 e dentro da retenção, com a semente 57, 10.000 reamostragens e percentis. O efeito é confirmado com o intervalo todo acima de zero.
+- **O critério do ADR 0035** (itens 8 e 9 e a emenda de 03/12), contra a linha de base 1 (`2026-12-03_13-30-55`, com garoa):
+  - é calculado com a função do pedido 55 (`pratica_55_analise.comparar_fases`), com a semente 55 e o ruído só da linha de base 1;
+  - a conta principal usa todas as completas, e a secundária só as limpas;
+  - as instruídas são as 9 curvas, e o controle são as 5 fixadas em 10/12 (item D.2);
+  - a segunda linha do veredito é a consistência (a taxa de limpas).
+
 ## Parte F — O texto para a monografia e o quadro (parcial: a série temporal e a ABBA)
 
 ### Método (seção 3.10)
@@ -645,7 +699,7 @@
 
 > Na série temporal, o modelo foi ajustado com 149 voltas limpas de 20 sessões, 100 delas antes de 18 de outubro e 49 depois. A curva de aprendizado foi confirmada, com coeficiente de −0,85 s por unidade do logaritmo das voltas acumuladas e intervalo de 95% de −2,19 a −0,11 s. O degrau no nível a partir de 18 de outubro foi de −0,06 s, com intervalo de −1,42 a +1,79 s, que contém o zero. Por este teste, o efeito do sistema sobre o nível de desempenho não foi confirmado. A diferença bruta de 1,42 s entre as medianas das voltas limpas de antes e de depois de 18 de outubro é compatível com a continuação da curva de aprendizado que já vinha antes do sistema. As quatro análises de sensibilidade levaram ao mesmo veredito, com o eixo em dias, só com o indicador de quem pilotava, com dois degraus em 18 de outubro e 20 de novembro e com a mediana por sessão. A principal limitação é que o degrau é medido contra a extensão da curva ajustada, e o logaritmo das voltas cresce junto com o período com o sistema, e por isso o intervalo do degrau tem cerca de 3,2 s de largura, o que deixa sem detecção um salto da ordem de 1,5 s ou menor.
 
-### Resultado da sessão ABBA (seção 4.8)
+### Resultado da sessão ABBA (seção 4.7)
 
 > A sessão ABBA foi feita em 10 de dezembro, com o engenheiro no nível iniciante e no escopo da volta inteira, que instruiu nove das catorze curvas. A primeira tentativa do último bloco sem o sistema foi dirigida sem que o programa gravasse e por isso foi repetida logo depois, cerca de 43 minutos após o fim do segundo bloco com o sistema, o que deu ao piloto mais prática sem o sistema antes do bloco que entrou na conta e joga contra o sistema. Nenhum bloco chegou às oito voltas limpas previstas, com sete e cinco voltas limpas nos dois blocos sem o sistema e cinco e seis nos dois blocos com o sistema. A mediana das voltas limpas foi de 90,43 s sem o sistema e de 88,07 s com o sistema, uma diferença de 2,36 s com intervalo de 95% de 0,78 a 2,71 s, todo acima de zero, e por este critério o efeito foi confirmado. Os dois pares de blocos vizinhos apontaram para o mesmo lado, com 2,36 s entre o primeiro bloco sem e o primeiro com o sistema e 1,82 s entre o segundo com e o segundo sem. Na regressão do tempo das voltas limpas pela condição e pela ordem da volta no dia, o coeficiente do sistema foi de −1,87 s, com intervalo de −2,76 a −0,98 s. A fração de voltas limpas foi de 0,86 sem o sistema e de 0,61 com o sistema, uma diferença com intervalo de −0,51 a +0,03, que contém o zero, e o piloto relatou que rodou ao frear forte como o rádio pedia na Ferradura e na Junção. Por curva, tanto as curvas instruídas quanto as sem instrução ficaram mais rápidas com o sistema, e as sem instrução ganharam proporcionalmente mais, de modo que o ganho não se concentrou nas curvas instruídas pelo engenheiro. As condições não foram idênticas entre os blocos, porque o clima registrado pelo jogo mudou de um bloco para outro, embora a temperatura lida na telemetria tenha sido a mesma, três blocos passaram do tempo previsto e o início do último bloco correu com o computador ocupado por testes de software. Com essas limitações, a sessão ABBA indica que o piloto foi mais rápido com o sistema ligado do que sem ele no mesmo dia, sem que esse ganho apareça concentrado nas curvas que receberam instrução.
 
