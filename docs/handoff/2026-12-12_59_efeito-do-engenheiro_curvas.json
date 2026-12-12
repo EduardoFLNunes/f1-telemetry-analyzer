@@ -1,0 +1,926 @@
+{
+ "pedido": "59, Parte C (ADR 0037, item 3): só descrição",
+ "gerado_em": "2026-12-12T01:03:19",
+ "tipos_de_curva": {
+  "C01": {
+   "dV_kmh": 170.1,
+   "v_min_kmh": 107.2,
+   "tipo": "frenagem forte"
+  },
+  "C02": {
+   "dV_kmh": 0.0,
+   "v_min_kmh": 116.2,
+   "tipo": "de apoio"
+  },
+  "C03": {
+   "dV_kmh": 0.0,
+   "v_min_kmh": 135.9,
+   "tipo": "de apoio"
+  },
+  "C04": {
+   "dV_kmh": 137.2,
+   "v_min_kmh": 133.2,
+   "tipo": "frenagem forte"
+  },
+  "C05": {
+   "dV_kmh": 0.0,
+   "v_min_kmh": 160.6,
+   "tipo": "de apoio"
+  },
+  "C06": {
+   "dV_kmh": 61.4,
+   "v_min_kmh": 175.5,
+   "tipo": "frenagem leve"
+  },
+  "C07": {
+   "dV_kmh": 99.6,
+   "v_min_kmh": 91.8,
+   "tipo": "frenagem forte"
+  },
+  "C08": {
+   "dV_kmh": 26.6,
+   "v_min_kmh": 97.5,
+   "tipo": "de apoio"
+  },
+  "C09": {
+   "dV_kmh": 47.8,
+   "v_min_kmh": 132.9,
+   "tipo": "frenagem leve"
+  },
+  "C10": {
+   "dV_kmh": 50.2,
+   "v_min_kmh": 82.7,
+   "tipo": "frenagem leve"
+  },
+  "C11": {
+   "dV_kmh": 0.0,
+   "v_min_kmh": 141.5,
+   "tipo": "de apoio"
+  },
+  "C12": {
+   "dV_kmh": 108.6,
+   "v_min_kmh": 112.0,
+   "tipo": "frenagem forte"
+  },
+  "C13": {
+   "dV_kmh": 0.0,
+   "v_min_kmh": 143.8,
+   "tipo": "de apoio"
+  },
+  "C14": {
+   "dV_kmh": 0.0,
+   "v_min_kmh": 195.8,
+   "tipo": "de apoio"
+  }
+ },
+ "corte_dV_kmh": {
+  "forte": 80.0,
+  "leve": 30.0
+ },
+ "instruidas_abba": [
+  "C01",
+  "C02",
+  "C04",
+  "C06",
+  "C07",
+  "C08",
+  "C10",
+  "C12",
+  "C14"
+ ],
+ "instruidas_retencao": [
+  "C01",
+  "C02",
+  "C04",
+  "C06",
+  "C07",
+  "C08",
+  "C10",
+  "C12",
+  "C14"
+ ],
+ "tipos_de_instrucao_abba": {
+  "C12": {
+   "frear": 8
+  },
+  "C04": {
+   "frear": 21
+  },
+  "C06": {
+   "frear": 9
+  },
+  "C14": {
+   "tirar o pé": 18
+  }
+ },
+ "tipos_de_instrucao_retencao": {
+  "C12": {
+   "frear": 13
+  },
+  "C04": {
+   "frear": 25
+  },
+  "C14": {
+   "tirar o pé": 22
+  },
+  "C06": {
+   "frear": 9
+  }
+ },
+ "abba": {
+  "completa_conta": {
+   "voltas_por_fase": [
+    14,
+    18
+   ],
+   "por_curva": {
+    "C01": {
+     "a_s": 0.703,
+     "b_s": 0.376,
+     "ganho_s": 0.327
+    },
+    "C02": {
+     "a_s": 0.15,
+     "b_s": -0.012,
+     "ganho_s": 0.163
+    },
+    "C03": {
+     "a_s": 0.333,
+     "b_s": 0.327,
+     "ganho_s": 0.006
+    },
+    "C04": {
+     "a_s": 0.652,
+     "b_s": 0.586,
+     "ganho_s": 0.066
+    },
+    "C05": {
+     "a_s": 0.096,
+     "b_s": 0.103,
+     "ganho_s": -0.007
+    },
+    "C06": {
+     "a_s": 0.281,
+     "b_s": 0.357,
+     "ganho_s": -0.076
+    },
+    "C07": {
+     "a_s": 0.401,
+     "b_s": 0.441,
+     "ganho_s": -0.04
+    },
+    "C08": {
+     "a_s": 0.341,
+     "b_s": 0.385,
+     "ganho_s": -0.045
+    },
+    "C09": {
+     "a_s": 0.17,
+     "b_s": 0.109,
+     "ganho_s": 0.061
+    },
+    "C10": {
+     "a_s": 0.289,
+     "b_s": 0.268,
+     "ganho_s": 0.021
+    },
+    "C11": {
+     "a_s": 0.43,
+     "b_s": 0.281,
+     "ganho_s": 0.149
+    },
+    "C12": {
+     "a_s": 0.951,
+     "b_s": 0.684,
+     "ganho_s": 0.267
+    },
+    "C13": {
+     "a_s": 0.149,
+     "b_s": 0.12,
+     "ganho_s": 0.029
+    },
+    "C14": {
+     "a_s": 0.156,
+     "b_s": 0.218,
+     "ganho_s": -0.062
+    }
+   },
+   "por_tipo_de_curva": {
+    "frenagem forte": {
+     "instruidas": {
+      "curvas": [
+       "C01",
+       "C04",
+       "C07",
+       "C12"
+      ],
+      "n": 4,
+      "mediana_do_ganho_s": 0.167,
+      "soma_do_ganho_s": 0.62
+     },
+     "controle": {
+      "curvas": [],
+      "n": 0,
+      "mediana_do_ganho_s": null,
+      "soma_do_ganho_s": null
+     }
+    },
+    "frenagem leve": {
+     "instruidas": {
+      "curvas": [
+       "C06",
+       "C10"
+      ],
+      "n": 2,
+      "mediana_do_ganho_s": -0.027,
+      "soma_do_ganho_s": -0.055
+     },
+     "controle": {
+      "curvas": [
+       "C09"
+      ],
+      "n": 1,
+      "mediana_do_ganho_s": 0.061,
+      "soma_do_ganho_s": 0.061
+     }
+    },
+    "de apoio": {
+     "instruidas": {
+      "curvas": [
+       "C02",
+       "C08",
+       "C14"
+      ],
+      "n": 3,
+      "mediana_do_ganho_s": -0.045,
+      "soma_do_ganho_s": 0.056
+     },
+     "controle": {
+      "curvas": [
+       "C03",
+       "C05",
+       "C11",
+       "C13"
+      ],
+      "n": 4,
+      "mediana_do_ganho_s": 0.018,
+      "soma_do_ganho_s": 0.177
+     }
+    }
+   },
+   "por_tipo_de_instrucao": {
+    "frear": {
+     "curvas": [
+      "C12",
+      "C04",
+      "C06"
+     ],
+     "n": 3,
+     "mediana_do_ganho_s": 0.066,
+     "soma_do_ganho_s": 0.257
+    },
+    "tirar o pé": {
+     "curvas": [
+      "C14"
+     ],
+     "n": 1,
+     "mediana_do_ganho_s": -0.062,
+     "soma_do_ganho_s": -0.062
+    }
+   },
+   "menos_de_5_voltas": false,
+   "leitura": "descritivo (a Parte C não declara nada confirmado; os intervalos são os do pedido 57)",
+   "declaradas_pelo_eduardo": {
+    "Ferradura": {
+     "curva": "C06",
+     "disse": "atrapalhou",
+     "tipo_de_curva": "frenagem leve",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.281,
+      "b_s": 0.357,
+      "ganho_s": -0.076
+     }
+    },
+    "Junção": {
+     "curva": "C12",
+     "disse": "atrapalhou",
+     "tipo_de_curva": "frenagem forte",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.951,
+      "b_s": 0.684,
+      "ganho_s": 0.267
+     }
+    },
+    "S do Senna": {
+     "curva": "C01",
+     "disse": "ajudou",
+     "tipo_de_curva": "frenagem forte",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.703,
+      "b_s": 0.376,
+      "ganho_s": 0.327
+     }
+    }
+   }
+  },
+  "limpa_conta": {
+   "voltas_por_fase": [
+    12,
+    11
+   ],
+   "por_curva": {
+    "C01": {
+     "a_s": 0.617,
+     "b_s": 0.323,
+     "ganho_s": 0.294
+    },
+    "C02": {
+     "a_s": 0.197,
+     "b_s": -0.02,
+     "ganho_s": 0.217
+    },
+    "C03": {
+     "a_s": 0.367,
+     "b_s": 0.298,
+     "ganho_s": 0.069
+    },
+    "C04": {
+     "a_s": 0.735,
+     "b_s": 0.603,
+     "ganho_s": 0.133
+    },
+    "C05": {
+     "a_s": 0.097,
+     "b_s": 0.09,
+     "ganho_s": 0.007
+    },
+    "C06": {
+     "a_s": 0.36,
+     "b_s": 0.338,
+     "ganho_s": 0.022
+    },
+    "C07": {
+     "a_s": 0.408,
+     "b_s": 0.386,
+     "ganho_s": 0.022
+    },
+    "C08": {
+     "a_s": 0.341,
+     "b_s": 0.336,
+     "ganho_s": 0.004
+    },
+    "C09": {
+     "a_s": 0.212,
+     "b_s": 0.085,
+     "ganho_s": 0.128
+    },
+    "C10": {
+     "a_s": 0.356,
+     "b_s": 0.252,
+     "ganho_s": 0.104
+    },
+    "C11": {
+     "a_s": 0.339,
+     "b_s": 0.228,
+     "ganho_s": 0.111
+    },
+    "C12": {
+     "a_s": 0.846,
+     "b_s": 0.576,
+     "ganho_s": 0.269
+    },
+    "C13": {
+     "a_s": 0.134,
+     "b_s": 0.07,
+     "ganho_s": 0.064
+    },
+    "C14": {
+     "a_s": 0.142,
+     "b_s": 0.112,
+     "ganho_s": 0.03
+    }
+   },
+   "por_tipo_de_curva": {
+    "frenagem forte": {
+     "instruidas": {
+      "curvas": [
+       "C01",
+       "C04",
+       "C07",
+       "C12"
+      ],
+      "n": 4,
+      "mediana_do_ganho_s": 0.201,
+      "soma_do_ganho_s": 0.718
+     },
+     "controle": {
+      "curvas": [],
+      "n": 0,
+      "mediana_do_ganho_s": null,
+      "soma_do_ganho_s": null
+     }
+    },
+    "frenagem leve": {
+     "instruidas": {
+      "curvas": [
+       "C06",
+       "C10"
+      ],
+      "n": 2,
+      "mediana_do_ganho_s": 0.063,
+      "soma_do_ganho_s": 0.126
+     },
+     "controle": {
+      "curvas": [
+       "C09"
+      ],
+      "n": 1,
+      "mediana_do_ganho_s": 0.128,
+      "soma_do_ganho_s": 0.128
+     }
+    },
+    "de apoio": {
+     "instruidas": {
+      "curvas": [
+       "C02",
+       "C08",
+       "C14"
+      ],
+      "n": 3,
+      "mediana_do_ganho_s": 0.03,
+      "soma_do_ganho_s": 0.251
+     },
+     "controle": {
+      "curvas": [
+       "C03",
+       "C05",
+       "C11",
+       "C13"
+      ],
+      "n": 4,
+      "mediana_do_ganho_s": 0.067,
+      "soma_do_ganho_s": 0.251
+     }
+    }
+   },
+   "por_tipo_de_instrucao": {
+    "frear": {
+     "curvas": [
+      "C12",
+      "C04",
+      "C06"
+     ],
+     "n": 3,
+     "mediana_do_ganho_s": 0.133,
+     "soma_do_ganho_s": 0.424
+    },
+    "tirar o pé": {
+     "curvas": [
+      "C14"
+     ],
+     "n": 1,
+     "mediana_do_ganho_s": 0.03,
+     "soma_do_ganho_s": 0.03
+    }
+   },
+   "menos_de_5_voltas": false,
+   "leitura": "descritivo (a Parte C não declara nada confirmado; os intervalos são os do pedido 57)",
+   "declaradas_pelo_eduardo": {
+    "Ferradura": {
+     "curva": "C06",
+     "disse": "atrapalhou",
+     "tipo_de_curva": "frenagem leve",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.36,
+      "b_s": 0.338,
+      "ganho_s": 0.022
+     }
+    },
+    "Junção": {
+     "curva": "C12",
+     "disse": "atrapalhou",
+     "tipo_de_curva": "frenagem forte",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.846,
+      "b_s": 0.576,
+      "ganho_s": 0.269
+     }
+    },
+    "S do Senna": {
+     "curva": "C01",
+     "disse": "ajudou",
+     "tipo_de_curva": "frenagem forte",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.617,
+      "b_s": 0.323,
+      "ganho_s": 0.294
+     }
+    }
+   }
+  }
+ },
+ "retencao": {
+  "completa_conta": {
+   "voltas_por_fase": [
+    7,
+    11
+   ],
+   "por_curva": {
+    "C01": {
+     "a_s": 0.765,
+     "b_s": 0.483,
+     "ganho_s": 0.283
+    },
+    "C02": {
+     "a_s": 0.213,
+     "b_s": 0.04,
+     "ganho_s": 0.173
+    },
+    "C03": {
+     "a_s": 0.341,
+     "b_s": 0.221,
+     "ganho_s": 0.12
+    },
+    "C04": {
+     "a_s": 0.784,
+     "b_s": 0.551,
+     "ganho_s": 0.233
+    },
+    "C05": {
+     "a_s": 0.097,
+     "b_s": 0.106,
+     "ganho_s": -0.009
+    },
+    "C06": {
+     "a_s": 0.408,
+     "b_s": 0.281,
+     "ganho_s": 0.127
+    },
+    "C07": {
+     "a_s": 0.461,
+     "b_s": 0.355,
+     "ganho_s": 0.106
+    },
+    "C08": {
+     "a_s": 0.257,
+     "b_s": 0.356,
+     "ganho_s": -0.099
+    },
+    "C09": {
+     "a_s": 0.27,
+     "b_s": 0.162,
+     "ganho_s": 0.108
+    },
+    "C10": {
+     "a_s": 0.412,
+     "b_s": 0.195,
+     "ganho_s": 0.216
+    },
+    "C11": {
+     "a_s": 0.587,
+     "b_s": 0.357,
+     "ganho_s": 0.23
+    },
+    "C12": {
+     "a_s": 0.925,
+     "b_s": 0.599,
+     "ganho_s": 0.326
+    },
+    "C13": {
+     "a_s": 0.124,
+     "b_s": 0.051,
+     "ganho_s": 0.073
+    },
+    "C14": {
+     "a_s": 0.118,
+     "b_s": 0.088,
+     "ganho_s": 0.031
+    }
+   },
+   "por_tipo_de_curva": {
+    "frenagem forte": {
+     "instruidas": {
+      "curvas": [
+       "C01",
+       "C04",
+       "C07",
+       "C12"
+      ],
+      "n": 4,
+      "mediana_do_ganho_s": 0.258,
+      "soma_do_ganho_s": 0.948
+     },
+     "controle": {
+      "curvas": [],
+      "n": 0,
+      "mediana_do_ganho_s": null,
+      "soma_do_ganho_s": null
+     }
+    },
+    "frenagem leve": {
+     "instruidas": {
+      "curvas": [
+       "C06",
+       "C10"
+      ],
+      "n": 2,
+      "mediana_do_ganho_s": 0.171,
+      "soma_do_ganho_s": 0.343
+     },
+     "controle": {
+      "curvas": [
+       "C09"
+      ],
+      "n": 1,
+      "mediana_do_ganho_s": 0.108,
+      "soma_do_ganho_s": 0.108
+     }
+    },
+    "de apoio": {
+     "instruidas": {
+      "curvas": [
+       "C02",
+       "C08",
+       "C14"
+      ],
+      "n": 3,
+      "mediana_do_ganho_s": 0.031,
+      "soma_do_ganho_s": 0.105
+     },
+     "controle": {
+      "curvas": [
+       "C03",
+       "C05",
+       "C11",
+       "C13"
+      ],
+      "n": 4,
+      "mediana_do_ganho_s": 0.097,
+      "soma_do_ganho_s": 0.414
+     }
+    }
+   },
+   "por_tipo_de_instrucao": {
+    "frear": {
+     "curvas": [
+      "C12",
+      "C04",
+      "C06"
+     ],
+     "n": 3,
+     "mediana_do_ganho_s": 0.233,
+     "soma_do_ganho_s": 0.686
+    },
+    "tirar o pé": {
+     "curvas": [
+      "C14"
+     ],
+     "n": 1,
+     "mediana_do_ganho_s": 0.031,
+     "soma_do_ganho_s": 0.031
+    }
+   },
+   "menos_de_5_voltas": false,
+   "leitura": "descritivo (a Parte C não declara nada confirmado; os intervalos são os do pedido 57)",
+   "declaradas_pelo_eduardo": {
+    "Ferradura": {
+     "curva": "C06",
+     "disse": "atrapalhou",
+     "tipo_de_curva": "frenagem leve",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.408,
+      "b_s": 0.281,
+      "ganho_s": 0.127
+     }
+    },
+    "Junção": {
+     "curva": "C12",
+     "disse": "atrapalhou",
+     "tipo_de_curva": "frenagem forte",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.925,
+      "b_s": 0.599,
+      "ganho_s": 0.326
+     }
+    },
+    "S do Senna": {
+     "curva": "C01",
+     "disse": "ajudou",
+     "tipo_de_curva": "frenagem forte",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.765,
+      "b_s": 0.483,
+      "ganho_s": 0.283
+     }
+    }
+   }
+  },
+  "limpa_conta": {
+   "voltas_por_fase": [
+    7,
+    9
+   ],
+   "por_curva": {
+    "C01": {
+     "a_s": 0.765,
+     "b_s": 0.483,
+     "ganho_s": 0.283
+    },
+    "C02": {
+     "a_s": 0.213,
+     "b_s": -0.064,
+     "ganho_s": 0.277
+    },
+    "C03": {
+     "a_s": 0.341,
+     "b_s": 0.201,
+     "ganho_s": 0.14
+    },
+    "C04": {
+     "a_s": 0.784,
+     "b_s": 0.676,
+     "ganho_s": 0.108
+    },
+    "C05": {
+     "a_s": 0.097,
+     "b_s": 0.106,
+     "ganho_s": -0.009
+    },
+    "C06": {
+     "a_s": 0.408,
+     "b_s": 0.281,
+     "ganho_s": 0.127
+    },
+    "C07": {
+     "a_s": 0.461,
+     "b_s": 0.355,
+     "ganho_s": 0.106
+    },
+    "C08": {
+     "a_s": 0.257,
+     "b_s": 0.356,
+     "ganho_s": -0.099
+    },
+    "C09": {
+     "a_s": 0.27,
+     "b_s": 0.162,
+     "ganho_s": 0.108
+    },
+    "C10": {
+     "a_s": 0.412,
+     "b_s": 0.18,
+     "ganho_s": 0.231
+    },
+    "C11": {
+     "a_s": 0.587,
+     "b_s": 0.29,
+     "ganho_s": 0.297
+    },
+    "C12": {
+     "a_s": 0.925,
+     "b_s": 0.506,
+     "ganho_s": 0.419
+    },
+    "C13": {
+     "a_s": 0.124,
+     "b_s": 0.051,
+     "ganho_s": 0.073
+    },
+    "C14": {
+     "a_s": 0.118,
+     "b_s": 0.081,
+     "ganho_s": 0.038
+    }
+   },
+   "por_tipo_de_curva": {
+    "frenagem forte": {
+     "instruidas": {
+      "curvas": [
+       "C01",
+       "C04",
+       "C07",
+       "C12"
+      ],
+      "n": 4,
+      "mediana_do_ganho_s": 0.195,
+      "soma_do_ganho_s": 0.916
+     },
+     "controle": {
+      "curvas": [],
+      "n": 0,
+      "mediana_do_ganho_s": null,
+      "soma_do_ganho_s": null
+     }
+    },
+    "frenagem leve": {
+     "instruidas": {
+      "curvas": [
+       "C06",
+       "C10"
+      ],
+      "n": 2,
+      "mediana_do_ganho_s": 0.179,
+      "soma_do_ganho_s": 0.358
+     },
+     "controle": {
+      "curvas": [
+       "C09"
+      ],
+      "n": 1,
+      "mediana_do_ganho_s": 0.108,
+      "soma_do_ganho_s": 0.108
+     }
+    },
+    "de apoio": {
+     "instruidas": {
+      "curvas": [
+       "C02",
+       "C08",
+       "C14"
+      ],
+      "n": 3,
+      "mediana_do_ganho_s": 0.038,
+      "soma_do_ganho_s": 0.216
+     },
+     "controle": {
+      "curvas": [
+       "C03",
+       "C05",
+       "C11",
+       "C13"
+      ],
+      "n": 4,
+      "mediana_do_ganho_s": 0.107,
+      "soma_do_ganho_s": 0.501
+     }
+    }
+   },
+   "por_tipo_de_instrucao": {
+    "frear": {
+     "curvas": [
+      "C12",
+      "C04",
+      "C06"
+     ],
+     "n": 3,
+     "mediana_do_ganho_s": 0.127,
+     "soma_do_ganho_s": 0.654
+    },
+    "tirar o pé": {
+     "curvas": [
+      "C14"
+     ],
+     "n": 1,
+     "mediana_do_ganho_s": 0.038,
+     "soma_do_ganho_s": 0.038
+    }
+   },
+   "menos_de_5_voltas": false,
+   "leitura": "descritivo (a Parte C não declara nada confirmado; os intervalos são os do pedido 57)",
+   "declaradas_pelo_eduardo": {
+    "Ferradura": {
+     "curva": "C06",
+     "disse": "atrapalhou",
+     "tipo_de_curva": "frenagem leve",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.408,
+      "b_s": 0.281,
+      "ganho_s": 0.127
+     }
+    },
+    "Junção": {
+     "curva": "C12",
+     "disse": "atrapalhou",
+     "tipo_de_curva": "frenagem forte",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.925,
+      "b_s": 0.506,
+      "ganho_s": 0.419
+     }
+    },
+    "S do Senna": {
+     "curva": "C01",
+     "disse": "ajudou",
+     "tipo_de_curva": "frenagem forte",
+     "instruida": true,
+     "ganho": {
+      "a_s": 0.765,
+      "b_s": 0.483,
+      "ganho_s": 0.283
+     }
+    }
+   }
+  }
+ }
+}
