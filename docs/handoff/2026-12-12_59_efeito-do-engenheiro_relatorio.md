@@ -6,8 +6,9 @@
   - `a2d4ab89` (12/12, 00h56): o texto do pedido;
   - `86898de4` (12/12, **01h00:53**): o ADR 0037, **antes de qualquer conta**;
   - `124de47b` (12/12, 01h05:51): os scripts, os dois JSON das contas, o questionário e o roteiro. **A primeira conta** (a da obediência) rodou às **01h01:55**, depois do commit do ADR;
-  - `6bbff5b4` (12/12, 01h07): o relatório, primeira versão;
-  - o commit da correção do excesso sobre o controle e do texto das curvas (o escopo "inteira" sem controle; a frase das quatro comparações), com o JSON regerado e o relatório final: mostrado na última linha do `git log` da branch (`Pedido 59: a correção do controle ...`).
+  - `6bbff5b4` (12/12, 01h07): "Pedido 59: o relatorio (Partes B a F e o que ficou de fora)";
+  - `4f2cc0d9` (12/12, 01h10): "Pedido 59: a correcao do controle (o escopo inteira nao tem controle, ADR 0037 item 2.4), a frase das curvas por tipo e o JSON regerado";
+  - o commit seguinte só põe este relatório na versão final (a lista de commits e a linha do advisor); o hash dele é o do topo de `git log` da branch.
 - **Arquivos gerados (todos em `docs/handoff/` e `docs/decisoes/`, mais os dois scripts):**
   - `docs/decisoes/0037-efeito-do-engenheiro.md` (e a linha no `README.md` dos ADRs);
   - `backend/ml/scripts/efeito_59_obediencia.py` e `efeito_59_curvas.py` (importam `historico_55_analise.py` e `historico_55_ler.py`; nada reescrito);
