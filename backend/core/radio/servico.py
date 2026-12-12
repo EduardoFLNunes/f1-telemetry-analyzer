@@ -419,6 +419,12 @@ class RadioDoEngenheiro:
                     # ADR 0033, emenda de 20/11, itens 1 e 2: o aviso e tocado pelo app do jogo, pelo mesmo `s`;
                     # aqui ele corta o feedback em andamento e ocupa o radio pelo tempo da fala.
                     lenta = bool(self._lenta.get("lenta")) or not bool(pos.get("desdeALinha", True))
+                    # pedido 58: o carro inteiro, para a rodada, a saida de pista e o tracado
+                    if isinstance(frame, dict):
+                        try:
+                            eng.amostra(frame, pos, self._ia_no_quadro)
+                        except Exception as erro:
+                            logger.warning("Engenheiro sem a analise do erro: %s", erro)
                     for fala in eng.no_quadro(float(pos["s"]), self._velocidade_kmh, bool(pos.get("desdeALinha", True)),
                                               self._ia_no_quadro, falando=agora < self._ocupado_ate, lenta=lenta):
                         self._cortar_o_feedback(eng, fala, agora, float(pos["s"]))
