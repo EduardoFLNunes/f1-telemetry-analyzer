@@ -38,7 +38,7 @@
   - **Série temporal:** o salto com o sistema **não foi confirmado** (−0,06 s, de −1,42 a +1,79).
   - **ABBA:** o ganho com o sistema ligado **foi confirmado** pelo critério (+2,36 s, de +0,78 a +2,71), com os desvios dos itens D.1, D.4 e D.5.
   - **Retenção:** a permanência do ganho sem o sistema **não foi confirmada** (+1,70 s, de −0,50 a +5,27). O critério do ADR 0035 deu "familiaridade" (item E.3). A ida aos boxes na volta 8, declarada às 21h46, foi corrigida e não mudou nenhum veredito (item E.4).
-  - Faltam as suas declarações da ABBA, o resultado do pytest e, se você pedir, o envio.
+  - Faltam as suas declarações da ABBA e, se você pedir, o envio.
 
 ## Parte 0 — A pasta
 
@@ -769,6 +769,7 @@ Estes números já estão com a correção dos boxes (item E.4), feita depois de
   - A1 e B2 não têm ida aos boxes;
   - em B1 (`sequence` 5) e em A2 (1 e 6), as voltas com ida aos boxes já estavam fora. **As contas da ABBA não mudam;**
   - **na linha de base 1, a `sequence` 8 (3:44,363) tem duas idas aos boxes e contava como completa,** aqui e no pedido 55. Ela sai também, para a regra valer igual nas duas sessões. O Eduardo não declarou essa, quem mostra é a gravação.
+- **As voltas de compensação:** às 21h51, o Eduardo declarou "fiz mais voltas para compesar essa que foi aos boxes". Não há gravação nova depois das 21h32:43, então são as voltas 9 a 13 (`sequence` 8 a 12), da mesma sessão. Elas já estavam nas contas: 3 limpas (8, 11 e 12) e 2 com rodada (9 e 10). O total continua em 9 limpas.
 - **O efeito:** a medida principal da retenção não muda, porque nenhuma das duas voltas era limpa. A conta secundária também não. No critério do ADR 0035 com as completas:
 
   | conta | completas (linha de base e retenção) | instruídas menos controle | intervalo | veredito | taxa de limpas | consistência |
@@ -826,7 +827,8 @@ Um parágrafo de apoio, se couber na discussão:
 
 ## O que falta
 
-- **O pytest da Parte E** (11/12, a suíte inteira, começada às 21h40 com o jogo fechado): em andamento quando este texto foi escrito. O resultado entra aqui.
+- **(feito) O pytest da Parte E** (11/12, a suíte inteira, a partir de `backend/`, com o jogo fechado): `1126 passed, 42 skipped, 39 warnings, 4 errors in 637.65s`.
+  - Os 4 erros são os de `tests/test_ml_service.py::ServiceContractTest`, por `FileNotFoundError` da geometria da pista: a pasta `-57` não tem `data/cache/tracks`. São os mesmos dos relatórios dos pedidos 53 e 56, e na Parte D esses 4 testes ficaram de fora pelo `-k`.
 - **(feito) O pytest da Parte D** (10/12, 19h56 a 20h09, `-k "not ServiceContractTest"` e `-x`, a partir de `backend/`): `1126 passed, 42 skipped, 4 deselected, 39 warnings in 751.91s`.
 
 - **As suas declarações da ABBA que ainda faltam** (a câmera, o combustível e o pneu já vieram):
