@@ -32,11 +32,11 @@
   - `docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json`, os números da retenção;
   - `docs/monografia/imagens/fig_4_efeito_retencao.png`, a figura da retenção;
   - o script `backend/ml/scripts/efeito_57_retencao.py`.
-- **Situação em 11/12, às 21h45: as Partes 0, A, B, C, D, E e F estão feitas.**
+- **Situação em 11/12, às 21h50: as Partes 0, A, B, C, D, E e F estão feitas.**
   - **Série temporal:** o salto com o sistema **não foi confirmado** (−0,06 s, de −1,42 a +1,79).
   - **ABBA:** o ganho com o sistema ligado **foi confirmado** pelo critério (+2,36 s, de +0,78 a +2,71), com os desvios dos itens D.1, D.4 e D.5.
   - **Retenção:** a permanência do ganho sem o sistema **não foi confirmada** (+1,70 s, de −0,50 a +5,27). O critério do ADR 0035 deu "familiaridade" (item E.3).
-  - Faltam só as suas declarações, a conferência da redação do objetivo h e, se você pedir, o envio.
+  - Faltam só as suas declarações e, se você pedir, o envio.
 
 ## Parte 0 — A pasta
 
@@ -678,13 +678,18 @@
   - não há registro do engenheiro (`.engenheiro.jsonl`);
   - a pasta `apps\lua` do jogo não tem o app às 21h33, e a coordenação conferiu o mesmo;
   - o registro do rádio tem 14 entradas (10 resumos, 2 análises, 1 do coach e 1 de curva). Elas são emitidas pelo backend pela posição do carro, com ou sem o app. Não mostram que algo tocou;
-  - o `log.txt` desta sessão foi sobrescrito às 21h32:56, depois do fim dela. Por isso, ele não serve de prova.
+  - a pasta `apps\lua` do jogo tem a data de 10/12, às 19h23:43, a do `remover.ps1` do A2. Nada entrou nem saiu dela desde então, então o app não voltou entre a ABBA e a retenção;
+  - o `race.ini` (21h32:54) e o `log.txt` (21h32:56) do jogo foram reescritos depois do fim da sessão. Por isso, eles não servem de prova.
+- **A versão do backend** é a mesma dos quatro blocos da ABBA e da retenção: `0.9.0-engenheiro`, commit `f0b0c00f`. A versão do pedido 58 não rodou.
 - **O clima e o preset:**
   - o resumo do Content Manager (`261211-213249`) traz `7_heavy_clouds`, pista a 23 °C, ar a 26 °C, vento parado, `pureCtrl`, o mesmo carro e o mesmo traçado;
   - A1 teve `sol_11_mist` e pista a 24 °C. O nome do clima é outro desvio, como na ABBA;
   - a telemetria dá o ar a 30,0 °C, a pista a 44,4 °C na mediana e a aderência 1,0, iguais às de A1;
   - o `assists.ini` (21h09:44) é igual ao da ABBA.
-- **Entre a ABBA e a retenção:** não há gravação nova em `data\recordings` nem resumo do Content Manager. A declaração do Eduardo ainda não chegou.
+- **Entre a ABBA e a retenção:**
+  - não há gravação nova em `data\recordings` nem resumo do Content Manager. Isso não basta como prova, porque o novo A2 também não tem esse resumo;
+  - o backend da retenção subiu às 20h55 de 11/12, pela `instancia` do registro do rádio. Na mesma hora, ele atualizou o arquivo de verificação do novo A2 em `data\verificacoes`;
+  - a declaração do Eduardo ainda não chegou.
 
 ### E.2 As contas, fixadas antes dos números
 
@@ -699,6 +704,7 @@
 
 ### E.3 O resultado (11/12, depois do commit `38ee2623`)
 
+- **A ordem:** o commit da conferência é das 21h36:23, e o JSON das contas foi gerado às 21h36:31 (`gerado_em`).
 - **O comando:**
   ```
   python -I backend/ml/scripts/efeito_57_retencao.py <pasta de trabalho p57> docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json docs/monografia/imagens/fig_4_efeito_retencao.png A1=2026-12-10_18-13-16_vhe_interlagos RET=2026-12-11_21-10-25_vhe_interlagos LB1=2026-12-03_13-30-55_vhe_interlagos INSTR=2026-12-03_22-32-32_vhe_interlagos,2026-12-10_18-30-00_vhe_interlagos,2026-12-10_19-07-20_vhe_interlagos
@@ -749,7 +755,7 @@
 
 ### Método (seção 3.10)
 
-> A avaliação do efeito do sistema foi feita por três testes, registrados num documento de decisão antes de qualquer conta nova (ADR 0036). O primeiro é uma série temporal interrompida, que usa as voltas limpas do piloto de 4 de outubro a 26 de novembro e ajusta, por mínimos quadrados, o tempo de volta como uma curva de aprendizado em função do logaritmo das voltas acumuladas (Newell e Rosenbloom, 1981), com um degrau a partir de 18 de outubro, quando o rádio e o minimapa com o fantasma entraram no jogo. O intervalo de 95% do degrau sai de um bootstrap das sessões inteiras, reamostradas dentro de cada período, e o efeito só é considerado confirmado quando todo o intervalo fica abaixo de zero. O segundo é uma sessão no desenho ABBA, com quatro blocos de oito voltas limpas no mesmo dia, sem o sistema, com o sistema, com o sistema e de novo sem o sistema, nessa ordem, para que a prática acumulada no dia não favoreça nenhuma das condições. A medida é a diferença entre as medianas das voltas limpas sem e com o sistema, com o intervalo de 95% de um bootstrap estratificado por bloco. O terceiro é uma sessão de retenção sem o sistema, pelo menos 24 horas depois, comparada com o primeiro bloco sem o sistema da sessão ABBA. Os três testes usam a mesma definição de volta limpa da seção anterior, e o desenho é de caso único, com um piloto (Kazdin, 2011).
+> A avaliação do efeito do sistema foi feita por três testes, registrados num documento de decisão antes de qualquer conta nova (ADR 0036). O primeiro é uma série temporal interrompida, que usa as voltas limpas do piloto de 4 de outubro a 26 de novembro e ajusta, por mínimos quadrados, o tempo de volta como uma curva de aprendizado em função do logaritmo das voltas acumuladas (Newell e Rosenbloom, 1981), com um degrau a partir de 18 de outubro, quando o rádio e o minimapa com o fantasma entraram no jogo. O intervalo de 95% do degrau sai de um bootstrap das sessões inteiras, reamostradas dentro de cada período, e o efeito só é considerado confirmado quando todo o intervalo fica abaixo de zero. O segundo é uma sessão no desenho ABBA, com quatro blocos de oito voltas limpas no mesmo dia, sem o sistema, com o sistema, com o sistema e de novo sem o sistema, nessa ordem, para que a prática acumulada no dia não favoreça nenhuma das condições. A medida é a diferença entre as medianas das voltas limpas sem e com o sistema, com o intervalo de 95% de um bootstrap estratificado por bloco. O terceiro é uma sessão de retenção sem o sistema, pelo menos 24 horas depois, comparada com o primeiro bloco sem o sistema da sessão ABBA. Na retenção também é calculado o critério por curva fixado antes da linha de base de 3 de dezembro (ADR 0035), que compara o ganho das curvas que receberam instrução do engenheiro com o das que não receberam. Os três testes usam a mesma definição de volta limpa da seção anterior, e o desenho é de caso único, com um piloto (Kazdin, 2011).
 
 ### Resultado da série temporal (seção 4.7)
 
@@ -765,9 +771,17 @@
 
 ### Objetivo h (capítulo 5)
 
-O texto do objetivo h não está na monografia do repositório (`docs/monografia/fonte/texto.txt` tem cinco objetivos, sem letra). Escrevi pelo que o pedido 57 diz dele. Confira a primeira frase com a redação atual.
+- **A redação atual** está na versão da monografia de 05/12, que fica fora do repositório (só li). O objetivo é "avaliar o efeito do sistema no aprendizado do piloto". No capítulo 5, o item h diz que a avaliação "foi executada em parte".
+- As seções 3.10 e 4.7 existem nessa versão com esses números.
+- O objetivo fala de **aprendizado**. Dos três testes, a retenção é a que mede o aprendizado. A ABBA mede o desempenho com o sistema ligado.
 
-> O objetivo h, de avaliar o efeito do sistema sobre o desempenho do piloto, foi executado com três testes, com os critérios registrados antes das contas, e as respostas não foram iguais. A sessão ABBA confirmou que o piloto foi mais rápido com o sistema ligado do que sem ele no mesmo dia, com diferença de 2,36 s na mediana das voltas limpas. A série temporal não confirmou um salto de nível a partir da chegada do sistema, e a melhora entre outubro e novembro é compatível com a prática acumulada. A retenção não confirmou que o ganho permanece no dia seguinte sem o sistema. Os dados sustentam, portanto, um ganho de tempo enquanto o sistema está ligado, e não sustentam a afirmação de que o piloto aprendeu com ele. Não confirmar também não prova que o aprendizado não existe, porque os intervalos são largos e as sessões têm poucas voltas limpas. O ganho também não pode ser atribuído ao engenheiro em particular, porque as curvas sem instrução melhoraram tanto quanto as instruídas dentro da incerteza, e o teste ligou e desligou o sistema inteiro. A proporção de voltas limpas não melhorou com o sistema ligado, e o piloto relatou rodadas ao seguir a instrução de frear forte em duas curvas. A conclusão vale para um único piloto, um carro e uma pista, com os desvios de condição registrados em cada sessão.
+O item h da lista, para substituir o atual:
+
+> h) a avaliação foi executada com três testes, com os critérios registrados antes das contas, e o efeito no aprendizado não foi confirmado. Com o sistema ligado, o piloto foi 2,36 s mais rápido nas voltas limpas do que sem ele no mesmo dia, com o intervalo de 95% todo acima de zero. No dia seguinte e sem o sistema, a diferença de 1,70 s para o primeiro bloco não foi confirmada. A série temporal também não confirmou um salto de nível com a chegada do sistema.
+
+Um parágrafo de apoio, se couber na discussão:
+
+> Os dados sustentam um ganho de tempo enquanto o sistema está ligado e não sustentam a afirmação de que o piloto aprendeu com ele. Não confirmar também não prova que o aprendizado não existe, porque os intervalos são largos e as sessões têm poucas voltas limpas. O ganho com o sistema ligado não pode ser atribuído ao engenheiro em particular, porque o teste ligou e desligou o sistema inteiro e não foi confirmada diferença entre as curvas com e sem instrução. A proporção de voltas limpas não melhorou com o sistema ligado, e o piloto relatou rodadas ao seguir a instrução de frear forte em duas curvas. A conclusão vale para um único piloto, um carro e uma pista, com os desvios de condição registrados em cada sessão.
 
 ### Quadro-resumo
 
@@ -782,7 +796,8 @@ O texto do objetivo h não está na monografia do repositório (`docs/monografia
 
 ## O que falta
 
-- **(feito) O pytest** (10/12, 19h56 a 20h09, `-k "not ServiceContractTest"` e `-x`, a partir de `backend/`): `1126 passed, 42 skipped, 4 deselected, 39 warnings in 751.91s`.
+- **O pytest da Parte E** (11/12, a suíte inteira, começada às 21h40 com o jogo fechado): em andamento quando este texto foi escrito. O resultado entra aqui.
+- **(feito) O pytest da Parte D** (10/12, 19h56 a 20h09, `-k "not ServiceContractTest"` e `-x`, a partir de `backend/`): `1126 passed, 42 skipped, 4 deselected, 39 warnings in 751.91s`.
 
 - **As suas declarações da ABBA que ainda faltam** (a câmera, o combustível e o pneu já vieram):
   - as janelas abertas em B1 e B2;
@@ -800,5 +815,4 @@ O texto do objetivo h não está na monografia do repositório (`docs/monografia
   - a câmera, o combustível e o pneu;
   - se ouviu ou viu algum retorno do sistema;
   - se alguma volta foi entrada nos boxes.
-- **A redação do objetivo h,** para conferir com o texto atual da monografia.
 - **O merge em `develop`** não faz parte deste pedido.
