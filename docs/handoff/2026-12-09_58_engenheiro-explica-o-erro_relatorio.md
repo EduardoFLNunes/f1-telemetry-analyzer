@@ -117,7 +117,7 @@ A retenção do pedido 57 foi dirigida em 11/12 (21h10 a 21h32), e o Eduardo man
 4. **Pasta principal**, `etapa/engenheiro`, que **não mudou de branch**: `etapa/engenheiro` (`f0b0c00f`) está dentro de `develop`, mas passar a pasta para `develop` levaria 65 commits de outros pedidos (47, 53, 55…). Por isso apliquei só os 8 commits do pedido 58 com `cherry-pick` numa branch temporária sobre `f0b0c00f`, testei essa árvore (138 passaram, 1 pulado) e fiz `merge --ff-only`. A branch foi a `99d4e39c`. Nada foi enviado ao remoto.
 5. A branch temporária `tmp/58-sobre-52` fica local, só como apoio.
 
-As arquivos que o pedido 58 muda são iguais em `f0b0c00f` e em `develop`, por isso o código é o mesmo nas duas pastas.
+Os arquivos que o pedido 58 muda são iguais em `f0b0c00f` e em `develop`, por isso o código é o mesmo nas duas pastas.
 
 **O Eduardo, para testar** (o `instalar.ps1` **é** necessário: conferi só leitura e o app `radio_engenheiro` não está em `D:\SteamLibrary\steamapps\common\assettocorsa\apps\lua`):
 1. Com o jogo fechado, rode `tools\csp_app\instalar.ps1` da pasta principal.
