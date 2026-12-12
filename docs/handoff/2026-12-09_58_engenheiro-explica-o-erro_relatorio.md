@@ -10,7 +10,9 @@
   - `51820313` — o ponto da cautela ao menos 20 m antes (então não testado)
   - `3f6fe767` — relatório parcial
   - `95bb1e5e` — "Mude" diz quantos metros mais cedo; testado, replays refeitos
-  - o commit deste relatório
+  - `17532196` — o relatório final
+  - `026680c2` — o merge em `develop` (pasta `-53`); `99d4e39c` — a pasta principal, em `etapa/engenheiro`
+  - o commit desta atualização
 - **Arquivos de handoff** (`docs/handoff/2026-12-09_58_engenheiro-explica-o-erro…`): `_relatorio.md`, `_falas-por-rodada.md`, `_replay.py`, `_replay.json`, `_pytest.txt`, `.patch`.
 - **Datas:** as sessões de "hoje" saíram com 10/12 no relógio da máquina (o pedido fala em 09/12).
 
@@ -104,15 +106,30 @@ Cada episódio foi lido da gravação e casado com a fala. A tabela é a da sess
 - Um marco da pista pode confundir ("40 metros depois do começo da zebra à esquerda"). Por isso a frase diz quantos metros mais cedo.
 - A frase sai cerca de 2 s depois do erro, e o rádio ainda espera a janela dele.
 
-## 6. Como testar no jogo, depois da retenção
+## 6. Entrega (11/12) e como testar no jogo
 
-Não traga antes da retenção: a correção mudaria a condição "com o sistema" da ABBA.
+A retenção do pedido 57 foi dirigida em 11/12 (21h10 a 21h32), e o Eduardo mandou levar a correção.
 
-1. Passada a retenção, peça para levar a branch `etapa/engenheiro-explica-o-erro` para `develop` e para a pasta principal.
-2. Reinicie o backend como de costume. Não precisa rodar o `instalar.ps1`.
-3. Na Ferradura, ouça "freie leve", não "forte".
-4. Rode uma vez na Junção: depois de uns segundos deve vir "Junção: você rodou: …" com o porquê.
-5. Rode de novo no mesmo lugar: deve vir "Mude: …, 20 metros mais cedo que o normal".
-6. Passe limpo duas vezes: a orientação normal volta.
-7. Pare o carro por 10 s com ao menos uma volta contada: o debriefing deve sair.
-8. O que ele falou fica em `data\radio\<sessão>.engenheiro.jsonl`, nas linhas `erro do piloto`.
+**O que foi feito, na ordem:**
+1. Conferido: `acs.exe` fechado, sem `uvicorn` e, depois de esperar o pytest do pedido 57 (pid 18620, desde 21:40) acabar, sem nenhum outro `pytest`.
+2. As suítes do engenheiro, do rádio e dos nomes na minha branch: 138 passaram, 1 pulado.
+3. **`develop`** (pasta `-53`, antes na minha lista de pastas intocáveis, aberta pela mesma sessão que a criou): `git merge --no-ff`, commit `026680c2` ("Merge do pedido 58: …"), como os merges anteriores. As mesmas suítes em `develop`: 138 passaram, 1 pulado.
+4. **Pasta principal**, `etapa/engenheiro`, que **não mudou de branch**: `etapa/engenheiro` (`f0b0c00f`) está dentro de `develop`, mas passar a pasta para `develop` levaria 65 commits de outros pedidos (47, 53, 55…). Por isso apliquei só os 8 commits do pedido 58 com `cherry-pick` numa branch temporária sobre `f0b0c00f`, testei essa árvore (138 passaram, 1 pulado) e fiz `merge --ff-only`. A branch foi a `99d4e39c`. Nada foi enviado ao remoto.
+5. A branch temporária `tmp/58-sobre-52` fica local, só como apoio.
+
+As arquivos que o pedido 58 muda são iguais em `f0b0c00f` e em `develop`, por isso o código é o mesmo nas duas pastas.
+
+**O Eduardo, para testar** (o `instalar.ps1` **é** necessário: conferi só leitura e o app `radio_engenheiro` não está em `D:\SteamLibrary\steamapps\common\assettocorsa\apps\lua`):
+1. Com o jogo fechado, rode `tools\csp_app\instalar.ps1` da pasta principal.
+2. Suba o backend da pasta principal como de costume, **sem** `AT_ENGENHEIRO=desligado` (só no "sem retorno" da ABBA). As chaves do engenheiro e o `engenheiro_config.json` ficam como estão.
+3. A primeira partida não deve ser mais lenta: os arquivos mudados não entram na chave do cache do coach.
+4. Na Ferradura, ouça "freie leve", não "forte".
+5. Rode uma vez na Junção: depois de uns segundos deve vir "Junção: você rodou: …" com o porquê.
+6. Rode de novo no mesmo lugar: deve vir "Mude: …, 20 metros mais cedo que o normal".
+7. Passe limpo duas vezes: a orientação normal volta.
+8. Pare o carro por 10 s com ao menos uma volta contada: o debriefing deve sair.
+9. O que ele falou fica em `data\radio\<sessão>.engenheiro.jsonl`, nas linhas `erro do piloto`.
+
+## 7. Decisão do Eduardo: os avisos de traçado perdido
+
+Não há chave, e nada foi mudado. Para tirá-los, apague o `elif desde_a_linha: self._conferir_o_tracado(k)` em `backend/core/engenheiro/servico.py` (linhas 1049-1050). Para falar menos, aumente `VOLTAS_ENTRE_AVISOS_DE_TRACADO = 2` (linha 64).
