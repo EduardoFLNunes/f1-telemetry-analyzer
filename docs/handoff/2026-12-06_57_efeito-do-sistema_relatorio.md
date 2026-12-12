@@ -32,7 +32,7 @@
   - `docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json`, os números da retenção;
   - `docs/monografia/imagens/fig_4_efeito_retencao.png`, a figura da retenção;
   - o script `backend/ml/scripts/efeito_57_retencao.py`.
-- **Situação em 11/12, às 21h50: as Partes 0, A, B, C, D, E e F estão feitas.**
+- **Situação em 11/12, às 21h42: as Partes 0, A, B, C, D, E e F estão feitas.**
   - **Série temporal:** o salto com o sistema **não foi confirmado** (−0,06 s, de −1,42 a +1,79).
   - **ABBA:** o ganho com o sistema ligado **foi confirmado** pelo critério (+2,36 s, de +0,78 a +2,71), com os desvios dos itens D.1, D.4 e D.5.
   - **Retenção:** a permanência do ganho sem o sistema **não foi confirmada** (+1,70 s, de −0,50 a +5,27). O critério do ADR 0035 deu "familiaridade" (item E.3).
@@ -689,7 +689,12 @@
 - **Entre a ABBA e a retenção:**
   - não há gravação nova em `data\recordings` nem resumo do Content Manager. Isso não basta como prova, porque o novo A2 também não tem esse resumo;
   - o backend da retenção subiu às 20h55 de 11/12, pela `instancia` do registro do rádio. Na mesma hora, ele atualizou o arquivo de verificação do novo A2 em `data\verificacoes`;
-  - a declaração do Eduardo ainda não chegou.
+  - o Eduardo declarou que não dirigiu nesse intervalo (abaixo).
+- **O que o Eduardo declarou** (11/12, repassado pela coordenação; chegou a esta sessão às 21h41, depois das contas):
+  - (21h34) "dirigi 10 voltas, sem usar o sistema". A gravação tem 14 voltas, 12 completas e 9 limpas. A conta usa a gravação, pela regra do ADR;
+  - (21h35) "não dirigi, esperei as 24h entre o ABBA e a retenção". Então não houve direção nem uso do sistema entre o fim de A2 e a retenção;
+  - (21h36) na retenção, "não ouvi nem vi nenhum retorno do sistema".
+  - **Não declarado:** a câmera, o combustível e o pneu, e se alguma volta foi entrada nos boxes.
 
 ### E.2 As contas, fixadas antes dos números
 
@@ -747,7 +752,7 @@
 - A linha de base 1 foi com garoa e tem só 9 completas e 4 limpas. O ganho contra ela junta o tempo seco, a prática e o sistema.
 - Entre A1 e a retenção, o Eduardo dirigiu com o sistema (B1 e B2) e sem ele (o A2 perdido e o A2 refeito). Mesmo um resultado confirmado não separaria as duas práticas.
 - Faltou 1 limpa para as 10 previstas, e o nome do clima mudou entre A1 e a retenção (item E.1).
-- **As declarações da retenção ainda não chegaram.** Uma entrada nos boxes declarada mudaria as contas. As outras só entram no registro.
+- As declarações da retenção estão no item E.1. A câmera, o combustível, o pneu e a entrada nos boxes não foram declarados. Uma entrada nos boxes declarada mudaria as contas.
 
 **A figura:** `docs/monografia/imagens/fig_4_efeito_retencao.png`, 1600 × 900, fundo branco. **Os números:** `docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json`, com uma linha por volta e as perdas por curva. Nas chaves do critério do ADR 0035, "pratica" quer dizer a retenção, porque a função é a do pedido 55.
 
@@ -810,9 +815,7 @@ Um parágrafo de apoio, se couber na discussão:
   ```powershell
   git -C C:\Users\Dokas\Desktop\f1-telemetry-analyzer-57 push origin refs/heads/etapa/efeito-do-sistema:refs/heads/etapa/efeito-do-sistema
   ```
-- **As suas declarações da retenção** (o item 3 do roteiro):
-  - se dirigiu ou usou o sistema entre a ABBA e a retenção;
+- **As suas declarações da retenção que ainda faltam** (as outras já vieram, item E.1):
   - a câmera, o combustível e o pneu;
-  - se ouviu ou viu algum retorno do sistema;
   - se alguma volta foi entrada nos boxes.
 - **O merge em `develop`** não faz parte deste pedido.
