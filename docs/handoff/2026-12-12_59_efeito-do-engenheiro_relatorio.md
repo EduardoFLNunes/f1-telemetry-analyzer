@@ -6,7 +6,8 @@
   - `a2d4ab89` (12/12, 00h56): o texto do pedido;
   - `86898de4` (12/12, **01h00:53**): o ADR 0037, **antes de qualquer conta**;
   - `124de47b` (12/12, 01h05:51): os scripts, os dois JSON das contas, o questionário e o roteiro. **A primeira conta** (a da obediência) rodou às **01h01:55**, depois do commit do ADR;
-  - o commit deste relatório vem logo depois.
+  - `6bbff5b4` (12/12, 01h07): o relatório, primeira versão;
+  - o commit da correção do excesso sobre o controle e do texto das curvas (o escopo "inteira" sem controle; a frase das quatro comparações), com o JSON regerado e o relatório final: mostrado na última linha do `git log` da branch (`Pedido 59: a correção do controle ...`).
 - **Arquivos gerados (todos em `docs/handoff/` e `docs/decisoes/`, mais os dois scripts):**
   - `docs/decisoes/0037-efeito-do-engenheiro.md` (e a linha no `README.md` dos ADRs);
   - `backend/ml/scripts/efeito_59_obediencia.py` e `efeito_59_curvas.py` (importam `historico_55_analise.py` e `historico_55_ler.py`; nada reescrito);
@@ -23,7 +24,7 @@
 - Usei o `.venv` da pasta principal. Nenhum pacote instalado ou atualizado. `acs.exe` fechado antes de cada conta (conferido por `tasklist`). Nada gravado em `data\recordings`. Não toquei nas pastas -47, -48, -53, -55 e -57, na pasta do jogo e na da pista.
 - **O ADR 0037** (número livre, 0037) fixa, antes de qualquer número: as perguntas e as medidas das Partes B a E; o formato de cada versão do engenheiro; a regra da volta (`sequence = volta − 1`, conferida pelo `tempoS`); o delta como medida (a queda da perda na curva da volta conferida contra a anterior); o bootstrap por par de voltas (10.000, semente 59, percentis); o critério (intervalo todo de um lado de zero); o mínimo de 5 casos por condição; a regra do tipo de curva (`ΔV ≥ 80` forte, `30 a 80` leve, `< 30` apoio); o que cada resultado quer dizer; e que **sessão gravada depois do ADR não entra nas contas**.
 - **O que mudou por ter lido o código** (e não estava no pedido): ver a Parte E. A marca no asfalto é do engenheiro.
-- **O advisor** foi chamado depois de ler o pedido e antes do ADR (ele apontou o deslocamento das voltas, o que "aplicada" mede, o formato por versão, os tipos, o corte dos tipos de curva, a unidade do bootstrap e a sessão de hoje; todos os pontos entraram no ADR). A chamada final está no fim deste relatório.
+- **O advisor** foi chamado depois de ler o pedido e antes do ADR (ele apontou o deslocamento das voltas, o que "aplicada" mede, o formato por versão, os tipos, o corte dos tipos de curva, a unidade do bootstrap e a sessão de hoje; todos os pontos entraram no ADR). A chamada final, com o relatório já gravado e commitado, apontou os dois erros corrigidos acima (o controle em "inteira" e a frase das curvas) e três itens de arrumação (a lista de commits, esta linha e a nota da pasta compartilhada), todos tratados.
 
 ## Parte B — A obediência e o efeito (sem dirigir)
 
@@ -32,7 +33,7 @@
 | sessão | o que traz | o que entrou |
 |---|---|---|
 | 20/11 19-06-14 | `aviso`, `volta` com `aplicadas` (total, sem a curva) | sem dados (sem "aplicada" por curva) |
-| 21/11 18-10-46 | `conferencia` por `aviso` | **10 casos, todos perdidos:** o deslocamento da volta não bateu (diferença de até 261 s entre o `tempoS` e a volta da gravação); pela regra do ADR a sessão perde todos os casos |
+| 21/11 18-10-46 | `conferencia` por `aviso` | **10 casos, todos perdidos:** o deslocamento da volta não bateu (diferença de até 261 s entre o `tempoS` e a volta da gravação, uma diferença de numeração das voltas dessa versão do engenheiro); pela regra do ADR a sessão perde todos os casos, e mantive a exclusão |
 | 22/11 21-42-31 | `conferencia` (foco) | 1 caso |
 | 22/11 22-16-02 | só `foco`, `plano` e `ficha` | sem dados |
 | 26/11 21-49-14 | `conferencia` (foco) | 3 casos |
@@ -49,13 +50,15 @@
 | | aplicadas | não aplicadas | mediana do delta (aplic. / não aplic.) | `D` | intervalo de 95% | veredito |
 |---|---|---|---|---|---|---|
 | delta, completas sem rodada | 6 | 7 | −0,021 s / +0,111 s | +0,132 s | −0,258 a +0,263 s | **não confirmado** |
-| excesso sobre o controle (13 casos com controle) | 6 | 7 | −0,019 s / +0,067 s | +0,086 s | −0,197 a +0,263 s | não confirmado |
+| excesso sobre o controle | 0 | 2 | — | — | — | **não conclusivo (sem controle)** |
 | só limpas (descritivo) | 6 | 6 | −0,021 s / +0,079 s | +0,100 s | −0,436 a +0,263 s | sem veredito (descritivo) |
 | volta seguinte, `Δ'` (descritivo) | 8 | 5 | +0,027 s / +0,080 s | +0,053 s | −0,291 a +0,263 s | sem veredito (descritivo) |
 
+- **O excesso sobre o controle ficou sem controle (correção do advisor, antes de fechar).** O ADR 0037 (item 2.4) diz que, com o escopo "inteira", todas as curvas são instruídas e não há controle. O primeiro rodar tomou como controle as curvas sem caso na volta, **inclusive nas voltas com o escopo "inteira"** (B1 e B2 de 10/12, que tinham 11 dos 13 casos), contra o item 2.4. Corrigi o script para seguir o ADR (o escopo em vigor vem do último `escopo` do registro: `plano` ou `config`) e rodei de novo. Só as sessões de 22/11 e 26/11 (escopo "uma") têm controle, com 2 casos, os dois não aplicados: **não conclusivo**. **A medida principal e o veredito dela não mudaram** (mesmos 13 casos, `D` +0,132 s, −0,258 a +0,263 s).
 - **Seis pares de voltas** (a unidade do bootstrap); 18 de 10.000 reamostragens ficaram sem uma das condições e foram descartadas (0,18%, abaixo do 1% do ADR).
 - **Por tipo de instrução** (descritivo): "frear" com 2 aplicadas e 7 não aplicadas e "tirar o pé" com 4 aplicadas e 0 não aplicadas: **não conclusivo** nos dois (menos de 5 casos em alguma condição).
 - **Por sessão:** a de 10/12 B2 tem 5 aplicadas e 4 não aplicadas (mediana −0,061 s e +0,079 s); as outras ficam com menos de 5; a de 03/12 não tem nenhum caso utilizável. Nenhuma sessão sozinha é conclusiva.
+- **O limite superior de +0,263 s é o mesmo nas medidas** (principal, só limpas e volta seguinte). Conferi: em 13,4% das reamostragens do delta principal `D` vale exatamente 0,263 (só 90 valores distintos em 10.000), porque com 6 pares de voltas o conjunto de sorteios possíveis é pequeno e um mesmo par domina; não é erro. As medidas descritivas compartilham os mesmos pares e os mesmos deltas, por isso repetem o limite. O veredito não depende disso (o intervalo contém o zero de qualquer forma).
 - **A leitura** (como o ADR 0037, item 2.5, definiu antes): o intervalo contém o zero, com 13 casos e 6 pares de voltas. Isso é **falta de poder**, e não prova que a obediência não faça diferença. O sinal aponta para o lado da queda maior nas aplicadas (+0,13 s na mediana), que é o que a medida da própria instrução prevê.
 - **O que isso não é (dito no ADR, repito):** é observacional. A instrução é mais fácil de seguir em curvas fáceis, e na própria volta `N` "aplicar" a freada e "perder menos" são em parte a mesma coisa. Mesmo um intervalo acima de zero não seria o efeito do engenheiro.
 - **A etiqueta do JSON:** num primeiro rodar, as duas medidas descritivas saíram com a palavra "não confirmado" no campo `veredito`; corrigi a etiqueta para "descritivo (sem veredito)", como o ADR manda, e rodei de novo. **Os números não mudaram** (mesma semente, mesmos casos). Fica registrado.
@@ -91,7 +94,7 @@
 | frenagem leve | −0,027 s (C06, C10) | +0,061 s (C09, 1 curva) | +0,171 s (2) | +0,108 s (1) |
 | de apoio | −0,045 s (C02, C08, C14) | +0,018 s (C03, C05, C11, C13) | +0,031 s (3) | +0,097 s (4) |
 
-- **Todas as curvas de frenagem forte foram instruídas** (nenhuma de controle), então o tipo que mais rendeu (S do Senna, Junção, Descida do Lago) **não tem controle**. Isso é do desenho (escopo "inteira"): não dá para dizer se as curvas fortes melhoram por serem instruídas ou por serem as que mais perdiam e por isso as que mais têm a ganhar (regressão à média). Nos grupos que têm controle (leve e apoio), o ganho **das instruídas não passou o das de controle**, na ABBA nem na retenção. Cada grupo tem de 1 a 4 curvas: **tudo descritivo**, nenhum intervalo novo, nada declarado confirmado.
+- **Todas as curvas de frenagem forte foram instruídas** (nenhuma de controle), então o tipo que mais rendeu (S do Senna, Junção, Descida do Lago) **não tem controle**. Isso é do desenho (escopo "inteira"): não dá para dizer se as curvas fortes melhoram por serem instruídas ou por serem as que mais perdiam e por isso as que mais têm a ganhar (regressão à média). Nos dois tipos que têm controle (leve e apoio), em três das quatro comparações o ganho das instruídas ficou **abaixo** do das de controle (ABBA leve −0,027 contra +0,061; ABBA apoio −0,045 contra +0,018; retenção apoio +0,031 contra +0,097) e em uma ficou **acima** (retenção leve, +0,171 contra +0,108 s, em que o controle é uma só curva, a C09). Cada grupo tem de 1 a 4 curvas: **tudo descritivo**, nenhum intervalo novo, nada declarado confirmado.
 - **Por tipo de instrução** (só as curvas com `retorno` conferido, o que cobre 4 curvas: C04, C06, C12 "frear" e C14 "tirar o pé"): "frear" +0,066 s (3 curvas) na ABBA e +0,233 s na retenção; "tirar o pé" (C14) −0,062 s e +0,031 s. Um grupo de 1 a 3 curvas é descrição, não resultado.
 - **As curvas que você declarou:** Ferradura (C06, leve, instruída; "atrapalhou"): ganho −0,076 s na ABBA (a perda subiu de 0,281 para 0,357 s) e +0,127 s na retenção. Junção (C12, forte, instruída; "atrapalhou"): +0,267 s na ABBA e +0,326 s na retenção (a mediana da perda **caiu**, ao contrário do que você disse; não sei explicar só com estes dados, e uma hipótese, que não testei, é que as rodadas que você relatou ao frear forte são poucas voltas e a mediana não as mostra; as voltas com rodada já saem das limpas). S do Senna (C01, forte, instruída; "ajudou"): +0,327 s e +0,283 s, o maior ganho da pista. Nenhum teste: só a sua declaração ao lado do ganho medido.
 - **Para ler junto com o 57:** o intervalo da diferença de ganhos relativos, instruídas menos controle, continua o do 57: −0,15 (−2,15 a +0,20, não confirmado na ABBA).
@@ -117,7 +120,7 @@ O roteiro tem ainda: a porta 8000, o `Test-Path` do app, o backend aberto uma ve
 
 **Resultado (seção 4.7, o que o engenheiro, sozinho, mostrou):**
 
-> A obediência às instruções do engenheiro não mostrou efeito confirmado. Dos 73 casos registrados com a instrução aplicada ou não, só 13 puderam ser medidos, porque exigem a volta da instrução e a anterior completas e sem rodada, e nessa amostra a perda caiu 0,13 s a mais nas curvas em que a instrução foi aplicada, com intervalo de 95% de −0,26 a +0,26 s, que contém o zero (6 e 7 casos nas duas condições, seis pares de voltas). Por tipo de instrução, nenhum grupo chegou a cinco casos nas duas condições. Por tipo de curva, o ganho das curvas instruídas não superou o das de controle nos dois tipos que têm controle (de frenagem leve e de apoio), na sessão ABBA e na retenção; as curvas de frenagem forte, que mais ganharam, foram todas instruídas e não têm controle. A relação é observacional: as instruções são mais fáceis de seguir nas curvas fáceis, e aplicar uma instrução de freada e perder menos na curva são em parte a mesma medida.
+> A obediência às instruções do engenheiro não mostrou efeito confirmado. Dos 73 casos registrados com a instrução aplicada ou não, só 13 puderam ser medidos, porque exigem a volta da instrução e a anterior completas e sem rodada, e nessa amostra a perda caiu 0,13 s a mais nas curvas em que a instrução foi aplicada, com intervalo de 95% de −0,26 a +0,26 s, que contém o zero (6 e 7 casos nas duas condições, seis pares de voltas). Por tipo de instrução, nenhum grupo chegou a cinco casos nas duas condições. Por tipo de curva, nos dois tipos que têm controle (frenagem leve e de apoio), o ganho das curvas instruídas ficou abaixo do das de controle em três das quatro comparações (sessão ABBA e retenção) e acima em uma, em que o controle era uma única curva; são grupos de uma a quatro curvas, só descritivos. As curvas de frenagem forte, que mais ganharam, foram todas instruídas e não têm controle. A relação é observacional: as instruções são mais fáceis de seguir nas curvas fáceis, e aplicar uma instrução de freada e perder menos na curva são em parte a mesma medida.
 
 **O que não foi medido (limitação e trabalho futuro):**
 
@@ -132,14 +135,14 @@ O roteiro tem ainda: a porta 8000, o `Test-Path` do app, o backend aberto uma ve
 | retenção (11/12) (57) | A1 menos retenção | +1,70 s | −0,50 a +5,27 s | tudo acima de zero | não confirmado |
 | curvas instruídas contra controle, ABBA (57) | diferença dos ganhos relativos | −0,15 | −2,15 a +0,20 | tudo acima de zero | não confirmado |
 | **obediência (59)** | `D`: queda da perda, não aplicadas menos aplicadas | +0,13 s | −0,26 a +0,26 s | tudo acima de zero | **não confirmado** (13 casos) |
-| obediência, excesso sobre o controle (59) | idem, menos o controle da mesma volta | +0,09 s | −0,20 a +0,26 s | idem | não confirmado |
-| curvas por tipo (59) | ganho das instruídas contra o controle | descritivo | — | (nenhum) | descritivo; frenagem forte sem controle |
+| obediência, excesso sobre o controle (59) | idem, menos o controle da mesma volta | — | — | idem | não conclusivo (sem controle: o escopo "inteira" instrui todas) |
+| curvas por tipo (59) | ganho das instruídas contra o controle | descritivo: 3 de 4 comparações abaixo do controle, 1 acima | — | (nenhum) | descritivo; frenagem forte sem controle |
 | questionário (59) | percepção e carga mental por curva | — | — | (nenhum) | aguarda as respostas do Eduardo |
 | ABBA do engenheiro isolado (59) | A menos B, com o rádio e o fantasma em A | — | — | tudo acima de zero | **não executada** |
 
 **Parágrafo para o capítulo 5 (objetivo h, sem passar do que os dados dizem):**
 
-> Para um único piloto, em um simulador e em uma pista, os dados não permitem atribuir ao engenheiro, sozinho, uma parte do ganho de tempo do sistema: a obediência às instruções não mostrou efeito confirmado nas 13 curvas-voltas mensuráveis, as curvas instruídas não ganharam mais que as de controle nos tipos de curva em que há controle e a medida que isolaria o engenheiro, a sessão com e sem ele no mesmo dia, ficou como trabalho futuro. O ganho de 2,36 s com o sistema ligado continua sem atribuição a um de seus elementos.
+> Para um único piloto, em um simulador e em uma pista, os dados não permitem atribuir ao engenheiro, sozinho, uma parte do ganho de tempo do sistema: a obediência às instruções não mostrou efeito confirmado nas 13 curvas-voltas mensuráveis, o ganho das curvas instruídas não superou sistematicamente o das de controle nos tipos de curva em que há controle (três comparações de quatro abaixo, uma acima, com grupos de uma a quatro curvas) e a medida que isolaria o engenheiro, a sessão com e sem ele no mesmo dia, ficou como trabalho futuro. O ganho de 2,36 s com o sistema ligado continua sem atribuição a um de seus elementos.
 
 ## O que não foi feito
 

@@ -59,13 +59,21 @@ def tipo_da_conferencia(e: dict) -> str:
 def ler_registro(sid: str):
     ev = [json.loads(l) for l in (H.RADIO / f"{sid}.engenheiro.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     casos, nulos, discord = {}, 0, 0
-    # as conferencias primeiro; o retorno (com aplicada) vale sobre elas
+    # o escopo em vigor em cada evento: o ultimo `escopo` visto no registro (config ou plano); sem ele, "uma"
+    # (as versoes de 22/11 e 26/11 so tinham a curva em foco). ADR 0037, 2.4: com "inteira" nao ha controle.
+    atual, escopos = "uma", []
+    for e in ev:
+        if e.get("escopo"):
+            atual = e["escopo"]
+        escopos.append(atual)
+    for e, esc in zip(ev, escopos):
+        e["_escopo"] = esc
     for e in ev:
         if e["tipo"] == "conferencia" and e.get("volta") is not None:
             if e.get("aplicada") is None:
                 nulos += 1
                 continue
-            casos[(int(e["volta"]), e["trecho"])] = {"aplicada": bool(e["aplicada"]), "tipo": tipo_da_conferencia(e), "fonte": "conferencia"}
+            casos[(int(e["volta"]), e["trecho"])] = {"aplicada": bool(e["aplicada"]), "tipo": tipo_da_conferencia(e), "fonte": "conferencia", "escopo": e["_escopo"]}
     for e in ev:
         if e["tipo"] == "retorno" and "aplicada" in e and e.get("volta") is not None:
             if e["aplicada"] is None:
@@ -74,7 +82,7 @@ def ler_registro(sid: str):
             k = (int(e["volta"]), e["trecho"])
             if k in casos and casos[k]["aplicada"] != bool(e["aplicada"]):
                 discord += 1
-            casos[k] = {"aplicada": bool(e["aplicada"]), "tipo": tipo_do_texto(e.get("texto")), "fonte": "retorno"}
+            casos[k] = {"aplicada": bool(e["aplicada"]), "tipo": tipo_do_texto(e.get("texto")), "fonte": "retorno", "escopo": e["_escopo"]}
     voltas = [(int(e["volta"]), float(e["tempoS"])) for e in ev if e["tipo"] == "volta" and e.get("volta") is not None]
     return casos, voltas, nulos, discord, Counter(e["tipo"] for e in ev)
 
@@ -142,6 +150,9 @@ def main():
         sid, n = par.split("|")[0], int(par.split("|")[1])
         gg = v[v["session_id"] == sid].set_index("sequence")
         if (n - 1) in gg.index and (n - 2) in gg.index and bool(gg.loc[n - 1, "boa"]) and bool(gg.loc[n - 2, "boa"]):
+            if (gp["escopo"] == "inteira").any():
+                ctrl[par] = None          # ADR 0037, 2.4: com o escopo "inteira" todas as curvas sao instruidas
+                continue
             inst = set(gp["curva"])
             dl = [float(gg.loc[n - 1, "perdas"][k]) - float(gg.loc[n - 2, "perdas"][k]) for k in range(len(nomes)) if k not in inst]
             ctrl[par] = float(np.median(dl)) if len(dl) >= MIN_CONTROLE else None
@@ -151,6 +162,7 @@ def main():
     d["delta_l"] = d["perda_N_l"] - d["perda_ant_l"]
     d["delta_seg"] = d["perda_seg"] - d["perda_N"]
     d["controle"] = d["par"].map(ctrl)
+    res_escopo = d.groupby("sessao")["escopo"].agg(lambda x: sorted(set(x))).to_dict()
     d["excesso"] = d["delta"] - d["controle"]
 
     def comparar(sub: pd.DataFrame, col: str, bootstrap=True) -> dict:
@@ -182,6 +194,10 @@ def main():
             out["veredito"] = "não estimável (mais de 1% de reamostragens sem uma das condições)"
             return out
         lo, hi = np.percentile(ds, [2.5, 97.5])
+        ds_a = np.round(np.asarray(ds), 6)
+        out["diagnostico"] = {"valores_distintos_de_D": int(np.unique(ds_a).size),
+                              "fracao_das_reamostragens_com_D_igual_ao_limite_superior": num(float((ds_a == round(float(hi), 6)).mean()), 4),
+                              "pares": len(chaves)}
         out["ic95_s"] = [num(lo), num(hi)]
         out["veredito"] = ("a perda caiu mais nas aplicadas (associação, não efeito)" if lo > 0 else
                            "a perda caiu mais nas não aplicadas" if hi < 0 else "não confirmado (o intervalo contém o zero)")
@@ -192,6 +208,8 @@ def main():
            "so_limpas": comparar(d, "delta_l"),
            "volta_seguinte": comparar(d, "delta_seg")}
     res["volta_seguinte"].pop("veredito", None) if False else None
+    if "veredito" in res["excesso_sobre_o_controle"] and res["excesso_sobre_o_controle"]["veredito"].startswith("não conclusivo"):
+        res["excesso_sobre_o_controle"]["veredito"] = "não conclusivo (sem controle: as sessões com o engenheiro novo têm o escopo inteira)"
     res["por_tipo"] = {t: comparar(d[d["tipo"] == t], "delta") for t in sorted(d["tipo"].unique())}
     for t in res["por_tipo"].values():          # descritiva: sem veredito nos tipos
         if str(t.get("veredito", "")).startswith(("a perda", "não confirmado")):
@@ -212,7 +230,7 @@ def main():
     res["casos_totais"] = {"com_aplicada": int(len(d)),
                            "com_perda_nas_duas_voltas": int(d["delta"].notna().sum()),
                            "sem_a_volta_valida": int(d["delta"].isna().sum()),
-                           "com_controle": int(d["controle"].notna().sum()),
+                           "com_controle": int(d["controle"].notna().sum()), "escopo_por_sessao": res_escopo,
                            "por_tipo": d["tipo"].value_counts().to_dict(),
                            "aplicada_ou_nao": d["aplicada"].value_counts().to_dict()}
     saida.write_text(json.dumps({"pedido": "59, Parte B: a obediência (ADR 0037, item 2)",

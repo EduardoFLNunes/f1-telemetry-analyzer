@@ -1,6 +1,6 @@
 {
  "pedido": "59, Parte B: a obediência (ADR 0037, item 2)",
- "gerado_em": "2026-12-12T01:02:25",
+ "gerado_em": "2026-12-12T01:10:19",
  "semente": 59,
  "reamostragens": 10000,
  "curvas": [
@@ -180,6 +180,11 @@
   "mediana_nao_aplicada_s": 0.111,
   "D_s": 0.132,
   "descartadas": 18,
+  "diagnostico": {
+   "valores_distintos_de_D": 90,
+   "fracao_das_reamostragens_com_D_igual_ao_limite_superior": 0.134,
+   "pares": 6
+  },
   "ic95_s": [
    -0.258,
    0.263
@@ -188,19 +193,13 @@
  },
  "excesso_sobre_o_controle": {
   "casos": {
-   "aplicada": 6,
-   "nao_aplicada": 7
+   "aplicada": 0,
+   "nao_aplicada": 2
   },
-  "pares": 6,
-  "mediana_aplicada_s": -0.019,
-  "mediana_nao_aplicada_s": 0.067,
-  "D_s": 0.086,
-  "descartadas": 18,
-  "ic95_s": [
-   -0.197,
-   0.263
-  ],
-  "veredito": "não confirmado (o intervalo contém o zero)"
+  "pares": 2,
+  "mediana_aplicada_s": null,
+  "mediana_nao_aplicada_s": 0.042,
+  "veredito": "não conclusivo (sem controle: as sessões com o engenheiro novo têm o escopo inteira)"
  },
  "so_limpas": {
   "casos": {
@@ -212,6 +211,11 @@
   "mediana_nao_aplicada_s": 0.079,
   "D_s": 0.1,
   "descartadas": 1,
+  "diagnostico": {
+   "valores_distintos_de_D": 42,
+   "fracao_das_reamostragens_com_D_igual_ao_limite_superior": 0.2056,
+   "pares": 5
+  },
   "ic95_s": [
    -0.436,
    0.263
@@ -228,6 +232,11 @@
   "mediana_nao_aplicada_s": 0.08,
   "D_s": 0.053,
   "descartadas": 0,
+  "diagnostico": {
+   "valores_distintos_de_D": 124,
+   "fracao_das_reamostragens_com_D_igual_ao_limite_superior": 0.0119,
+   "pares": 6
+  },
   "ic95_s": [
    -0.291,
    0.263
@@ -318,7 +327,25 @@
   "com_aplicada": 73,
   "com_perda_nas_duas_voltas": 13,
   "sem_a_volta_valida": 60,
-  "com_controle": 13,
+  "com_controle": 2,
+  "escopo_por_sessao": {
+   "2026-11-22_21-42-31_vhe_interlagos": [
+    "uma"
+   ],
+   "2026-11-26_21-49-14_vhe_interlagos": [
+    "uma"
+   ],
+   "2026-12-03_22-32-32_vhe_interlagos": [
+    "inteira",
+    "uma"
+   ],
+   "2026-12-10_18-30-00_vhe_interlagos": [
+    "inteira"
+   ],
+   "2026-12-10_19-07-20_vhe_interlagos": [
+    "inteira"
+   ]
+  },
   "por_tipo": {
    "frear": 51,
    "tirar o pé": 22
@@ -337,6 +364,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "uma",
    "perda_N": 0.9887,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -355,6 +383,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "uma",
    "perda_N": 0.6038,
    "perda_ant": NaN,
    "perda_seg": 0.3442,
@@ -373,6 +402,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "uma",
    "perda_N": 0.4327,
    "perda_ant": 0.5516,
    "perda_seg": 0.5433,
@@ -391,6 +421,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "uma",
    "perda_N": 0.5433,
    "perda_ant": 0.4327,
    "perda_seg": NaN,
@@ -409,6 +440,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "uma",
    "perda_N": 0.7875,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -427,6 +459,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "uma",
    "perda_N": 0.4646,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -445,6 +478,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.5007,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -463,6 +497,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.5178,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -481,6 +516,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.1105,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -499,6 +535,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.5007,
    "perda_seg": 0.6404,
@@ -517,6 +554,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.1105,
    "perda_seg": 0.2256,
@@ -535,6 +573,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.6404,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -553,6 +592,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "inteira",
    "perda_N": 0.428,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -571,6 +611,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.2256,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -589,6 +630,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.6404,
    "perda_seg": NaN,
@@ -607,6 +649,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.428,
    "perda_seg": NaN,
@@ -625,6 +668,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.2256,
    "perda_seg": NaN,
@@ -643,6 +687,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -661,6 +706,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -679,6 +725,7 @@
    "aplicada": false,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -697,6 +744,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": NaN,
    "perda_seg": 0.5693,
@@ -715,6 +763,7 @@
    "aplicada": false,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": NaN,
    "perda_seg": 0.1035,
@@ -733,6 +782,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.5693,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -751,6 +801,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "inteira",
    "perda_N": 0.5283,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -769,6 +820,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.1035,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -787,6 +839,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.5693,
    "perda_seg": NaN,
@@ -805,6 +858,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.3526,
    "perda_seg": NaN,
@@ -823,6 +877,7 @@
    "aplicada": false,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.1035,
    "perda_seg": NaN,
@@ -841,6 +896,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": NaN,
    "perda_seg": 0.7079,
@@ -859,6 +915,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.7079,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -877,6 +934,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.5254,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -895,6 +953,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.1197,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -913,6 +972,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.7079,
    "perda_seg": 0.3846,
@@ -931,6 +991,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.5254,
    "perda_seg": 0.4977,
@@ -949,6 +1010,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.1197,
    "perda_seg": 0.025,
@@ -967,6 +1029,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.3846,
    "perda_ant": NaN,
    "perda_seg": 0.642,
@@ -985,6 +1048,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.4977,
    "perda_ant": NaN,
    "perda_seg": 0.5778,
@@ -1003,6 +1067,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.025,
    "perda_ant": NaN,
    "perda_seg": 0.0826,
@@ -1021,6 +1086,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.642,
    "perda_ant": 0.3846,
    "perda_seg": NaN,
@@ -1028,8 +1094,8 @@
    "delta": 0.2574,
    "delta_l": 0.2574,
    "delta_seg": NaN,
-   "controle": -0.03520000000000001,
-   "excesso": 0.2926
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_18-30-00_vhe_interlagos",
@@ -1039,6 +1105,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.0826,
    "perda_ant": 0.025,
    "perda_seg": NaN,
@@ -1046,8 +1113,8 @@
    "delta": 0.057600000000000005,
    "delta_l": 0.057600000000000005,
    "delta_seg": NaN,
-   "controle": -0.03520000000000001,
-   "excesso": 0.09280000000000002
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_18-30-00_vhe_interlagos",
@@ -1057,6 +1124,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.642,
    "perda_seg": 0.6672,
@@ -1075,6 +1143,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.068,
    "perda_seg": 0.764,
@@ -1093,6 +1162,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.0826,
    "perda_seg": 0.1021,
@@ -1111,6 +1181,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.6672,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -1129,6 +1200,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.764,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -1147,6 +1219,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.1021,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -1165,6 +1238,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.6672,
    "perda_seg": NaN,
@@ -1183,6 +1257,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.6224,
    "perda_ant": NaN,
    "perda_seg": 0.35,
@@ -1201,6 +1276,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.2542,
    "perda_ant": NaN,
    "perda_seg": 0.2727,
@@ -1219,6 +1295,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.35,
    "perda_ant": 0.6224,
    "perda_seg": NaN,
@@ -1226,8 +1303,8 @@
    "delta": -0.2724,
    "delta_l": -0.2724,
    "delta_seg": NaN,
-   "controle": -0.09790000000000001,
-   "excesso": -0.17449999999999996
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1237,6 +1314,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.3384,
    "perda_ant": 0.3823,
    "perda_seg": NaN,
@@ -1244,8 +1322,8 @@
    "delta": -0.043899999999999995,
    "delta_l": -0.043899999999999995,
    "delta_seg": NaN,
-   "controle": -0.09790000000000001,
-   "excesso": 0.05400000000000002
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1255,6 +1333,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.2727,
    "perda_ant": 0.2542,
    "perda_seg": NaN,
@@ -1262,8 +1341,8 @@
    "delta": 0.018500000000000016,
    "delta_l": 0.018500000000000016,
    "delta_seg": NaN,
-   "controle": -0.09790000000000001,
-   "excesso": 0.11640000000000003
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1273,6 +1352,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.35,
    "perda_seg": 0.3833,
@@ -1291,6 +1371,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.3384,
    "perda_seg": 0.4674,
@@ -1309,6 +1390,7 @@
    "aplicada": false,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.2727,
    "perda_seg": 0.2555,
@@ -1327,6 +1409,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.3833,
    "perda_ant": NaN,
    "perda_seg": 0.4181,
@@ -1345,6 +1428,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.4674,
    "perda_ant": NaN,
    "perda_seg": 0.3623,
@@ -1363,6 +1447,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.2555,
    "perda_ant": NaN,
    "perda_seg": 0.1584,
@@ -1381,6 +1466,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.4181,
    "perda_ant": 0.3833,
    "perda_seg": 0.6487,
@@ -1388,8 +1474,8 @@
    "delta": 0.03480000000000005,
    "delta_l": 0.03480000000000005,
    "delta_seg": 0.23060000000000003,
-   "controle": 0.0012000000000000344,
-   "excesso": 0.03360000000000002
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1399,6 +1485,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "conferencia",
+   "escopo": "inteira",
    "perda_N": 0.4835,
    "perda_ant": 0.9592,
    "perda_seg": 0.6852,
@@ -1406,8 +1493,8 @@
    "delta": -0.47570000000000007,
    "delta_l": -0.47570000000000007,
    "delta_seg": 0.20170000000000005,
-   "controle": 0.0012000000000000344,
-   "excesso": -0.4769000000000001
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1417,6 +1504,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.1584,
    "perda_ant": 0.2555,
    "perda_seg": 0.0974,
@@ -1424,8 +1512,8 @@
    "delta": -0.09709999999999999,
    "delta_l": -0.09709999999999999,
    "delta_seg": -0.06100000000000001,
-   "controle": 0.0012000000000000344,
-   "excesso": -0.09830000000000003
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1435,6 +1523,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.6487,
    "perda_ant": 0.4181,
    "perda_seg": NaN,
@@ -1442,8 +1531,8 @@
    "delta": 0.23060000000000003,
    "delta_l": 0.23060000000000003,
    "delta_seg": NaN,
-   "controle": 0.010299999999999976,
-   "excesso": 0.22030000000000005
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1453,6 +1542,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.6852,
    "perda_ant": 0.4835,
    "perda_seg": NaN,
@@ -1460,8 +1550,8 @@
    "delta": 0.20170000000000005,
    "delta_l": 0.20170000000000005,
    "delta_seg": NaN,
-   "controle": 0.010299999999999976,
-   "excesso": 0.19140000000000007
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1471,6 +1561,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.0974,
    "perda_ant": 0.1584,
    "perda_seg": NaN,
@@ -1478,8 +1569,8 @@
    "delta": -0.06100000000000001,
    "delta_l": -0.06100000000000001,
    "delta_seg": NaN,
-   "controle": 0.010299999999999976,
-   "excesso": -0.07129999999999999
+   "controle": NaN,
+   "excesso": NaN
   },
   {
    "sessao": "2026-12-10_19-07-20_vhe_interlagos",
@@ -1489,6 +1580,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.6487,
    "perda_seg": 0.6028,
@@ -1507,6 +1599,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.6852,
    "perda_seg": 0.5763,
@@ -1525,6 +1618,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.0974,
    "perda_seg": 0.1115,
@@ -1543,6 +1637,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.6028,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -1561,6 +1656,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.2862,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -1579,6 +1675,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.5763,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -1597,6 +1694,7 @@
    "aplicada": true,
    "tipo": "tirar o pé",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": 0.1115,
    "perda_ant": NaN,
    "perda_seg": NaN,
@@ -1615,6 +1713,7 @@
    "aplicada": true,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.6028,
    "perda_seg": NaN,
@@ -1633,6 +1732,7 @@
    "aplicada": false,
    "tipo": "frear",
    "fonte": "retorno",
+   "escopo": "inteira",
    "perda_N": NaN,
    "perda_ant": 0.2862,
    "perda_seg": NaN,
