@@ -16,7 +16,9 @@
   - `7b0844ce` (10/12, 20h29) as contas da ABBA com os quatro blocos;
   - `f7ff5fdf`, `7c626942`, `ce5b0935` e `31b298f6` (10/12, 20h31 a 20h36) os ajustes da revisão e as respostas da coordenação e do Eduardo;
   - **`38ee2623` (11/12, 21h36) Pedido 57, Parte E: a conferência da retenção, antes das contas;**
-  - o commit das contas da Parte E e da Parte F completa: o hash está no chat e no `git log`.
+  - `ea2b551b` (11/12, 21h38) as contas da Parte E e a Parte F completa;
+  - `b741695e` e `aeb65b38` (11/12, 21h41) a redação do objetivo h e as declarações da retenção;
+  - o commit da ida aos boxes (item E.4): o hash está no chat e no `git log`.
 - **Envio:** `etapa/efeito-do-sistema` foi enviada ao GitHub às 11h50 de 09/12 (`a08a2f2f`, branch nova) e de novo depois de cada parte, até `1047102d` (10/12, 20h11). Sempre por avanço simples.
   - **Quem pediu:** os envios seguiram o texto do pedido 57, item "Envio ao GitHub" ("só da branch `etapa/efeito-do-sistema`, por avanço simples"). Nenhum desses envios teve um pedido seu no chat.
   - **A partir de 20h26 de 10/12,** a coordenação avisou que entende que o pedido 57 não aprova envio ao remoto. Às 20h32, ela reconheceu a linha do pedido e pediu que os commits continuem só na pasta local até o seu pedido. Por isso, os commits a partir de `2ee782af` ficam só na pasta local até você pedir. O comando está em "O que falta".
@@ -32,11 +34,11 @@
   - `docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json`, os números da retenção;
   - `docs/monografia/imagens/fig_4_efeito_retencao.png`, a figura da retenção;
   - o script `backend/ml/scripts/efeito_57_retencao.py`.
-- **Situação em 11/12, às 21h42: as Partes 0, A, B, C, D, E e F estão feitas.**
+- **Situação em 11/12, às 21h50: as Partes 0, A, B, C, D, E e F estão feitas.**
   - **Série temporal:** o salto com o sistema **não foi confirmado** (−0,06 s, de −1,42 a +1,79).
   - **ABBA:** o ganho com o sistema ligado **foi confirmado** pelo critério (+2,36 s, de +0,78 a +2,71), com os desvios dos itens D.1, D.4 e D.5.
-  - **Retenção:** a permanência do ganho sem o sistema **não foi confirmada** (+1,70 s, de −0,50 a +5,27). O critério do ADR 0035 deu "familiaridade" (item E.3).
-  - Faltam só as suas declarações e, se você pedir, o envio.
+  - **Retenção:** a permanência do ganho sem o sistema **não foi confirmada** (+1,70 s, de −0,50 a +5,27). O critério do ADR 0035 deu "familiaridade" (item E.3). A ida aos boxes na volta 8, declarada às 21h46, foi corrigida e não mudou nenhum veredito (item E.4).
+  - Faltam as suas declarações da ABBA, o resultado do pytest e, se você pedir, o envio.
 
 ## Parte 0 — A pasta
 
@@ -654,7 +656,7 @@
   - Às 21h33, o `acs.exe` estava fechado e a porta 8000 livre. O `player.jsonl` parou às 21h32:43.
   - Foi lida com o mesmo `historico_55_ler.py`.
 - **As 24 horas:** o último quadro de A2 foi às 20h25:18 de 10/12. A retenção começou 24 h e 45 min depois. **Cumprido.**
-- **As voltas:** 14 gravadas, todas minhas pelo `isAIControlled`, 12 completas e **9 limpas**.
+- **As voltas:** 14 gravadas, todas minhas pelo `isAIControlled`, 11 completas e **9 limpas**. A primeira conferência contou 12 completas, com a volta dos boxes (item E.4).
 
   | `sequence` | início | tempo | situação |
   |---|---|---|---|
@@ -665,7 +667,7 @@
   | 4 | 21h17:13 | 1:28,860 | limpa |
   | 5 | 21h18:42 | 1:28,188 | limpa |
   | 6 | 21h20:10 | 1:29,008 | limpa |
-  | 7 | 21h21:39 | 2:45,802 | completa com rodada |
+  | 7 | 21h21:39 | 2:45,802 | rodada e ida aos boxes: **fora** (item E.4) |
   | 8 | 21h24:26 | 1:27,941 | limpa |
   | 9 | 21h25:54 | 1:43,679 | completa com rodada |
   | 10 | 21h27:38 | 1:56,046 | completa com rodada |
@@ -691,10 +693,10 @@
   - o backend da retenção subiu às 20h55 de 11/12, pela `instancia` do registro do rádio. Na mesma hora, ele atualizou o arquivo de verificação do novo A2 em `data\verificacoes`;
   - o Eduardo declarou que não dirigiu nesse intervalo (abaixo).
 - **O que o Eduardo declarou** (11/12, repassado pela coordenação; chegou a esta sessão às 21h41, depois das contas):
-  - (21h34) "dirigi 10 voltas, sem usar o sistema". A gravação tem 14 voltas, 12 completas e 9 limpas. A conta usa a gravação, pela regra do ADR;
+  - (21h34) "dirigi 10 voltas, sem usar o sistema". A gravação tem 14 voltas, 11 completas e 9 limpas. A conta usa a gravação, pela regra do ADR;
   - (21h35) "não dirigi, esperei as 24h entre o ABBA e a retenção". Então não houve direção nem uso do sistema entre o fim de A2 e a retenção;
   - (21h36) na retenção, "não ouvi nem vi nenhum retorno do sistema".
-  - **Não declarado:** a câmera, o combustível e o pneu, e se alguma volta foi entrada nos boxes.
+  - (21h46, direto nesta sessão) "Camera o combustivel e pneu foram o mesmo até a volta 8 quando o carro precisou voltar aos boxes por conta da batida, isso acabou por trocar combustivle e pneu". É a `sequence` 7, e a gravação confirma (item E.4).
 
 ### E.2 As contas, fixadas antes dos números
 
@@ -712,9 +714,9 @@
 - **A ordem:** o commit da conferência é das 21h36:23, e o JSON das contas foi gerado às 21h36:31 (`gerado_em`).
 - **O comando:**
   ```
-  python -I backend/ml/scripts/efeito_57_retencao.py <pasta de trabalho p57> docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json docs/monografia/imagens/fig_4_efeito_retencao.png A1=2026-12-10_18-13-16_vhe_interlagos RET=2026-12-11_21-10-25_vhe_interlagos LB1=2026-12-03_13-30-55_vhe_interlagos INSTR=2026-12-03_22-32-32_vhe_interlagos,2026-12-10_18-30-00_vhe_interlagos,2026-12-10_19-07-20_vhe_interlagos
+  python -I backend/ml/scripts/efeito_57_retencao.py <pasta de trabalho p57> docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json docs/monografia/imagens/fig_4_efeito_retencao.png A1=2026-12-10_18-13-16_vhe_interlagos RET=2026-12-11_21-10-25_vhe_interlagos LB1=2026-12-03_13-30-55_vhe_interlagos INSTR=2026-12-03_22-32-32_vhe_interlagos,2026-12-10_18-30-00_vhe_interlagos,2026-12-10_19-07-20_vhe_interlagos BOX=2026-12-11_21-10-25_vhe_interlagos:7,2026-12-03_13-30-55_vhe_interlagos:8
   ```
-- **A linha de base 1 bate com a do pedido 55:** 9 completas, 4 limpas, mediana das completas de 99,091 s e soma das instruídas de 11,263 s.
+- **Sem a correção dos boxes, a linha de base 1 bate com a do pedido 55:** 9 completas, 4 limpas, mediana das completas de 99,091 s e soma das instruídas de 11,263 s.
 
 **A medida principal (ADR 0036, item 4)**
 
@@ -725,34 +727,57 @@
 
 **O critério do ADR 0035, contra a linha de base 1 de 03/12 (com garoa)**
 
+Estes números já estão com a correção dos boxes (item E.4), feita depois de ver as primeiras contas. Ela não mudou nenhum veredito.
+
 | conta | grupo | soma na linha de base | soma na retenção | diferença | intervalo | ruído da soma | ganho relativo | intervalo |
 |---|---|---|---|---|---|---|---|---|
-| principal: completas (9 e 12) | instruídas (9) | 11,263 s | 3,381 s | +7,882 s | +1,636 a +28,501 | 39,949 s | 70,0% | 29,3% a 88,5% |
-| principal | controle (5) | 2,465 s | 1,019 s | +1,446 s | +0,011 a +7,971 | 11,491 s | 58,7% | 0,8% a 85,4% |
+| principal: completas (8 e 11) | instruídas (9) | 11,140 s | 3,145 s | +7,995 s | +1,871 a +19,129 | 9,648 s | 71,8% | 33,5% a 84,9% |
+| principal | controle (5) | 2,376 s | 0,786 s | +1,590 s | +0,075 a +2,578 | 12,242 s | 66,9% | 5,2% a 79,1% |
 | secundária: limpas (4 e 9) | instruídas | 5,511 s | 3,057 s | +2,454 s | +1,695 a +7,961 | 2,811 s | 44,5% | 31,9% a 72,3% |
 | secundária | controle | 1,890 s | 0,741 s | +1,149 s | −0,047 a +2,518 | 1,047 s | 60,8% | −3,6% a 78,4% |
 
 - **O item 8 (a soma das instruídas) não passa** em nenhuma das duas contas: a diferença é menor que o ruído da soma.
 - **As instruídas menos o controle, no ganho relativo:**
-  - nas completas, +0,113, com intervalo de −0,257 a +0,638;
+  - nas completas, +0,049, com intervalo de −0,242 a +0,574;
   - nas limpas, −0,163, com intervalo de −0,297 a +0,376.
-- **O veredito do tempo nos trechos, pela conta principal, é "familiaridade":** os dois grupos melhoraram, e a diferença entre eles contém o zero. O limite de baixo do controle fica quase no zero (0,8%).
+- **O veredito do tempo nos trechos, pela conta principal, é "familiaridade":** os dois grupos melhoraram, e a diferença entre eles contém o zero.
 - **Pela conta secundária, é "não conclusivo":** o intervalo do ganho do controle contém o zero, e a soma das instruídas não passa no ruído.
-- **O veredito da consistência é "sem diferença":** a taxa de limpas foi de 0,44 para 0,75, diferença de +0,306, com intervalo de −0,111 a +0,694.
+- **O veredito da consistência é "sem diferença":** a taxa de limpas foi de 0,50 para 0,82, diferença de +0,318, com intervalo de −0,114 a +0,750.
 - **Curva a curva,** passam no item 8:
-  - nas completas, só a C01 (instruída): +0,571 s;
+  - nas completas, a C01 (+0,614 s) e a C06 (+0,281 s), instruídas;
   - nas limpas, a C01 (+0,681 s) e a C10 (+0,278 s), instruídas, e a C13 (+0,132 s), do controle.
 - **O tempo de volta, como descrição** (ADR 0035, item 10):
-  - a mediana das completas foi de 99,091 s na linha de base e 88,982 s na retenção;
+  - a mediana das completas foi de 98,960 s na linha de base e 88,955 s na retenção;
   - a das limpas, de 91,830 s e 88,860 s;
   - a melhor limpa, de 90,979 s e 87,162 s.
 
 **As limitações**
 
-- A linha de base 1 foi com garoa e tem só 9 completas e 4 limpas. O ganho contra ela junta o tempo seco, a prática e o sistema.
+- A linha de base 1 foi com garoa e tem só 8 completas e 4 limpas. O ganho contra ela junta o tempo seco, a prática e o sistema.
 - Entre A1 e a retenção, o Eduardo dirigiu com o sistema (B1 e B2) e sem ele (o A2 perdido e o A2 refeito). Mesmo um resultado confirmado não separaria as duas práticas.
 - Faltou 1 limpa para as 10 previstas, e o nome do clima mudou entre A1 e a retenção (item E.1).
-- As declarações da retenção estão no item E.1. A câmera, o combustível, o pneu e a entrada nos boxes não foram declarados. Uma entrada nos boxes declarada mudaria as contas.
+- **O combustível e o pneu mudaram no meio da retenção** (item E.4). As 6 primeiras limpas são do primeiro jogo, e as 3 últimas (`sequence` 8, 11 e 12), do jogo novo, com o tanque de volta a 30 L. Nenhuma regra do ADR 0036 tira essas voltas, e elas ficam.
+  - Só como descrição, feita depois dos números: a mediana das 6 primeiras é 88,982 s, e a das 3 últimas, 87,941 s.
+
+### E.4 A ida aos boxes na volta 8 (11/12, depois das primeiras contas)
+
+- **O que aconteceu:** às 21h46, o Eduardo declarou que o carro voltou aos boxes na volta 8 por causa da batida, com troca de combustível e pneu.
+- **A gravação confirma:** na `sequence` 7, aos 64,2 s da volta, o carro salta 477 m até a vaga dos boxes. O combustível vai de 14,6 para 30,0 L, e o pneu volta novo, a 30 °C.
+- **O erro:** o detector de box (`ai_detector.pit_lap`) não marcou a volta, e ela entrou como completa nas primeiras contas.
+- **A regra já existia:** a volta de entrada nos boxes não é completa (ADR 0035, emenda de 03/12, item 2). O pedido 55 tirou pela mesma razão a `sequence` 5 da prática, que o detector também não marcou. A regra não mudou. Mudou a aplicação dela, e isso foi **depois de ver os números**.
+- **A mesma procura nas outras sessões das contas,** pelo salto até os boxes com o combustível de volta a 30 L:
+  - A1 e B2 não têm ida aos boxes;
+  - em B1 (`sequence` 5) e em A2 (1 e 6), as voltas com ida aos boxes já estavam fora. **As contas da ABBA não mudam;**
+  - **na linha de base 1, a `sequence` 8 (3:44,363) tem duas idas aos boxes e contava como completa,** aqui e no pedido 55. Ela sai também, para a regra valer igual nas duas sessões. O Eduardo não declarou essa, quem mostra é a gravação.
+- **O efeito:** a medida principal da retenção não muda, porque nenhuma das duas voltas era limpa. A conta secundária também não. No critério do ADR 0035 com as completas:
+
+  | conta | completas (linha de base e retenção) | instruídas menos controle | intervalo | veredito | taxa de limpas | consistência |
+  |---|---|---|---|---|---|---|
+  | sem a correção (a primeira) | 9 e 12 | +0,113 | −0,257 a +0,638 | familiaridade | 0,44 e 0,75 | sem diferença |
+  | só a retenção corrigida | 9 e 11 | +0,040 | −0,252 a +0,593 | familiaridade | 0,44 e 0,82 | sem diferença |
+  | **as duas corrigidas (a que vale)** | 8 e 11 | +0,049 | −0,242 a +0,574 | familiaridade | 0,50 e 0,82 | sem diferença |
+
+- **O pedido 55 não foi refeito.** As contas dele usam a linha de base 1 com a `sequence` 8. Refazê-las fica para decisão do Eduardo.
 
 **A figura:** `docs/monografia/imagens/fig_4_efeito_retencao.png`, 1600 × 900, fundo branco. **Os números:** `docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json`, com uma linha por volta e as perdas por curva. Nas chaves do critério do ADR 0035, "pratica" quer dizer a retenção, porque a função é a do pedido 55.
 
@@ -772,7 +797,7 @@
 
 ### Resultado da retenção (seção 4.7)
 
-> A retenção foi feita em 11 de dezembro, 24 horas e 45 minutos depois do fim da sessão ABBA e sem o sistema. Das doze voltas completas, nove foram limpas, uma a menos do que as dez previstas, e as nove entraram na conta. A mediana das voltas limpas foi de 90,56 s no primeiro bloco sem o sistema da sessão ABBA e de 88,86 s na retenção, uma diferença de 1,70 s a favor da retenção. O intervalo de 95% vai de −0,50 a +5,27 s e contém o zero, e por este critério a permanência do ganho sem o sistema não foi confirmada. O intervalo é largo porque o primeiro bloco teve só sete voltas limpas, entre 87,84 e 93,88 s. O critério por curva registrado antes, no ADR 0035, compara a retenção com a linha de base de 3 de dezembro. Nele, as nove curvas instruídas tiveram ganho relativo de 70% e as cinco sem instrução, de 59%, e a diferença entre os dois grupos não foi confirmada, com intervalo de −26 a +64 pontos percentuais. Pela regra registrada, esse resultado é familiaridade com a pista e não efeito do engenheiro. Só com as voltas limpas, o mesmo critério ficou não conclusivo. A taxa de voltas limpas foi de 0,44 na linha de base e de 0,75 na retenção, também sem diferença confirmada. A linha de base foi dirigida com garoa e teve só nove voltas completas, o que limita essa comparação.
+> A retenção foi feita em 11 de dezembro, 24 horas e 45 minutos depois do fim da sessão ABBA e sem o sistema. Das onze voltas completas, nove foram limpas, uma a menos do que as dez previstas, e as nove entraram na conta. Na oitava volta o carro bateu e voltou aos boxes, com troca de combustível e de pneus, e por isso essa volta ficou fora e três das nove voltas limpas foram feitas com pneus novos. A mediana das voltas limpas foi de 90,56 s no primeiro bloco sem o sistema da sessão ABBA e de 88,86 s na retenção, uma diferença de 1,70 s a favor da retenção. O intervalo de 95% vai de −0,50 a +5,27 s e contém o zero, e por este critério a permanência do ganho sem o sistema não foi confirmada. O intervalo é largo porque o primeiro bloco teve só sete voltas limpas, entre 87,84 e 93,88 s. O critério por curva registrado antes, no ADR 0035, compara a retenção com a linha de base de 3 de dezembro. Nele, as nove curvas instruídas tiveram ganho relativo de 72% e as cinco sem instrução, de 67%, e a diferença entre os dois grupos não foi confirmada, com intervalo de −24 a +57 pontos percentuais. Pela regra registrada, esse resultado é familiaridade com a pista e não efeito do engenheiro. Só com as voltas limpas, o mesmo critério ficou não conclusivo. A taxa de voltas limpas foi de 0,50 na linha de base e de 0,82 na retenção, também sem diferença confirmada. A linha de base foi dirigida com garoa e teve só oito voltas completas, o que limita essa comparação.
 
 ### Objetivo h (capítulo 5)
 
@@ -796,8 +821,8 @@ Um parágrafo de apoio, se couber na discussão:
 | sessão ABBA (10/12, os quatro blocos, com o A2 refeito) | a mediana das limpas sem o sistema (A1 e A2) menos com o sistema (B1 e B2) | +2,36 s | +0,78 a +2,71 s | o intervalo todo acima de zero | **confirmado** (com os desvios dos itens D.1, D.4 e D.5). Descontada a ordem, o `d` é −1,87 s (−2,76 a −0,98) |
 | sessão ABBA, a taxa de limpas | as limpas sobre as completas, com o sistema menos sem | −0,25 | −0,51 a +0,03 | (secundária) | não confirmado |
 | retenção (11/12) | a mediana das limpas de A1 menos a da retenção | +1,70 s | −0,50 a +5,27 s | o intervalo todo acima de zero | **não confirmado** |
-| retenção, o critério do ADR 0035 (contra a linha de base 1, com garoa) | o ganho relativo das curvas instruídas menos o do controle, nas completas | +0,11 | −0,26 a +0,64 | a soma das instruídas maior que o ruído e o intervalo todo acima de zero | **familiaridade** (nas limpas, não conclusivo) |
-| retenção, a taxa de limpas (contra a linha de base 1) | a taxa da retenção menos a da linha de base | +0,31 | −0,11 a +0,69 | o intervalo todo acima de zero | sem diferença |
+| retenção, o critério do ADR 0035 (contra a linha de base 1, com garoa) | o ganho relativo das curvas instruídas menos o do controle, nas completas | +0,05 | −0,24 a +0,57 | a soma das instruídas maior que o ruído e o intervalo todo acima de zero | **familiaridade** (nas limpas, não conclusivo) |
+| retenção, a taxa de limpas (contra a linha de base 1) | a taxa da retenção menos a da linha de base | +0,32 | −0,11 a +0,75 | o intervalo todo acima de zero | sem diferença |
 
 ## O que falta
 
@@ -808,14 +833,11 @@ Um parágrafo de apoio, se couber na discussão:
   - as janelas abertas em B1 e B2;
   - a porta 8000 nas trocas;
   - o bloco reiniciado;
-  - o retorno em A1 ou A2;
-  - a entrada nos boxes.
-  - Uma entrada nos boxes declarada muda as contas, e eu as refaço. As outras declarações só entram no registro.
+  - o retorno em A1 ou A2.
+  - Elas só entram no registro. As idas aos boxes saem da gravação (item E.4) e já estão fora das contas.
 - **O envio** dos commits locais a partir de `2ee782af`, só se você pedir:
   ```powershell
   git -C C:\Users\Dokas\Desktop\f1-telemetry-analyzer-57 push origin refs/heads/etapa/efeito-do-sistema:refs/heads/etapa/efeito-do-sistema
   ```
-- **As suas declarações da retenção que ainda faltam** (as outras já vieram, item E.1):
-  - a câmera, o combustível e o pneu;
-  - se alguma volta foi entrada nos boxes.
+- **A conta do pedido 55 sem a `sequence` 8 da linha de base 1** (item E.4), se você quiser.
 - **O merge em `develop`** não faz parte deste pedido.

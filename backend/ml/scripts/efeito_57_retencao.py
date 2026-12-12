@@ -12,7 +12,12 @@
 
 Uso:
   python -I efeito_57_retencao.py <pasta de trabalho> <json de saida> <figura .png> A1=<id> RET=<id> LB1=<id>
-         INSTR=<id da pratica>,<id de B1>,<id de B2>
+         INSTR=<id da pratica>,<id de B1>,<id de B2> [BOX=<id>:<sequence>,...]
+
+`BOX` traz as voltas com ida aos boxes que o `ai_detector.pit_lap` nao marcou (o salto para o box no
+meio da volta, com o combustivel e o pneu trocados). Elas nao sao completas (ADR 0035, emenda de
+03/12, item 2; o mesmo tratamento da sequencia 5 da pratica no pedido 55). As contas sem essa
+correcao ficam no JSON, em `criterio_do_adr_0035_variantes`.
 """
 from __future__ import annotations
 
@@ -33,10 +38,13 @@ SEMENTE, N = 57, 10_000
 LIMITE = {"A1": 8, "retencao": 10}
 
 
-def escolher(v: pd.DataFrame, sid: str, limite: int | None, n_curvas: int) -> pd.DataFrame:
+def escolher(v: pd.DataFrame, sid: str, limite: int | None, n_curvas: int,
+             boxes: frozenset = frozenset()) -> pd.DataFrame:
     """As voltas da sessao, com as primeiras `limite` limpas e as completas ate o fim da ultima delas."""
     g = v[v["session_id"] == sid].sort_values("sequence").copy()
     g["completa"], g["limpa"] = g["completa"].astype(bool), g["limpa"].astype(bool)
+    g["box_corrigido"] = [(sid, int(q)) in boxes for q in g["sequence"]]
+    g["completa"], g["limpa"] = g["completa"] & ~g["box_corrigido"], g["limpa"] & ~g["box_corrigido"]
     g["perdas_ok"] = g["perdas"].apply(lambda p: isinstance(p, list) and len(p) == n_curvas)
     g["limpa_conta"], g["completa_conta"] = g["limpa"], g["completa"]
     if limite is not None and g["limpa"].sum() >= limite:
@@ -107,17 +115,29 @@ def main():
         instruidas |= set(r["falas"]) | set(r["bipes_planejados"])
     instruidas = sorted(instruidas)
 
-    a1 = escolher(v, arg["A1"], LIMITE["A1"], len(curvas)).assign(fase="A1")
-    ret = escolher(v, arg["RET"], LIMITE["retencao"], len(curvas)).assign(fase="retencao")
-    lb = escolher(v, arg["LB1"], None, len(curvas)).assign(fase="linha_de_base_1")
+    boxes = frozenset((x.rsplit(":", 1)[0], int(x.rsplit(":", 1)[1])) for x in arg.get("BOX", "").split(",") if x)
 
+    def sessoes(b: frozenset):
+        return (escolher(v, arg["A1"], LIMITE["A1"], len(curvas), b).assign(fase="A1"),
+                escolher(v, arg["RET"], LIMITE["retencao"], len(curvas), b).assign(fase="retencao"),
+                escolher(v, arg["LB1"], None, len(curvas), b).assign(fase="linha_de_base_1"))
+
+    def criterio(lb: pd.DataFrame, ret: pd.DataFrame) -> dict:
+        """O ADR 0035: a conta principal com as completas, a secundaria com as limpas."""
+        return {nome: P.comparar_fases(lb[lb[coluna] & lb["perdas_ok"]], ret[ret[coluna] & ret["perdas_ok"]],
+                                       curvas, instruidas)
+                for nome, coluna in (("principal_completas", "completa_conta"), ("secundaria_limpas", "limpa_conta"))}
+
+    a1, ret, lb = sessoes(boxes)
     res = principal(a1.loc[a1["limpa_conta"], "tempo_s"].to_numpy(float),
                     ret.loc[ret["limpa_conta"], "tempo_s"].to_numpy(float))
-    # o criterio do ADR 0035: a conta principal com as completas, a secundaria com as limpas
-    conta = {}
-    for nome, coluna in (("principal_completas", "completa_conta"), ("secundaria_limpas", "limpa_conta")):
-        conta[nome] = P.comparar_fases(lb[lb[coluna] & lb["perdas_ok"]], ret[ret[coluna] & ret["perdas_ok"]],
-                                       curvas, instruidas)
+    conta = criterio(lb, ret)
+    variantes = {}
+    if boxes:
+        so_ret = frozenset(b for b in boxes if b[0] == arg["RET"])
+        for nome, b in (("sem_correcao_de_box", frozenset()), ("so_a_retencao_corrigida", so_ret)):
+            _a, r, l = sessoes(b)
+            variantes[nome] = criterio(l, r)["principal_completas"]
     d = pd.concat([a1, ret, lb], ignore_index=True)
     saida.write_text(json.dumps({
         "pedido": "57, Parte E: a retenção (ADR 0036, item 4)",
@@ -126,14 +146,15 @@ def main():
         "controle": [c[:3] for c in curvas if c[:3] not in instruidas],
         "regras": {"principal": f"A1 menos retenção, limpas; semente {SEMENTE}, {N} reamostragens, percentis",
                    "adr_0035": f"comparar_fases do pedido 55, semente {P.SEMENTE}; nas saídas, 'pratica' é a retenção"},
-        "principal": res, "criterio_do_adr_0035": conta,
-        "voltas": d[["fase", "session_id", "sequence", "lap_id", "origem_ind", "valid", "box", "completa", "limpa",
+        "boxes_corrigidos": sorted(f"{a}:{b}" for a, b in boxes),
+        "principal": res, "criterio_do_adr_0035": conta, "criterio_do_adr_0035_variantes": variantes,
+        "voltas": d[["fase", "session_id", "sequence", "lap_id", "origem_ind", "valid", "box", "box_corrigido", "completa", "limpa",
                      "rodada", "completa_conta", "limpa_conta", "tempo_s", "perda_max_s", "perdas"]].to_dict("records"),
     }, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     desenhar(d, res, figura)
     sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False))
-    for nome, c in conta.items():
+    for nome, c in {**conta, **variantes}.items():
         print("==", nome)
         for k, x in c.items():
             if k != "por_curva":
