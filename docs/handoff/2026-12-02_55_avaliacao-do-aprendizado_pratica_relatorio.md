@@ -16,6 +16,43 @@
   - `docs/handoff/2026-12-03_55_proposta_pedido_futuro_freada_da_juncao.md` (o pedido futuro que o Eduardo pediu às 23h01).
 - **Script:** `backend/ml/scripts/pratica_55_analise.py`. Ele lê o resultado de `historico_55_ler.py` (fora do repositório) e usa as regras das voltas de `historico_55_analise.py`.
 
+## Correção de 11/12: a linha de base 1 sem a volta que passou pelos boxes
+
+**Os números do resto deste relatório são os de 03/12, sem a correção. Os que valem agora são os desta seção. Nenhum veredito mudou.**
+
+- **Quem pediu:** o Eduardo, em 11/12, às 21h57 ("refaça a conta do pedido 55 sem essa volta").
+- **O motivo:** a `sequence` 8 da linha de base 1 (3:44,363) tem duas idas aos boxes, aos 54,0 e aos 80,6 s da volta, com o combustível de volta a 30 L. O detector de box não a marcou. Pela emenda de 03/12, item 2, ela não é uma volta completa. A falha apareceu no pedido 57 (item E.4 do relatório dele).
+- **A correção foi feita depois de ver os números.** A regra é a mesma, e é a que já tinha tirado a `sequence` 5 da prática.
+- **A prática não muda.** Procurei a mesma coisa nela: as únicas idas aos boxes estão nas `sequence` 5 e 6, que já estavam fora.
+- **A conferência do script:** sem a correção, ele repete a conta de 03/12 campo a campo.
+
+| medida (linha de base menos prática) | 03/12 (9 e 7 completas) | corrigida (8 e 7 completas) | veredito |
+|---|---|---|---|
+| **mediana das completas (principal)** | 1:39,091 e 1:30,241; 8,850 s (−8,072 a 38,586) | 1:38,960 e 1:30,241; **8,719 s (−10,193 a 26,102)** | não passa, igual |
+| permutação exata das completas | p = 0,112 (11.440 divisões) | p = 0,162 (6.435 divisões) | não confirmado, igual |
+| mediana das limpas | 1:31,830 e 1:28,305; 3,524 s (1,489 a 10,523) | **não muda** | a prática mais rápida |
+| permutação exata das limpas | p = 0,029 | **não muda** | confirmado |
+| taxa de limpas | 44% e 57%; +12,7 pontos (−38,1 a +63,5) | 50% e 57%; +7,1 pontos (−44,6 a +58,9) | sem diferença, igual |
+| voltas na faixa de 1,5 s | 33% e 43%; +9,5 pontos (−38,1 a +60,3) | 38% e 43%; +5,4 pontos (−46,4 a +58,9) | sem diferença, igual |
+| ganho relativo das instruídas | 67,6% (−33,1 a 89,5) | 67,2% (−50,9 a 85,4) | — |
+| ganho relativo do controle | 44,8% (−89,7 a 78,9) | 42,8% (−140,9 a 73,4) | — |
+| instruídas menos controle | +22,7 pontos (−53,2 a +167,4) | +24,4 pontos (−65,7 a +199,7) | não conclusivo, igual |
+| soma do controle | 1,105 s (−2,051 a 7,361) | 1,016 s (−2,537 a 2,153) | — |
+| a Junção (C12, a curva de foco) | −0,105 s (−1,285 a 0,391) | **−0,204 s (−1,289 a 0,295)** | não passa, igual |
+| a Junção contra as outras 13 | −82,8 pontos (−350,2 a −25,1) | −102,2 pontos (−390,1 a −28,7) | não conclusivo, igual |
+
+- **Curva a curva,** passam as mesmas duas: a C01 (0,629 s) e a C06 (0,398 s).
+- **O desvio e a amplitude interquartil das limpas** continuam sem diferença. Os intervalos mudam menos de 0,05 s, pelo sorteio.
+- **Antes e depois da troca das chaves,** todos os vereditos são os mesmos.
+- **Os arquivos:**
+  - `docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_sem_boxes.json`, a conta corrigida (a de 03/12 fica no arquivo antigo);
+  - `docs/monografia/imagens/fig_4_pratica_sem_e_com_o_sistema_sem_boxes.png` e `docs/monografia/imagens/fig_4_pratica_por_curva_sem_boxes.png`, as duas figuras corrigidas, com os mesmos tamanho e estilo.
+- **O comando:** o de 03/12 com mais um argumento, a `sequence` fora na linha de base:
+  ```
+  python -I backend/ml/scripts/pratica_55_analise.py <pasta de trabalho> docs/handoff/2026-12-02_55_avaliacao-do-aprendizado_pratica_sem_boxes.json 2026-12-03_13-30-55_vhe_interlagos 2026-12-03_22-32-32_vhe_interlagos 5 8
+  ```
+- **O que não conferi:** as outras sessões do histórico do 55 (04/10 a 26/11). O mesmo detector foi usado nelas. Se houver volta assim, ela pode mudar a taxa de limpas e as outras medidas com voltas completas. As medianas das voltas limpas não mudam por isso, se essas voltas tiverem rodada, como as três achadas até aqui.
+
 ## Resposta curta
 
 - **Nas voltas limpas, a prática foi mais rápida, e isso está confirmado.** A mediana caiu de 1:31,830 para 1:28,305, ou seja, 3,52 s (intervalo de 95% de 1,49 a 10,52 s). A melhor limpa caiu de 1:30,979 para 1:27,600.
