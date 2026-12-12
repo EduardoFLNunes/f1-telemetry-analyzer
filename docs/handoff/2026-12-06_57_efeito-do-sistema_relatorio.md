@@ -10,7 +10,13 @@
   - `dd86bb06` e `ffa5fd6e` (09/12, 11h58) o roteiro com a porta 8000 e o JSON da série com todas as voltas minhas (nenhum número muda);
   - `14c7f1fe` (09/12, 15h37) a sua decisão sobre as chaves do engenheiro nos blocos B;
   - **`27a67c1e` (10/12, 19h52) Pedido 57, Parte D: a conferência da sessão ABBA e o tratamento do A2 não gravado, antes de qualquer conta;**
-  - o commit das contas da Parte D (o script, o JSON, a figura e este relatório): o hash está no chat e no `git log`.
+  - `4fb6693a` e `ed418e44` (10/12, 20h06 e 20h08) as primeiras contas da ABBA, sem o A2, depois substituídas;
+  - `53e61b89` e `1047102d` (10/12, 20h11) o desvio do novo A2, registrado antes das contas com ele;
+  - **`2ee782af` (10/12, 20h27) a conferência do novo A2, antes das contas com os quatro blocos;**
+  - `7b0844ce` (10/12, 20h29) as contas da ABBA com os quatro blocos;
+  - `f7ff5fdf`, `7c626942`, `ce5b0935` e `31b298f6` (10/12, 20h31 a 20h36) os ajustes da revisão e as respostas da coordenação e do Eduardo;
+  - **`38ee2623` (11/12, 21h36) Pedido 57, Parte E: a conferência da retenção, antes das contas;**
+  - o commit das contas da Parte E e da Parte F completa: o hash está no chat e no `git log`.
 - **Envio:** `etapa/efeito-do-sistema` foi enviada ao GitHub às 11h50 de 09/12 (`a08a2f2f`, branch nova) e de novo depois de cada parte, até `1047102d` (10/12, 20h11). Sempre por avanço simples.
   - **Quem pediu:** os envios seguiram o texto do pedido 57, item "Envio ao GitHub" ("só da branch `etapa/efeito-do-sistema`, por avanço simples"). Nenhum desses envios teve um pedido seu no chat.
   - **A partir de 20h26 de 10/12,** a coordenação avisou que entende que o pedido 57 não aprova envio ao remoto. Às 20h32, ela reconheceu a linha do pedido e pediu que os commits continuem só na pasta local até o seu pedido. Por isso, os commits a partir de `2ee782af` ficam só na pasta local até você pedir. O comando está em "O que falta".
@@ -22,13 +28,15 @@
   - o script `backend/ml/scripts/efeito_57_serie.py`;
   - `docs/handoff/2026-12-06_57_efeito-do-sistema_abba.json`, os números da ABBA, com uma linha por volta;
   - `docs/monografia/imagens/fig_4_efeito_abba.png`, a figura da ABBA;
-  - o script `backend/ml/scripts/efeito_57_abba.py`.
-- **Situação em 10/12, às 20h40:**
-  - as Partes 0, A, B, C e D estão feitas;
-  - **na D, com os quatro blocos (o A2 refeito às 20h06), a medida principal deu "confirmado":** +2,36 s, com intervalo de +0,78 a +2,71 s (item D.6). Isso vale com os desvios dos itens D.1, D.4 e D.5;
-  - as contas sem o A2 (item D.3) ficam só como registro;
-  - a Parte F está feita para a série temporal e para a ABBA;
-  - **a Parte E (a retenção) pode ser feita a partir de 11/12, às 20h26.**
+  - o script `backend/ml/scripts/efeito_57_abba.py`;
+  - `docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json`, os números da retenção;
+  - `docs/monografia/imagens/fig_4_efeito_retencao.png`, a figura da retenção;
+  - o script `backend/ml/scripts/efeito_57_retencao.py`.
+- **Situação em 11/12, às 21h45: as Partes 0, A, B, C, D, E e F estão feitas.**
+  - **Série temporal:** o salto com o sistema **não foi confirmado** (−0,06 s, de −1,42 a +1,79).
+  - **ABBA:** o ganho com o sistema ligado **foi confirmado** pelo critério (+2,36 s, de +0,78 a +2,71), com os desvios dos itens D.1, D.4 e D.5.
+  - **Retenção:** a permanência do ganho sem o sistema **não foi confirmada** (+1,70 s, de −0,50 a +5,27). O critério do ADR 0035 deu "familiaridade" (item E.3).
+  - Faltam só as suas declarações, a conferência da redação do objetivo h e, se você pedir, o envio.
 
 ## Parte 0 — A pasta
 
@@ -689,7 +697,55 @@
   - as instruídas são as 9 curvas, e o controle são as 5 fixadas em 10/12 (item D.2);
   - a segunda linha do veredito é a consistência (a taxa de limpas).
 
-## Parte F — O texto para a monografia e o quadro (parcial: a série temporal e a ABBA)
+### E.3 O resultado (11/12, depois do commit `38ee2623`)
+
+- **O comando:**
+  ```
+  python -I backend/ml/scripts/efeito_57_retencao.py <pasta de trabalho p57> docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json docs/monografia/imagens/fig_4_efeito_retencao.png A1=2026-12-10_18-13-16_vhe_interlagos RET=2026-12-11_21-10-25_vhe_interlagos LB1=2026-12-03_13-30-55_vhe_interlagos INSTR=2026-12-03_22-32-32_vhe_interlagos,2026-12-10_18-30-00_vhe_interlagos,2026-12-10_19-07-20_vhe_interlagos
+  ```
+- **A linha de base 1 bate com a do pedido 55:** 9 completas, 4 limpas, mediana das completas de 99,091 s e soma das instruídas de 11,263 s.
+
+**A medida principal (ADR 0036, item 4)**
+
+- **A1 (7 limpas):** 1:30,562. **Retenção (9 limpas):** 1:28,860.
+- **A diferença é de +1,702 s, com intervalo de 95% de −0,504 a +5,268 s. Contém o zero: não confirmado.**
+- O intervalo é largo porque A1 tem só 7 limpas, de 1:27,838 a 1:33,880.
+- "Não confirmado" não quer dizer que o ganho sumiu. Quer dizer que estes dados não bastam para afirmar que ele ficou.
+
+**O critério do ADR 0035, contra a linha de base 1 de 03/12 (com garoa)**
+
+| conta | grupo | soma na linha de base | soma na retenção | diferença | intervalo | ruído da soma | ganho relativo | intervalo |
+|---|---|---|---|---|---|---|---|---|
+| principal: completas (9 e 12) | instruídas (9) | 11,263 s | 3,381 s | +7,882 s | +1,636 a +28,501 | 39,949 s | 70,0% | 29,3% a 88,5% |
+| principal | controle (5) | 2,465 s | 1,019 s | +1,446 s | +0,011 a +7,971 | 11,491 s | 58,7% | 0,8% a 85,4% |
+| secundária: limpas (4 e 9) | instruídas | 5,511 s | 3,057 s | +2,454 s | +1,695 a +7,961 | 2,811 s | 44,5% | 31,9% a 72,3% |
+| secundária | controle | 1,890 s | 0,741 s | +1,149 s | −0,047 a +2,518 | 1,047 s | 60,8% | −3,6% a 78,4% |
+
+- **O item 8 (a soma das instruídas) não passa** em nenhuma das duas contas: a diferença é menor que o ruído da soma.
+- **As instruídas menos o controle, no ganho relativo:**
+  - nas completas, +0,113, com intervalo de −0,257 a +0,638;
+  - nas limpas, −0,163, com intervalo de −0,297 a +0,376.
+- **O veredito do tempo nos trechos, pela conta principal, é "familiaridade":** os dois grupos melhoraram, e a diferença entre eles contém o zero. O limite de baixo do controle fica quase no zero (0,8%).
+- **Pela conta secundária, é "não conclusivo":** o intervalo do ganho do controle contém o zero, e a soma das instruídas não passa no ruído.
+- **O veredito da consistência é "sem diferença":** a taxa de limpas foi de 0,44 para 0,75, diferença de +0,306, com intervalo de −0,111 a +0,694.
+- **Curva a curva,** passam no item 8:
+  - nas completas, só a C01 (instruída): +0,571 s;
+  - nas limpas, a C01 (+0,681 s) e a C10 (+0,278 s), instruídas, e a C13 (+0,132 s), do controle.
+- **O tempo de volta, como descrição** (ADR 0035, item 10):
+  - a mediana das completas foi de 99,091 s na linha de base e 88,982 s na retenção;
+  - a das limpas, de 91,830 s e 88,860 s;
+  - a melhor limpa, de 90,979 s e 87,162 s.
+
+**As limitações**
+
+- A linha de base 1 foi com garoa e tem só 9 completas e 4 limpas. O ganho contra ela junta o tempo seco, a prática e o sistema.
+- Entre A1 e a retenção, o Eduardo dirigiu com o sistema (B1 e B2) e sem ele (o A2 perdido e o A2 refeito). Mesmo um resultado confirmado não separaria as duas práticas.
+- Faltou 1 limpa para as 10 previstas, e o nome do clima mudou entre A1 e a retenção (item E.1).
+- **As declarações da retenção ainda não chegaram.** Uma entrada nos boxes declarada mudaria as contas. As outras só entram no registro.
+
+**A figura:** `docs/monografia/imagens/fig_4_efeito_retencao.png`, 1600 × 900, fundo branco. **Os números:** `docs/handoff/2026-12-06_57_efeito-do-sistema_retencao.json`, com uma linha por volta e as perdas por curva. Nas chaves do critério do ADR 0035, "pratica" quer dizer a retenção, porque a função é a do pedido 55.
+
+## Parte F — O texto para a monografia e o quadro
 
 ### Método (seção 3.10)
 
@@ -703,9 +759,15 @@
 
 > A sessão ABBA foi feita em 10 de dezembro, com o engenheiro no nível iniciante e no escopo da volta inteira, que instruiu nove das catorze curvas. A primeira tentativa do último bloco sem o sistema foi dirigida sem que o programa gravasse e por isso foi repetida logo depois, cerca de 43 minutos após o fim do segundo bloco com o sistema, o que deu ao piloto mais prática sem o sistema antes do bloco que entrou na conta e joga contra o sistema. Nenhum bloco chegou às oito voltas limpas previstas, com sete e cinco voltas limpas nos dois blocos sem o sistema e cinco e seis nos dois blocos com o sistema. A mediana das voltas limpas foi de 90,43 s sem o sistema e de 88,07 s com o sistema, uma diferença de 2,36 s com intervalo de 95% de 0,78 a 2,71 s, todo acima de zero, e por este critério o efeito foi confirmado. Os dois pares de blocos vizinhos apontaram para o mesmo lado, com 2,36 s entre o primeiro bloco sem e o primeiro com o sistema e 1,82 s entre o segundo com e o segundo sem. Na regressão do tempo das voltas limpas pela condição e pela ordem da volta no dia, o coeficiente do sistema foi de −1,87 s, com intervalo de −2,76 a −0,98 s. A fração de voltas limpas foi de 0,86 sem o sistema e de 0,61 com o sistema, uma diferença com intervalo de −0,51 a +0,03, que contém o zero, e o piloto relatou que rodou ao frear forte como o rádio pedia na Ferradura e na Junção. Por curva, tanto as curvas instruídas quanto as sem instrução ficaram mais rápidas com o sistema, e as sem instrução ganharam proporcionalmente mais, de modo que o ganho não se concentrou nas curvas instruídas pelo engenheiro. As condições não foram idênticas entre os blocos, porque o clima registrado pelo jogo mudou de um bloco para outro, embora a temperatura lida na telemetria tenha sido a mesma, três blocos passaram do tempo previsto e o início do último bloco correu com o computador ocupado por testes de software. Com essas limitações, a sessão ABBA indica que o piloto foi mais rápido com o sistema ligado do que sem ele no mesmo dia, sem que esse ganho apareça concentrado nas curvas que receberam instrução.
 
+### Resultado da retenção (seção 4.7)
+
+> A retenção foi feita em 11 de dezembro, 24 horas e 45 minutos depois do fim da sessão ABBA e sem o sistema. Das doze voltas completas, nove foram limpas, uma a menos do que as dez previstas, e as nove entraram na conta. A mediana das voltas limpas foi de 90,56 s no primeiro bloco sem o sistema da sessão ABBA e de 88,86 s na retenção, uma diferença de 1,70 s a favor da retenção. O intervalo de 95% vai de −0,50 a +5,27 s e contém o zero, e por este critério a permanência do ganho sem o sistema não foi confirmada. O intervalo é largo porque o primeiro bloco teve só sete voltas limpas, entre 87,84 e 93,88 s. O critério por curva registrado antes, no ADR 0035, compara a retenção com a linha de base de 3 de dezembro. Nele, as nove curvas instruídas tiveram ganho relativo de 70% e as cinco sem instrução, de 59%, e a diferença entre os dois grupos não foi confirmada, com intervalo de −26 a +64 pontos percentuais. Pela regra registrada, esse resultado é familiaridade com a pista e não efeito do engenheiro. Só com as voltas limpas, o mesmo critério ficou não conclusivo. A taxa de voltas limpas foi de 0,44 na linha de base e de 0,75 na retenção, também sem diferença confirmada. A linha de base foi dirigida com garoa e teve só nove voltas completas, o que limita essa comparação.
+
 ### Objetivo h (capítulo 5)
 
-Fica para depois da retenção, porque depende dos três resultados.
+O texto do objetivo h não está na monografia do repositório (`docs/monografia/fonte/texto.txt` tem cinco objetivos, sem letra). Escrevi pelo que o pedido 57 diz dele. Confira a primeira frase com a redação atual.
+
+> O objetivo h, de avaliar o efeito do sistema sobre o desempenho do piloto, foi executado com três testes, com os critérios registrados antes das contas, e as respostas não foram iguais. A sessão ABBA confirmou que o piloto foi mais rápido com o sistema ligado do que sem ele no mesmo dia, com diferença de 2,36 s na mediana das voltas limpas. A série temporal não confirmou um salto de nível a partir da chegada do sistema, e a melhora entre outubro e novembro é compatível com a prática acumulada. A retenção não confirmou que o ganho permanece no dia seguinte sem o sistema. Os dados sustentam, portanto, um ganho de tempo enquanto o sistema está ligado, e não sustentam a afirmação de que o piloto aprendeu com ele. Não confirmar também não prova que o aprendizado não existe, porque os intervalos são largos e as sessões têm poucas voltas limpas. O ganho também não pode ser atribuído ao engenheiro em particular, porque as curvas sem instrução melhoraram tanto quanto as instruídas dentro da incerteza, e o teste ligou e desligou o sistema inteiro. A proporção de voltas limpas não melhorou com o sistema ligado, e o piloto relatou rodadas ao seguir a instrução de frear forte em duas curvas. A conclusão vale para um único piloto, um carro e uma pista, com os desvios de condição registrados em cada sessão.
 
 ### Quadro-resumo
 
@@ -714,7 +776,9 @@ Fica para depois da retenção, porque depende dos três resultados.
 | série temporal interrompida (04/10 a 26/11) | o degrau `c` no nível a partir de 18/10, controlado pela curva de aprendizado | −0,06 s | −1,42 a +1,79 s | o intervalo todo abaixo de zero | **não confirmado** |
 | sessão ABBA (10/12, os quatro blocos, com o A2 refeito) | a mediana das limpas sem o sistema (A1 e A2) menos com o sistema (B1 e B2) | +2,36 s | +0,78 a +2,71 s | o intervalo todo acima de zero | **confirmado** (com os desvios dos itens D.1, D.4 e D.5). Descontada a ordem, o `d` é −1,87 s (−2,76 a −0,98) |
 | sessão ABBA, a taxa de limpas | as limpas sobre as completas, com o sistema menos sem | −0,25 | −0,51 a +0,03 | (secundária) | não confirmado |
-| retenção | a mediana das limpas de A1 menos a da retenção | pendente | pendente | o intervalo todo acima de zero | pendente |
+| retenção (11/12) | a mediana das limpas de A1 menos a da retenção | +1,70 s | −0,50 a +5,27 s | o intervalo todo acima de zero | **não confirmado** |
+| retenção, o critério do ADR 0035 (contra a linha de base 1, com garoa) | o ganho relativo das curvas instruídas menos o do controle, nas completas | +0,11 | −0,26 a +0,64 | a soma das instruídas maior que o ruído e o intervalo todo acima de zero | **familiaridade** (nas limpas, não conclusivo) |
+| retenção, a taxa de limpas (contra a linha de base 1) | a taxa da retenção menos a da linha de base | +0,31 | −0,11 a +0,69 | o intervalo todo acima de zero | sem diferença |
 
 ## O que falta
 
@@ -725,11 +789,16 @@ Fica para depois da retenção, porque depende dos três resultados.
   - a porta 8000 nas trocas;
   - o bloco reiniciado;
   - o retorno em A1 ou A2;
-  - a entrada nos boxes;
+  - a entrada nos boxes.
   - Uma entrada nos boxes declarada muda as contas, e eu as refaço. As outras declarações só entram no registro.
 - **O envio** dos commits locais a partir de `2ee782af`, só se você pedir:
   ```powershell
   git -C C:\Users\Dokas\Desktop\f1-telemetry-analyzer-57 push origin refs/heads/etapa/efeito-do-sistema:refs/heads/etapa/efeito-do-sistema
   ```
-- **A Parte E (a retenção):** a partir de **11/12, às 20h26**, sem o app do jogo e sem instalar a versão do pedido 58 antes dela. Confira que a gravação começou (roteiro, item 2).
-- **A Parte F:** o resultado da retenção, o objetivo h e a última linha do quadro saem depois da retenção.
+- **As suas declarações da retenção** (o item 3 do roteiro):
+  - se dirigiu ou usou o sistema entre a ABBA e a retenção;
+  - a câmera, o combustível e o pneu;
+  - se ouviu ou viu algum retorno do sistema;
+  - se alguma volta foi entrada nos boxes.
+- **A redação do objetivo h,** para conferir com o texto atual da monografia.
+- **O merge em `develop`** não faz parte deste pedido.
