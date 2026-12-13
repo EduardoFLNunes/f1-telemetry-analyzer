@@ -100,6 +100,15 @@ A tabela por trecho já tinha sido olhada quando esta regra foi escrita; as dist
 - Nada muda no app, no coach nem no engenheiro por causa deste registro.
 - O `trocar_linha.ps1` e o `registro.py` precisam aceitar a L3 antes do teste.
 
+## Antes do jogo: o que a montagem deu, e uma leitura feita depois dela
+
+Escrito em 12/12 às 21h20, antes de qualquer sessão. **Nenhuma regra muda.**
+
+- **A escolha:** a L2 com a C4 da C09 à C11 (as emendas a 0,07 e 0,12 m). Ganho no papel de 0,165 s.
+- **O esperado 4.1 não se confirmou:** a C2 na C10 não entrou, porque a emenda passaria de 1,0 m (5,40 m na C08/C09 e 2,21 m na C09/C10).
+- **Só relatado, depois da montagem: pelo teste da própria L2, o ganho quase some.** A L1 usou a C4 na C09 naquele teste e deu −0,061 s, contra −0,080 da L2: ali a troca custaria uns 0,02 s, e não ganharia os 0,045 do teste 47 (a ressalva é a emenda de 4 m da L1 logo depois). A C4 da C10 e da C11 nunca rodou naquele teste, e na C11 o ganho da C3 encolheu de −0,064 para −0,014 entre os dois testes. O mais provável é a L3 ficar entre uns −0,06 e +0,02 s da L2, ou seja, perto de zero e bem abaixo do que o teste confirma.
+- **A regra tem essa fraqueza:** ela compara diferenças de dois testes. Mudá-la agora, ou não rodar, é decisão do Eduardo, antes do teste.
+
 ## Resultado
 
 A escrever depois.

@@ -2,7 +2,11 @@
 
 **Não foi dirigido.** São cerca de 1h30: 5 blocos de 9 voltas, com a IA dirigindo (Ctrl+C). Critério: ADR 0038.
 
+**Eu não recomendo rodar** (veja o relatório). Este roteiro é para o caso de você decidir rodar.
+
 ## Antes de começar
+
+- **Não arquive a sessão do pedido 60 nem apague a pasta de trabalho dela** até o resultado: o `registro.csv` dos blocos fica só nela.
 
 - **Termine a ABBA do engenheiro e feche o terminal do backend** (a porta 8000 livre). Este teste usa o **app instalado** para gravar.
 - **A troca da linha é a sua autorização:** os comandos abaixo escrevem na cópia `vhe_interlagos_teste_m1`, na pasta do jogo. A pista original nunca é escrita.

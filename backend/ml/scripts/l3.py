@@ -156,8 +156,10 @@ def resultado(args) -> int:
     def distancia(pontos, nome):
         return float(np.median(N._projetar_na_polilinha(pontos, linhas_xz[nome])[2])) if len(pontos) else None
 
-    # Onde a L2 e a L3 ficam a 0,5 m ou mais uma da outra (os pontos da L3 contra a polilinha da L2).
-    separados = linhas_xz["L3"][N._projetar_na_polilinha(linhas_xz["L3"], linhas_xz["L2"])[2] >= 0.5]
+    # Onde a L2 e a L3 ficam a 0,5 m ou mais uma da outra, nos pontos da grade.
+    laterais = {k: np.load(S.raiz() / f"{k.lower()}_lateral.npy") for k in ("L2", "L3")}
+    separadas = np.abs(laterais["L3"] - laterais["L2"]) >= 0.5
+
     blocos = {}
     for bl in lista:
         voltas = por_bloco[bl.numero]
@@ -166,11 +168,15 @@ def resultado(args) -> int:
         d_linha, d_orig = distancia(p, bl.condicao), distancia(p, "C0")
         pegou = bool(d_linha is not None and (bl.condicao == "C0" or d_linha < d_orig))
         entre = None
-        if bl.condicao in ("L2", "L3") and len(separados) and len(p):
-            perto = p[N._projetar_na_polilinha(p, separados)[2] <= 3.0]
-            entre = {"L2": distancia(perto, "L2"), "L3": distancia(perto, "L3")}
+        if bl.condicao in ("L2", "L3") and separadas.any():
+            # A lateral gravada das voltas validas que contam, contra a de cada linha.
+            gravadas = [w["canais"]["lateral"] for w in ET._contam_validas(voltas)]
+            gravadas = [g for g in gravadas if g is not None]
+            if gravadas:
+                g = np.array(gravadas, float)[:, separadas]
+                entre = {k: float(np.nanmedian(np.abs(g - laterais[k][separadas]))) for k in ("L2", "L3")}
             outra = "L3" if bl.condicao == "L2" else "L2"
-            pegou = bool(pegou and entre[bl.condicao] is not None and entre[bl.condicao] < entre[outra])
+            pegou = bool(pegou and entre is not None and entre[bl.condicao] < entre[outra])
         t = np.array([v["tempo_s"] for v in ET._contam_validas(voltas)], float)
         blocos[bl.numero] = {"condicao": bl.condicao, "troca": bl.hora.isoformat(), "troca_pegou": pegou,
                              "mediana_ate_a_linha_m": d_linha, "mediana_ate_a_original_m": d_orig,
@@ -189,7 +195,9 @@ def resultado(args) -> int:
     if x and y:
         por_trecho = dict(zip(nomes, (np.median(np.array(x, float), axis=0) - np.median(np.array(y, float), axis=0)).tolist()))
     payload = {**_cabecalho("resultado", "python -m ml.scripts.l3 resultado", track), "desde": DESDE,
-               "sha256_original_agora": A.sha256_arquivo(original), "blocos": blocos, "atribuicao": atrib,
+               "sha256_original_agora": A.sha256_arquivo(original), "blocos": blocos,
+               "atribuicao": [{**a, "inicio": a["inicio"].isoformat()} for a in atrib if a["bloco"] is not None],
+               "gravacoes_fora_dos_blocos": sum(1 for a in atrib if a["bloco"] is None),
                "veredito_contra_a_l2": v, "meta_do_0031": meta, "l3_menos_l2_por_trecho_s": por_trecho}
     S._json(S.raiz() / "l3_resultado.json", payload)
     if args.handoff:
