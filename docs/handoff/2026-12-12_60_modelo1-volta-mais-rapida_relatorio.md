@@ -7,7 +7,8 @@
   - `f8cf8377` Pedido 60: o texto do pedido e o ADR 0038 (a L3 e o teste dela contra a L2), antes de qualquer conta;
   - `dbb96db6` Pedido 60: a L3 (a L2 com a C4 da C09 a C11) montada pela regra do ADR 0038, a troca da linha e os testes;
   - `6bddd18b` Pedido 60: o relatorio e o roteiro do teste da L3 (nao dirigido);
-  - depois dele, a correção do `resultado` e este relatório atualizado (o hash vai no commit seguinte).
+  - `ed3e1512` Pedido 60: o resultado da L3 corrigido (o JSON e a conferencia L2/L3, provado em fumaca) e a leitura pelo teste da L2;
+  - depois dele, só o commit que põe este hash aqui.
 - **Arquivos de handoff** (`docs/handoff/2026-12-12_60_modelo1-volta-mais-rapida…`): `_relatorio.md`, `_roteiro.md`, `_l3.json` e `_testes.txt`.
 
 ## Em uma frase
