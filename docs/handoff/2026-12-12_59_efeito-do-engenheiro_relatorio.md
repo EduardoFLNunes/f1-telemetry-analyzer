@@ -1,7 +1,7 @@
 # Relatório do pedido 59 — O efeito do engenheiro, sozinho
 
 - **Pedido que ele responde:** `docs/prompts/2026-12-12_59_efeito-do-engenheiro.md`.
-- **Pasta e branch:** `C:\Users\Dokas\Desktop\f1-telemetry-analyzer-59`, branch `etapa/efeito-do-engenheiro` (criada de `etapa/efeito-do-sistema`, `e273a068`, que estava no GitHub e igual à local, conferida por `git ls-remote`). A pasta principal ficou só de leitura, na `etapa/engenheiro`. Nada foi enviado ao GitHub.
+- **Pasta e branch:** `C:\Users\Dokas\Desktop\f1-telemetry-analyzer-59`, branch `etapa/efeito-do-engenheiro` (criada de `etapa/efeito-do-sistema`, `e273a068`, que estava no GitHub e igual à local, conferida por `git ls-remote`). A pasta principal ficou só de leitura, na `etapa/engenheiro`. A branch foi enviada ao GitHub a pedido do Eduardo (12/12, 21h; ver "O envio ao GitHub").
 - **Commits:**
   - `a2d4ab89` (12/12, 00h56): o texto do pedido;
   - `86898de4` (12/12, **01h00:53**): o ADR 0037, **antes de qualquer conta**;
@@ -151,7 +151,12 @@ O roteiro tem ainda: a porta 8000, o `Test-Path` do app, o backend aberto uma ve
 - **A ABBA do engenheiro** (Parte E): o roteiro está pronto, a sessão não foi dirigida.
 - **O questionário** (Parte D) espera as respostas do Eduardo.
 - **Testes:** não rodei pytest (nenhum código de produção mudou; só dois scripts de análise novos). Os scripts rodaram sobre as gravações já lidas, com o `acs.exe` fechado, e as contas são reproduzíveis com os comandos abaixo.
-- **Nada foi enviado ao GitHub.** Para enviar, se você pedir: `git push origin etapa/efeito-do-engenheiro` (avanço simples, sem `--force`).
+
+## O envio ao GitHub (12/12, 21h, pedido pelo Eduardo)
+
+- `git push origin etapa/efeito-do-engenheiro`: branch nova no remoto, sem `--force`, sem tags, sem `main` nem `develop`. Depois do envio, o `git ls-remote` mostrou `81f50855`, igual à local.
+- O commit que acrescenta esta seção ("Pedido 59: o envio ao GitHub pedido pelo Eduardo; o relatorio") foi enviado em seguida, pelo mesmo comando.
+- Nenhum pull request foi aberto e nenhuma gravação está nos commits.
 
 ## Como reproduzir
 
