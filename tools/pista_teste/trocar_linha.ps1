@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-  Poe a linha de uma condicao na copia vhe_interlagos_teste_m1 (pedido 47, ADR 0029; L1 e L2: pedido 50, ADR 0031).
+  Poe a linha de uma condicao na copia vhe_interlagos_teste_m1 (pedido 47, ADR 0029; L1 e L2: pedido 50, ADR 0031; L3: pedido 60, ADR 0038).
 
 .DESCRIPTION
   - Recusa rodar com o jogo aberto, sem a copia ou com um arquivo de linha que nao bate com o manifesto:
-    o linhas.json (C0 a C4, pedido 47) ou o linha_do_projeto.json (L1 e L2, pedido 50).
+    o linhas.json (C0 a C4, pedido 47), o linha_do_projeto.json (L1 e L2, pedido 50) ou o linha_l3.json (L3, pedido 60).
   - Copia data\pista_teste\linhas\<Condicao>\fast_lane.ai para <copia>\gp\ai\fast_lane.ai, com a data de agora.
   - Apaga so na copia o que deriva da linha (gp\ai\fast_lane.aip, se existir).
   - Escreve uma linha em data\pista_teste\registro.csv (hora, condicao, sha256, arquivo).
@@ -18,7 +18,7 @@
   powershell -ExecutionPolicy Bypass -File tools\pista_teste\trocar_linha.ps1 -Condicao L1
 #>
 param(
-    [Parameter(Mandatory = $true)][ValidateSet('C0', 'C1', 'C2', 'C3', 'C4', 'L1', 'L2')][string]$Condicao,
+    [Parameter(Mandatory = $true)][ValidateSet('C0', 'C1', 'C2', 'C3', 'C4', 'L1', 'L2', 'L3')][string]$Condicao,
     [string]$JogoRaiz = '',
     [string]$RepoRaiz = '',
     [string[]]$ProcessosDoJogo = @()
@@ -32,9 +32,10 @@ if (-not (Test-Path -LiteralPath $p.Copia -PathType Container)) { Parar "a copia
 $copiaJson = Ler-ShaOriginal $p
 Conferir-OriginalIntacta $p $copiaJson | Out-Null
 
-# C0 a C4: o manifesto do pedido 47. L1 e L2: o do pedido 50 (ADR 0031, item 9), a parte.
+# C0 a C4: o manifesto do pedido 47. L1 e L2: o do pedido 50 (ADR 0031, item 9). L3: o do pedido 60.
 $nomeDoManifesto = 'linhas.json'
 if ($Condicao -eq 'L1' -or $Condicao -eq 'L2') { $nomeDoManifesto = 'linha_do_projeto.json' }
+if ($Condicao -eq 'L3') { $nomeDoManifesto = 'linha_l3.json' }
 $manifesto = Join-Path $p.Saida "linhas\$nomeDoManifesto"
 if (-not (Test-Path -LiteralPath $manifesto)) { Parar "falta $manifesto" }
 $linhas = Get-Content -LiteralPath $manifesto -Raw -Encoding UTF8 | ConvertFrom-Json
