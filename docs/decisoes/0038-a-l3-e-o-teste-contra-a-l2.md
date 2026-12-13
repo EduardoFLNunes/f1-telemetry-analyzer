@@ -109,6 +109,8 @@ Escrito em 12/12 às 21h20, antes de qualquer sessão. **Nenhuma regra muda.**
 - **Só relatado, depois da montagem: pelo teste da própria L2, o ganho quase some.** A L1 usou a C4 na C09 naquele teste e deu −0,061 s, contra −0,080 da L2: ali a troca custaria uns 0,02 s, e não ganharia os 0,045 do teste 47 (a ressalva é a emenda de 4 m da L1 logo depois). A C4 da C10 e da C11 nunca rodou naquele teste, e na C11 o ganho da C3 encolheu de −0,064 para −0,014 entre os dois testes. O mais provável é a L3 ficar entre uns −0,06 e +0,02 s da L2, ou seja, perto de zero e bem abaixo do que o teste confirma.
 - **A regra tem essa fraqueza:** ela compara diferenças de dois testes. Mudá-la agora, ou não rodar, é decisão do Eduardo, antes do teste.
 
+**Correção do Contexto (12/12, 21h30):** onde se lê que "o envelope vem da telemetria com o acerto padrão", leia-se: ele vem de gravações de junho e agosto, cujo acerto só se confere em parte. A conferência está no relatório do pedido 60.
+
 ## Resultado
 
 A escrever depois.

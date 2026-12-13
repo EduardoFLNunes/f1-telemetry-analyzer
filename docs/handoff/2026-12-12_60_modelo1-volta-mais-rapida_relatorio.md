@@ -22,9 +22,52 @@
 - **Onde a L2 perde:** C10 (+0,29 s), C01 (+0,10), C02 (+0,06), C14 e a chegada (+0,03 cada).
 - **O simulador não serve para decidir:** ele previu a L2 2,3 s mais rápida e ela foi 0,12 s. Na C10, na C04, na C07 e na C08 a calibração zerou o peso dele, porque apontava para o lado errado.
 - **Frenagem e velocidade mínima** são da IA, pelo raio da linha; o Modelo 1 decide só a linha.
-- **Acerto do carro:** o simulador não o representa, e ele mudaria a IA e o C0 juntos. Não seria ganho do Modelo 1.
+- **Acerto do carro:** o Modelo 1 não o tem como entrada (veja a seção abaixo), e mudá-lo mudaria a IA e o C0 juntos. Não seria ganho do Modelo 1.
 
 As opções e o custo de cada uma estão no ADR 0038. Em máquina, todas são baratas (a busca da L2 levou 150 s; a L3, 14 s). O caro é o seu tempo no jogo: cerca de 1h30.
+
+## Qual acerto o Modelo 1 simulou
+
+Pergunta sua (12/12, 21h14). **Nenhum acerto foi escolhido nem informado: o Modelo 1 não tem acerto como entrada.** Ele herda o acerto do carro das gravações em que foi calibrado. Nas que dá para conferir, a telemetria bate com o que o preset "padrão" dá hoje; uma parte importante não dá para conferir.
+
+### 1. Que parâmetro de acerto existe
+
+| peça | o que tem de acerto |
+|---|---|
+| o medidor M-real (`lap_time_model.py` + `vehicle_envelope.json`) | **nada.** São tabelas de aceleração lateral, frenagem e tração por velocidade, e a velocidade máxima |
+| a M1 e a M1 v2 (`modelo_carro/`) | **um só: o balanço de freio** (`brake_bias`), lido da telemetria (0,55). O resto (asas, molas, barras) fica embutido na massa, na aerodinâmica e no pneu ajustados |
+| o M-v2, o medidor que gerou a L2 | os parâmetros da M1 v2 **e**, do envelope antigo, a tração, a velocidade máxima e o `A_env` (ADR 0028, item 10) |
+| a L3 | nenhum simulador: usa os tempos do jogo |
+
+### 2. A M1 e a M1 v2: cinco gravações, as mesmas nas duas
+
+`SESSOES_M1` (a M1 v2 usa a mesma lista, deixando uma de fora por rodada). Todas com o `rss_formula_rss_3_v6_2026` e dirigidas por humano.
+
+| gravação | balanço de freio | pressão parado (diant./tras., psi) | camber parado (rad) | altura (diant./tras., m) | combustível (mediana / máximo) |
+|---|---:|---|---|---|---|
+| 15/10 23h24 | 0,55 | 14,50 / 13,48 | −0,0577 / −0,0411 | 0,0164 / 0,0258 | 28,5 / 30 |
+| 17/10 01h02 | 0,55 | 14,65 / 13,63 | −0,0577 / −0,0411 | 0,0164 / 0,0259 | — |
+| 17/10 16h17 | 0,55 | 14,37 / 13,36 | −0,0577 / −0,0411 | 0,0163 / 0,0257 | — |
+| 18/10 12h38 | 0,55 | 14,22 / 13,21 | −0,0577 / −0,0411 | 0,0162 / 0,0256 | — |
+| 21/10 20h30 | 0,55 | 14,68 / 13,66 | −0,0571 / −0,0407 | 0,0166 / 0,0267 | 29 / 46 |
+
+- **São os mesmos valores das sessões de C0 e da L2** dos testes de 14 e 15/11, cujo preset você declarou como acerto padrão.
+- O balanço (55), a pressão (14 / 13) e, aproximadamente, o camber (−3,4° / −2,2°) batem com o `setups\rss_formula_rss_3_v6_2026\generic\last.ini` de 11/12 23h13.
+- O combustível passou de 30 em parte da gravação de 21/10 (e nas de 14 e 15/11). Não investiguei a causa.
+
+### 3. O envelope antigo (M-real, e parte do M-v2)
+
+- Ele foi ajustado em **60 voltas** de gravações de junho e agosto (o store de `data\ml\_backup_pre_fase1`, que tem as 113 voltas e a divisão de 60 para treino). **52 das 60 são de uma só gravação, a de 09/08 às 19h20.**
+- Essas gravações **não registram o carro** (`carModel` vazio), o balanço de freio nem a versão do app.
+- Nas gravações de junho a agosto com o carro parado assentado (centenas de amostras), o camber é o mesmo de hoje (−0,0577 / −0,0411) e o tanque é de 65. Isso é compatível com o mesmo carro, mas não prova.
+- **A de 09/08 19h20, a que pesa, só tem 2 amostras parada, com o carro ainda não assentado.** A pressão dela (14 / 13) bate; o camber e o resto não dá para conferir.
+
+### 4. O que fica sem como verificar
+
+- **Asas, molas, amortecedores, barras, diferencial, convergência e relação de marchas:** nenhum campo gravado diz o valor deles. (A relação de marchas poderia ser conferida por rpm contra velocidade; não fiz.)
+- **O `race.ini`:** não achei cópia dele junto das gravações de calibração. O atual (11/12 22h43) tem `SETUP=` vazio, mas é só a última corrida, e um acerto trocado nos boxes não aparece nele.
+- **O `last.ini`:** é só o da última sessão. A pasta de acertos de Interlagos está vazia hoje, o que mostra que não há acerto salvo com nome, e não que nunca se mexeu.
+- **O valor de fábrica do carro:** não conferi (fica no `data.acd`, que não se abre). "Padrão" aqui quer dizer "o do preset que você declarou como padrão".
 
 ## A L3
 
