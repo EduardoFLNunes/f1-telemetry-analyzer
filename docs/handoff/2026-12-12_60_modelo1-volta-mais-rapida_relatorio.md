@@ -46,9 +46,9 @@ Pergunta sua (12/12, 21h14). **Nenhum acerto foi escolhido nem informado: o Mode
 | gravação | balanço de freio | pressão parado (diant./tras., psi) | camber parado (rad) | altura (diant./tras., m) | combustível (mediana / máximo) |
 |---|---:|---|---|---|---|
 | 15/10 23h24 | 0,55 | 14,50 / 13,48 | −0,0577 / −0,0411 | 0,0164 / 0,0258 | 28,5 / 30 |
-| 17/10 01h02 | 0,55 | 14,65 / 13,63 | −0,0577 / −0,0411 | 0,0164 / 0,0259 | — |
-| 17/10 16h17 | 0,55 | 14,37 / 13,36 | −0,0577 / −0,0411 | 0,0163 / 0,0257 | — |
-| 18/10 12h38 | 0,55 | 14,22 / 13,21 | −0,0577 / −0,0411 | 0,0162 / 0,0256 | — |
+| 17/10 01h02 | 0,55 | 14,65 / 13,63 | −0,0577 / −0,0411 | 0,0164 / 0,0259 | máximo 30 |
+| 17/10 16h17 | 0,55 | 14,37 / 13,36 | −0,0577 / −0,0411 | 0,0163 / 0,0257 | máximo 30 |
+| 18/10 12h38 | 0,55 | 14,22 / 13,21 | −0,0577 / −0,0411 | 0,0162 / 0,0256 | máximo 30 |
 | 21/10 20h30 | 0,55 | 14,68 / 13,66 | −0,0571 / −0,0407 | 0,0166 / 0,0267 | 29 / 46 |
 
 - **São os mesmos valores das sessões de C0 e da L2** dos testes de 14 e 15/11, cujo preset você declarou como acerto padrão.
@@ -57,7 +57,7 @@ Pergunta sua (12/12, 21h14). **Nenhum acerto foi escolhido nem informado: o Mode
 
 ### 3. O envelope antigo (M-real, e parte do M-v2)
 
-- Ele foi ajustado em **60 voltas** de gravações de junho e agosto (o store de `data\ml\_backup_pre_fase1`, que tem as 113 voltas e a divisão de 60 para treino). **52 das 60 são de uma só gravação, a de 09/08 às 19h20.**
+- Ele foi ajustado em **60 voltas** de gravações de junho e agosto (identificadas pelo store guardado em `data\ml\_backup_pre_fase1`: as 113 voltas da época, com a divisão de 60 para treino, o mesmo número que o envelope registra; é uma inferência, porque o envelope não lista as voltas). **52 das 60 são de uma só gravação, a de 09/08 às 19h20.**
 - Essas gravações **não registram o carro** (`carModel` vazio), o balanço de freio nem a versão do app.
 - Nas gravações de junho a agosto com o carro parado assentado (centenas de amostras), o camber é o mesmo de hoje (−0,0577 / −0,0411) e o tanque é de 65. Isso é compatível com o mesmo carro, mas não prova.
 - **A de 09/08 19h20, a que pesa, só tem 2 amostras parada, com o carro ainda não assentado.** A pressão dela (14 / 13) bate; o camber e o resto não dá para conferir.
