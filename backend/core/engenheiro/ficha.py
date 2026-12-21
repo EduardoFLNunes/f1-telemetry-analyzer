@@ -99,11 +99,12 @@ def _maiuscula(texto: str) -> str:
 
 
 def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], marcos: Sequence[Dict[str, Any]],
-                   pontos_dos_marcos: Sequence[Dict[str, Any]], passagem: Optional[Dict[str, np.ndarray]] = None
-                   ) -> Optional[Dict[str, Any]]:
+                   pontos_dos_marcos: Sequence[Dict[str, Any]], passagem: Optional[Dict[str, np.ndarray]] = None,
+                   cautela: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """A ficha da curva do trecho `k` (ADR 0033, emenda de 21/11, itens 6, 7 e 11). `ref`: a volta de referencia
     ({grade, tempoS}); `marcos`: os marcos da pista (as placas e as zebras); `passagem`: a grade da melhor passagem
-    do piloto no trecho (a tecnica com frenagem). None: o trecho nao tem curva."""
+    do piloto no trecho (a tecnica com frenagem). `cautela` (pedido 58): {sFreada} o ponto seguro do piloto depois
+    de um erro repetido, com uma classe a menos. None: o trecho nao tem curva."""
     t = trechos[k]
     if not t.tem_curva:
         return None
@@ -115,6 +116,9 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
     lado = lado_da_curva(track, t)
     pts = R.pontos_do_trecho(g, float(ref["tempoS"]), track, trechos, k)
     freada = pts["freada"]
+    freada_da_ref = freada
+    if cautela and freada is not None and cautela.get("sFreada") is not None:
+        freada = float(cautela["sFreada"]) % L
     acel = np.nan_to_num(np.asarray(g["acelerador"], float))
     freio = np.nan_to_num(np.asarray(g["freio"], float))
     vel = np.asarray(g["velocidade"], float)
@@ -139,8 +143,10 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
             onde = f["frase"][len("freie "):] if f["frase"].startswith("freie ") else f["frase"]
             frenagem = {"texto": f["frase"], "falado": f["frase"], "lembrete": onde, "onde": onde}
     # a intensidade e a marcha (decisoes de 02/12 a tarde, item 12): pela desaceleracao da referencia
-    acao = A.da_curva(g, track, trechos, k, None if freada is None else float(freada),
+    acao = A.da_curva(g, track, trechos, k, None if freada_da_ref is None else float(freada_da_ref),
                       pico_volta=ref.get("picoDaVoltaG"))
+    if cautela and freada is not None:
+        acao["classe"] = A.um_abaixo(acao["classe"])
     # a linha (item 6)
     i0 = int(track.index_of(float(freada) if freada is not None else float(t.entrada_s) - ANTES_DA_ENTRADA_M))
     larg_esq = np.asarray(getattr(track, "width_left", np.full(len(s), 6.0)), float)
@@ -177,12 +183,19 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
     fala, escrita = [cabeca_f], [cabeca_e]
     if frenagem:
         curta = f"{A.freie(acao['classe'])} {frenagem['onde']}"
+        # emenda de 10/12: onde a referencia segura o freio para dentro da curva, aliviar aos poucos (no lugar da
+        # tecnica "em linha reta", que diria o contrario)
+        if acao["solta"] and acao["classe"] != A.TOQUE:
+            tecnica, tecnica_de = A.SOLTANDO, "referência"
         fala.append(_maiuscula(curta) + (f", {tecnica}." if tecnica else "."))
         escrita.append(curta + (f", {tecnica}" if tecnica else ""))
         reduza = A.reduza(acao["marcha"])
         if reduza:
             fala.append(_maiuscula(reduza) + ".")
             escrita.append(reduza)
+        if cautela:
+            fala.append("Entre mais devagar até acertar.")
+            escrita.append("entre mais devagar até acertar")
         fala.append("Contorne controlando o freio e o acelerador.")
         escrita.append("contorne controlando o freio e o acelerador")
     elif tipo == PE_EMBAIXO:
@@ -203,8 +216,11 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
     else:
         fala.append(f"Mínima de {v5}.")
         escrita.append(f"mínima de {v5} km/h")
-    # o lembrete (item 11, com a acao: decisoes de 02/12 a tarde, item 10)
+    # o lembrete (item 11, com a acao: decisoes de 02/12 a tarde, item 10); na freada leve ou media que segue para
+    # dentro da curva, o alivio vai junto (emenda de 10/12)
     lembrete = curta
+    if frenagem and tecnica == A.SOLTANDO and acao["classe"] in ("leve", "médio"):
+        lembrete = f"{curta} e solte aos poucos"
     # o ponto da ficha: a frenagem da referencia (a marca e o ultimo bipe); sem frenagem, a entrada
     s_ponto = float(freada) if freada is not None else float(t.entrada_s)
     marca = None
@@ -220,7 +236,7 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
         "ladoDaEntrada": lado_entrada, "zebra": zebra, "velocidadeKmh": v5, "refMinimaKmh": pts.get("minimaKmh"),
         "fala": " ".join(fala), "escrita": "; ".join(escrita) + ".",
         "lembrete": f"{nome}: {lembrete}.",
-        "acaoCurta": curta, "intensidade": acao["classe"] if frenagem else None, "picoG": acao["picoG"],
+        "acaoCurta": lembrete, "cautela": bool(cautela), "intensidade": acao["classe"] if frenagem else None, "picoG": acao["picoG"],
         "picoDaVoltaG": acao["picoDaVoltaG"], "marcha": acao["marcha"],
         "marca": marca,
     }

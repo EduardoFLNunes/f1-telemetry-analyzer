@@ -1,0 +1,1225 @@
+diff --git a/backend/core/engenheiro/acao.py b/backend/core/engenheiro/acao.py
+index 37ab8e03..22bf93ac 100644
+--- a/backend/core/engenheiro/acao.py
++++ b/backend/core/engenheiro/acao.py
+@@ -1,9 +1,10 @@
+ """A acao do piloto com a intensidade (ADR 0033, decisoes de 02/12 a tarde, itens 7 a 12).
+ 
+-* **A intensidade do freio** sai da desaceleracao medida na volta de referencia, nunca da forma do pedal da IA
+-  (ADR 0032, item 5): `-v dv/ds / g` pela velocidade e pela distancia da grade, com media movel de 10 m; o pico vai
+-  da saida do trecho anterior ao apice da curva. Os limites sao relativos ao pico da volta inteira (o maior pico das
+-  curvas): forte a partir de 70 %, medio de 40 % a 70 %, leve abaixo de 40 %.
++* **A intensidade do freio** (emenda de 10/12, pedido 58) e a fracao da velocidade que a curva manda tirar, da
++  frenagem a minima, so pela velocidade (nenhum pedal da IA; ADR 0032, item 5): forte a partir de 40 %, medio de
++  30 % a 40 %, leve de 15 % a 30 %, so um toque abaixo disso. Sem velocidade, nao ha classe (nunca "forte" por
++  padrao). O pico de desaceleracao fica so como medida: ele satura em toda freada e nao separava as curvas.
++* **Aliviar:** se a referencia ainda tem o freio apertado 10 m ou mais depois da entrada, "soltando aos poucos".
+ * **A marcha:** "reduza para a <marcha>" quando a menor marcha da referencia, da frenagem ao apice, e mais baixa que
+   a marcha no comeco da frenagem.
+ """
+@@ -17,7 +18,9 @@ from . import regras as R
+ 
+ G = 9.81
+ MEDIA_MOVEL_M = 10.0
+-FORTE, MEDIO = 0.70, 0.40
++FORTE, MEDIO, LEVE = 0.40, 0.30, 0.15     # a fracao da velocidade que a curva manda tirar
++SOLTA_DEPOIS_DA_ENTRADA_M = 10.0
++TOQUE = "toque"
+ ORDINAIS = {1: "primeira", 2: "segunda", 3: "terceira", 4: "quarta", 5: "quinta", 6: "sexta", 7: "sétima",
+             8: "oitava"}
+ 
+@@ -52,12 +55,42 @@ def pico_da_volta(dec: np.ndarray, track, trechos: Sequence[Any]) -> float:
+     return max([p for p in picos if np.isfinite(p)] or [0.0])
+ 
+ 
+-def classe(pico: float, pico_volta: float) -> str:
+-    """forte, medio ou leve, pelo pico da curva contra o pico da volta."""
+-    if pico_volta <= 0:
+-        return "forte"
+-    r = float(pico) / float(pico_volta)
+-    return "forte" if r >= FORTE else ("médio" if r >= MEDIO else "leve")
++def classe(v_na_freada: Optional[float], v_minima: Optional[float]) -> Optional[str]:
++    """forte, médio, leve ou toque, pela fracao da velocidade que a curva tira. None sem as velocidades."""
++    try:
++        v0, v1 = float(v_na_freada), float(v_minima)
++    except (TypeError, ValueError):
++        return None
++    if not (np.isfinite(v0) and np.isfinite(v1)) or v0 <= 0:
++        return None
++    r = (v0 - v1) / v0
++    return "forte" if r >= FORTE else ("médio" if r >= MEDIO else ("leve" if r >= LEVE else TOQUE))
++
++
++def um_abaixo(classe_: Optional[str]) -> Optional[str]:
++    """A classe seguinte para baixo (a cautela depois de um erro repetido)."""
++    return {"forte": "médio", "médio": "leve", "leve": "leve", TOQUE: TOQUE}.get(classe_ or "", classe_)
++
++
++def velocidades(grade: Dict[str, np.ndarray], track, s_freada: float, s_ate: float) -> tuple:
++    """(a velocidade no ponto de frenagem, a minima dali ate `s_ate`) em km/h."""
++    v = np.asarray(grade["velocidade"], float)
++    idx = _janela(track, float(s_freada), float(s_ate))
++    if not len(idx) or not np.isfinite(v[idx]).any():
++        return None, None
++    return float(v[int(track.index_of(float(s_freada)))]), float(np.nanmin(v[idx]))
++
++
++def solta_depois_da_entrada(grade: Dict[str, np.ndarray], track, trecho, s_freada: float) -> bool:
++    """A referencia ainda tem o freio apertado 10 m ou mais depois da entrada da curva."""
++    L = float(track.length)
++    freio = np.nan_to_num(np.asarray(grade["freio"], float))
++    idx = _janela(track, float(s_freada), float(trecho.apice_s))
++    pisado = idx[freio[idx] >= R.FREIO_DA_FREADA] if len(idx) else idx
++    if not len(pisado):
++        return False
++    d = (float(track.s[pisado[-1]]) - float(trecho.entrada_s) + L / 2) % L - L / 2
++    return bool(d >= SOLTA_DEPOIS_DA_ENTRADA_M)
+ 
+ 
+ def marcha_para_reduzir(grade: Dict[str, np.ndarray], track, s_freada: Optional[float], s_apice: float) -> Optional[int]:
+@@ -79,16 +112,27 @@ def marcha_para_reduzir(grade: Dict[str, np.ndarray], track, s_freada: Optional[
+ 
+ def da_curva(grade: Dict[str, np.ndarray], track, trechos: Sequence[Any], k: int, s_freada: Optional[float],
+              dec: Optional[np.ndarray] = None, pico_volta: Optional[float] = None) -> Dict[str, Any]:
+-    """A intensidade (o pico e a classe) e a marcha da curva `k`, na grade `grade` (a referencia do trecho)."""
++    """A intensidade (a classe), o alivio e a marcha da curva `k`, na grade `grade` (a referencia do trecho)."""
+     dec = desaceleracao(grade, track) if dec is None else dec
+     pv = pico_da_volta(dec, track, trechos) if pico_volta is None else float(pico_volta)
+     p = pico_na_curva(dec, track, trechos, k)
+-    return {"picoG": round(p, 2), "picoDaVoltaG": round(pv, 2), "classe": classe(p, pv),
++    t = trechos[k]
++    v0 = v1 = None
++    solta = False
++    if s_freada is not None:
++        v0, v1 = velocidades(grade, track, float(s_freada), float(t.saida_s))
++        solta = solta_depois_da_entrada(grade, track, t, float(s_freada))
++    return {"picoG": round(p, 2), "picoDaVoltaG": round(pv, 2), "classe": classe(v0, v1), "solta": solta,
+             "marcha": marcha_para_reduzir(grade, track, s_freada, float(trechos[k].apice_s))}
+ 
+ 
+-def freie(classe_: str) -> str:
+-    return f"freie {classe_}"
++def freie(classe_: Optional[str]) -> str:
++    if classe_ == TOQUE:
++        return "dê só um toque no freio"
++    return f"freie {classe_}" if classe_ else "freie"
++
++
++SOLTANDO = "soltando aos poucos ao virar"
+ 
+ 
+ def reduza(marcha: Optional[int]) -> Optional[str]:
+diff --git a/backend/core/engenheiro/explicacao.py b/backend/core/engenheiro/explicacao.py
+index 0c1b6c31..4fd4d9ee 100644
+--- a/backend/core/engenheiro/explicacao.py
++++ b/backend/core/engenheiro/explicacao.py
+@@ -306,8 +306,11 @@ def textos_da_curva(m: Dict[str, Any], numero: Optional[int], tipo: str, seguint
+     (`acao.da_curva`, decisoes de 02/12 a tarde, itens 7 a 12). Toda fala tem a referencia e a acao: o iniciante, uma
+     acao so (a mais importante); o amador, as acoes; o profissional, tambem a minima e os numeros."""
+     nome = _nome(numero, m["trecho"])
+-    acao = acao or {}
+-    intensidade = acao.get("classe") or "forte"
++    acao = dict(acao or {})
++    if not acao.get("classe") and m.get("freada") is not None:
++        acao["classe"] = A.classe(m.get("vFreadaKmh"), m.get("minimaKmh"))
++    freie = A.freie(acao.get("classe"))
++    solte = ", soltando aos poucos ao virar" if acao.get("solta") and acao.get("classe") != A.TOQUE else ""
+     reduza = A.reduza(acao.get("marcha"))
+     lado = m["lado"]
+     chegada = {"meio": "pelo meio da pista", "esquerda": "pelo lado esquerdo", "direita": "pelo lado direito"}[m["chegada"]]
+@@ -316,18 +319,18 @@ def textos_da_curva(m: Dict[str, Any], numero: Optional[int], tipo: str, seguint
+     v5 = _m5(m["minimaKmh"])
+     if tipo == "frenagem" and m.get("freada") is not None:
+         fr, vi = _onde_frear(m, L, pontos), _onde_virar(m)
+-        forte = f"{intensidade} e reto " if m.get("reta") else f"{intensidade} "
++        reto = "e reto " if m.get("reta") and not solte else ""
+         # o iniciante: a referencia e a acao mais importante, a frenagem
+-        ini = [f"{nome}, à {lado}: freie {forte}{fr['longo']}."]
++        ini = [f"{nome}, à {lado}: {freie} {reto}{fr['longo']}{solte}."]
+         curta = {"meio": "pelo meio", "esquerda": "pela esquerda", "direita": "pela direita"}[m["chegada"]]
+-        partes = [curta, f"freie {intensidade} {fr['curto']}"]
++        partes = [curta, f"{freie} {fr['curto']}{solte}"]
+         if reduza:
+             partes.append(reduza)
+         partes.append("contorne controlando o freio e o acelerador")
+         ama = f"{_cap(nome)}: {', '.join(partes)} e {ac['curto']}."
+         rolar = m["semPedalM"] >= ROLAR_M
+         segundos = round(m["semPedalM"] / max(float(m["minimaKmh"]) / 3.6, 1.0), 1)
+-        pro = (f"{_cap(nome)}: freie {intensidade} {fr['pro']}, {'reto, ' if m.get('reta') else ''}de {_m5(m['vFreadaKmh'])} para "
++        pro = (f"{_cap(nome)}: {freie} {fr['pro']}{solte}, {'reto, ' if reto else ''}de {_m5(m['vFreadaKmh'])} para "
+                f"{_m5(m['vFimDaFrenagemKmh'])} em {_m5(m['frenagemM'])} metros"
+                + (f", {reduza}" if reduza else "") + f". Vire {vi['curto']}"
+                + (f", {segundos:.0f} segundo{'s' if segundos >= 1.5 else ''} de rolagem".replace(".", ",") if rolar else "")
+diff --git a/backend/core/engenheiro/ficha.py b/backend/core/engenheiro/ficha.py
+index 1f94e4ca..b9a7ae55 100644
+--- a/backend/core/engenheiro/ficha.py
++++ b/backend/core/engenheiro/ficha.py
+@@ -99,11 +99,12 @@ def _maiuscula(texto: str) -> str:
+ 
+ 
+ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], marcos: Sequence[Dict[str, Any]],
+-                   pontos_dos_marcos: Sequence[Dict[str, Any]], passagem: Optional[Dict[str, np.ndarray]] = None
+-                   ) -> Optional[Dict[str, Any]]:
++                   pontos_dos_marcos: Sequence[Dict[str, Any]], passagem: Optional[Dict[str, np.ndarray]] = None,
++                   cautela: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+     """A ficha da curva do trecho `k` (ADR 0033, emenda de 21/11, itens 6, 7 e 11). `ref`: a volta de referencia
+     ({grade, tempoS}); `marcos`: os marcos da pista (as placas e as zebras); `passagem`: a grade da melhor passagem
+-    do piloto no trecho (a tecnica com frenagem). None: o trecho nao tem curva."""
++    do piloto no trecho (a tecnica com frenagem). `cautela` (pedido 58): {sFreada} o ponto seguro do piloto depois
++    de um erro repetido, com uma classe a menos. None: o trecho nao tem curva."""
+     t = trechos[k]
+     if not t.tem_curva:
+         return None
+@@ -115,6 +116,9 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
+     lado = lado_da_curva(track, t)
+     pts = R.pontos_do_trecho(g, float(ref["tempoS"]), track, trechos, k)
+     freada = pts["freada"]
++    freada_da_ref = freada
++    if cautela and freada is not None and cautela.get("sFreada") is not None:
++        freada = float(cautela["sFreada"]) % L
+     acel = np.nan_to_num(np.asarray(g["acelerador"], float))
+     freio = np.nan_to_num(np.asarray(g["freio"], float))
+     vel = np.asarray(g["velocidade"], float)
+@@ -139,8 +143,10 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
+             onde = f["frase"][len("freie "):] if f["frase"].startswith("freie ") else f["frase"]
+             frenagem = {"texto": f["frase"], "falado": f["frase"], "lembrete": onde, "onde": onde}
+     # a intensidade e a marcha (decisoes de 02/12 a tarde, item 12): pela desaceleracao da referencia
+-    acao = A.da_curva(g, track, trechos, k, None if freada is None else float(freada),
++    acao = A.da_curva(g, track, trechos, k, None if freada_da_ref is None else float(freada_da_ref),
+                       pico_volta=ref.get("picoDaVoltaG"))
++    if cautela and freada is not None:
++        acao["classe"] = A.um_abaixo(acao["classe"])
+     # a linha (item 6)
+     i0 = int(track.index_of(float(freada) if freada is not None else float(t.entrada_s) - ANTES_DA_ENTRADA_M))
+     larg_esq = np.asarray(getattr(track, "width_left", np.full(len(s), 6.0)), float)
+@@ -177,12 +183,19 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
+     fala, escrita = [cabeca_f], [cabeca_e]
+     if frenagem:
+         curta = f"{A.freie(acao['classe'])} {frenagem['onde']}"
++        # emenda de 10/12: onde a referencia segura o freio para dentro da curva, aliviar aos poucos (no lugar da
++        # tecnica "em linha reta", que diria o contrario)
++        if acao["solta"] and acao["classe"] != A.TOQUE:
++            tecnica, tecnica_de = A.SOLTANDO, "referência"
+         fala.append(_maiuscula(curta) + (f", {tecnica}." if tecnica else "."))
+         escrita.append(curta + (f", {tecnica}" if tecnica else ""))
+         reduza = A.reduza(acao["marcha"])
+         if reduza:
+             fala.append(_maiuscula(reduza) + ".")
+             escrita.append(reduza)
++        if cautela:
++            fala.append("Entre mais devagar até acertar.")
++            escrita.append("entre mais devagar até acertar")
+         fala.append("Contorne controlando o freio e o acelerador.")
+         escrita.append("contorne controlando o freio e o acelerador")
+     elif tipo == PE_EMBAIXO:
+@@ -203,8 +216,11 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
+     else:
+         fala.append(f"Mínima de {v5}.")
+         escrita.append(f"mínima de {v5} km/h")
+-    # o lembrete (item 11, com a acao: decisoes de 02/12 a tarde, item 10)
++    # o lembrete (item 11, com a acao: decisoes de 02/12 a tarde, item 10); na freada leve ou media que segue para
++    # dentro da curva, o alivio vai junto (emenda de 10/12)
+     lembrete = curta
++    if frenagem and tecnica == A.SOLTANDO and acao["classe"] in ("leve", "médio"):
++        lembrete = f"{curta} e solte aos poucos"
+     # o ponto da ficha: a frenagem da referencia (a marca e o ultimo bipe); sem frenagem, a entrada
+     s_ponto = float(freada) if freada is not None else float(t.entrada_s)
+     marca = None
+@@ -220,7 +236,7 @@ def ficha_da_curva(k: int, ref: Dict[str, Any], track, trechos: Sequence[Any], m
+         "ladoDaEntrada": lado_entrada, "zebra": zebra, "velocidadeKmh": v5, "refMinimaKmh": pts.get("minimaKmh"),
+         "fala": " ".join(fala), "escrita": "; ".join(escrita) + ".",
+         "lembrete": f"{nome}: {lembrete}.",
+-        "acaoCurta": curta, "intensidade": acao["classe"] if frenagem else None, "picoG": acao["picoG"],
++        "acaoCurta": lembrete, "cautela": bool(cautela), "intensidade": acao["classe"] if frenagem else None, "picoG": acao["picoG"],
+         "picoDaVoltaG": acao["picoDaVoltaG"], "marcha": acao["marcha"],
+         "marca": marca,
+     }
+diff --git a/backend/core/engenheiro/incidente.py b/backend/core/engenheiro/incidente.py
+new file mode 100644
+index 00000000..1ce46179
+--- /dev/null
++++ b/backend/core/engenheiro/incidente.py
+@@ -0,0 +1,240 @@
++"""O erro do piloto (pedido 58; ADR 0033, emenda de 10/12): a rodada, a saida de pista e a causa.
++
++Funcoes puras e um rastreador pequeno, testados com dados sinteticos. Vale para qualquer pista.
++
++* `amostra_do_quadro`: o que interessa de um quadro ao vivo;
++* `Rastreador`: guarda os ultimos segundos e devolve um evento quando o carro roda ou sai da pista;
++* `causa`: o codigo da causa e as frases (o fato e o conselho), lidas no instante em que o carro comeca a escapar,
++  contra a ultima passagem limpa do piloto na curva (sem ela, a referencia).
++"""
++from __future__ import annotations
++
++import math
++from collections import deque
++from typing import Any, Deque, Dict, List, Optional
++
++from . import regras as R
++
++# ADR 0033, emenda de 10/12, item 2
++DERIVA_DE_RODADA_GRAUS = 45.0
++DERIVA_NORMAL_GRAUS = 8.0
++VELOCIDADE_MINIMA_KMH = 20.0
++RODAS_FORA = 3
++TEMPO_FORA_S = 0.3
++ESPERA_DO_EVENTO_S = 2.0       # junta a rodada e a saida do mesmo erro
++RECUPERADO_S = 1.0
++RECUPERADO_KMH = 40.0
++# a causa
++FREIO_FORTE = 0.60
++ACELERADOR_FORTE = 0.50
++ACELERADOR_SOLTO = 0.20
++CURVANDO_G = 1.0
++MAIS_RAPIDO_KMH = 8.0
++MAIS_TARDE_M = 10.0
++GUARDADOS_S = 30.0
++SALTO_M = 100.0                # o carro movido (os boxes): o passado nao vale mais
++
++
++def _n(x: Any) -> Optional[float]:
++    if x is None or isinstance(x, bool):
++        return None
++    try:
++        v = float(x)
++    except (TypeError, ValueError):
++        return None
++    return v if math.isfinite(v) else None
++
++
++def _d(a: float, b: float, L: float) -> float:
++    """a - b na volta, de -L/2 a L/2."""
++    return (float(a) - float(b) + L / 2) % L - L / 2
++
++
++def amostra_do_quadro(quadro: Dict[str, Any], s: float, t: float) -> Dict[str, Any]:
++    """O quadro ao vivo (`PROCESSED_FRAME`) em poucos campos. `deriva`: o angulo entre o nariz e o movimento, em
++    graus (None sem a velocidade no referencial do carro)."""
++    fisica = quadro.get("carPhysics") or {}
++    movimento = fisica.get("motion") or {}
++    ambiente = fisica.get("environment") or {}
++    local = movimento.get("localVelocity") or {}
++    vx, vz = _n(local.get("x")), _n(local.get("z"))
++    v = _n(quadro.get("speedKmh") if "speedKmh" in quadro else quadro.get("speed_kmh"))
++    accg = movimento.get("accG") or {}
++    lateral_g = _n(accg.get("lateral"))
++    if lateral_g is None:
++        lateral_g = _n((quadro.get("accel_g") or {}).get("x"))
++    rodas = _n(ambiente.get("tyresOut"))
++    return {
++        "t": float(t), "s": float(s), "v": v or 0.0,
++        "freio": _n(quadro.get("brake")) or 0.0,
++        "acelerador": _n(quadro.get("throttle") if "throttle" in quadro else quadro.get("gas")) or 0.0,
++        "latg": abs(lateral_g or 0.0),
++        "deriva": None if vx is None or vz is None or (vx == 0 and vz == 0) else math.degrees(math.atan2(abs(vx), vz)),
++        "rodasFora": int(rodas) if rodas is not None else (RODAS_FORA if ambiente.get("offTrack") else 0),
++    }
++
++
++class Rastreador:
++    """Os ultimos `GUARDADOS_S` segundos e o estado do erro. `quadro` devolve o evento uma vez so por erro."""
++
++    def __init__(self, comprimento: float):
++        self.L = float(comprimento)
++        self.passado: Deque[Dict[str, Any]] = deque()
++        self._candidato: Optional[Dict[str, Any]] = None
++        self._em_erro = False
++        self._bom_desde: Optional[float] = None
++        self._fora_desde: Optional[float] = None
++
++    def zerar(self) -> None:
++        self.passado.clear()
++        self._candidato, self._em_erro, self._bom_desde, self._fora_desde = None, False, None, None
++
++    @property
++    def pendente(self) -> bool:
++        return self._candidato is not None
++
++    def quadro(self, a: Dict[str, Any]) -> Optional[Dict[str, Any]]:
++        if self.passado:
++            ultimo = self.passado[-1]
++            if a["t"] < ultimo["t"] or abs(_d(a["s"], ultimo["s"], self.L)) > SALTO_M:
++                self.zerar()
++        self.passado.append(a)
++        while self.passado and a["t"] - self.passado[0]["t"] > GUARDADOS_S:
++            self.passado.popleft()
++
++        rodando = a["deriva"] is not None and a["v"] >= VELOCIDADE_MINIMA_KMH and a["deriva"] >= DERIVA_DE_RODADA_GRAUS
++        if a["rodasFora"] >= RODAS_FORA and a["v"] >= VELOCIDADE_MINIMA_KMH:
++            self._fora_desde = a["t"] if self._fora_desde is None else self._fora_desde
++        else:
++            self._fora_desde = None
++        fora = self._fora_desde is not None and a["t"] - self._fora_desde >= TEMPO_FORA_S
++
++        if self._em_erro:
++            bom = (not rodando) and a["rodasFora"] < RODAS_FORA and a["v"] >= RECUPERADO_KMH
++            self._bom_desde = (self._bom_desde if self._bom_desde is not None else a["t"]) if bom else None
++            if self._candidato is None and self._bom_desde is not None and a["t"] - self._bom_desde >= RECUPERADO_S:
++                self._em_erro = False
++        elif rodando or fora:
++            self._em_erro, self._bom_desde = True, None
++            self._candidato = {"tipo": "rodada" if rodando else "saída", "disparo": a["t"],
++                               "inicio": self._inicio("rodada" if rodando else "saída")}
++
++        c = self._candidato
++        if c is None:
++            return None
++        # a rodada logo depois da saida (ou a saida logo depois da rodada) e o mesmo erro: vale a que veio primeiro,
++        # menos quando a rodada vem em ate 1 s (as rodas saem porque o carro rodou)
++        if rodando and c["tipo"] == "saída" and a["t"] - c["disparo"] <= 1.0:
++            c.update(tipo="rodada", inicio=self._inicio("rodada"))
++        if a["t"] - c["disparo"] < ESPERA_DO_EVENTO_S:
++            return None
++        self._candidato = None
++        return {"tipo": c["tipo"], "t": c["disparo"], **c["inicio"]}
++
++    def _inicio(self, tipo: str) -> Dict[str, Any]:
++        """O instante em que o carro comecou a escapar."""
++        itens = list(self.passado)
++        i = len(itens) - 1
++        if tipo == "rodada":
++            while i > 0 and not (itens[i]["deriva"] is not None and itens[i]["deriva"] < DERIVA_NORMAL_GRAUS):
++                i -= 1
++        else:
++            while i > 0 and itens[i - 1]["rodasFora"] >= RODAS_FORA:
++                i -= 1
++        a = itens[i]
++        antes = [x["acelerador"] for x in itens[: i + 1] if a["t"] - x["t"] <= 1.0]
++        return {"s": a["s"], "v": a["v"], "freio": a["freio"], "acelerador": a["acelerador"], "latg": a["latg"],
++                "aceleradorAntes": max(antes or [a["acelerador"]]), "tInicio": a["t"]}
++
++    def frenagem(self, de: float, ate: float, antes_de_t: Optional[float] = None) -> Optional[Dict[str, float]]:
++        """A ultima passagem de `de` a `ate` que o rastreador guarda: o ponto em que o freio passou de 0,15 e a
++        velocidade nele. None: sem frenagem (ou sem a passagem)."""
++        for a in self._passagem(de, ate, antes_de_t):
++            if a["freio"] >= R.FREIO_DA_FREADA:
++                return {"sFreada": a["s"], "vFreadaKmh": a["v"]}
++        return None
++
++    def passou_mal(self, de: float, ate: float) -> bool:
++        """A ultima passagem de `de` a `ate` teve o carro de lado, fora da pista ou quase parado: ela nao serve de
++        passagem limpa, mesmo que o erro tenha sido contado em outra curva."""
++        return any(a["v"] < RECUPERADO_KMH or a["rodasFora"] >= RODAS_FORA
++                   or (a["deriva"] is not None and a["deriva"] >= DERIVA_DE_RODADA_GRAUS)
++                   for a in self._passagem(de, ate))
++
++    def _passagem(self, de: float, ate: float, antes_de_t: Optional[float] = None) -> List[Dict[str, Any]]:
++        """As amostras da ultima passagem de `de` a `ate`, na ordem do tempo."""
++        vao = (float(ate) - float(de)) % self.L
++        dentro: List[Dict[str, Any]] = []
++        for a in reversed(self.passado):
++            if antes_de_t is not None and a["t"] > antes_de_t:
++                continue
++            if (a["s"] - float(de)) % self.L <= vao:
++                dentro.append(a)
++            elif dentro:
++                break
++        return dentro[::-1]
++
++
++def causa(evento: Dict[str, Any], apice_s: float, L: float, agora: Optional[Dict[str, float]] = None,
++          limpa: Optional[Dict[str, float]] = None, limpa_e_dele: bool = True) -> Dict[str, Any]:
++    """O codigo, o fato e o conselho. `agora`: a frenagem desta passagem; `limpa`: a da passagem limpa de comparacao
++    (a do piloto; `limpa_e_dele` False quando e a da referencia)."""
++    de_quem = "da sua volta limpa" if limpa_e_dele else "da referência"
++    do_que = "na sua volta limpa" if limpa_e_dele else "na referência"
++    detalhe = None
++    mais_rapido = mais_tarde = None
++    if agora and limpa:
++        mais_tarde = _d(agora["sFreada"], limpa["sFreada"], L)
++        mais_rapido = float(agora["vFreadaKmh"]) - float(limpa["vFreadaKmh"])
++        if mais_tarde >= MAIS_TARDE_M:
++            detalhe = f"freou {int(5 * round(mais_tarde / 5))} metros depois {de_quem}"
++        elif mais_rapido >= MAIS_RAPIDO_KMH:
++            detalhe = f"chegou {int(round(mais_rapido))} quilômetros por hora mais rápido que {do_que}"
++    antes_do_apice = _d(evento["s"], apice_s, L) < 0
++    freio, acel, latg = evento["freio"], evento["acelerador"], evento["latg"]
++
++    sem_pressa = (mais_rapido is not None and mais_rapido < MAIS_RAPIDO_KMH and mais_tarde < MAIS_TARDE_M)
++    if evento["tipo"] == "saída" and antes_do_apice and sem_pressa:
++        codigo, fato = "saiu na entrada", "saiu antes do ápice, e não foi por chegar mais rápido nem frear mais tarde"
++        conselho = "confira o ponto em que você vira"
++    elif evento["tipo"] == "saída" and antes_do_apice:
++        codigo, fato, conselho = "chegou rápido", "chegou rápido demais para virar", "freie mais cedo"
++    elif freio >= R.FREIO_DA_FREADA and latg >= CURVANDO_G:
++        forte = "forte " if freio >= FREIO_FORTE else ""
++        codigo, fato = "freio virando", f"ainda estava freando {forte}com o carro virando"
++        conselho = "solte o freio aos poucos antes de virar mais"
++    elif freio >= R.FREIO_DA_FREADA:
++        codigo, fato = "freio na reta", "a traseira escapou na freada"
++        conselho = "alivie o freio conforme o carro perde velocidade"
++    elif acel >= ACELERADOR_FORTE:
++        codigo, fato = "acelerador", "pisou no acelerador antes de desvirar o volante"
++        conselho = "acelere aos poucos, desvirando o volante"
++    elif acel < ACELERADOR_SOLTO and evento.get("aceleradorAntes", 0.0) >= ACELERADOR_FORTE and latg >= CURVANDO_G:
++        codigo, fato = "tirou o pé", "tirou o pé de uma vez no meio da curva"
++        conselho = "solte o acelerador devagar"
++    else:
++        codigo, fato = "entrada rápida", "o carro escapou no meio da curva"
++        conselho = "entre mais devagar"
++    if evento["tipo"] == "saída" and not antes_do_apice and codigo not in ("acelerador",):
++        codigo, fato, conselho = "abriu na saída", "abriu demais na saída", "entre mais devagar e vire antes de acelerar"
++    return {"codigo": codigo, "fato": fato, "detalhe": detalhe, "conselho": conselho,
++            "maisTardeM": None if mais_tarde is None else round(mais_tarde, 1),
++            "maisRapidoKmh": None if mais_rapido is None else round(mais_rapido, 1)}
++
++
++def fala_do_erro(nome: str, tipo: str, c: Dict[str, Any], vez: int, tecnica: Optional[str] = None,
++                 mudanca: Optional[str] = None) -> str:
++    """A frase curta. Na segunda vez em diante, a orientacao muda (`mudanca`: a acao com a cautela)."""
++    oque = "rodou" if tipo == "rodada" else "saiu da pista"
++    partes = [f"{nome}: você {oque}" + (f" de novo, {vez} vezes" if vez > 1 else "") + f": {c['fato']}."]
++    if c.get("detalhe"):
++        partes.append(f"{c['detalhe'][0].upper()}{c['detalhe'][1:]}.")
++    if mudanca:
++        if c["codigo"] in ("acelerador", "tirou o pé"):    # a freada mais segura nao corrige o pe direito
++            partes.append(f"{c['conselho'][0].upper()}{c['conselho'][1:]}.")
++        partes.append(f"Mude: {mudanca}, até passar limpo.")
++    else:
++        partes.append(f"{c['conselho'][0].upper()}{c['conselho'][1:]}.")
++        if tecnica:
++            partes.append(f"A curva pede: {tecnica}.")
++    return " ".join(partes)
+diff --git a/backend/core/engenheiro/servico.py b/backend/core/engenheiro/servico.py
+index cabfe889..10007cc0 100644
+--- a/backend/core/engenheiro/servico.py
++++ b/backend/core/engenheiro/servico.py
+@@ -35,6 +35,7 @@ from core.radio import vozes as VOZES
+ 
+ from . import explicacao as E
+ from . import ficha as F
++from . import incidente as I
+ from . import marcos as M
+ from . import plano as P
+ from . import acao as A
+@@ -50,6 +51,17 @@ VOLTAS_A_MAIS = 3                 # decisoes de 26/11, item 11: "Me de mais tres
+ ALVO_DO_DELTA_S = 8.0             # item 6 (lacuna): a volta de delta, 3 s acima do limite da volta lenta (5,0 s)
+ MARGEM_DO_RETORNO_S = 3.0         # item 8 (lacuna): a geracao do audio, a leitura do app do jogo (1 s) e o download
+ PARADO_KMH = 5.0                  # item 6: os boxes, com o carro parado
++# pedido 58 (ADR 0033, emenda de 10/12, item 2)
++PARADO_PARA_O_DEBRIEFING_S = 10.0
++MESMO_ERRO_S = 15.0               # outro disparo na mesma curva antes disto e o mesmo erro
++LIMPAS_PARA_VOLTAR = 2
++FOLGA_DA_FRENAGEM_M = 20.0
++FRACAO_DA_CHEGADA_LIMPA = 0.85
++RECUO_MINIMO_NA_CAUTELA_M = 20.0
++ANTES_DA_FRENAGEM_DA_REFERENCIA_M = 80.0   # o piloto freia antes da referencia (34 a 50 m na sessao de 10/12)
++TRACADO_PERDIDO_M = 2.5
++TRACADO_PERDIDO_S = 0.5
++VOLTAS_ENTRE_AVISOS_DE_TRACADO = 2
+ INTERVALO_ANTES_DA_FALA_S = 0.3   # lacuna do item 8: o retorno acaba 0,3 s antes da fala da curva seguinte
+ # a decisao de 26/11: a ordem das mensagens do engenheiro na fila do radio (menor na frente; o resumo vale 2)
+ ORDEM_DO_TREINO, ORDEM_DO_RELATORIO, ORDEM_DA_ANALISE = 0, 1, 1   # 02/12 a tarde: a analise passou de 2 para 1
+@@ -204,6 +216,8 @@ class Engenheiro:
+             self._preparar_as_explicacoes()
+         if self.modelo is not None:
+             self._usar_o_perfil(self.modelo["grade"], self.modelo["tempoS"], "volta de referência")
++        self.rastreador = I.Rastreador(self.L)
++        self._zerar_os_erros()
+ 
+     # ── a sessao ────────────────────────────────────────────────────────
+ 
+@@ -221,6 +235,8 @@ class Engenheiro:
+             self._s_anterior = None
+             self.falas, self.ficha, self.foco, self.esperando = [], None, None, None
+             self.versao += 1
++            self.rastreador.zerar()
++            self._zerar_os_erros()
+             if sua_melhor is not None:
+                 self._considerar_passagens(sua_melhor["grade"], sua_melhor["tempoS"], "sua melhor volta")
+             # o perfil (ADR 0033, emenda de 20/11, item 5): antes da primeira volta que conta, a "Sua melhor volta";
+@@ -504,17 +520,18 @@ class Engenheiro:
+             k = self.foco["k"]
+             passagem = (self.melhores.get(self.foco["trecho"]) or {}).get("grade")
+             ficha = F.ficha_da_curva(k, self.modelo, self.track, self.trechos, (self.marcos or {}).get("marcos") or [],
+-                                     self.pontos_dos_marcos, passagem)
++                                     self.pontos_dos_marcos, passagem, cautela=self.cautela.get(self.foco["trecho"]))
+             if ficha is not None:
+                 exp = self.explicacoes.get(ficha["trecho"])
+                 if exp is not None:
+-                    ficha["escritaDoNivel"] = exp["textos"][self.config.get("nivel", E.NIVEL_PADRAO)]
++                    ficha["escritaDoNivel"] = (ficha["escrita"] if ficha.get("cautela")
++                                               else exp["textos"][self.config.get("nivel", E.NIVEL_PADRAO)])
+                 ficha.update(origem=self.foco["origem"], motivoDoFoco=self.foco.get("motivo"),
+                              voltasEmFoco=self.foco["voltasEmFoco"], desdeAVolta=self.foco["desdeAVolta"],
+                              perfil=self.perfil.origem, maisVoltas=self.foco.get("maisVoltas"))
+                 self.ficha = ficha
+         for nome in self.escopo():
+-            fb = self.ficha if (self.ficha is not None and nome == self.ficha["trecho"]) else self.fichas_base.get(nome)
++            fb = self._ficha_de(nome)
+             if fb is not None:
+                 self._planejar_a_curva(nome, fb)
+         self.falas.sort(key=lambda f: f["sFala"])
+@@ -542,7 +559,7 @@ class Engenheiro:
+         nivel = self.config.get("nivel", E.NIVEL_PADRAO)
+         exp = self.explicacoes.get(nome)
+         candidatas = []
+-        if nivel in ("amador", "pro") and exp is not None:
++        if nivel in ("amador", "pro") and exp is not None and not fb.get("cautela"):
+             candidatas.append(("ficha", exp["textos"][nivel], P.ESTIMATIVA_DA_FICHA_S))
+         candidatas.append(("lembrete", fb["lembrete"], P.ESTIMATIVA_DA_FALA_S))
+         escolhida, motivos = None, []
+@@ -862,9 +879,239 @@ class Engenheiro:
+                 out[x.nome] = None if c is None else ("esquerda" if c.direction > 0 else "direita")
+         return out
+ 
++    # ── o erro do piloto (pedido 58; ADR 0033, emenda de 10/12) ─────────────
++
++    def _zerar_os_erros(self) -> None:
++        self.erros: Dict[str, List[Dict[str, Any]]] = {}      # trecho -> os erros da sessao
++        self.cautela: Dict[str, Dict[str, Any]] = {}          # trecho -> {sFreada, limpas}
++        self.limpas: Dict[str, Dict[str, float]] = {}         # trecho -> a frenagem da ultima passagem limpa
++        self._fichas_com_cautela: Dict[str, Dict[str, Any]] = {}
++        self._erro_em: Dict[str, float] = {}
++        self._sujas: set = set()             # um erro nesta passagem, ainda por fechar
++        self._ultima_suja: set = set()       # a ultima passagem fechada teve erro
++        self._tracado_dito: Dict[str, int] = {}
++        self._voltas_de_tracado = 0
++        self._ultimo_tracado = -1
++        self._parado_desde: Optional[float] = None
++        self._s_da_amostra: Optional[float] = None
++        self._t = 0.0
++
++    def _errou_ha_pouco(self, nome: str, janela_s: float) -> bool:
++        quando = self._erro_em.get(nome)
++        return quando is not None and 0 <= self._t - quando < janela_s
++
++    def _ficha_de(self, nome: str) -> Optional[Dict[str, Any]]:
++        """A ficha em uso na curva: a do foco, a com cautela ou a de base."""
++        if self.ficha is not None and nome == self.ficha["trecho"]:
++            return self.ficha
++        base = self.fichas_base.get(nome)
++        if base is None or nome not in self.cautela:
++            return base
++        if nome not in self._fichas_com_cautela:
++            marcos = (self.marcos or {}).get("marcos") or []
++            f = F.ficha_da_curva(self._k(nome), self.modelo, self.track, self.trechos, marcos, self.pontos_dos_marcos,
++                                 None, cautela=self.cautela[nome])
++            self._fichas_com_cautela[nome] = f or base
++        return self._fichas_com_cautela[nome]
++
++    def _curva_de(self, s: float) -> Optional[int]:
++        """A curva do erro em `s`: de 80 m antes da frenagem da referencia (sem ela, 50 m antes da entrada) a 80 m
++        depois da saida; em duas, a que ja esta na frenagem ou dentro dela (uma curva de pe embaixo nao toma a freada
++        da curva seguinte) e depois a de apice mais perto; em nenhuma, a mais perto."""
++        melhor = None
++        for k, t in enumerate(self.trechos):
++            if not t.tem_curva:
++                continue
++            fb = self.fichas_base.get(t.nome) or {}
++            de = (float(fb["sFreada"]) - ANTES_DA_FRENAGEM_DA_REFERENCIA_M if fb.get("sFreada") is not None
++                  else float(t.entrada_s) - 50.0)
++            ate = float(t.saida_s) + 80.0
++            vao = (ate - de) % self.L
++            pos = (float(s) - de) % self.L
++            fora = 0.0 if pos <= vao else min(pos - vao, self.L - pos)
++            apice = abs((float(s) - float(t.apice_s) + self.L / 2) % self.L - self.L / 2)
++            na_freada = False
++            if fb.get("sFreada") is not None:
++                ini = float(fb["sFreada"]) - FOLGA_DA_FRENAGEM_M
++                na_freada = (float(s) - ini) % self.L <= (float(t.saida_s) - ini) % self.L
++            ordem = (fora, not na_freada, apice)
++            if melhor is None or ordem < melhor[0]:
++                melhor = (ordem, k)
++        return None if melhor is None else melhor[1]
++
++    def amostra(self, quadro: Dict[str, Any], pos: Dict[str, Any], ia: bool = False) -> None:
++        """A cada quadro, com o carro inteiro (`PROCESSED_FRAME`): a rodada e a saida de pista, as passagens
++        limpas, o tracado perdido e o debriefing com o carro parado."""
++        if not self.ativo or pos.get("s") is None or not self.config.get("ligado", True):
++            return
++        with self._lock:
++            if ia:
++                self.rastreador.zerar()
++                self._s_da_amostra = None
++                return
++            t = quadro.get("sessionTime")
++            t = float(t) if isinstance(t, (int, float)) else (self._relogio() or 0.0)
++            if t < self._t - 5.0:
++                self._erro_em = {}          # o relogio do jogo recomecou
++            self._t = t
++            a = I.amostra_do_quadro(quadro, float(pos["s"]), t)
++            evento = self.rastreador.quadro(a)
++            if evento is not None:
++                self._explicar_o_erro(evento)
++            anterior, self._s_da_amostra = self._s_da_amostra, a["s"]
++            if anterior is not None:
++                andou = (a["s"] - anterior) % self.L
++                if 0 < andou < I.SALTO_M:
++                    for k, x in enumerate(self.trechos):
++                        if x.tem_curva and (float(x.saida_s) + E.DEPOIS_DA_SAIDA_PARA_ANALISAR_M - anterior) % self.L <= andou:
++                            self._fechar_a_passagem(k, bool(pos.get("desdeALinha", True)))
++            self._debriefing_com_o_carro_parado(a["v"], t)
++
++    def _explicar_o_erro(self, ev: Dict[str, Any]) -> None:
++        k = self._curva_de(ev["s"])
++        if k is None:
++            return
++        x = self.trechos[k]
++        nome = x.nome
++        if self._errou_ha_pouco(nome, MESMO_ERRO_S):
++            return
++        self._erro_em[nome] = self._t
++        self._sujas.add(nome)
++        fb = self.fichas_base.get(nome) or {}
++        limpa, e_dele = self.limpas.get(nome), True
++        if limpa is None and fb.get("sFreada") is not None and self.modelo is not None:
++            v0, _ = A.velocidades(self.modelo["grade"], self.track, float(fb["sFreada"]), float(x.saida_s))
++            limpa, e_dele = (None if v0 is None else {"sFreada": float(fb["sFreada"]), "vFreadaKmh": v0}), False
++        busca = R.inicio_da_busca_da_freada(self.trechos, k)
++        agora = self.rastreador.frenagem(busca, float(x.apice_s), antes_de_t=ev["tInicio"])
++        c = I.causa(ev, float(x.apice_s), self.L, agora, limpa, e_dele)
++        lista = self.erros.setdefault(nome, [])
++        lista.append({"tipo": ev["tipo"], "causa": c["codigo"], "s": ev["s"]})
++        vez, mudanca = len(lista), None
++        if vez >= 2 and fb.get("sFreada") is not None:
++            # o ponto seguro: o da passagem limpa dele, mas sempre ao menos 20 m antes do da referencia
++            ponto = (float(fb["sFreada"]) - RECUO_MINIMO_NA_CAUTELA_M) % self.L
++            if nome in self.limpas:
++                dele = self.limpas[nome]["sFreada"]
++                if (dele - ponto + self.L / 2) % self.L - self.L / 2 < 0:
++                    ponto = dele
++            self.cautela[nome] = {"sFreada": round(ponto, 1), "limpas": 0}
++            self._fichas_com_cautela.pop(nome, None)
++            self._planejar_o_foco()
++            mudanca = (self._ficha_de(nome) or {}).get("acaoCurta")
++            # o marco do ponto novo pode ser outro: sem dizer o quanto, nao se ouve que e mais cedo
++            cedo = int(5 * round(((float(fb["sFreada"]) - ponto) % self.L) / 5))
++            if mudanca and 0 < cedo < self.L / 2:
++                mudanca = f"{mudanca}, {cedo} metros mais cedo que o normal"
++        texto = I.fala_do_erro(N.falado(nome), ev["tipo"], c, vez, fb.get("acaoCurta") if vez == 1 else None, mudanca)
++        self._mensagens.append(self._mensagem(f"erro · {N.escrito(nome)}", texto, 12.0, ordem=ORDEM_DO_TREINO))
++        self.bloco["erros"].setdefault(nome, []).append(texto)
++        self._registrar({"tipo": "erro do piloto", "erro": ev["tipo"], "trecho": nome, "vez": vez,
++                         "causa": c["codigo"], "texto": texto, "s": round(ev["s"], 1), "velocidadeKmh": round(ev["v"], 1),
++                         "freio": round(ev["freio"], 2), "acelerador": round(ev["acelerador"], 2),
++                         "gLateral": round(ev["latg"], 2), "maisTardeM": c["maisTardeM"],
++                         "maisRapidoKmh": c["maisRapidoKmh"], "cautela": self.cautela.get(nome), "t": self._relogio()})
++        self.versao += 1
++
++    def _fechar_a_passagem(self, k: int, desde_a_linha: bool) -> None:
++        """A curva ficou para tras: sem erro nela, guarda a frenagem limpa, conta para sair da cautela e confere o
++        tracado."""
++        x = self.trechos[k]
++        nome = x.nome
++        if self.rastreador.pendente or nome in self._sujas:
++            self._sujas.discard(nome)
++            self._ultima_suja.add(nome)
++            return
++        self._ultima_suja.discard(nome)
++        busca = R.inicio_da_busca_da_freada(self.trechos, k)
++        fb = self.fichas_base.get(nome) or {}
++        sf = None if fb.get("sFreada") is None else float(fb["sFreada"])
++        de = busca
++        if sf is not None and (float(x.apice_s) - (sf - 150.0)) % self.L > (float(x.apice_s) - busca) % self.L:
++            de = sf - 150.0
++        if self.rastreador.passou_mal(de, float(x.saida_s)):
++            return          # nem limpa, nem tracado: o erro foi contado na curva vizinha
++        fr = self.rastreador.frenagem(busca, float(x.apice_s))
++        # quem chega na freada muito devagar (acabou de se recuperar) nao e comparacao para a proxima
++        v0 = None
++        if sf is not None and self.modelo is not None:
++            v0, _ = A.velocidades(self.modelo["grade"], self.track, sf, float(x.saida_s))
++        if fr is not None and (v0 is None or fr["vFreadaKmh"] >= FRACAO_DA_CHEGADA_LIMPA * v0):
++            self.limpas[nome] = fr
++        c = self.cautela.get(nome)
++        if c is not None:
++            c["limpas"] += 1
++            if c["limpas"] >= LIMPAS_PARA_VOLTAR:
++                del self.cautela[nome]
++                self._fichas_com_cautela.pop(nome, None)
++                self._registrar({"tipo": "cautela", "trecho": nome, "evento": "saiu: passou limpo", "t": self._relogio()})
++                self._planejar_o_foco()
++        elif desde_a_linha:
++            self._conferir_o_tracado(k)
++
++    def _conferir_o_tracado(self, k: int) -> None:
++        """O tracado perdido sem rodada: o apice ou a saida longe da referencia, com tempo perdido, e o porque."""
++        x = self.trechos[k]
++        nome = x.nome
++        exp = self.explicacoes.get(nome)
++        volta = self._volta_atual()
++        if (exp is None or nome not in self.escopo() or not volta or not volta.get("linhas")
++                or int(volta.get("pontosDaGrade") or 0) != int(self.track.size)):
++            return
++        n = volta.get("volta")
++        if n == self._ultimo_tracado:
++            return          # um por volta
++        antes = self._tracado_dito.get(nome)
++        if antes is not None and isinstance(n, (int, float)) and n - antes < VOLTAS_ENTRE_AVISOS_DE_TRACADO:
++            return
++        from core.radio.analise import grade as _grade
++        try:
++            g = _grade(volta["linhas"])
++            marcos = (self.marcos or {}).get("marcos") or []
++            pm = E.medidas_da_curva(g, self.track, self.trechos, k, self.lados.get(nome), marcos)
++            if pm is None:
++                return
++            difs = E.diferencas(exp["medidas"], pm, self.modelo["grade"], g, self.track, self.trechos, k)
++            de = R.inicio_da_busca_da_freada(self.trechos, k)
++            ate = float(x.saida_s) + E.DEPOIS_DA_SAIDA_M
++            meu, ref = E._tempo(g, self.track, de, ate), E._tempo(self.modelo["grade"], self.track, de, ate)
++        except Exception as erro:
++            logger.warning("Engenheiro sem o tracado da %s: %s", nome, erro)
++            return
++        fora = [d for d in difs if d["fase"] in ("apice", "saida") and abs(d["valor"]) >= TRACADO_PERDIDO_M]
++        if not fora or meu is None or ref is None or meu - ref < TRACADO_PERDIDO_S:
++            return
++        porque = next((d for d in difs if d["fase"] not in ("apice", "saida")), None)
++        ficha = self._ficha_de(nome) or {}
++        texto = f"{N.falado(nome)}: perdeu o traçado, {E._frase_da_diferenca(fora[0], 'amador')}."
++        if porque is not None:
++            texto += f" Por quê: {E._frase_da_diferenca(porque, 'amador')}."
++        if ficha.get("acaoCurta"):
++            texto += f" Na próxima, {ficha['acaoCurta']}."
++        if isinstance(n, (int, float)):
++            self._tracado_dito[nome] = n
++        self._ultimo_tracado = n
++        self._mensagens.append(self._mensagem(f"traçado · {N.escrito(nome)}", texto, 12.0, ordem=ORDEM_DA_ANALISE))
++        self._registrar({"tipo": "tracado perdido", "trecho": nome, "volta": n, "texto": texto,
++                         "perdaS": round(meu - ref, 3), "t": self._relogio()})
++
++    def _debriefing_com_o_carro_parado(self, v: float, t: float) -> None:
++        """Emenda de 10/12: parado por 10 s com o bloco aberto, o debriefing sai sem esperar as voltas do bloco."""
++        if v >= PARADO_KMH:
++            self._parado_desde = None
++            return
++        if self._parado_desde is None or t < self._parado_desde:
++            self._parado_desde = t
++        if (t - self._parado_desde < PARADO_PARA_O_DEBRIEFING_S or not int(self.config.get("treinoVoltas") or 0)
++                or not (self.bloco["voltas"] or self.bloco["erros"])
++                or (self.debriefing is not None and self.debriefing.get("pendente"))):
++            return
++        self._fechar_o_bloco(self.bloco["voltas"][-1] if self.bloco["voltas"] else None, parado=True)
++
+     def _preparar_as_explicacoes(self) -> None:
+         """As medidas da volta de referencia, os textos dos tres niveis e a ficha de cada curva (itens 1 a 3)."""
+         marcos = (self.marcos or {}).get("marcos") or []
++        self._fichas_com_cautela = {}
+         curvas = [k for k, x in enumerate(self.trechos) if x.tem_curva]
+         g = self.modelo["grade"]
+         # decisoes de 02/12 a tarde, item 12: a intensidade pela desaceleracao da referencia, contra o pico da volta
+@@ -909,13 +1156,15 @@ class Engenheiro:
+ 
+     @staticmethod
+     def _bloco_novo() -> Dict[str, Any]:
+-        return {"voltas": [], "perdas": {}, "analises": {}, "retornos": {}}
++        return {"voltas": [], "perdas": {}, "analises": {}, "retornos": {}, "erros": {}}
+ 
+     def _retorno_depois_da_curva(self, nome: str, k: int, s: float) -> None:
+         """Item 8: a passagem pela curva instruida, medida na volta em andamento contra a instrucao principal da ficha.
+         O retorno e dito no trecho da curva seguinte, antes da fala dela, se couber; senao, vai para a linha e para o
+         debriefing. Ele nao passa pela fila do radio."""
+-        fb = self.ficha if (self.ficha is not None and nome == self.ficha["trecho"]) else self.fichas_base.get(nome)
++        if self.rastreador.pendente or nome in self._sujas or nome in self._ultima_suja:
++            return          # pedido 58: o erro ja foi explicado; nada de "freou antes do ponto" por cima
++        fb = self._ficha_de(nome)
+         volta = self._volta_atual()
+         if fb is None or not volta or not volta.get("linhas") or int(volta.get("pontosDaGrade") or 0) != int(self.track.size):
+             return
+@@ -1030,15 +1279,23 @@ class Engenheiro:
+         if x > 0 and len(b["voltas"]) >= x:
+             self._fechar_o_bloco(volta)
+ 
+-    def _fechar_o_bloco(self, volta: Optional[Any]) -> None:
++    def _fechar_o_bloco(self, volta: Optional[Any], parado: bool = False) -> None:
+         """Itens 6 e 7: o debriefing do bloco (o retorno das curvas instruidas e todas as curvas com perda acima do
+         ruido, na ordem do tempo perdido) e a orientacao pelo volume: ate 60 s, a volta de delta; mais, os boxes."""
+         b, self.bloco = self.bloco, self._bloco_novo()
+         n = len(b["voltas"])
+         nivel = self.config.get("nivel", E.NIVEL_PADRAO)
+         itens: List[Dict[str, Any]] = []
++        # pedido 58: os erros primeiro (a ultima frase de cada curva, que ja traz a causa e o que mudar)
++        for nome, textos in b["erros"].items():
++            texto = textos[-1]
++            if " Mude: " in texto and nome not in self.cautela:     # ja saiu da cautela: o "ate passar limpo" venceu
++                acao = (self.fichas_base.get(nome) or {}).get("acaoCurta")
++                texto = texto[:texto.index(" Mude: ")] + " Depois você passou limpo." + (
++                    f" Siga: {acao}." if acao else "")
++            itens.append({"tipo": "erro", "trecho": nome, "texto": texto})
+         for nome, rs in b["retornos"].items():
+-            fb = self.ficha if (self.ficha is not None and nome == self.ficha["trecho"]) else self.fichas_base.get(nome)
++            fb = self._ficha_de(nome)
+             if fb is None or not rs:
+                 continue
+             aplicadas = sum(1 for r in rs if r.get("aplicada") is True)
+@@ -1054,7 +1311,8 @@ class Engenheiro:
+             texto = E.texto_da_curva_no_bloco(nome, R.numero_da_curva(nome), sum(ps), difs, nivel, exp.get("medidas"),
+                                               self.L, self.pontos_dos_marcos,
+                                               (exp.get("textos") or {}).get("iniciante") if nivel == "iniciante" else None,
+-                                              acao_curta=(self.fichas_base.get(nome) or {}).get("acaoCurta"))
++                                              acao_curta=((self._ficha_de(nome) if nome in self.cautela
++                                                           else self.fichas_base.get(nome)) or {}).get("acaoCurta"))
+             curvas.append({"tipo": "curva", "trecho": nome, "perdaNoBlocoS": round(sum(ps), 3), "texto": texto})
+         curvas.sort(key=lambda c: -c["perdaNoBlocoS"])
+         itens.extend(curvas)
+@@ -1066,10 +1324,13 @@ class Engenheiro:
+                            "volta": self._n(volta), "voltasDoBloco": [self._n(v) for v in b["voltas"]], "pendente": True,
+                            "repetida": False,
+                            "entregue": False, "abandonado": False}
+-        self._mensagens.append(self._mensagem("orientação", orientacao, 8.0, ordem=ORDEM_DO_TREINO))
++        if not parado:
++            self._mensagens.append(self._mensagem("orientação", orientacao, 8.0, ordem=ORDEM_DO_TREINO))
+         self._registrar({"tipo": "bloco", "evento": "fim", "volta": volta, "voltas": list(b["voltas"]), "orientacao": tipo,
+                          "volumeS": round(volume, 1), "itens": [{k2: i.get(k2) for k2 in ("tipo", "trecho", "texto", "perdaNoBlocoS")}
+                                                                 for i in itens]})
++        if parado:
++            self._entregar_o_debriefing(None, "boxes")
+ 
+     def _entregar_o_debriefing(self, limite_s: Optional[float], onde: str) -> None:
+         """Item 6: o debriefing vai para a fila do radio (sem a regra do pedido 45), logo atras da orientacao; na volta
+diff --git a/backend/core/radio/servico.py b/backend/core/radio/servico.py
+index 42cf7e8d..67890147 100644
+--- a/backend/core/radio/servico.py
++++ b/backend/core/radio/servico.py
+@@ -419,6 +419,12 @@ class RadioDoEngenheiro:
+                     # ADR 0033, emenda de 20/11, itens 1 e 2: o aviso e tocado pelo app do jogo, pelo mesmo `s`;
+                     # aqui ele corta o feedback em andamento e ocupa o radio pelo tempo da fala.
+                     lenta = bool(self._lenta.get("lenta")) or not bool(pos.get("desdeALinha", True))
++                    # pedido 58: o carro inteiro, para a rodada, a saida de pista e o tracado
++                    if isinstance(frame, dict):
++                        try:
++                            eng.amostra(frame, pos, self._ia_no_quadro)
++                        except Exception as erro:
++                            logger.warning("Engenheiro sem a analise do erro: %s", erro)
+                     for fala in eng.no_quadro(float(pos["s"]), self._velocidade_kmh, bool(pos.get("desdeALinha", True)),
+                                               self._ia_no_quadro, falando=agora < self._ocupado_ate, lenta=lenta):
+                         self._cortar_o_feedback(eng, fala, agora, float(pos["s"]))
+diff --git a/backend/tests/test_engenheiro.py b/backend/tests/test_engenheiro.py
+index 96e296b3..e392dacd 100644
+--- a/backend/tests/test_engenheiro.py
++++ b/backend/tests/test_engenheiro.py
+@@ -193,11 +193,13 @@ def test_a_causa_do_engenheiro_vem_da_causa_do_45():
+ # ── os blocos e o s_fala ────────────────────────────────────────────────
+ 
+ def _volta_de_teste(track, v_ms=50.0):
+-    """Uma volta a velocidade constante: freia de 380 a 420 m e acelera cheio desde 470 m."""
++    """Uma volta a velocidade constante fora da C02: freia de 380 a 420 m, tira 80 km/h (de 180 para 100 em 440 m,
++    pedido 58: sem queda de velocidade a freada e "so um toque") e acelera cheio desde 470 m."""
+     s = np.asarray(track.s, float)
+     freio = np.where((s >= 380) & (s < 420), 0.8, 0.0)
+     acel = np.where((s >= 380) & (s < 470), 0.2, 1.0)
+-    return {"elapsed": s / v_ms, "velocidade": np.full(s.size, v_ms * 3.6), "freio": freio, "acelerador": acel,
++    v = v_ms * 3.6 - 80.0 * np.interp(s, [380.0, 440.0, 470.0], [0.0, 1.0, 0.0])
++    return {"elapsed": s / v_ms, "velocidade": v, "freio": freio, "acelerador": acel,
+             "lateral": np.zeros(s.size)}
+ 
+ 
+@@ -228,6 +230,7 @@ def test_o_bloco_vai_da_retomada_anterior_a_1_s_antes_da_primeira_acao():
+ 
+ 
+ def _engenheiro_sem_arquivos(blocos, lista, Lt=1000.0, falas=None):
++    from core.engenheiro import incidente as I
+     from core.engenheiro.servico import Engenheiro
+ 
+     e = Engenheiro.__new__(Engenheiro)
+@@ -248,6 +251,9 @@ def _engenheiro_sem_arquivos(blocos, lista, Lt=1000.0, falas=None):
+     # decisoes de 26/11: o bloco, o debriefing, o retorno e o plano de cada curva
+     e.bloco, e.debriefing = Engenheiro._bloco_novo(), None
+     e._instruidas_na_volta, e._retornos_da_volta, e.planos_das_curvas = set(), {}, {}
++    # pedido 58: o rastreador dos erros
++    e.rastreador = I.Rastreador(Lt)
++    Engenheiro._zerar_os_erros(e)
+     return e
+ 
+ 
+@@ -980,19 +986,20 @@ def test_os_textos_dos_tres_niveis_saem_das_medidas_e_se_adaptam():
+     seguinte = E._seguinte(E.tipo_da_curva(g, track, trechos, 0), 1)
+     t = E.textos_da_curva(m, 2, E.tipo_da_curva(g, track, trechos, 1), seguinte, L)
+     # decisoes de 02/12 a tarde, item 9: o iniciante recebe a referencia e a acao mais importante; o amador, as acoes;
+-    # o pro, tambem a minima e os numeros (sem `acao`, a intensidade padrao e forte)
+-    assert t["iniciante"] == "Dois, à esquerda: freie forte e reto quase na placa de 100."
+-    assert t["amador"] == ("Dois: pela direita, freie forte quase na placa de 100, contorne controlando o freio e o "
++    # o pro, tambem a minima e os numeros. Pedido 58: sem `acao`, a intensidade sai das velocidades da passagem
++    # (180 para 110 e 39 %: médio), nunca "forte" por padrao
++    assert t["iniciante"] == "Dois, à esquerda: freie médio e reto quase na placa de 100."
++    assert t["amador"] == ("Dois: pela direita, freie médio quase na placa de 100, contorne controlando o freio e o "
+                            "acelerador e acelere no ápice.")
+-    assert t["pro"].startswith("Dois: freie forte a 10 do 100, reto, de 180 para ") and "mínima 11" in t["pro"]
+-    ta = E.textos_da_curva(m, 2, "frenagem", seguinte, L, acao={"classe": "médio", "marcha": 3})
+-    assert ta["iniciante"] == "Dois, à esquerda: freie médio e reto quase na placa de 100."
+-    assert "freie médio quase na placa de 100, reduza para a terceira, contorne" in ta["amador"]
++    assert t["pro"].startswith("Dois: freie médio a 10 do 100, reto, de 180 para ") and "mínima 11" in t["pro"]
++    ta = E.textos_da_curva(m, 2, "frenagem", seguinte, L, acao={"classe": "forte", "marcha": 3})
++    assert ta["iniciante"] == "Dois, à esquerda: freie forte e reto quase na placa de 100."
++    assert "freie forte quase na placa de 100, reduza para a terceira, contorne" in ta["amador"]
+     assert ", reduza para a terceira." in ta["pro"]
+     # a referencia nova freia 50 m antes e acelera 30 m depois da minima: a frase muda sozinha
+     g2 = _volta_da_c02(track, freada=340.0, cheio=485.0)
+     t2 = E.textos_da_curva(E.medidas_da_curva(g2, track, trechos, 1, "esquerda", PLACA_E_ZEBRA), 2, "frenagem", seguinte, L)
+-    assert "freie forte e reto 50 metros antes da placa de 100." in t2["iniciante"]
++    assert "freie médio e reto 50 metros antes da placa de 100." in t2["iniciante"]
+     assert "acelere na saída" in t2["amador"]
+ 
+ 
+@@ -1172,7 +1179,7 @@ def test_o_retorno_depois_da_curva_e_a_prioridade_da_curva_seguinte():
+         ditas += Engenheiro.no_quadro(e, float(s), 180.0, True, False)
+     r = e._retornos_da_volta["C02"]
+     # decisoes de 02/12 a tarde, item 11: o que aconteceu e o que fazer na proxima volta
+-    assert r["texto"] == "Dois: freou 44 metros antes do ponto. Na próxima, freie forte antes da placa de 100." \
++    assert r["texto"] == "Dois: freou 44 metros antes do ponto. Na próxima, freie médio antes da placa de 100." \
+         and r["aplicada"] is False
+     assert r["agendado"] and r["dito"] and r["sFala"] == pytest.approx(610.0 + 3.0 * 50.0, abs=10.0)
+     assert [f["tipo"] for f in ditas] == ["ficha", "retorno"]
+diff --git a/backend/tests/test_engenheiro_erros.py b/backend/tests/test_engenheiro_erros.py
+new file mode 100644
+index 00000000..d5ff8f43
+--- /dev/null
++++ b/backend/tests/test_engenheiro_erros.py
+@@ -0,0 +1,237 @@
++"""Pedido 58 (ADR 0033, emenda de 10/12): a frenagem pelo que a curva pede, e o erro do piloto explicado.
++So dados sinteticos: nenhuma gravacao."""
++from __future__ import annotations
++
++import pytest
++
++from core.engenheiro import acao as A
++from core.engenheiro import incidente as I
++
++L = 1000.0
++
++
++def _amostra(t, s, v=150.0, freio=0.0, acel=1.0, latg=0.0, deriva=1.0, rodas=0):
++    return {"t": t, "s": s % L, "v": v, "freio": freio, "acelerador": acel, "latg": latg, "deriva": deriva,
++            "rodasFora": rodas}
++
++
++def _passar(r, amostras):
++    return [e for e in (r.quadro(a) for a in amostras) if e is not None]
++
++
++def _rodada(freio=0.9, acel=0.0, latg=2.0, de=100.0):
++    """2 s normais (freando a partir da metade), a traseira escapa e o carro roda, depois volta a andar."""
++    out, t, s = [], 0.0, de
++    for i in range(120):                       # normal
++        out.append(_amostra(t, s, v=180.0, freio=freio if i >= 60 else 0.0, acel=acel if i >= 60 else 1.0,
++                            latg=latg if i >= 90 else 0.0, deriva=2.0))
++        t, s = t + 1 / 60, s + 0.8
++    for d in (15.0, 30.0):                     # escapando
++        out.append(_amostra(t, s, v=120.0, freio=freio, acel=acel, latg=latg, deriva=d))
++        t, s = t + 0.2, s + 5
++    for _ in range(180):                       # rodando e parado
++        out.append(_amostra(t, s, v=30.0, deriva=120.0))
++        t += 1 / 60
++    for _ in range(120):                       # voltou
++        out.append(_amostra(t, s, v=80.0, deriva=2.0))
++        t, s = t + 1 / 60, s + 0.4
++    return out
++
++
++# ── a frenagem proporcional ─────────────────────────────────────────────
++
++@pytest.mark.parametrize("v0, v1, classe", [(277, 107, "forte"), (221, 112, "forte"), (200, 130, "médio"),
++                                            (236, 175, "leve"), (131, 117, "toque")])
++def test_a_classe_vem_do_quanto_a_curva_tira_de_velocidade(v0, v1, classe):
++    assert A.classe(v0, v1) == classe
++
++
++def test_nunca_ha_forte_por_padrao():
++    assert A.classe(None, 100) is None and A.classe(200, None) is None and A.classe(0.0, 0.0) is None
++    assert A.freie(None) == "freie" and A.freie("leve") == "freie leve"
++    assert "só um toque" in A.freie(A.TOQUE)
++
++
++def test_a_cautela_pede_uma_classe_a_menos():
++    assert [A.um_abaixo(c) for c in ("forte", "médio", "leve", A.TOQUE, None)] == ["médio", "leve", "leve", A.TOQUE, None]
++
++
++# ── o detector ─────────────────────────────────────────────────────────
++
++def test_a_rodada_vira_um_evento_so_com_o_instante_em_que_o_carro_escapou():
++    eventos = _passar(I.Rastreador(L), _rodada())
++    assert len(eventos) == 1 and eventos[0]["tipo"] == "rodada"
++    e = eventos[0]
++    assert e["freio"] == pytest.approx(0.9) and e["latg"] == pytest.approx(2.0)
++    assert e["v"] == pytest.approx(180.0)                     # antes de escapar, nao a velocidade girando
++
++
++def test_dirigir_normal_nao_dispara():
++    amostras = [_amostra(i / 60, 100 + i, deriva=6.0, rodas=2) for i in range(600)]
++    assert _passar(I.Rastreador(L), amostras) == []
++
++
++def test_a_saida_de_pista_dispara_com_3_rodas_fora():
++    amostras = [_amostra(i / 60, 100 + i * 0.5, rodas=3 if 60 <= i < 150 else 0, acel=0.8) for i in range(400)]
++    eventos = _passar(I.Rastreador(L), amostras)
++    assert [e["tipo"] for e in eventos] == ["saída"]
++
++
++def test_o_carro_movido_para_os_boxes_nao_vira_erro():
++    r = I.Rastreador(L)
++    _passar(r, [_amostra(0.0, 100.0), _amostra(0.1, 600.0)])
++    assert len(r.passado) == 1
++
++
++def test_a_frenagem_da_passagem():
++    r = I.Rastreador(L)
++    _passar(r, [_amostra(i / 60, 100 + i, v=200.0 - i / 10, freio=0.8 if i >= 50 else 0.0) for i in range(100)])
++    assert r.frenagem(100.0, 190.0) == {"sFreada": 150.0, "vFreadaKmh": pytest.approx(195.0)}
++    assert r.frenagem(500.0, 600.0) is None
++
++
++# ── a causa ─────────────────────────────────────────────────────────────
++
++def _evento(tipo="rodada", s=300.0, freio=0.0, acel=0.0, latg=2.0, antes=0.0):
++    return {"tipo": tipo, "s": s, "v": 150.0, "freio": freio, "acelerador": acel, "latg": latg,
++            "aceleradorAntes": antes, "tInicio": 1.0}
++
++
++@pytest.mark.parametrize("evento, codigo", [
++    (_evento(freio=0.9), "freio virando"),
++    (_evento(freio=0.9, latg=0.2), "freio na reta"),
++    (_evento(acel=1.0), "acelerador"),
++    (_evento(acel=0.0, antes=1.0), "tirou o pé"),
++    (_evento(), "entrada rápida"),
++    (_evento("saída", s=200.0), "chegou rápido"),
++    (_evento("saída", s=400.0), "abriu na saída"),
++])
++def test_a_causa_pelo_que_o_piloto_fazia_quando_o_carro_escapou(evento, codigo):
++    assert I.causa(evento, 350.0, L)["codigo"] == codigo
++
++
++def test_o_detalhe_compara_com_a_passagem_limpa_dele():
++    c = I.causa(_evento(freio=0.9), 350.0, L, {"sFreada": 260.0, "vFreadaKmh": 220.0},
++                {"sFreada": 240.0, "vFreadaKmh": 220.0})
++    assert c["detalhe"] == "freou 20 metros depois da sua volta limpa"
++    c = I.causa(_evento(freio=0.9), 350.0, L, {"sFreada": 240.0, "vFreadaKmh": 232.0},
++                {"sFreada": 240.0, "vFreadaKmh": 220.0})
++    assert c["detalhe"] == "chegou 12 quilômetros por hora mais rápido que na sua volta limpa"
++
++
++def test_a_frase_diz_o_porque_e_na_segunda_vez_muda_a_orientacao():
++    c = I.causa(_evento(freio=0.9), 350.0, L)
++    um = I.fala_do_erro("Ferradura", "rodada", c, 1, "freie leve logo depois da placa de 50")
++    assert um.startswith("Ferradura: você rodou: ainda estava freando forte com o carro virando.")
++    assert "A curva pede: freie leve" in um
++    dois = I.fala_do_erro("Ferradura", "rodada", c, 2, None, "freie leve antes da placa de 50")
++    assert "de novo, 2 vezes" in dois and "Mude: freie leve antes da placa de 50, até passar limpo." in dois
++    pe = I.fala_do_erro("Mergulho", "rodada", I.causa(_evento(acel=1.0), 350.0, L), 2, None, "freie leve")
++    assert "Acelere aos poucos, desvirando o volante. Mude: freie leve" in pe
++
++
++# ── o engenheiro ────────────────────────────────────────────────────────
++
++def _quadro(a):
++    import math
++
++    rad = math.radians(a["deriva"])
++    return {"speedKmh": a["v"], "brake": a["freio"], "throttle": a["acelerador"], "sessionTime": a["t"],
++            "carPhysics": {"motion": {"localVelocity": {"x": math.sin(rad), "y": 0.0, "z": math.cos(rad)},
++                                      "accG": {"lateral": a["latg"]}},
++                           "environment": {"tyresOut": a["rodasFora"]}}}
++
++
++def _dirigir(e, amostras):
++    for a in amostras:
++        e.amostra(_quadro(a), {"s": a["s"], "desdeALinha": True})
++
++
++def _engenheiro():
++    from test_engenheiro import _engenheiro_que_ensina
++    from test_lap_origin import circular_track
++
++    e, g, total = _engenheiro_que_ensina(circular_track(), escopo="inteira", nivel="iniciante")
++    e.rastreador = I.Rastreador(e.L)
++    return e
++
++
++def _rodada_na_c02(e, atraso_s):
++    k = e._k("C02")
++    de = float(e.fichas_base["C02"]["sFreada"]) - 40.0
++    return [{**a, "t": a["t"] + atraso_s, "s": (de + (a["s"] - 100.0) * 0.4) % e.L} for a in _rodada()], k
++
++
++def test_a_rodada_e_explicada_na_fila_do_radio():
++    e = _engenheiro()
++    amostras, _ = _rodada_na_c02(e, 0.0)
++    _dirigir(e, amostras)
++    ms = [m for m in e.tirar_mensagens() if "erro" in m["titulo"]]
++    assert len(ms) == 1 and "você rodou" in ms[0]["texto"] and ms[0]["_ordem"] == 0
++    assert any(x["tipo"] == "erro do piloto" and x["trecho"] == "C02" for x in e.linhas)
++
++
++def test_rodar_de_novo_na_mesma_curva_muda_o_ponto_e_a_forca():
++    e = _engenheiro()
++    antes = dict(e.fichas_base["C02"])
++    for n in range(2):
++        amostras, _ = _rodada_na_c02(e, 100.0 * n)
++        _dirigir(e, amostras)
++    depois = e._ficha_de("C02")
++    assert depois["cautela"] and e.cautela["C02"]["sFreada"] < antes["sFreada"]
++    assert depois["sFreada"] == pytest.approx(e.cautela["C02"]["sFreada"], abs=0.1)
++    assert depois["intensidade"] == A.um_abaixo(antes["intensidade"])
++    texto = e.tirar_mensagens()[-1]["texto"]
++    assert "Mude:" in texto and "20 metros mais cedo que o normal, até passar limpo." in texto
++
++
++def test_duas_passagens_limpas_desfazem_a_cautela():
++    e = _engenheiro()
++    for n in range(2):
++        amostras, k = _rodada_na_c02(e, 100.0 * n)
++        _dirigir(e, amostras)
++    e.rastreador.zerar()                    # as voltas seguintes nao tem o carro de lado
++    for _ in range(3):                      # a primeira fecha a passagem da rodada, que nao conta
++        e._fechar_a_passagem(e._k("C02"), True)
++    assert "C02" not in e.cautela and not e._ficha_de("C02")["cautela"]
++
++
++def test_parado_nos_boxes_o_debriefing_traz_o_erro_sem_esperar_o_bloco():
++    e = _engenheiro()
++    amostras, _ = _rodada_na_c02(e, 0.0)
++    _dirigir(e, amostras)
++    e.tirar_mensagens()
++    t0 = amostras[-1]["t"]
++    parado = [_amostra(t0 + 1 + i, amostras[-1]["s"], v=0.0, deriva=0.0) for i in range(15)]
++    _dirigir(e, parado)
++    ms = e.tirar_mensagens()
++    assert e.debriefing["entregue"] and any("você rodou" in m["texto"] for m in ms)
++    assert not any("Box" in m["texto"] for m in ms)
++
++
++def test_o_que_o_replay_mostrou_curva_de_pe_embaixo_nao_toma_a_freada_da_seguinte():
++    from types import SimpleNamespace
++
++    from core.engenheiro.servico import Engenheiro
++
++    def trecho(nome, entrada, apice, saida):
++        return SimpleNamespace(nome=nome, tem_curva=True, entrada_s=entrada, apice_s=apice, saida_s=saida)
++
++    e = SimpleNamespace(L=4000.0, trechos=[trecho("C09", 2500, 2580, 2640), trecho("C10", 2680, 2760, 2800)],
++                        fichas_base={"C09": {"sFreada": None}, "C10": {"sFreada": 2620.0}})
++    assert Engenheiro._curva_de(e, 2660.0) == 1      # mais perto do apice da C09, mas ja na freada da C10
++    assert Engenheiro._curva_de(e, 2570.0) == 0
++
++
++def test_a_saida_antes_do_apice_sem_chegar_mais_rapido_nem_mais_tarde_nao_e_chegou_rapido():
++    c = I.causa(_evento("saída", s=200.0), 350.0, L, {"sFreada": 210.0, "vFreadaKmh": 211.0},
++                {"sFreada": 240.0, "vFreadaKmh": 220.0})
++    assert c["codigo"] == "saiu na entrada" and "não foi por chegar mais rápido" in c["fato"]
++
++
++def test_a_passagem_quase_parada_ou_fora_da_pista_nao_serve_de_limpa():
++    r = I.Rastreador(L)
++    for i, (v, rodas) in enumerate([(200.0, 0), (30.0, 0), (80.0, 0)]):
++        r.quadro({"t": i * 0.1, "s": 100.0 + 10 * i, "v": v, "freio": 0.0, "acelerador": 0.0, "latg": 0.0,
++                  "deriva": 0.0, "rodasFora": rodas})
++    assert r.passou_mal(90.0, 150.0) and not r.passou_mal(115.0, 150.0)
+diff --git a/backend/tests/test_nomes_e_acao.py b/backend/tests/test_nomes_e_acao.py
+index 0f3bcb7b..ae4c45c5 100644
+--- a/backend/tests/test_nomes_e_acao.py
++++ b/backend/tests/test_nomes_e_acao.py
+@@ -64,10 +64,10 @@ def test_o_radio_diz_o_nome_da_curva():
+ 
+ # ── a intensidade e a marcha ───────────────────────────────────────────
+ 
+-def test_a_classe_da_freada_e_relativa_ao_pico_da_volta():
+-    assert A.classe(2.5, 2.5) == "forte" and A.classe(1.75, 2.5) == "forte"          # 70 %
+-    assert A.classe(1.7, 2.5) == "médio" and A.classe(1.0, 2.5) == "médio"           # 40 %
+-    assert A.classe(0.99, 2.5) == "leve" and A.classe(0.0, 2.5) == "leve"
++def test_a_classe_da_freada_vem_da_velocidade_que_a_curva_tira():       # pedido 58: era o pico da volta
++    assert A.classe(250.0, 150.0) == "forte" and A.classe(200.0, 135.0) == "médio"      # 40 % e 32,5 %
++    assert A.classe(200.0, 160.0) == "leve" and A.classe(200.0, 180.0) == "toque"       # 20 % e 10 %
++    assert A.classe(None, 100.0) is None                                              # sem dado, sem classe
+     assert A.freie("forte") == "freie forte" and A.reduza(3) == "reduza para a terceira" and A.reduza(None) is None
+ 
+ 

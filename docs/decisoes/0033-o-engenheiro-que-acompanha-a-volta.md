@@ -825,3 +825,50 @@ Esta seção é uma emenda e passa na frente do resto do pedido 52. O texto acim
     - **Na lista do Eduardo (item 13):** deixar o mouse fora da barra de apps do CSP antes de sair.
 
 **O app do jogo** sobe para a 0.12.0.
+
+## Emenda de 10/12 (pedido 58): a frenagem pelo que a curva pede, e o erro explicado
+
+Os limites abaixo foram fixados depois de ver os números da volta de referência e o registro do engenheiro da sessão de hoje, e **antes** de abrir a telemetria das rodadas (o jogo estava aberto). O que for ajustado depois de ver as gravações entra numa nota datada nesta emenda.
+
+### 1. A intensidade da frenagem
+
+**O defeito.** A classe saía do pico de desaceleração da curva contra o pico da volta (decisões de 02/12 a tarde, item 12). Em toda freada de verdade a IA chega perto do limite de aderência: em 6 das 8 curvas com frenagem de Interlagos a razão passou de 85 % e todas saíram "forte". A Ferradura, onde a referência só tira 26 % da velocidade, deu 99 %. Havia ainda dois "forte" por padrão no código (sem o pico da volta e sem `acao`).
+
+**A regra nova.** A classe é a fração da velocidade que a curva manda tirar, `(v na frenagem - v mínima) / v na frenagem`, só com velocidade (nenhum pedal da IA; ADR 0032, item 5):
+
+| Fração | Classe |
+|---|---|
+| 40 % ou mais | forte |
+| 30 % a 40 % | médio |
+| 15 % a 30 % | leve |
+| abaixo de 15 % | só um toque |
+
+Sem velocidade, a frase é "freie", sem intensidade. **Nunca há classe por padrão.**
+
+**Aliviar.** Se a referência ainda tem o freio apertado 10 m ou mais depois da entrada da curva, a frase manda "soltando aos poucos ao virar". O pedal diz onde ela solta, nunca com quanta força.
+
+### 2. O erro do piloto
+
+Nunca foi implementado: a volta com rodada saía da análise (item 1 desta decisão) e o retorno só media o ponto de frenagem.
+
+**Detectar** (no quadro, com o piloto no volante):
+- **rodada:** o ângulo entre o nariz e o movimento do carro em 45° ou mais, acima de 20 km/h;
+- **saída de pista:** 3 rodas ou mais fora por 0,3 s ou mais;
+- **traçado perdido:** na passagem, 0,5 s ou mais perdidos no trecho com o ápice ou a saída a 2,5 m ou mais da referência, sem rodada nem saída.
+
+**A causa** é lida no instante em que o carro começa a escapar (o último quadro com menos de 8° antes do disparo): freio, acelerador, força lateral, velocidade na frenagem e ponto de frenagem, comparados com a última passagem limpa do piloto na curva (sem ela, com a referência).
+
+**Dizer:** uma frase curta na fila do rádio, na frente. O rádio a fala na próxima janela dele.
+
+**Repetir o erro muda a orientação.** Na segunda vez na mesma curva da sessão, a ficha passa a pedir uma classe a menos e o ponto de frenagem seguro do piloto (a última passagem limpa dele ou, sem ela, 20 m antes da referência), até 2 passagens limpas.
+
+**A explicação.** A frase do erro termina com a técnica da curva. Com o carro parado por 10 s e ao menos uma volta contada no bloco, o debriefing sai sem esperar as `treinoVoltas` voltas (hoje contaram 5 de 13, e o bloco de 8 nunca fechou).
+
+**Ajustes de 10/12, DEPOIS de ver as gravações** (o que está acima foi fixado antes). Os replays das sessões de 03/12 e de 10/12 mostraram quatro falhas, e as regras abaixo as corrigem. Elas foram escolhidas olhando para essas gravações, então os replays seguintes não são uma validação independente.
+- Um erro dentro da freada de uma curva (de 20 m antes do ponto da referência até a saída) é dessa curva, mesmo que o ápice de uma curva de pé embaixo esteja mais perto. Sem isso, a rodada na freada do Bico de Pato saía como erro da Curva 9.
+- Uma passagem com o carro de lado, fora da pista ou abaixo de 40 km/h não serve de passagem limpa nem gera aviso de traçado. Sem isso, saía "mínima 4 contra 83".
+- Uma freada que começa com menos de 85 % da velocidade da referência não vira passagem limpa de comparação. Sem isso, saía "chegou 46 quilômetros por hora mais rápido que na sua volta limpa".
+- Saída antes do ápice sem chegar 8 km/h mais rápido nem frear 10 m mais tarde não é "chegou rápido demais": o fato dito é que não foi isso.
+- No debriefing, o "até passar limpo" de uma curva que já saiu da cautela vira "depois você passou limpo".
+- Na cautela, o ponto passa a ser o da passagem limpa dele, mas sempre ao menos 20 m antes do da referência: na Junção, as passagens que frearam de 15 m antes até o ponto rodaram ou saíram em 6 de 11, e as que frearam mais cedo, em 0 de 29. E, quando a causa é o acelerador, o conselho sobre ele continua na frase junto da mudança.
+- Com cautela, a frase "Mude" diz quantos metros mais cedo, porque o ponto novo pode ser dito por outro marco.
