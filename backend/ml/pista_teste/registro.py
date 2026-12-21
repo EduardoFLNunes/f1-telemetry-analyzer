@@ -17,9 +17,9 @@ from typing import Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 C0_FINAL = "C0 final"
 CABECALHO = ("hora", "condicao", "sha256", "arquivo")
-# L1 e L2: as linhas do projeto do pedido 50 (ADR 0031).
-CONDICOES_CONHECIDAS = ("C0", "C1", "C2", "C3", "C4", "L1", "L2")
-VOLTAS_QUE_CONTAM = {"C0": 7, "C1": 7, "C2": 7, "C3": 7, "C4": 7, C0_FINAL: 4, "L1": 7, "L2": 7}
+# L1 e L2: as linhas do projeto do pedido 50 (ADR 0031). L3: a do pedido 60 (ADR 0038).
+CONDICOES_CONHECIDAS = ("C0", "C1", "C2", "C3", "C4", "L1", "L2", "L3")
+VOLTAS_QUE_CONTAM = {"C0": 7, "C1": 7, "C2": 7, "C3": 7, "C4": 7, C0_FINAL: 4, "L1": 7, "L2": 7, "L3": 7}
 
 
 @dataclass(frozen=True)

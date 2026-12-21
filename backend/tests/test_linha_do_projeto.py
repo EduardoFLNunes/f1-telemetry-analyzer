@@ -258,7 +258,7 @@ def test_registro_aceita_l1_e_l2(tmp_path):
     p = tmp_path / "registro.csv"
     p.write_text("hora,condicao,sha256,arquivo\r\n2026-11-13T10:00:00,L1,ab,x\r\n2026-11-13T10:30:00,L2,cd,x\r\n", encoding="utf-8")
     assert [t.condicao for t in R.ler(p)] == ["L1", "L2"]
-    p.write_text("hora,condicao,sha256,arquivo\r\n2026-11-13T10:00:00,L3,ab,x\r\n", encoding="utf-8")
+    p.write_text("hora,condicao,sha256,arquivo\r\n2026-11-13T10:00:00,L9,ab,x\r\n", encoding="utf-8")
     with pytest.raises(ValueError):
         R.ler(p)
 
