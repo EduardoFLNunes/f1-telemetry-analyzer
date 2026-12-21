@@ -34,7 +34,11 @@ As regras (pedido 55 e ADR 0035, emendas de 03/12):
   "na faixa" de cada volta e a da sessao dela, fixa.
 
 Uso:
-  python -I historico_55_analise.py <pasta de trabalho> <json de saida>
+  python -I historico_55_analise.py <pasta de trabalho> <json de saida> [json com as voltas com ida aos boxes]
+
+O terceiro argumento traz, em `voltas`, os `lap_id` com ida aos boxes que o `ai_detector.pit_lap` nao
+marcou (pedido 57, item E.4). Elas passam a ter `box` verdadeiro e deixam de ser completas. Sem ele, a
+conta e a de 03/12.
 """
 from __future__ import annotations
 
@@ -402,6 +406,12 @@ def main():
     if acs_aberto():
         raise SystemExit("PARADO: o acs.exe esta aberto; rode de novo quando ele fechar")
     inv, gravacoes, fora = carregar(trabalho)
+    if len(sys.argv) > 3:
+        com_box = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))["voltas"]
+        faltam = sorted(set(com_box) - set(inv["lap_id"]))
+        if faltam:
+            raise SystemExit(f"PARADO: voltas fora do inventario: {faltam}")
+        inv.loc[inv["lap_id"].isin(com_box), "box"] = True
     periodos = {}
     for sid in gravacoes:
         g = inv[inv["session_id"] == sid]

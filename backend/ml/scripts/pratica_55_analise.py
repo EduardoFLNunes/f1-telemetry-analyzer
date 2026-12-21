@@ -17,10 +17,13 @@ As regras das voltas sao as de `historico_55_analise.py` (completa, limpa, rodad
 origem so pelo `isAIControlled` (as duas sessoes tem o sinal).
 
 Uso:
-  python -I pratica_55_analise.py <pasta de trabalho> <json de saida> <id da linha de base> <id da pratica> [sequencias fora]
+  python -I pratica_55_analise.py <pasta de trabalho> <json de saida> <id da linha de base> <id da pratica> [sequencias fora] [sequencias fora da linha de base]
 
 `sequencias fora`: as voltas da pratica que o piloto declarou na hora como entrada nos boxes
 (ADR 0035, item 12), pela `sequence` da gravacao, separadas por virgula.
+`sequencias fora da linha de base`: as voltas da linha de base com ida aos boxes que o
+`ai_detector.pit_lap` nao marcou (pedido 57, item E.4). Elas deixam de ser completas. Sem este
+argumento, a conta e a de 03/12.
 """
 from __future__ import annotations
 
@@ -186,6 +189,7 @@ def comparar_fases(lb: pd.DataFrame, pr: pd.DataFrame, curvas: list, instruidas:
 def main():
     trabalho, saida, id_lb, id_pr = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]
     fora = {int(x) for x in sys.argv[5].split(",")} if len(sys.argv) > 5 and sys.argv[5] else set()
+    fora_lb = {int(x) for x in sys.argv[6].split(",")} if len(sys.argv) > 6 and sys.argv[6] else set()
     if H.acs_aberto():
         raise SystemExit("PARADO: o acs.exe esta aberto; rode de novo quando ele fechar")
     inv, gravacoes, _fora = H.carregar(trabalho)
@@ -203,6 +207,9 @@ def main():
         return g
 
     lb_todas, pr_todas = fase(id_lb), fase(id_pr)
+    if fora_lb:
+        boxes = lb_todas["sequence"].isin(fora_lb)
+        lb_todas["completa"], lb_todas["limpa"] = lb_todas["completa"] & ~boxes, lb_todas["limpa"] & ~boxes
     lb = lb_todas[lb_todas["completa"] & lb_todas["perdas"].apply(lambda p: isinstance(p, list) and len(p) == len(curvas))]
     pr_todas["fora_pelo_piloto"] = pr_todas["sequence"].isin(fora)
     pr = pr_todas[pr_todas["completa"] & ~pr_todas["fora_pelo_piloto"] & pr_todas["perdas"].apply(lambda p: isinstance(p, list) and len(p) == len(curvas))]
@@ -240,6 +247,8 @@ def main():
         "so_depois_da_troca_das_chaves": comparar_fases(lb, pr[pr["escopo"] == "inteira"], curvas, instr_item6)
         if (pr["escopo"] == "inteira").sum() >= 2 else None,
     }
+    if fora_lb:
+        resultado["linha_de_base_fora_por_boxes"] = sorted(fora_lb)
     saida.write_text(json.dumps(resultado, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     p = resultado["principal_toda_a_pratica"]
     print("completas:", p["voltas_completas"], "| limpas:", p["voltas_limpas"])
